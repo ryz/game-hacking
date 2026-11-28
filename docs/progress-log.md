@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2026-11-28 - Vault history rewritten (owner's request)
+- The four uploaded parts of the Resident Evil CHD (vault commits 5964332, ae87b1d, 4c7fccc) are gone from the
+  vault's `main`: reset to 1a72c34 and one commit with the link entry only (a9cd736), force-pushed with lease.
+  The entry below that says the parts are "still in the vault's history" is no longer true.
+- Scout of `ps1/resident-evil-directors-cut-dual-shock` dispatched (game-scout).
+
 ## 2026-11-28 - Resident Evil Director's Cut (Dual Shock Ver., PS1, USA): first PlayStation game
 - Owner sent a Dropbox link to the CHD (288 MB, SLUS-00747). Fetched from dl.dropboxusercontent.com (already
   allowed; www.dropbox.com is not), registered as `ps1/resident-evil-directors-cut-dual-shock`, model `ntsc-u`.
