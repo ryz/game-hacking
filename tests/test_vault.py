@@ -78,3 +78,36 @@ def test_push_route_reaches_check(tmp_path):
     fake = lambda folder, frames, root, **kw: got.update(kw) or (5, 16, "sheet.png")
     done = vault.push("demo", root=str(a), vault=str(vdir), booted="title", check=fake, route="BOOT,enter")
     assert got == {"route": "BOOT,enter"} and done[0]["check"]["route"] == "BOOT,enter"
+
+
+def test_large_rom_as_link(tmp_path, monkeypatch):
+    """A ROM over MAX_BYTES is refused unless a download link is given; then the vault keeps the link, no file,
+    and pull downloads it and checks the SHA-1."""
+    monkeypatch.setattr(vault, "MAX_BYTES", 10)
+    bare = tmp_path / "remote.git"
+    sh("git", "init", "-q", "--bare", "-b", "main", str(bare))
+    vdir = tmp_path / "vault"
+    sh("git", "clone", "-q", str(bare), str(vdir))
+    for k, v in (("user.name", "t"), ("user.email", "t@example.invalid")):
+        sh("git", "-C", str(vdir), "config", k, v)
+    a = tmp_path / "a"
+    big = bytes(range(20))
+    tree(str(a), {"rom/demo.nes": big}, {"rom": "rom/demo.nes"})
+    ok = lambda *x, **k: (5, 16, "s")
+    with pytest.raises(SystemExit, match="--url"):
+        vault.push("demo", root=str(a), vault=str(vdir), booted="title", check=ok)
+    src = tmp_path / "served.bin"
+    src.write_bytes(big)
+    done = vault.push("demo", root=str(a), vault=str(vdir), booted="title", check=ok, url=src.as_uri())
+    assert done[0]["url"] == src.as_uri() and not os.path.exists(vdir / "nes/demo/demo.nes")
+    assert vault.push("demo", root=str(a), vault=str(vdir), url=src.as_uri()) == []
+    b = tmp_path / "b"
+    tree(str(b), {}, {"rom": "rom/demo.nes"})
+    v2 = tmp_path / "vault2"
+    sh("git", "clone", "-q", str(bare), str(v2))
+    assert vault.pull("demo", root=str(b), vault=str(v2)) == ["rom/demo.nes"]
+    assert open(b / "rom/demo.nes", "rb").read() == big
+    src.write_bytes(b"changed")
+    os.remove(b / "rom/demo.nes")
+    with pytest.raises(SystemExit, match="SHA-1"):
+        vault.pull("demo", root=str(b), vault=str(v2), remote=False)
