@@ -63,19 +63,21 @@ def record(name, lba, size, is_dir=False):
     return bytes([len(r)]) + r[1:]
 
 
-def build(exe=None):
+def build(exe=None, serial=SERIAL):
+    """serial: SLUS_ (North America), SLPS_ (Japan) or SLES_ (Europe) + 123.45; it names the program and the
+    licence text in sector 4 matches its region."""
     exe = exe or make_ps1_exe.build()
-    cnf = ("BOOT = cdrom:\\SLUS_123.45;1\r\nTCB = 4\r\nEVENT = 10\r\nSTACK = 801FFF00\r\n").encode()
+    cnf = ("BOOT = cdrom:\\%s;1\r\nTCB = 4\r\nEVENT = 10\r\nSTACK = 801FFF00\r\n" % serial).encode()
     exe_lba, exe_secs = 22, (len(exe) + 2047) // 2048
     total = exe_lba + exe_secs + 16                     # some padding after the program
     root = (record(b"\0", 20, 2048, True) + record(b"\1", 20, 2048, True)
-            + record(b"SLUS_123.45;1", exe_lba, len(exe)) + record(b"SYSTEM.CNF;1", 21, len(cnf)))
+            + record(serial.encode() + b";1", exe_lba, len(exe)) + record(b"SYSTEM.CNF;1", 21, len(cnf)))
     ptable = bytes([1, 0]) + struct.pack("<I", 20) + struct.pack("<H", 1) + b"\0\0"
     mtable = bytes([1, 0]) + struct.pack(">I", 20) + struct.pack(">H", 1) + b"\0\0"
     pvd = bytearray(2048)
     pvd[0:7] = b"\x01CD001\x01"
     pvd[8:40] = b"PLAYSTATION".ljust(32)
-    pvd[40:72] = SERIAL.replace(".", "").encode().ljust(32)
+    pvd[40:72] = serial.replace(".", "").encode().ljust(32)
     pvd[80:88] = both32(total)
     pvd[120:124], pvd[124:128], pvd[128:132] = both16(1), both16(1), both16(2048)
     pvd[132:140] = both32(len(ptable))
@@ -88,7 +90,8 @@ def build(exe=None):
     pvd[881] = 1
     sectors = {16: (bytes(pvd), 0x09), 17: (b"\xffCD001\x01", 0x89), 18: (ptable, 0x89), 19: (mtable, 0x89),
                20: (root, 0x89), 21: (cnf, 0x89)}
-    sectors[4] = (b"          Licensed  by          Sony Computer Entertainment Amer  ica ", 0x08)
+    area = {"U": b"Amer  ica ", "P": b"Inc.", "E": b"Euro pe"}[serial[2]]
+    sectors[4] = (b"          Licensed  by          Sony Computer Entertainment " + area, 0x08)
     for i in range(exe_secs):
         sectors[exe_lba + i] = (exe[i * 2048:(i + 1) * 2048], 0x89 if i == exe_secs - 1 else 0x08)
     return b"".join(raw_sector(l, *sectors.get(l, (b"", 0x08))) for l in range(total))
@@ -98,9 +101,9 @@ def cue(bin_name):
     return 'FILE "%s" BINARY\n  TRACK 01 MODE2/2352\n    INDEX 01 00:00:00\n' % bin_name
 
 
-def write(cue_path):
+def write(cue_path, serial=SERIAL):
     base = os.path.splitext(cue_path)[0]
-    open(base + ".bin", "wb").write(build())
+    open(base + ".bin", "wb").write(build(serial=serial))
     open(cue_path, "w").write(cue(os.path.basename(base) + ".bin"))
 
 

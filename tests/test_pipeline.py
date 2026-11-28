@@ -2052,6 +2052,20 @@ def test_ps1_identify(ps1_selftest, tmp_path):
         platforms.Ps1.gameshark("D00A1B2C 0001")                           # conditional: not a held value
 
 
+def test_ps1_disc_regions(ps1_selftest, tmp_path):
+    """The serial gives the region; the core takes the console region from the disc, so a model of another
+    region is refused."""
+    import make_ps1_disc
+    for serial, model in (("SLPS_123.45", "ntsc-j"), ("SLES_123.45", "pal")):
+        cue = tmp_path / ("%s.cue" % model)
+        make_ps1_disc.write(str(cue), serial=serial)
+        chd, _ = platforms.Ps1.convert(str(cue), str(tmp_path / "chd"))
+        assert platforms.Ps1.identify(open(chd, "rb").read())["model"] == model
+        platforms.backend("ps1").open(chd, model=model + "-openbios").close()
+        with pytest.raises(SystemExit, match="is a %s disc" % model):
+            platforms.backend("ps1").open(chd, model="ntsc-u-openbios")
+
+
 def test_ps1_backend(ps1_selftest, tmp_path):
     chd, _ = _ps1_chd(ps1_selftest, tmp_path)
     e = platforms.backend("ps1").open(chd, model=PS1_MODEL)
@@ -2091,6 +2105,8 @@ def test_ps1_backend(ps1_selftest, tmp_path):
         assert len(e.battery(0)) == 128 * 1024
     finally:
         e.close()
+    with pytest.raises(SystemExit, match="ntsc-u disc"):                 # the disc's region decides the BIOS
+        platforms.backend("ps1").open(chd, model="pal-openbios")
     with pytest.raises(SystemExit, match="rom/bios"):                    # a real BIOS is never guessed
         old, platforms.Ps1.BIOSDIR = platforms.Ps1.BIOSDIR, str(tmp_path / "nobios")
         try:

@@ -2623,6 +2623,14 @@ class Ps1(Libretro):
         L = self.c.L
         L.retro_set_controller_port_device(0, 1)            # RETRO_DEVICE_JOYPAD: digital pad
         L.retro_gamedb_pc.restype = ctypes.c_uint32
+        # The disc's own region picks the console region and the BIOS file (the region option is only the
+        # core's fallback); a disc of another region would boot without the BIOS given here: refused.
+        L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
+        disc = {0: "ntsc-j", 1: "ntsc-u", 2: "pal"}.get(L.retro_gamedb_region())
+        if disc != region or L.retro_gamedb_bios_found() != 1:
+            self.close()
+            raise SystemExit("this disc is a %s disc; the model is %s (game.json \"model\": %s%s)" % (
+                disc, model, disc, "-openbios" if free else ""))
         if sav:
             data, card = open(sav, "rb").read(), self.c.memory(lrcore.MEM_SAVE_RAM)
             if len(data) != len(card):
@@ -2762,6 +2770,14 @@ class Jaguar(Libretro):
         L.retro_gamedb_peek.restype, L.retro_gamedb_peek.argtypes = ctypes.c_int, [ctypes.c_uint32]
         L.retro_gamedb_poke.restype, L.retro_gamedb_poke.argtypes = ctypes.c_int, [ctypes.c_uint32, ctypes.c_uint8]
         L.retro_gamedb_pc.restype = ctypes.c_uint32
+        # The disc's own region picks the console region and the BIOS file (the region option is only the
+        # core's fallback); a disc of another region would boot without the BIOS given here: refused.
+        L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
+        disc = {0: "ntsc-j", 1: "ntsc-u", 2: "pal"}.get(L.retro_gamedb_region())
+        if disc != region or L.retro_gamedb_bios_found() != 1:
+            self.close()
+            raise SystemExit("this disc is a %s disc; the model is %s (game.json \"model\": %s%s)" % (
+                disc, model, disc, "-openbios" if free else ""))
 
     def input(self, keys):
         mask = 0
