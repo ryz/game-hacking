@@ -12,6 +12,25 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-28 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
+- Task: scout Resident Evil DC Dual Shock (PS1, the first real game on Beetle PSX): boot macros, checkpoints,
+  controls, RAM, warp lead, playbook, design start, shot plan.
+- Worked: preview.py --timeline mapped boot and opening in a few calls; batches of 4-80 routes found the skip
+  button, mode and card menus and all 77 item names on one sheet (poke the id, crop the name line); play.py dump
+  plus a Python diff found position, room and the door record. Backend stable and deterministic.
+- Friction: (1) `settle` on the PRESS ANY BUTTON screen ran its full limit (moving background) and the game fell
+  into its attract demo: the first `title` checkpoint silently stood in the demo. (2) `play.py find -h` raised a
+  name error. (3) preview --crop: tile headers made y hard to aim. (4) JSON dumps slow, no 16-bit or
+  "changed only in this step" diff. (5) Most research hosts answer 403 or are outside the network (manual unread).
+- Proposed rule change: ps1.md: moving title screens never settle, use fixed waits; frame sizes and speed.
+  Backlog: find -h, dump --raw + multi-dump/--wide diff, allow secure.cdn.us.playstation.com. Lesson: item tables
+  by poking each id into a visible slot, one cropped sheet.
+- Corrected: none. Coordinator: cold cachecheck 4/4 "same", sheet shows title menu and the dining room for Jill,
+  Chris, Arrange Jill; HP 800C51AC read 96 (Jill) / 140 (Chris), room block 00 05 00 06 in the dining room.
+- Status: (2) and (4) built 2026-11-28 (`find -h`, `dump --bin` was asked a second time, `diff --wide
+  --stable`); (1) and the frame/speed facts -> ps1.md, the settle trap also an open lesson; item-table lesson
+  open; (3) -> backlog; (5) network host is the owner's decision (asked in the report).
+
 ### 2026-11-27 - Alien vs Predator (Jaguar)
 - Task: scout Alien vs Predator (Jaguar), the first game on the platform: boot, three starts, RAM, debug, shot plan.
 - Worked: preview.py with --peek and --timeline did nearly all verification in batches (~85 calls); archive.org
