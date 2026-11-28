@@ -2,8 +2,9 @@
 
 Platform notes for `ps1` games (PlayStation, all regions). The general rules (routes, tokens, the working loop)
 are in [README.md](README.md). Added 2026-11-26 and checked with the test disc `tests/make_ps1_disc.py` (tests
-`test_ps1_*`) on the free OpenBIOS. Not tried with a real game or a Sony BIOS yet: multi-disc games, analog
-controllers, CD audio tracks, games that need the second memory card.
+`test_ps1_*`) on the free OpenBIOS, and on 2026-11-28 with the owner's SCPH-5501 (Sony logo, then the test disc
+runs by frame 1200). Not tried with a real game yet: multi-disc games, analog controllers, CD audio tracks, games
+that need the second memory card.
 
 ## Backend
 Beetle PSX (Mednafen's PlayStation) as a libretro core, run inside the Python process by `tools/lrcore.py`. Built
@@ -23,7 +24,7 @@ model's region in `rom/bios/` (never committed; the vault keeps it under `_syste
 
 | Model | File name (the core's) | SHA-1 of the one the core expects |
 |---|---|---|
-| `ntsc-u` | `scph5501.bin` (also `scph5503.bin`, `scph7003.bin`) | `0555c6fae8906f3f09baf5988f00e55f88e9f30b` |
+| `ntsc-u` | `scph5501.bin` (also `scph5503.bin`, `scph7003.bin`) | `0555c6fae8906f3f09baf5988f00e55f88e9f30b` (in the vault since 2026-11-28) |
 | `ntsc-j` | `scph5500.bin` | `b05def971d8ec59f346f2d9ac21fb742e3eb6917` |
 | `pal` | `scph5502.bin` (also `scph5552.bin`) | `f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0` |
 
@@ -31,6 +32,9 @@ A file with that SHA-1 is found under any name. Another BIOS version of the same
 under the file name (the core warns). Without the BIOS the backend refuses to start and says which file is missing;
 it never falls back silently. `REGION-openbios` (`ntsc-u-openbios`) boots the free OpenBIOS instead: no Sony
 logo, its own boot animation, fewer games run. It is for the tests; shots of real games use the real BIOS.
+With the real BIOS the boot takes about 1000 frames (grey screen, Sony logo, PlayStation logo, black) before the
+game's own first frame: a game's `BOOT` macro starts with that wait. The BIOS's 640x480 logo frames are
+interlaced high resolution.
 
 ## Games
 A game is one CHD file (`rom/<slug>.chd`). `tools/intake.py GAME.cue` converts a Redump-style `.cue` with its

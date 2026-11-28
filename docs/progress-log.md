@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2026-11-28 - PlayStation BIOS SCPH-5501 in the vault
+- Owner sent `scph5501.bin` (SHA-1 `0555c6fa...`, the one Beetle PSX expects for `ntsc-u`); boots the test disc
+  after the Sony logo (about 1000 frames). In `rom/bios/` and the vault (`_system/ps1/`). `ntsc-j` (SCPH-5500)
+  and `pal` (SCPH-5502) still missing.
+
 ## 2026-11-26 - PlayStation emulator: Beetle PSX libretro core
 - Owner asked for a PS1 emulator. `sh tools/setup_emu.sh ps1` (2 min 54 s from scratch) builds Beetle PSX
   (pinned, software renderer only) with `tools/beetle-psx-debug.patch` (`retro_gamedb_pc`, quiet log), builds the
