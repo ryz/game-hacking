@@ -23,8 +23,19 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Resident Evil is a survival-horror adventure seen through fixed, pre-rendered camera angles: the player steers
+Chris Redfield or Jill Valentine of the S.T.A.R.S. Alpha team with tank controls (forward, back, turn on the
+spot, run) through the Spencer mansion and its grounds, solving item-and-key puzzles while fighting zombies and
+other creatures with scarce ammunition **(source)**; the controls and camera are **(verified)** (checkpoint
+`start`). Health has no number on screen: the status screen shows an ECG line and a word (Fine, Caution,
+Danger) **(verified)**, `hud_danger`. Items are carried in a small grid (Jill 8 slots, Chris 6) and swapped
+through item boxes; saving needs an Ink Ribbon at a typewriter **(source)**, the 8 and 6 slots **(verified)**.
+This Director's Cut offers three modes on its own menu, ORIGINAL, BEGINNER and ARRANGE **(verified)**
+(`menu_mode`); Arrange moves items, enemies and camera angles and dresses the heroes in other costumes
+**(source)**, the costume **(verified)** (`gameplay_arrange`). The Dual Shock Ver. adds analog control,
+vibration and a new orchestral score **(source)**. The two characters play the same mansion with different
+partners (Rebecca for Chris, Barry for Jill), different starting equipment and several different events
+**(source)**; starting equipment **(verified)** (`inventory_status_jill`, `inventory_status_chris`).
 
 ## Documents
 | Document | Covers |
@@ -40,3 +51,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Wikipedia | https://en.wikipedia.org/wiki/Resident_Evil_(1996_video_game) | modes, version differences, partners, inventory sizes |
+| Playbook | ../playbook.md | verified routes, RAM, item names |

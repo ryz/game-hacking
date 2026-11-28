@@ -60,5 +60,5 @@
     }
   },
   "work": "scouted 2026-11-28 (first PlayStation game): boot and new-game macros for all modes, 4 checkpoints (title, Jill/Chris/Arrange first control), controls, RAM map (HP, room, inventory, all item ids), partial door warp, 25-shot plan previewed; not captured",
-  "open": "capture (main and start sets); first save and export at the first typewriter; clean room warp (player position, door record coordinates); fire/aim high-low unverified; no debug menu found (TCRF, GameFAQs refuse automated access); the DualShock's analog stick and vibration are not set up (digital pad only)"
+  "open": "capture (main and start sets); first save and export at the first typewriter; clean room warp (player position, door record coordinates); no debug menu found (TCRF, GameFAQs refuse automated access); the DualShock's analog stick and vibration are not set up (digital pad only)"
 }

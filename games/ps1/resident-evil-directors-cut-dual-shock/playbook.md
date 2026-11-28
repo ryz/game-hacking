@@ -18,7 +18,7 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   R1 does nothing until a weapon is equipped).
 - **Controls (verified):** tank controls: up forward, down step back, left/right turn on the spot; square+up
   run; R1 hold = get ready (aim) with an equipped weapon, + cross fire; cross = action (doors, check, pick up);
-  start = status screen; triangle = cancel/close. The Options CONFIG screen shows the whole layout.
+  start = status screen; triangle = cancel/close. Fire one shot: `r1:40,r1+cross:8` (aim must be up first). The Options CONFIG screen shows the whole layout.
 - **RAM (verified):** HP `800C51AC` (16 bit; Jill 96 and Chris 140 at the start of Original; ECG shows Danger at
   18-20, Fine at 50+); inventory `800C8784` (pairs item id, count; 8 slots for Jill, 6 for Chris); room
   `800C8660` (stage, room, camera, previous room: dining room 05, main hall 06); position X `800C5190`,
@@ -96,15 +96,15 @@ Default configuration as the Options CONFIG screen shows it (verified on screen:
 | | left / right | turn on the spot (~47 of 4096 a frame; 44 frames = half turn) | verified |
 | | square + up | run (about 2.5x walk) | verified |
 | | R1 (hold) | get ready: aim the equipped weapon; nothing without one | verified (Beretta) |
-| | R1 + cross | fire | source (config screen); not fired yet |
-| | R1 + up / down | aim high / low ("UPPER/LOWER ATTACK") | source (config screen) |
+| | R1 + cross | fire: `r1:40,r1+cross:8` fires one shot (Beretta 15 -> 14); after `r1:20` the press is too early, and a second shot 20 frames after the first did not fire | verified |
+| | R1 + up / down | aim high / low ("UPPER/LOWER ATTACK") | verified (arm raised / lowered) |
 | | cross | action: open doors, check, pick up | verified (hall door) |
 | | start | status screen | verified |
 | | L1 L2 R2 triangle circle select | no use in the field ("NO USE") | verified (no effect) |
 | Status screen | d-pad | move the cursor (items; up from the items to MAP/FILE/-/EXIT) | verified |
 | | cross | select: item menu EQUIP / CHECK / COMBN; MAP, FILE, EXIT | verified |
 | | triangle | cancel / close the screen | verified |
-| CHECK (3D item view) | R1 / L1, R2 / L2 | turn item, enlarge / shrink ("ITEM R.TURN", "EXPAND ITEM") | source (config screen) |
+| CHECK (3D item view) | R1 / L1, R2 / L2 | turn item, enlarge / shrink ("ITEM R.TURN", "EXPAND ITEM") | R1 turn verified; others source (config screen) |
 
 Input timing: the default press (hold 8, wait 40) works in every menu tried; `down,w30` between menu entries is
 enough. Holds are frame-exact (`up:30`). The first move after `@start` answers at once.
@@ -226,7 +226,7 @@ SMALL KEY, 3E RED BOOK, 3F DOOM BOOK 2, 40 DOOM BOOK 1, 41 F.-AID SPRAY, 42 SERU
 | Unavailable: GameFAQs FAQs (403), TCRF (403), StrategyWiki (403), gamehacking.org (403); official manual (secure.cdn.us.playstation.com) and almarsguides.com not allowed in the network | - | - | 2026-11-28 |
 
 ## Open questions
-- Fire (R1+cross), aim high/low and the CHECK view's rotate/zoom buttons are from the config screen only.
+- Rate of fire: how many frames between two shots (a second `r1+cross` 20 frames after the first did not fire).
 - Where the real player position lives (800C5190/94 are copies: a poke does not move Jill); a clean warp needs it
   or the door record's coordinates.
 - What 800C867E (second health code) is: max HP or a copy.
