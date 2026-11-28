@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2026-11-28 - PlayStation BIOS SCPH-5501 in the vault
+- Owner sent `scph5501.bin` (SHA-1 `0555c6fa...`, the one Beetle PSX expects for `ntsc-u`); boots the test disc
+  after the Sony logo (about 1000 frames). In `rom/bios/` and the vault (`_system/ps1/`). `ntsc-j` (SCPH-5500)
+  and `pal` (SCPH-5502) still missing.
+
 ## 2026-11-28 - Alien vs Predator (Jaguar): capture round 2
 - Owner asked for well-rounded shots of all three species plus cocooning, facehuggers, Marines/Predator as
   enemies, the Queen and more typical combat. main 75 -> 129 (Alien 16, Predator 18, Marine/enemies 20; commits
