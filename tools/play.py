@@ -49,11 +49,14 @@ is reproducible from power-on (states are a cache, routes are the record).
   python3 tools/play.py find "EXPR" | find reset
                                              RAM search (cheat-search style, narrows each call): e.g. lose a
                                              life, `find "new == old - 1"`; repeat until a few addresses remain
-  python3 tools/play.py dump [NAME]         save work/save RAM to work/play/<session>/dump_NAME.json (default
-                                             NAME: dN, numbered); keys are hex addresses without 0x
-  python3 tools/play.py diff A [B] [--range LO-HI] [--max N]
+  python3 tools/play.py dump [NAME] [--bin] save work/save RAM to work/play/<session>/dump_NAME.json (default
+                                             NAME: dN, numbered); keys are hex addresses without 0x; --bin also
+                                             writes the bytes raw, dump_NAME_<base>.bin per searched range
+  python3 tools/play.py diff A [B] [--range LO-HI] [--max N] [--wide] [--stable C]
                                              bytes that differ between dumps A and B (B omitted: RAM now),
                                              only in LO-HI (hex) if given, N rows (default 80, 0 = all);
+                                             --wide: 16-bit values; --stable C: only addresses equal in C and A
+                                             (changed by the step A -> B, not before it);
                                              e.g. dump before a step, step, `diff before`;
                                              the dump file maps hex addresses without 0x ("6F00") to values
   python3 tools/play.py sample "TOKENS" [N]  run TOKENS N times (default 12) from here, tile a frame after each into
@@ -517,31 +520,58 @@ class Session:
             def path(n):
                 return os.path.join(sdir(self.name), "dump_%s.json" % n)
             if cmd == "dump":
+                binary = "--bin" in args
+                args = [x for x in args if x != "--bin"]
                 name = args[0] if args else None
                 if not name:            # default name: d1, d2, ... (first free)
                     k = 1
                     while os.path.exists(path("d%d" % k)):
                         k += 1
                     name = "d%d" % k
-                json.dump({"%X" % a: v for a, v in snap().items()}, open(path(name), "w"))
-                return "dumped %d bytes as %r -> %s (keys: hex addresses without 0x; `diff %s` compares with now)" % (
-                    sum(n for _, n in ranges), name, os.path.relpath(path(name), ROOT), name)
-            if not args:
-                return "error: usage: diff A [B] [--range LO-HI] [--max N]"
-            lo, hi, cap, rest = 0, 1 << 32, 80, []
+                data = snap()
+                json.dump({"%X" % a: v for a, v in data.items()}, open(path(name), "w"))
+                extra = ""
+                if binary:              # the same bytes raw, one file per range: dump_NAME_<base hex>.bin
+                    outs = []
+                    for base, size in ranges:
+                        bp = path(name)[:-5] + "_%X.bin" % base
+                        open(bp, "wb").write(bytes(data[base + i] for i in range(size)))
+                        outs.append(os.path.relpath(bp, ROOT))
+                    extra = "; raw: %s (file offset = address - the base in the name)" % ", ".join(outs)
+                return "dumped %d bytes as %r -> %s (keys: hex addresses without 0x; `diff %s` compares with now)%s" % (
+                    sum(n for _, n in ranges), name, os.path.relpath(path(name), ROOT), name, extra)
+            usage = ("usage: diff A [B] [--range LO-HI] [--max N] [--wide] [--stable C]  (A, B: dump names, B "
+                     "default now; --wide: 16-bit values in the CPU's byte order; --stable C: only addresses whose "
+                     "value in dump C equals A's, i.e. changed between A and B but not between C and A)")
+            if not args or args[0] in ("-h", "--help"):
+                return usage if args else "error: " + usage
+            lo, hi, cap, wide, stable, rest = 0, 1 << 32, 80, False, None, []
             it = iter(args)
             for x in it:
                 if x == "--range":      # --range LO-HI (hex, inclusive): only addresses in it
                     lo, hi = (int(v, 16) for v in next(it).split("-"))
                 elif x == "--max":      # --max N: rows printed (0 = all; default 80)
                     cap = int(next(it))
+                elif x == "--wide":
+                    wide = True
+                elif x == "--stable":
+                    stable = next(it)
                 else:
                     rest.append(x)
-            a = {int(k, 16): v for k, v in json.load(open(path(rest[0]))).items()}
-            b = {int(k, 16): v for k, v in json.load(open(path(rest[1]))).items()} if len(rest) > 1 else snap()
-            ch = [(k, a[k], b[k]) for k in sorted(a) if lo <= k <= hi and k in b and a[k] != b[k]]
+            load = lambda n: {int(k, 16): v for k, v in json.load(open(path(n))).items()}
+            a = load(rest[0])
+            b = load(rest[1]) if len(rest) > 1 else snap()
+            c = load(stable) if stable else None
+            if wide:                    # 16-bit values at every address (even and odd), byte order of the CPU
+                be = getattr(e, "ENDIAN", "le") == "be"
+                w = lambda d: {k: (d[k] << 8 | d[k + 1]) if be else (d[k] | d[k + 1] << 8)
+                               for k in d if k + 1 in d}
+                a, b, c = w(a), w(b), (w(c) if c else None)
+            ch = [(k, a[k], b[k]) for k in sorted(a) if lo <= k <= hi and k in b and a[k] != b[k]
+                  and (c is None or c.get(k) == a[k])]
             shown = ch if cap == 0 else ch[:cap]
-            rows = ["%04X  %02X -> %02X  (%d -> %d)" % (k, x, y, x, y) for k, x, y in shown]
+            f = "%04X  %04X -> %04X  (%d -> %d)" if wide else "%04X  %02X -> %02X  (%d -> %d)"
+            rows = [f % (k, x, y, x, y) for k, x, y in shown]
             more = " (first %d; --max 0 for all)" % cap if len(ch) > len(shown) else ""
             return "%d bytes differ%s\n%s" % (len(ch), more, "\n".join(rows))
         if cmd == "peek":
@@ -553,6 +583,10 @@ class Session:
             self.toks.append("poke:%s=%s" % (args[0].upper(), args[1].upper()))
             return "ok (recorded in the route)"
         if cmd == "find":
+            if not args or args[0] in ("-h", "--help"):
+                return ("usage: find EXPR [--wide] | find reset  (EXPR uses new, old, numbers and operators, e.g. "
+                        "\"new == old - 1\"; the first find compares with the RAM at the last reset or now; "
+                        "--wide: 16-bit values)")
             if args[0] == "reset":
                 e.ram_search_reset()
                 return "search reset"
