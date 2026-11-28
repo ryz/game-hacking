@@ -29,7 +29,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 ## Tools
 | Tool | State |
 |---|---|
-| `vault.py` | game data (ROMs, dumps, patches, saves, Kickstarts) to and from the private repository `ryz/game-hacking-r`, one folder per game, SHA-1 checked; ROMs only after a boot check (2026-11-21) |
+| `vault.py` | game data (ROMs, dumps, patches, saves, Kickstarts, PS1 BIOS) to and from the private repository `ryz/game-hacking-r`, one folder per game, SHA-1 checked; ROMs only after a boot check (2026-11-21); ROMs over 100 MB as the owner's download link (`--url`, 2026-11-28) |
 | `intake.py`, `patch.py` | register a ROM (header, hashes, boot probe), owner's patches applied in order (IPS, BPS, UPS) |
 | `emu.py` | tokens, macros with arguments, checkpoints; a checkpoint chain is built once, each link cached, under a lock (2026-11-20) |
 | `play.py` | persistent session for exploring: do / undo / snap / checkpoint / goto / find / dump / diff / sample / record / export / text; native pictures, `call=N` in every status line (2026-11-20) |
@@ -105,6 +105,7 @@ its lens documents. Do not edit between the markers.
 | Dungeon Master | `games/amiga/dungeon-master/` | [main](../games/amiga/dungeon-master/shots/main/index.md) 111, [start](../games/amiga/dungeon-master/shots/start/index.md) 37 | yes | a teleporter, pressure plate, chest, scroll, three creature kinds, Gando's mirror, a few actions (KICK, WAR CRY, CALM, INVOKE) |
 | Phantasie | `games/c64/phantasie/` | [main](../games/c64/phantasie/shots/main/index.md) 77, [start](../games/c64/phantasie/shots/start/index.md) 39 | yes | game over; other towns and wilderness sections; dungeon floors beyond the first rooms; scroll reading; spell names; greetings result |
 | Wasteland | `games/c64/wasteland/` | [main](../games/c64/wasteland/shots/main/index.md) 124, [start](../games/c64/wasteland/shots/start/index.md) 49 | yes | game over not reached; NPC talk and shop lists in the later towns, Quartz Emporium; Savage Village, mine shaft, Desert Nomads not shot; Sleeper Base/Base Cochise identified by content (reached by a poked entry record); Utils Copy/Restart and the disk-9 editor not tried |
+| Resident Evil: Director's Cut - Dual Shock Ver. | `games/ps1/resident-evil-directors-cut-dual-shock/` | none | no | scout (controls, boot route, playbook), capture; the DualShock's analog stick and vibration are not set up (digital pad only) |
 | Alien vs Predator | `games/jaguar/alien-vs-predator/` | [main](../games/jaguar/alien-vs-predator/shots/main/index.md) 129, [start](../games/jaguar/alien-vs-predator/shots/start/index.md) 28 | yes | boot logo (ntsc-bios model, no per-shot model in shoot.py); medkit/food/security card pick-ups, med-lab First Aid, Predator health reserve, the self-destruct and escape-capsule terminal pages (endings and timer shown by poke) |
 <!-- games:end -->
 

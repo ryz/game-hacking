@@ -1,0 +1,32 @@
+{
+  "slug": "resident-evil-directors-cut-dual-shock",
+  "title": "Resident Evil: Director's Cut - Dual Shock Ver.",
+  "platform": "ps1",
+  "region": "na",
+  "model": "ntsc-u",
+  "rom": "rom/resident-evil-directors-cut-dual-shock.chd",
+  "sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+  "crc32": "929225af",
+  "size": 301855311,
+  "header": {
+    "tracks": 2,
+    "volume": "SLUS_00747",
+    "boot": "SLUS_007.47",
+    "serial": "SLUS-00747",
+    "ram_kib": 128,
+    "header_title": "SLUS-00747",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {},
+  "work": "registered 2026-11-28 (first PlayStation game): boots to the title screen (BIOS logos, warning, Capcom logo, intro, PRESS ANY BUTTON by frame 3300); in the vault as a download link (CHD 288 MB)",
+  "open": "scout (controls, boot route, playbook), capture; the DualShock's analog stick and vibration are not set up (digital pad only)"
+}
