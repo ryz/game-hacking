@@ -2,6 +2,16 @@
 
 Append-only, newest first.
 
+## 2026-11-28 - Resident Evil Director's Cut (Dual Shock Ver., PS1, USA): first PlayStation game
+- Owner sent a Dropbox link to the CHD (288 MB, SLUS-00747). Fetched from dl.dropboxusercontent.com (already
+  allowed; www.dropbox.com is not), registered as `ps1/resident-evil-directors-cut-dual-shock`, model `ntsc-u`.
+  Boot check: BIOS logos, warning, Capcom logo, intro FMV, title by frame 3300 (3600 frames in 9 s).
+- Vault: owner's rule 2026-11-28, ROMs over 100 MB are not uploaded (a split version had already pushed the disc
+  in four parts: removed again, still in the vault's history, commit 5964332). `vault.py push --url` keeps the
+  owner's download link with SHA-1 and boot check instead; `pull` downloads and checks it (288 MB in 30 s). The
+  link stays in the private vault. Backlog row "files over 100 MB" closed by this rule. Tests (vault 4).
+- Open: scout and capture; the analog stick is not set up.
+
 ## 2026-11-28 - PlayStation BIOS files (all three regions) in the vault
 - Owner sent `scph5501.bin`, `scph5500.bin`, `scph5502.bin`: exactly the SHA-1s Beetle PSX expects. In
   `rom/bios/` and the vault (`_system/ps1/`). NA and EU boot their test disc after the Sony logo (about 1000

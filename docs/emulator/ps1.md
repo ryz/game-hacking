@@ -48,9 +48,11 @@ the model (`U` = `ntsc-u`, `P` = `ntsc-j`, `E` = `pal`). `.bin` alone is not tak
 extension); `.pbp`, `.iso`, `.m3u` are not set up. `--patch` is refused for discs: apply a translation patch to
 the tracks with its own tool (usually xdelta), register the patched `.cue`, and keep the patch for the vault.
 
-**Vault: discs over 100 MB do not fit.** GitHub refuses files over 100 MB and `vault.py push` refuses them; a
-CHD of a full CD is usually 200-600 MB. Until the vault can store a disc (split into parts, or another store:
-the owner's decision), a PlayStation game stays in the session's `rom/` only.
+**Vault: a disc over 100 MB is kept as a link** (owner's rule 2026-11-28; GitHub refuses larger files and they
+are not split). A CHD of a full CD is usually 200-600 MB: push it with the owner's download link,
+`vault.py push GAME --url URL --booted "..."` (the boot check still runs); the vault's `files.json` keeps the
+link and the SHA-1, `vault.py pull GAME` downloads it (a Dropbox share link from `dl.dropboxusercontent.com`,
+allowed in the cloud environment; 288 MB took 30 s) and checks it. The link stays in the private vault only.
 
 ## Models
 `ntsc-u` (North America, default), `ntsc-j` (Japan), `pal` (Europe, 50 Hz); each with the BIOS of its region.

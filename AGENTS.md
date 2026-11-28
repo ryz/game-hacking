@@ -27,7 +27,9 @@ documents, open items). Both are written by `python3 tools/gamestable.py` from e
   documented in its `README.md`. Downloaded saves are never committed.
 - Game data lives in the private vault `ryz/game-hacking-r` (owner's rule 2026-11-21): whenever the owner drops a
   ROM, disk image, patch, save or Kickstart, register it (`tools/intake.py`) and then `python3 tools/vault.py push
-  GAME [PATH ...] --booted "what it showed"` in the same session, without being asked. Only working ROMs go in
+  GAME [PATH ...] --booted "what it showed"` in the same session, without being asked. A ROM over 100 MB (most
+  PlayStation discs) is not uploaded: the vault keeps the owner's download link (`push ... --url URL`; owner's rule
+  2026-11-28) and `pull` downloads it; the link stays in the vault, never in this repository. Only working ROMs go in
   (owner's rule 2026-11-21): push runs a boot check (SHA-1, power-on, blank or frozen screen refused; sheet in
   `work/vault/smoke/`), look at the sheet and name what the game showed; a ROM that does not boot is reported, not pushed; exported saves (`rom/saves/`) are pushed too. A fresh
   session restores a game's files with `python3 tools/vault.py pull GAME` (or `--all`). Cloud sessions attach the
