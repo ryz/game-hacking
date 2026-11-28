@@ -1,3 +1,7 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title menu NEW GAME / LOAD GAME / OPTION, cursor on NEW GAME (stays; the PRESS ANY BUTTON screen before it falls into a demo if left alone) | pow,TITLE
+start | Jill in the dining room after the opening (Original mode), Barry at the fireplace; first control | @title,NEWGAME
+start_chris | Chris alone in the dining room after the opening (Original mode); first control | @title,NEWGAME_CHRIS
+start_arrange | Jill (alternate costume) in the dining room, Arrange mode; first control | @title,NEWGAME_ARRANGE

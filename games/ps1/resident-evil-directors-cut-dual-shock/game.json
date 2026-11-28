@@ -25,8 +25,40 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {},
-  "work": "registered 2026-11-28 (first PlayStation game): boots to the title screen (BIOS logos, warning, Capcom logo, intro, PRESS ANY BUTTON by frame 3300); in the vault as a download link (CHD 288 MB)",
-  "open": "scout (controls, boot route, playbook), capture; the DualShock's analog stick and vibration are not set up (digital pad only)"
+  "macros": {
+    "TITLE": "w3200,start,w60",
+    "NEWGAME": "cross,w60,cross,w400,right,w60,cross,w630,start,w4800",
+    "NEWGAME_CHRIS": "cross,w60,cross,w400,cross,w630,start,w4000",
+    "NEWGAME_BEGINNER": "cross,w60,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
+    "NEWGAME_ARRANGE": "cross,w60,down,w30,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
+    "EQUIP_BERETTA": "start,w60,right,w20,cross,w30,cross,w30,triangle,w60"
+  },
+  "ram": {
+    "hp": {
+      "addr": "800C51AC",
+      "size": 2
+    },
+    "room": {
+      "addr": "800C8660",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "800C5190",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "z": {
+      "addr": "800C5194",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "angle": {
+      "addr": "800C5198",
+      "size": 2,
+      "fmt": "hex"
+    }
+  },
+  "work": "scouted 2026-11-28 (first PlayStation game): boot and new-game macros for all modes, 4 checkpoints (title, Jill/Chris/Arrange first control), controls, RAM map (HP, room, inventory, all item ids), partial door warp, 25-shot plan previewed; not captured",
+  "open": "capture (main and start sets); first save and export at the first typewriter; clean room warp (player position, door record coordinates); fire/aim high-low unverified; no debug menu found (TCRF, GameFAQs refuse automated access); the DualShock's analog stick and vibration are not set up (digital pad only)"
 }

@@ -3,4 +3,29 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/ps1/resident-evil-directors-cut-dual-shock/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Plan written by the scout 2026-11-28 (routes previewed); more targets in playbook.md "Shot plan".
+boot_warning | boot | "This game contains scenes of explicit violence and gore." over the main hall | w1500,!
+boot_capcom | boot | Capcom logo | w2100,!
+title_screen | title | Title: DIRECTOR'S CUT / DUAL SHOCK Ver. / PRESS ANY BUTTON | w3300,!
+menu_title | menu | Title menu: NEW GAME, LOAD GAME, OPTION | @title,w20,!
+menu_mode | menu | Mode select: ORIGINAL, BEGINNER, ARRANGE | @title,cross,w60,w20,!
+menu_character_chris | menu | Character select: Chris Redfield's S.T.A.R.S. card | @title,cross,w60,cross,w400,!
+menu_character_jill | menu | Character select: Jill Valentine's S.T.A.R.S. card | @title,cross,w60,cross,w400,right,w60,!
+options_config | options | Options: button configuration (CONFIG, SOUND, VIBRATION, EXIT) | @title,down,w30,down,w30,cross,w300,!
+save_load_nofile | save | LOAD GAME: typewriter screen, memory card 1, THERE IS NO FILE | @title,down,w30,cross,w660,!
+cutscene_newspaper | cutscene | Intro film: "HORROR IN RACCOON! MORE VICTIMS DEAD." | @title,cross,w60,cross,w400,right,w60,cross,w30,w2800,!
+cutscene_text | cutscene | Prologue text: "They have escaped into the mansion" | @title,cross,w60,cross,w400,right,w60,cross,w630,start,w220,!
+cutscene_hall_team | cutscene | Opening scene in the main hall: Wesker, Barry and Jill | @title,cross,w60,cross,w400,right,w60,cross,w630,start,w1050,!
+cutscene_hall_wesker | cutscene | Wesker sends Jill back to the dining room | @start,right:44,w5,up:10,cross,w1000,!
+gameplay_dining_start | gameplay | Dining room: Jill at the door, first control | @start
+env_dining_long | gameplay | Dining room: the long table, the clock and the balcony | @start,square+up:100,w60
+env_dining_vase | gameplay | Dining room: far end, a vase under the window | @start,square+up:100,w5,square+up:60,w5,square+up:60,w60
+inventory_status_jill | inventory | Status screen: Jill, ECG "Fine", knife, Beretta 15, first aid spray | @start,start,w60,!
+inventory_status_chris | inventory | Status screen: Chris, six item slots, knife and first aid spray | @start_chris,start,w60,!
+inventory_equip | inventory | Item menu on the Beretta: EQUIP, CHECK, COMBN | @start,start,w60,right,w20,cross,w30,!
+inventory_check_beretta | inventory | CHECK: the Beretta turned in 3D | @start,start,w60,right,w20,cross,w30,down,w20,cross,w90,!
+map_mansion_1f | map | Map: Mansion 1F | @start,start,w60,up,w20,up,w20,cross,w90,!
+system_files | system | FILE: the file binder (FILE 1) | @start,start,w60,up,w20,up,w20,right,w20,cross,w90,!
+hud_danger | hud | Status ECG at Danger (health poked low) | @start,poke:800C51AC=12,start,w60,!
+gameplay_aim | gameplay | Jill aims the Beretta (R1) at the far end of the dining room | @start,EQUIP_BERETTA,square+up:100,w5,square+up:60,w5,square+up:60,w60,r1:30,!
+gameplay_arrange | gameplay | Arrange mode: Jill in her alternate costume in the dining room | @start_arrange,square+up:100,w5,square+up:60,w5,square+up:60,w60
