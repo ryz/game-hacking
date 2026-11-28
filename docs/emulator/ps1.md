@@ -16,7 +16,8 @@ emulation thread, the CD at native 2x speed, `cd_access_method` sync: the same r
 and a loaded savestate continues exactly like the run that saved it (test `test_ps1_backend`, with input).
 `tools/beetle-psx-debug.patch` adds `retro_gamedb_pc`, `retro_gamedb_region` / `retro_gamedb_bios_found` (the
 region the disc chose, whether its BIOS file was there) and silences the core's info-level log.
-Speed: about 300 frames per second on the test disc (a real game will be slower).
+Speed: about 400 frames per second with a real game (Resident Evil, 2026-11-28: a 5000-frame `do` takes about
+12 s), about 300 on the test disc.
 
 The target also installs `chdman` (apt `mame-tools`) and a MIPS cross compiler (apt `gcc/g++-mipsel-linux-gnu`),
 and builds OpenBIOS from PCSX-Redux's MIPS tree (`tools/nugget/`, pinned).
@@ -69,6 +70,11 @@ static): 320x240 in the common mode, 256x240, 368x240, 512x240, 640x240; 640x480
 (both fields woven); PAL games up to 288 lines. No aspect correction: the pixels as the console makes them.
 Enlarged copies only on demand (`tools/x3.py`).
 
+Resident Evil (2026-11-28): 640x480 only for the BIOS logos; everything the game draws, FMV included, is 320x240
+(field views letterboxed inside it).
+- Title screens with a moving background never settle: `settle` runs to its limit and the game may start its
+  attract demo. Use fixed waits (`w3200,start`) in `TITLE` and look at the checkpoint's frame.
+
 A screenshot never advances emulation; savestates carry the frame on screen.
 
 ## Buttons
@@ -93,5 +99,5 @@ and `gs:300A1B2C 0063` (8 bit). Conditional codes (`D0`, `E0`, ...) are refused:
 ## Saves
 The battery save is memory card 1 (port 1, 128 KiB raw image, the `.mcr` format); `play.py export` writes it as
 `.sav`, `sav:NAME` powers on with it inserted. Memory card 2 is not connected. A fresh card is what the core makes
-(formatted, empty). `--state` adds a savestate that only this core build loads (`GAMEDB-PS1-STATE-1` header, the
+(formatted, empty); Resident Evil's card check at boot takes about 600 frames. `--state` adds a savestate that only this core build loads (`GAMEDB-PS1-STATE-1` header, the
 core's state zlib-compressed: 17 MB raw, about 150 KB stored).

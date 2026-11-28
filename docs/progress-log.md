@@ -2,6 +2,15 @@
 
 Append-only, newest first.
 
+## 2026-11-28 - Resident Evil DC Dual Shock (PS1) scouted; play.py dump --bin, diff --wide --stable
+- game-scout: TITLE/NEWGAME macros (Original Jill, Chris, Beginner, Arrange), checkpoints title, start,
+  start_chris, start_arrange (cachecheck 4/4), controls verified, RAM map (HP 800C51AC, room block 800C8660,
+  position read-only, inventory 800C8784), all item ids named, `gs:` HP hold, door-record room warp (partial),
+  design reference started, 25-shot plan previewed; commits 3b8dca4 b3e2902. No save yet (first typewriter).
+- play.py: `dump --bin` (raw bytes per range; asked twice), `diff --wide` (16-bit) and `--stable C` (changed by
+  the step only), `find -h` / `diff -h` usage. ps1.md: frame sizes, speed, moving title screens never settle.
+- Most research hosts answer 403 or are outside the network; the official manual host is not allowed.
+
 ## 2026-11-28 - Vault history rewritten (owner's request)
 - The four uploaded parts of the Resident Evil CHD (vault commits 5964332, ae87b1d, 4c7fccc) are gone from the
   vault's `main`: reset to 1a72c34 and one commit with the link entry only (a9cd736), force-pushed with lease.
