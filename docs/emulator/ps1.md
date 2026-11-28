@@ -2,8 +2,10 @@
 
 Platform notes for `ps1` games (PlayStation, all regions). The general rules (routes, tokens, the working loop)
 are in [README.md](README.md). Added 2026-11-26 and checked with the test disc `tests/make_ps1_disc.py` (tests
-`test_ps1_*`) on the free OpenBIOS, and on 2026-11-28 with the owner's SCPH-5501 (Sony logo, then the test disc
-runs by frame 1200). Not tried with a real game yet: multi-disc games, analog controllers, CD audio tracks, games
+`test_ps1_*`) on the free OpenBIOS, and on 2026-11-28 with the owner's three BIOS files: SCPH-5501 and SCPH-5502
+boot a North American / European test disc (Sony logo, then the program); SCPH-5500 shows the Sony logo but
+stays there with the Japanese test disc (it never reads the program; a real console does this with a disc it
+rejects; the generated disc probably lacks something real Japanese discs have: open until a real Japanese game). Not tried with a real game yet: multi-disc games, analog controllers, CD audio tracks, games
 that need the second memory card.
 
 ## Backend
@@ -12,7 +14,8 @@ by `sh tools/setup_emu.sh ps1` (about 3 min) at a pinned commit into `tools/beet
 (`HAVE_HW=0`): the native picture, no GPU needed. The CPU runs in the interpreter (no dynarec), the GPU on the
 emulation thread, the CD at native 2x speed, `cd_access_method` sync: the same route always gives the same frames,
 and a loaded savestate continues exactly like the run that saved it (test `test_ps1_backend`, with input).
-`tools/beetle-psx-debug.patch` adds `retro_gamedb_pc` and silences the core's info-level log.
+`tools/beetle-psx-debug.patch` adds `retro_gamedb_pc`, `retro_gamedb_region` / `retro_gamedb_bios_found` (the
+region the disc chose, whether its BIOS file was there) and silences the core's info-level log.
 Speed: about 300 frames per second on the test disc (a real game will be slower).
 
 The target also installs `chdman` (apt `mame-tools`) and a MIPS cross compiler (apt `gcc/g++-mipsel-linux-gnu`),
@@ -25,8 +28,8 @@ model's region in `rom/bios/` (never committed; the vault keeps it under `_syste
 | Model | File name (the core's) | SHA-1 of the one the core expects |
 |---|---|---|
 | `ntsc-u` | `scph5501.bin` (also `scph5503.bin`, `scph7003.bin`) | `0555c6fae8906f3f09baf5988f00e55f88e9f30b` (in the vault since 2026-11-28) |
-| `ntsc-j` | `scph5500.bin` | `b05def971d8ec59f346f2d9ac21fb742e3eb6917` |
-| `pal` | `scph5502.bin` (also `scph5552.bin`) | `f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0` |
+| `ntsc-j` | `scph5500.bin` | `b05def971d8ec59f346f2d9ac21fb742e3eb6917` (in the vault since 2026-11-28) |
+| `pal` | `scph5502.bin` (also `scph5552.bin`) | `f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0` (in the vault since 2026-11-28) |
 
 A file with that SHA-1 is found under any name. Another BIOS version of the same region also boots when saved
 under the file name (the core warns). Without the BIOS the backend refuses to start and says which file is missing;
@@ -51,7 +54,12 @@ the owner's decision), a PlayStation game stays in the session's `rom/` only.
 
 ## Models
 `ntsc-u` (North America, default), `ntsc-j` (Japan), `pal` (Europe, 50 Hz); each with the BIOS of its region.
-Add `-openbios` for the free BIOS (tests only).
+Add `-openbios` for the free BIOS (tests only). The model must be the disc's region: the core takes the console
+region from the disc itself (serial in SYSTEM.CNF, licence text in sector 4) and loads that region's BIOS, the
+region option is only its fallback. A disc of another region would boot without the BIOS the model names (the
+core then falls back silently), so the backend refuses the mismatch (`retro_gamedb_region`,
+`retro_gamedb_bios_found` in the patch). Intake sets the model from the serial; a disc that only runs on
+another region's console (an import) is not set up.
 
 ## Screenshots
 The native frame of the game's video mode, the overscan cropped the same way every frame (`crop_overscan`

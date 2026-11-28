@@ -2,10 +2,13 @@
 
 Append-only, newest first.
 
-## 2026-11-28 - PlayStation BIOS SCPH-5501 in the vault
-- Owner sent `scph5501.bin` (SHA-1 `0555c6fa...`, the one Beetle PSX expects for `ntsc-u`); boots the test disc
-  after the Sony logo (about 1000 frames). In `rom/bios/` and the vault (`_system/ps1/`). `ntsc-j` (SCPH-5500)
-  and `pal` (SCPH-5502) still missing.
+## 2026-11-28 - PlayStation BIOS files (all three regions) in the vault
+- Owner sent `scph5501.bin`, `scph5500.bin`, `scph5502.bin`: exactly the SHA-1s Beetle PSX expects. In
+  `rom/bios/` and the vault (`_system/ps1/`). NA and EU boot their test disc after the Sony logo (about 1000
+  frames); the JP BIOS stays on the Sony logo with the generated Japanese test disc (open until a real JP game).
+- Found: the core takes the console region from the disc, not from the region option; a model of another region
+  booted without its BIOS, silently. Patch: `retro_gamedb_region`, `retro_gamedb_bios_found`; the backend
+  refuses the mismatch (test). `tests/make_ps1_disc.py` takes a serial (region of the disc).
 
 ## 2026-11-28 - Alien vs Predator (Jaguar): capture round 2
 - Owner asked for well-rounded shots of all three species plus cocooning, facehuggers, Marines/Predator as
