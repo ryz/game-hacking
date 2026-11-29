@@ -1,0 +1,42 @@
+# id | category | caption | route
+01_sony | boot | Power-on: the PlayStation BIOS shows the Sony Computer Entertainment logo | w300,!
+02_warning | boot | "This game contains scenes of explicit violence and gore." | w1800,!
+03_capcom | boot | Capcom logo | w2100,!
+04_intro | cutscene | Intro film before the title: Nemesis | w2900,!
+05_title | title | Title menu: NEW GAME / LOAD GAME / GAME CONFIG | @title
+06_mode | menu | NEW GAME: HARD MODE / EASY MODE | @title,left,w30,cross,w100,!
+07_raccoon | cutscene | Opening film: Raccoon City street, Umbrella sign | @title,left,w30,cross,w100,cross,w400,w600,!
+08_umbrella | cutscene | Opening film: Umbrella logo over the city | @title,left,w30,cross,w100,cross,w400,w1200,!
+09_jill | cutscene | Opening film: Jill | @title,left,w30,cross,w100,cross,w400,w1800,!
+10_last_escape | cutscene | "This is my last chance for survival..." | @title,left,w30,cross,w100,cross,w400,mash:select:600,!
+11_alley_start | gameplay | First control: Jill in the burning alley, zombies come through the fire | @start
+12_status | inventory | Status screen: Hand Gun 15, Reloading Tool, Game Inst. A and B; condition Fine | @start,circle,w90,!
+13_alley_run | gameplay | Jill runs down the alley away from the fire, graffiti on the wall | @start,square+up:180,!
+14_alley_end | gameplay | End of the alley: a zombie rises at Jill's feet, a dumpster blocks the way | @start,square+up:500,!
+15_dumpster | gameplay | Jill climbs onto a dumpster at the end of the alley | @start,square+up:500,cross,w100,square+up:60,!
+16_crowd | cutscene | Over the dumpster: a crowd of zombies in front of the dairy shop | @start,square+up:500,cross,w100,square+up:200,cross,w200,w30,!
+17_surrounded | cutscene | Seen from above: zombies close in on Jill in the street | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w240,!
+18_door | cutscene | A door opens: Jill escapes into the warehouse | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1000,!
+19_monologue | cutscene | "The monsters have overtaken the city." | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w120,!
+20_window | cutscene | Inside the warehouse door Jill catches her breath | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w840,!
+21_dario | cutscene | Dario Rosso, hiding in the warehouse, points Jill away | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w1440,w450,!
+22_dario_talk | cutscene | Dario Rosso gestures in the warehouse | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w1440,w1500,!
+23_container | cutscene | Dario shuts himself into a container | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w1440,w1800,w300,!
+24_warehouse | gameplay | Warehouse: first control after the scene, beside the container | @s_warehouse
+25_warehouse_floor | gameplay | Warehouse floor: barrels, forklift, the office up on the walkway | @s_warehouse,left:49,square+up:60,right:30,square+up:60,right:30,square+up:100,!
+26_stairs | gameplay | Up the warehouse stairs | @s_warehouse,left:49,square+up:60,right:30,square+up:60,left:30,square+up:200,!
+27_walkway | gameplay | Upper walkway: the office door | @s_warehouse,left:49,square+up:60,right:30,square+up:60,left:30,square+up:200,right:30,square+up:200,right:30,square+up:200,right:30,square+up:80,left:30,square+up:150,left:30,up:40,!
+28_door_office | gameplay | The office door opens | @s_warehouse,left:49,square+up:60,right:30,square+up:60,left:30,square+up:200,right:30,square+up:200,right:30,square+up:200,right:30,square+up:80,left:30,square+up:150,left:30,up:40,left:14,up:20,cross,w150,!
+29_office | gameplay | Warehouse office: Jill at the door | @s_office
+30_typewriter | dialogue | At the office desk: "An old typewriter." | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,!
+31_take_ribbon | inventory | "Will you take the Ink Ribbon?" Yes / No | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,!
+32_taken | inventory | "You've taken the Ink Ribbon.": three ribbons in the item list | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,!
+33_save_hint | dialogue | Typewriter: "You can save your progress here." | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,!
+34_use_ribbon | save | "Will you use the Ink Ribbon?" Yes / No | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,!
+35_slots | save | Memory card 1: slots 1-5, all No data | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,cross,w200,!
+36_saving | save | Slot 1 now reads Warehouse: "Saving data... Do not pull out the cards." | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,cross,w200,cross,w200,!
+37_after_save | gameplay | Back in control after saving, Jill at the typewriter desk | @s_saved
+38_checking | save | LOAD GAME after a restart: "Checking memory cards..." | sav:01_first_save,TITLE,cross,w300,!
+39_load_slot | save | LOAD GAME: Memory card 1, slot 1 Warehouse /01 | sav:01_first_save,TITLE,cross,w300,cross,w600,!
+40_load_text | cutscene | After loading: "I will survive. They can't stop, my last escape..." | sav:01_first_save,TITLE,cross,w300,cross,w600,cross,w600,!
+41_loaded | gameplay | The loaded save: Jill back at the warehouse office typewriter | sav:01_first_save,TITLE,cross,w300,cross,w600,cross,w600,w800,!

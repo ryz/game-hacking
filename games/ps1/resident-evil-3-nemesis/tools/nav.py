@@ -4,7 +4,7 @@ count). Forward = (cos a, -sin a) with a = angle * 2pi / 4096 (as in RE1; x veri
 toward -x). Turn speed and walk speed are measured per call; adjust TURN/WALK/RUN if a route overshoots.
 Copied from games/ps1/resident-evil-directors-cut-dual-shock/tools/nav.py."""
 import sys, subprocess, math, re
-TURN, WALK, RUN = 24, 39, 80   # units per frame (RE3: right:12 turned ~290 = 24 a frame; walk ~39)
+TURN, WALK, RUN = 34, 39, 80   # units per frame (RE3: left lowers the angle ~34 a frame, right raises it; walk ~39)
 name, tx, tz = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
 run = len(sys.argv) > 4 and sys.argv[4] == 'run'
 o = subprocess.run(['python3', 'tools/play.py', 'status', '--name', name], capture_output=True, text=True,
