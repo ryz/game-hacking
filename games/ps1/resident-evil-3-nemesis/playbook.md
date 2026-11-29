@@ -8,37 +8,39 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
 - **Start:** `python3 tools/play.py start resident-evil-3-nemesis --name re3 --route @start` (Jill, HARD MODE,
   burning alley R10D, first control). Needs `rom/resident-evil-3-nemesis.chd` and `rom/bios/scph5501.bin`
-  (`vault.py pull`). ~400 frames/s.
-- **Memory (cost the scout ~15 calls):** a PS1 preview worker grows with every route (6-7 GB after ~60 routes;
-  one was OOM-killed and the pool then hung idle for 10 minutes). Run `preview.py`/`shoot.py` with `--jobs 2` on
-  **at most ~40 routes per run**, never two runs at once, no play session alongside a big run. After a kill:
-  `find work/cache -name '*.lock' -delete` before the next run, or it waits forever on the lock.
-- **Checkpoints:** `title`, `start`, `start_easy`, `live_selection_1` (R.P.D. gate: first live selection on
-  screen, after the Nemesis-kills-Brad film). `cachecheck`: all 4 reproduce. Nemesis in play before the choice: shot line
-  `boss_nemesis_first` (`@start,WARP:<w110>,w1800,!`); a checkpoint there lands on the choice's white flash
-  (checkpoint routes settle at the end).
-- **Warp (clean in about 130 of 157 rooms):** `@start,WARP:<36 hex>` writes the arrival half of a door record behind a
-  trigger box at Jill's start spot (R10D's dummy door, RAM 8011CFAA) and presses cross; arrival ~400 frames later
-  at the door's real coordinates. Ladder doors stop on "Will you go down the ladder? Yes/No": use `WARPL:<hex>`
-  (second cross, +700). Every room, its argument and what it shows: `tools/warps.txt`. Slow rooms (R203, R30B)
-  need `w600` more; R110 plays the Nemesis film first.
-- **Macros:** `TITLE` (w3700), `NEWGAME` (HARD), `NEWGAME_EASY`, `WARP`, `WARPL`.
-- **Controls (verified, key config type A):** tank controls; square+up run; down+square quick 180-degree turn;
-  R1 aim, `r1:30,r1+cross:8` fires; cross action/attack; circle status screen; L2 map; triangle cancel;
-  start pause ("Paused"); select GAME CONFIG.
-- **RAM (verified):** HP 800CCC90 (max 200; 800CCC92 = 200); stage 800D1F76 (0-6 = file stage 1-7), room
-  800D1F78, camera 800D1F7A, previous room 800D1F7C; X/Y/Z 800CCC4C/50/54 (int32, copies: a poke does not move
-  Jill); angle 800CCC32 (low 12 bits; right turn lowers it); inventory 800D2134, 4 bytes per slot (id, count,
-  ?, 0). Item names: section "Item ids".
+  (`vault.py pull`). ~400 frames/s. Run `preview.py`/`shoot.py` with `--jobs 2`, one run at a time.
+- **State (2026-11-29, capture):** `start` 41 shots (power-on to the first save, played) and `main` 70 shots
+  published and verified from an empty cache. Save `saves/01_first_save.sav` (slot 1 "Warehouse").
+- **Checkpoints:** `title`, `start`, `start_easy`, `live_selection_1`; honest start chain `s_warehouse` (warehouse
+  after Dario's container scene), `s_office` (warehouse office R100), `s_saved` (first save made, 2 ribbons left).
+- **Honest route out of the start alley (no door record: it is a scripted scene):** run -x down the alley
+  (`square+up:500`), cross at the dumpster climbs it, run on (`square+up:200`), cross: the zombie-crowd scene, the
+  door, Jill's monologue and Dario's scene play by themselves (~5600 frames); control in R101 (`s_warehouse`).
+  Stairs and walkway to the office door: route of `s_office`. Typewriter: stand at (-25110,-21190) facing +z
+  (angle ~3008); Ink Ribbons x3 just left of it at x ~ -25950. Route of `s_saved`.
+- **Warp (clean in about 130 of 157 rooms):** `@start,WARP:<36 hex>` (ladders: `WARPL`); every room in
+  `tools/warps.txt`. Rooms place their own creatures by stage, whatever the story.
+- **Creatures by warp (verified, `main` routes):** zombies `w121` (bar door, best for fire/blood/grab), `w718`
+  (street, blood + falling), `w40e` (park jetty); dogs `w202`; crows `w40d` (perched); Hunters `w61e`, `w621`,
+  `w714`; Drain Deimos `w60e`; Brain Sucker `w713`; Nemesis `w620` (grabs Jill at once), `w110` (gate film).
+  Not seen after a warp: Grave Digger, Carlos (story-gated).
+- **Action recipes:** fire = `r1:30,r1+cross:6,r1:1*6` (muzzle flash on that frame); later shots
+  `r1:24,r1+cross:6,r1:1*6`. Death by zombies: `@start,WARP:<w121>,poke:800CCC90=1400,w9*72` (Jill sinks), `w9*110` YOU DIED.
+  Condition: HP 38 Caution, 16 Danger (Jill walks bent over). Hold HP `gs:800CCC90 00C8`.
+- **Item box:** RAM 800D21DC, 4 bytes per item (id, count, 0, 0); Jill's box starts with a Knife. Poke the
+  entries after the knife from `@s_saved`, open the box (`left:28,up:50,cross,w120`) and take items out: they
+  then show on the status screen (slot pokes at 800D2134 do not). Combine: route of `system_reloading_tool`.
+- **Navigation:** `tools/nav.py SESSION X Z [run]` (fixed 2026-11-29: left LOWERS the angle ~34 a frame; forward =
+  (cos a, -sin a)). Turns overshoot a little: read the angle back and correct.
 - **Traps:**
-  - The title falls into an attract demo ~1500 frames after `@title`: act at once; the cursor starts on LOAD GAME.
-  - At `@start` zombies grab Jill within ~100 frames (HP 200 -> 140 -> 80): hold HP with `gs:800CCC90 00C8`, or
-    warp away first. Standing still at `@start` dies (YOU DIED at `@start,w2200,w60*2,!`).
-  - The status screen does not open while Jill is grabbed.
-  - Items poked into 800D2134 reach RAM but the status screen keeps its own list (as in RE1): use the item box
-    or a pick-up for item shots (not yet worked out here).
-  - Status screen, title and most rooms never settle (animated): end routes with `!` or fixed waits.
-- **State:** scouted 2026-11-29; plan of 41 shots previewed in `shots.txt`; nothing captured.
+  - The title falls into an attract demo ~1500 frames after `@title`; the cursor starts on LOAD GAME.
+  - At `@start` zombies grab Jill within ~100 frames; the honest route takes one bite (HP 200 -> 140).
+  - After an item prompt the first cross can be swallowed: `cross,w90` twice (see `s_saved`).
+  - LOAD GAME with `sav:01_first_save`: `TITLE,cross,w300,cross,w600,cross,w600` = the "I will survive" text, then
+    the office ~800 frames later.
+  - Status screen, title and most rooms never settle: end routes with `!` or fixed waits.
+- **Open:** dodge timing, Carlos' section, Grave Digger, later live selections, Mercenaries and epilogues (need a
+  cleared save), the Sony manual (not on secure.cdn.us.playstation.com under the RE1 naming: 404).
 
 ## Identity
 | Field | Value |
@@ -111,7 +113,8 @@ Input timing: default press (hold 8, wait 40) works in menus and play; the mode 
 - Epilogues and costumes: unlocked by clears and rank (source); open.
 
 ## Shot plan
-41 lines with previewed routes in `shots.txt` (sheet `work/preview/ps1/resident-evil-3-nemesis/plan.png`):
+Done 2026-11-29: `start` 41 and `main` 70 shots (sets in `shots/`; plan lines below kept as history).
+Originally 41 lines with previewed routes in `shots.txt` (sheet `work/preview/ps1/resident-evil-3-nemesis/plan.png`):
 boot 2, title 1, menu 1, options 2, cutscene 6, gameplay 1 + 14 `env_*`, battle 7, boss 1, system 1 (live
 selection), inventory 2, map 1, dialogue 1 (ladder prompt), gameover 1.
 Still needed (capture): typewriter save and item box (R100 warehouse office, R300 clock-tower chapel), gunpowder
@@ -159,7 +162,8 @@ capture run: the first typewriter is in R100, the warehouse office).
 | 800D1F78 | 1 | room | dump diff across a door, survey |
 | 800D1F7A | 1 | camera | survey |
 | 800D1F7C | 1 | previous room | dump diff |
-| 800D2134 | 4 x N | inventory slots: item id, count, ?, 0 | status screen against RAM |
+| 800D2134 | 4 x 10 | inventory slots: item id, count, flags, 0 (Hand Gun 03 0F 01) | status screen against RAM |
+| 800D21DC | 4 x N | item box: item id, count, 0, 0 (Knife at the start); Carlos' inventory and box sit 0x140 higher (800D2274, 800D231C) | box screen, verified by pokes and take-out |
 | 8011A708 | - | room file (RDT) load address (same in R10D and R100; WARP relies on it) | RAM search for the disc file |
 | 8011CFAA | 32 | R10D dummy door record (zero box on the disc); `WARP` writes it | RAM search; AOT pointer at 800CC890 = record + 2 |
 
@@ -202,6 +206,7 @@ real door; nothing leads into it.
 | `title` | `pow,TITLE` | title menu |
 | `start` / `start_easy` | `@title,NEWGAME` / `NEWGAME_EASY` | first control, HARD / EASY |
 | `live_selection_1` | `@start,WARP:<w110>,w600,w300*6` | first live selection on screen |
+| `s_warehouse` / `s_office` / `s_saved` | played from `@start` (checkpoints.txt) | start set: warehouse, office, first save made |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -213,7 +218,7 @@ real door; nothing leads into it.
 | Unavailable: Sony manual host (secure.cdn.us.playstation.com does not resolve here), GameFAQs (403), TCRF (403), StrategyWiki (403), residentevil.fandom.com (not allowed), archive.org downloads (dn* host) | - | - | 2026-11-29 |
 
 ## Open questions
-- The R10D exit in honest play (no door record; scripted).
+- ~~The R10D exit in honest play~~: climb the dumpster at the alley end (cross) and walk on; the rest is a scene.
 - Dodge timing in frames; gunpowder combining through the status screen; how to get poked items onto the status
   screen (item box, as in RE1?).
 - Enemy placement opcode and the story flags that decide which creatures a room shows.

@@ -62,6 +62,6 @@
       "fmt": "hex"
     }
   },
-  "work": "scouted 2026-11-29: boot and new-game macros (HARD/EASY), 4 checkpoints incl. the first live selection (Nemesis at the police station), RAM map (HP, stage/room, position, inventory), clean door warp to 157 rooms surveyed, item id table, 41-line shot plan previewed; not captured",
-  "open": "capture (start and main sets); dodge timing and gunpowder combining not yet tried; poked items do not show on the status screen (use the item box, as in RE1); enemy placement records not decoded; 25 warp targets black or prompt-only; Mercenaries (unlocked by clearing the game) and the epilogues; Carlos as a playable character; typewriter save and 01_start export"
+  "work": "start set 41 shots (power-on to the first typewriter save, played) and main set 70 shots (fights with zombies, dogs, Hunters, Drain Deimos, Brain Sucker, Nemesis; death, item box, Reloading Tool, 18 environments), three lenses, save 01_first_save",
+  "open": "dodge not caught on a frame; Carlos as a playable character, Grave Digger and later live selections (story-gated, not present after a warp); Nemesis with the rocket launcher; Mercenaries and epilogues (need a cleared save); about 25 warp targets black or prompt-only; English manual not found"
 }

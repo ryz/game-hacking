@@ -3,9 +3,7 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/ps1/resident-evil-3-nemesis/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
-# Plan previewed 2026-11-29 by the scout (sheet work/preview/ps1/resident-evil-3-nemesis/plan.png); WARP arguments from tools/warps.txt.
-# Still to fine-tune: battle_alley_fire (muzzle flash frame), battle_hunter (dark), boss frames by timeline.
+# Captured 2026-11-29: these are the lines of the published main set (shots/main/); the start set's are in shots/start/shots.txt.
 boot_warning | boot | Warning: "This game contains scenes of explicit violence and gore." | w1800,!
 boot_capcom | boot | Capcom logo | w2100,!
 title_screen | title | Title menu: NEW GAME / LOAD GAME / GAME CONFIG | @title
@@ -16,13 +14,23 @@ cutscene_raccoon | cutscene | Opening film: Raccoon City street, Umbrella sign |
 cutscene_umbrella | cutscene | Opening film: Umbrella logo over the city | @title,left,w30,cross,w100,cross,w400,w1200,!
 cutscene_jill_face | cutscene | Opening film: Jill | @title,left,w30,cross,w100,cross,w400,w1800,!
 cutscene_last_escape | cutscene | "This is my last chance for survival..." | @title,left,w30,cross,w100,cross,w400,mash:select:600,!
-gameplay_start | gameplay | First control: burning alley, zombies close in | @start
-battle_alley_fire | battle | Jill fires the Hand Gun in the burning alley | @start,r1:20,r1+cross:6,r1:1*6,!
-battle_zombie_grab | battle | A zombie grabs Jill | @start,w120,!
-gameover_you_died | gameover | YOU DIED: Jill falls through the title | @start,w2200,w60*2,!
+gameplay_start | gameplay | First control: Jill in the burning alley, zombies come through the fire | @start
 inventory_status | inventory | Status screen: Hand Gun, Reloading Tool, game instructions | @start,WARP:dca40000ac98500c00130000050100000000,w60,circle,w90,!
 inventory_easy | inventory | Status screen, EASY MODE: Assault Rifle and First Aid Boxes | @start_easy,WARP:dca40000ac98500c00130000050100000000,w60,circle,w90,!
 map_police | map | Map: Police Station 1F | @start,WARP:dca40000ac98500c00130000050100000000,w60,l2,w60
+inventory_file | inventory | Status screen FILE: the file slots, all EMPTY so far | @s_saved,circle,w90,up,w20,cross,w90,!
+inventory_danger | inventory | Status screen with condition Danger: the ECG line turns red | @start,WARP:50b00000caae000800000000010000000000,poke:800CCC90=1000,w4,circle,w90,!
+inventory_caution | inventory | Status screen with condition Caution (orange) | @start,WARP:50b00000caae000800000000010000000000,poke:800CCC90=2600,w4,circle,w90,!
+gameplay_hurt | gameplay | Badly hurt, Jill walks bent over in the warehouse office | @start,WARP:50b00000caae000800000000010000000000,poke:800CCC90=1000,w4,up:30,!
+system_quick_turn | system | Quick turn: Jill spins round on the spot (down + square) | @start,gs:800CCC90 00C8,WARP:50b00000caae000800000000010000000000,down+square:12,!
+system_item_box | system | Item box in the warehouse office: Knife, Shotgun, Gun Powder A | @s_saved,poke:800D21E0=04070000610a000062080000,left:28,up:50,cross,w120,!
+system_item_box_take | system | Item box: Gun Powder A moved into Jill's free slot | @s_saved,poke:800D21E0=04070000610a000062080000,left:28,up:50,cross,w120,down,down,right,cross,w30,down,cross,w60,!
+system_combine_menu | system | Status screen: Reloading Tool selected, USE / COMBINE / CHECK | @s_saved,poke:800D21E0=04070000610a000062080000,left:28,up:50,cross,w120,down,down,right,cross,w30,down,cross,w60,triangle,w60,triangle,w60,circle,w90,right,w20,cross,w60,!
+system_combine_pick | system | COMBINE: the Reloading Tool with Gun Powder A | @s_saved,poke:800D21E0=04070000610a000062080000,left:28,up:50,cross,w120,down,down,right,cross,w30,down,cross,w60,triangle,w60,triangle,w60,circle,w90,right,w20,cross,w60,down,w20,cross,w40,down,down,right,w20,!
+system_reloading_tool | system | Reloading Tool and Gun Powder A make H. Gun Bullets 15 | @s_saved,poke:800D21E0=04070000610a000062080000,left:28,up:50,cross,w120,down,down,right,cross,w30,down,cross,w60,triangle,w60,triangle,w60,circle,w90,right,w20,cross,w60,down,w20,cross,w40,down,down,right,w20,cross,w30,!
+save_typewriter | save | Typewriter: "Will you use the Ink Ribbon?" Yes / No | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,!
+save_slots | save | Saving: Memory card 1, slot 1 Warehouse, "Saving data..." | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,cross,w200,cross,w200,!
+gameplay_door | gameplay | Door transition: the warehouse office door swings open | @s_warehouse,left:49,square+up:60,right:30,square+up:60,left:30,square+up:200,right:30,square+up:200,right:30,square+up:200,right:30,square+up:80,left:30,square+up:150,left:30,up:40,left:14,up:20,cross,w150,!
 env_warehouse_office | gameplay | Warehouse office | @start,WARP:50b00000caae000800000000010000000000
 env_bookshop | gameplay | Uptown: bookshop corner | @start,WARP:13f3000069d2d80f000a0000140000000000
 env_bar | gameplay | Uptown: bar | @start,WARP:cba6000007c2000200070200080000000000
@@ -35,15 +43,34 @@ env_clocktower_dining | gameplay | Clock tower: dining hall | @start,WARP:010101
 env_clocktower_hall | gameplay | Clock tower: hall with columns | @start,WARP:ace000003399000c02010a00190100000000
 env_hospital_lobby | gameplay | Hospital lobby | @start,WARP:fd02000076b7140803020000180300000000
 env_hospital_lab | gameplay | Hospital B3 laboratory | @start,WARP:44a90000a191000c030b01003a0000000000
+env_hospital_ward | gameplay | Hospital ward: a man in a white coat by the beds, blood on the floor | @start,WARP:12a2000072b5c80303070000220100000000,!
 env_park_fountain | gameplay | Park: gate and fountain | @start,WARP:7ae30000dbae440c030c0000120301000000
 env_factory_control | gameplay | Dead factory: control room | @start,WARP:729300009197000004050100050000000000
+env_warehouse | gameplay | Warehouse floor: barrels, forklift, the office up on the walkway | @s_warehouse,left:49,square+up:60,right:30,square+up:60,right:30,square+up:100,!
+env_parking_garage | gameplay | Downtown parking garage: cars and figures under strip lights | @start,gs:800CCC90 00C8,WARP:544b0814170f0a0b06010101020202000032,w100,!
+env_park_well | gameplay | Park at night: a well among the trees | @start,gs:800CCC90 00C8,WARPL:35ae000047e8400403110000260400000040,w200,!
+env_cave | gameplay | Rocky underground passage below the park | @start,gs:800CCC90 00C8,WARPL:16b70000a5ed2d0403150700260400000040,w200,!
 dialogue_ladder | dialogue | "Will you go down the ladder?" Yes / No | @start,WARP:599900005ab9300301010c00360500000040
+battle_fire_bar | battle | Jill fires the Hand Gun at a zombie outside the bar: muzzle flash | @start,gs:800CCC90 00C8,WARP:922b00007cc2000600210300080100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:1,!
+battle_blood_bar | battle | A Hand Gun hit: blood sprays from the zombie | @start,gs:800CCC90 00C8,WARP:922b00007cc2000600210300080100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:4,!
+battle_zombie_grab | battle | One zombie down, a second one seizes Jill at the bar door | @start,gs:800CCC90 00C8,WARP:922b00007cc2000600210300080100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:30,!
+battle_blood_street | battle | A shot bursts blood from a zombie in a poster-lined street | @start,gs:800CCC90 00C8,WARP:b8c00000472a280406180300140100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:10,!
+battle_zombie_down | battle | The zombie lies dead on the pavement, Jill keeps aiming | @start,gs:800CCC90 00C8,WARP:b8c00000472a280406180300140100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:30,!
+battle_fire_park | battle | Night in the park: Jill shoots at a zombie on the jetty | @start,gs:800CCC90 00C8,WARP:c201000081e80004030e0400140100000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:4,!
+battle_dog_shot | battle | Jill shoots a dog in the street: blood flies | @start,gs:800CCC90 00C8,WARP:d92df8f87210000801020301050000000000,w60,r1:30,r1+cross:6,r1:1*6,r1:1,!
+battle_dogs_down | battle | Dead dogs in the street, Jill still aiming | @start,gs:800CCC90 00C8,WARP:d92df8f87210000801020301050000000000,w60,r1:30,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:24,r1+cross:6,r1:1*6,r1:8,!
+battle_crows | battle | Crows over the park pond | @start,WARP:64eff8f8cdf33008030d0001140100000000,!
+battle_hunters | battle | Two red Hunters leap at Jill in a dark alley; she fires | @start,gs:800CCC90 00C8,WARP:cc550000f8b88008051e0100000000000000,w60,r1:30,r1+cross:6,r1:1*6,r1:1,!
+battle_hunter_bar | battle | A Hunter rears over Jill at the bar door | @start,gs:800CCC90 00C8,WARP:922b00007cc2000605210300080100000000,w150,!
+battle_hunter_cage | battle | A Hunter crouches over a dead police officer in a caged alley | @start,gs:800CCC90 00C8,WARP:d8f200002fcff00306140500160000000000,w150,!
+battle_drain_deimos | battle | Drain Deimos, giant insects, crawl along a narrow alley | @start,gs:800CCC90 00C8,WARP:60ad000089ba0000050e0400160000000000,w150,!
+battle_brain_sucker | battle | A Brain Sucker, a huge insect mutant, rises in front of Jill | @start,gs:800CCC90 00C8,WARP:64ba000080d10004061300002e0100000000,w100,!
+battle_brain_sucker_fire | battle | Jill fires at the Brain Sucker as it lunges | @start,gs:800CCC90 00C8,WARP:64ba000080d10004061300002e0100000000,w40,r1:30,r1+cross:6,r1:1*6,!
+gameover_zombies_feed | gameover | Zombies bend over Jill as she sinks to the ground | @start,WARP:922b00007cc2000600210300080100000000,poke:800CCC90=1400,w9*72,w18,!
+gameover_you_died | gameover | YOU DIED: Jill's body falls through the blood-red letters | @start,WARP:922b00007cc2000600210300080100000000,poke:800CCC90=1400,w9*110,!
 cutscene_nemesis_brad | cutscene | Nemesis catches Brad at the police station gate | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w900,!
 boss_nemesis_first | boss | Nemesis advances on Jill at the police station gate | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w1800,!
 system_live_selection | system | Live selection: Fight with the monster / Enter the police station | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w2400,!
-battle_dogs | battle | Dogs feeding on a body in the street | @start,WARP:d92df8f87210000801020301050000000000
-battle_crows | battle | Crows over the park pond | @start,WARP:64eff8f8cdf33008030d0001140100000000,!
-battle_hunter | battle | Hospital ward: a Hunter attacks | @start,WARP:12a2000072b5c80303070000220100000000,!
-battle_creature_alley | battle | Large creature attacking Jill in an alley | @start,WARP:64ba000080d10004061300002e0100000000
-battle_clocktower_zombie | battle | Clock tower: a zombie bites Jill | @start,WARP:ace000003399000c02170700190100000000,!
+boss_nemesis_grab | boss | Nemesis seizes Jill in a narrow alley | @start,gs:800CCC90 00C8,WARP:e8d1f8f8589e000a05200f01080100000000,w100,!
+boss_nemesis_fire | boss | Jill fires point-blank at Nemesis | @start,gs:800CCC90 00C8,WARP:e8d1f8f8589e000a05200f01080100000000,w20,r1:30,r1+cross:6,r1:1*6,!
 cutscene_factory | cutscene | Dead factory: scene at a table | @start,WARP:d5b70000e191150c04010000050000000000
