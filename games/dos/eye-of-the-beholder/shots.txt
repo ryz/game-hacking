@@ -4,7 +4,7 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/eye-of-the-beholder/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # Set main: plan by the game-scout 2026-11-29, every line previewed (work/preview/dos/eye-of-the-beholder/main_plan.png).
-# Still to add (capture agent): leeches, skeletons/zombies (level 2), items picked up/thrown, a plate, a button, the ladder, food, level-up, Modify, Drop Character, more env views (playbook Shot plan).
+# Captured 2026-11-29: the published set (85 shots) is games/dos/eye-of-the-beholder/shots/main/shots.txt; this file keeps the scout plan.
 boot_launcher | boot | START.EXE: Eye of the Beholder Version 1.7, choose the graphics mode | w120,down*2,enter,w200
 boot_launcher_mouse | boot | Launcher: VGA, no sound; "A mouse has been detected ... use your mouse?" | w120,down*2,enter,w200,4,w100,4,w100
 boot_westwood | boot | Intro: Westwood Associates | BOOT,w100,!

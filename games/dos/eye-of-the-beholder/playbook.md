@@ -21,7 +21,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 - **Real time:** monsters move and hit while you wait (the first kobold hits RYZ while the party walks east).
   End in-game shot lines with `!` or an exact wait; `do!` while exploring near monsters.
 - **Checkpoints that matter:** `title`, `chargen`, `party`, `start`, `saved`, `door1` (first door opened),
-  `kobold1` (first kobold, fighting), `kobold1_won`, `gameover`, `premade` (the game's own party), `l2` (level 2,
+  `kobold1` (first kobold, fighting), `kobold1_won`, `gameover`, `premade` (the game's own party), `l2`/`l3` (levels 2 and 3,
   needs a warp save made by `tools/mksave.py`, see Shortcuts). cachecheck: all reproduce, memory included.
 - **Warps:** `WARP:PPPP:F` pokes the square (y*32+x as 4 hex digits, low byte first: (15,15) = 01EF -> `EF01`) and
   facing (00 N, 01 E, 02 S, 03 W) and turns left+right to redraw: same level only. Other levels: `mksave.py`
@@ -29,9 +29,12 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 - **Traps:** a lever's click zone is its upper part (`CLICK:88:48` worked, 88:55 and 88:62 did not); the save
   has one slot (EOBDATA.SAV) and no "saved" message; poking HP to 0 does not kill (only damage does); the
   rear rank cannot be hit in melee while the front rank lives (game over took 12000 frames with HP poked to 1).
-- **State:** scouted 2026-11-29; no shots yet. Open: the ladder to level 2 (not found by the map reader; walk it
-  or use the `l2` warp), level-2 monsters, item pickup/throw details, Scribe Scrolls, an NPC (Tod Uphill's bones
-  next to `door1`).
+- **State / Captured:** 2026-11-29: `start` 41 shots and `main` 85 shots published, both verified cold
+  (lenses clean). Monster spots (WARP from `@saved`/`@l2`/`@l3`, then `w600,!`): leech l1 (6,27)N `WARP:6603:00`
+  (`w200,w400,!`), zombie l2 (28,13)S `WARP:BC01:02`, two zombies l2 (6,16)W `WARP:0602:03`, skeletons behind
+  the button door l2 (4,20)E (`CLICK:135:37`), kuo-toa l3 (20,26)E `WARP:5403:01` and (11,22)E `WARP:CB02:01`.
+  Open: the level-1 ladder ((1,5), seen from (1,4) S) does not take a warped party down; flinds, rations,
+  scrolls, plates, NPCs not reached.
 
 ## Identity
 | Field | Value |
@@ -196,6 +199,17 @@ save; then the `start` set ends there.
   more `mksave.py` squares), items on the floor and picked up (rations, darts, scrolls), throwing, a pressure
   plate, a button, the ladder down, food/hunger, level-up, an NPC (Tod Uphill's bones: Raise Dead later).
 
+## Capture recipes (2026-11-29)
+- Items: floor items are taken by clicking them in the view (`CLICK:45:114` takes the start rock after `kp9`;
+  "Rock taken."); with an item on the pointer, a click into the upper view throws it (`CLICK:88:30`). `g` at the
+  start square did not take the rock in a route.
+- Buttons beside doors: click the button (`CLICK:135:37` at level 2 (4,20) facing E); the door rises in about
+  30 frames (`preview.py --timeline 8:15`).
+- Level-up: `@kobold1,set:32307=7998:4,RCLICK:300:85,w20,CLICK:110:133,w120` ("RYZ has gained a level").
+- Preferences toggle by clicking a line (Tunes at (60,24)). Drop Character with four characters only refuses.
+- Chargen Modify (281,162) shows + - OK; Faces (243,180) returns to the portrait row.
+- Survey: `WARP` lines from a generator, `w600 ?,w600,!`, `--crop 0,0,176,120`, 16-20 per sheet found the monsters.
+
 ## Strategy and walkthrough notes
 - First steps (verified): camp, memorize (CUBI: Magic Missile x2), pray (EBO), rest; then east along row 15,
   north at (14,14): the door with the bones; the lever is on the wall west of it ((13,14) facing N, click the
@@ -240,6 +254,7 @@ Fighter/Thief, Fighter/Mage, Fighter/Mage/Thief, Thief/Mage. Paladins can only b
 | Name | Contents | Made by | Status |
 |---|---|---|---|
 | l2_warp | 01_start party on level 2 at (3,3) facing E | `tools/mksave.py l2_warp 2 3,3 E` | verified |
+| l3_warp | 01_start party on level 3 at (12,17) facing E | `tools/mksave.py l3_warp 3 12,17 E` | verified (kuo-toa shots) |
 The ZIP's own EOBDATA.SAV is the game's pre-generated party (part of the release, not a downloaded save).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
@@ -248,6 +263,7 @@ The ZIP's own EOBDATA.SAV is the game's pre-generated party (part of the release
 | 32928 | 2 | current level (1-12) | next to the position; 2 after loading the level-2 warp save |
 | 3292A | 2 | party square = y*32 + x (LE) | find while walking; poke verified |
 | 3292C | 2 | facing 0 N, 1 E, 2 S, 3 W | find while turning (29FF6 also follows it) |
+| 32307 | 4 | RYZ's experience (record +0x27; three longs +0x27/+0x2B/+0x2F, one per class); `set:32307=7998:4` then a kill = level up | save file compared, set verified (`system_levelup`) |
 | 322E0 | 0xF3 x 6 | character records: +2 name (11 bytes), +13/+14 STR cur/max, +15/+16 STR %, +17/+18 INT, +19/+20 WIS, +21/+22 DEX, +23/+24 CON, +25/+26 CHA, +27 HP, +28 HP max | name search, values checked on all four records |
 | save file 0x5B2 | 3 x 2 | level, square, facing in EOBDATA.SAV | compared with RAM |
 
@@ -272,6 +288,7 @@ The ZIP's own EOBDATA.SAV is the game's pre-generated party (part of the release
 | gameover | the defeat text |
 | premade | the pre-generated party loaded |
 | l2 | level 2 (3,3) facing E (needs `l2_warp.sav`) |
+| l3 | level 3 (12,17) facing E (needs `l3_warp.sav`: `tools/mksave.py l3_warp 3 12,17 E`) |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -288,5 +305,7 @@ The ZIP's own EOBDATA.SAV is the game's pre-generated party (part of the release
   (the map reader marks them `?`/`D` only; the wall mapping lives in LEVELn.INF, not decoded).
 - Why the pointer at (88,55) did not pull the lever while (88,48) and a 20-frame hold at (90,54) did.
 - `m` and `u` did nothing where tried.
+- Whether the level-1 ladder ((1,5), all faces wall type 0x18) works only after the cluebook puzzle (item on
+  a plate + button) or fails because of the position warp (2026-11-29: kp8 onto it and a click: still level 1).
 - Modify (stats editing), Faces, Drop Character, Quit Game, Scribe Scrolls with a scroll: not tried.
 - Whether resting is interrupted by wandering monsters (rulebook: yes).
