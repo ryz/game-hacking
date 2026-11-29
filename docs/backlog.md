@@ -9,6 +9,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | Wish | Asked | Notes |
 |---|---|---|
 | `preview.py --crop`: show the crop box on an uncropped tile first (or give y relative to the picture, not the tile with its header): aiming a crop at a text line took two tries | 1 | Resident Evil PS1 scout 2026-11-28 |
+| `preview.py`: a crop + scale montage of chosen `?` frames at native size (compare flash / no flash side by side); today agents build PIL montages by hand | 1 | Resident Evil PS1 capture round 2 2026-11-29 |
 | `shoot.py SLUG start --renumber`: rewrite `NN_` ids in play order and rename the files; today renumbered ids plus `--prune` delete the renamed shots and the set is reshot (the capture guide promises a rename) | 1 | Ultima III DOS start set 2026-11-22 |
 | `play.py peek` counts toward `call=`: helper scripts that peek inflate the budget counter (~5x); a peek that does not count, or a separate counter | 1 | Ultima I DOS start set 2026-11-22 |
 | `tools/actors.py SLUG ROUTE --base ADDR --stride N --fields ...`: list a game's actor records (kind, x/y, energy) so per-game scratch scripts stop being rewritten | 1 | Alien vs Predator Jaguar capture round 2 2026-11-28 |

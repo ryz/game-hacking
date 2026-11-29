@@ -10,6 +10,24 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-29 - Resident Evil DC Dual Shock (PS1), round 2
+- Task: main set round 2: pistol and zombie action, dog window scene, other monsters, Jill hurt, zombie game
+  over, door transitions (owner's addition); main 80 -> 119.
+- Worked: creature records (opcode 0x1B) from the room files plus one survey preview of ~28 warps found dogs,
+  Black Tiger, Chimera, spiders and the Tyrant room in two looks; `?` marks every 1-2 frames found the muzzle
+  flash (+12 frames; the game draws at 30 fps, frames come in pairs); door types by rewriting only the door
+  record's model bytes.
+- Friction: comparing frames (flash or not) needed hand-made PIL crop montages; the playbook's room-file base
+  0x80122C00 is per room (attic 0x80122400, ~4 calls); story-gated creatures (crows, Yawn, wasps, adders,
+  sharks, Neptune) did not appear after a warp, flag array not found (~12 calls, stopped).
+- Proposed rule change: skill.md step 2 "3D games": read creature records as well as doors, warp into every
+  creature room in one survey, treat a creature missing after a warp as story-gated (box it like code
+  reading). Backlog: preview.py crop + scale per chosen `?` mark.
+- Corrected: none. Coordinator: cold `--verify --published` 119/119 (see progress log), sheets 2-3 looked at;
+  `battle_chimera` small in frame, `gameplay_shotgun_fire` flash still small.
+- Status: creature-record lesson -> feedback.md (open; extends the promoted 3D rule); load base -> playbook;
+  crop/scale montage -> backlog.
+
 ### 2026-11-29 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
 - Task: start set to the first save, main set, lenses, save export; first PS1 capture.
 - Worked: extracting the disc (chdman) and parsing the room files' door records gave a clean warp in ~15
