@@ -150,7 +150,7 @@ The world number -> syllable rule was not found (LCG 9377/9439 and MSC rand with
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
 | none downloaded | GameFAQs refuses automated access | - | - | - |
-Own saves: `02_genesis_settlements.sav` (RYZ02.GAM, end of the start set: three settlements). `games/dos/populous/saves/01_start.sav` (RYZ01.GAM, Genesis at first control); loaded back through
+Own saves: `02_genesis_settlements.sav` (RYZ02.GAM, end of the start set: three settlements), `03_hurtoutord.sav` (RYZ03.GAM, Hurtoutord at first control after Genesis was won). `games/dos/populous/saves/01_start.sav` (RYZ01.GAM, Genesis at first control); loaded back through
 Game Setup > Load a Game, verified (`LOADGAME:ryz01` after `sav:01_start`).
 
 ## RAM map (for `game.json` "ram" watches and pokes)

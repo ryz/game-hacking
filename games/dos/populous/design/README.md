@@ -38,9 +38,9 @@ Promised Lands data disk (Bit Plains, Wild West, Blockland, Silly World, Revolut
 **(verified, checkpoint `paint`)**. Games are saved to and loaded from .GAM files through Game Setup
 **(verified, save `01_start`)**.
 
-Planned documents (started by the capture run): `interventions.md` (the eight powers, costs, order on the
-manna bar), `population.md` (walkers, settlement sizes, leader and knights, behaviour modes), `worlds.md`
-(Conquest chain, world parameters shown on the World to Conquer screen, landscapes).
+Flood fires above 32767 manna (cost about 40000) and Armageddon only once ticked in Options for Good
+**(RAM, verified: findings.md)**; a world is won when one side is wiped out, and Genesis leads to HURTOUTORD
+**(verified, shots `ending_game_won`, `ending_conquered`)**. Details per lens: systems.md, interface.md, content.md.
 
 ## Documents
 | Document | Covers |

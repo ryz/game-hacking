@@ -1,45 +1,46 @@
 # id | category | caption | route
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/dos/populous/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# Scout draft 2026-11-29: routes below were seen in preview sheets unless marked "untested". In-play lines end
-# in `!` (the game never settles). Manna pokes (MANNA:N) do not show as numbers, only as the bar marker.
+# The main set as captured 2026-11-29 (= shots/main/shots.txt). Not captured: knight, query shield, behaviour
+# modes, a battle close-up (see playbook Read first, Open).
 title_screen | title | Title screen: F1 Tutorial, F2 Conquest, F3 Custom | @title
 menu_deity_name | menu | Deity please type in thy name | @title,f2,w120
 menu_shield_check | menu | Deity verification check: what world uses this shield | @title,f2,w120,type:ryz\n,w120
 menu_world_to_conquer | menu | World to conquer: GENESIS, battle 0, Grassy Plains, both sides' powers | @conquest
-menu_world_desert | menu | World to conquer: SCOQUEMET, battle 5, Desert, water harmful | @world5
 gameplay_genesis_start | gameplay | Genesis at first control: Good walker by its first hut | @start,!
 system_raise_land | system | Land raised into a hill with left clicks on the close-up map | @town,!
 system_earthquake | system | Earthquake: the close-up land broken up | @town,MANNA:9137,q,w40,!
 system_volcano | system | Volcano: rocks thrown up over the close-up | @town,MANNA:20000,v,w90,!
-# system_knight | system | Knight made from the leader (k spent ~7500 manna; knight not visible in the scout frame) | @town,MANNA:9137,k,w60,!
 system_papal_magnet | system | Papal magnet placed on the hill | @town,MANNA:9137,p,w10,CLICK:420:560,w40,!
+system_flood | system | Flood: the sea rises one step and the start island shrinks | @start,MANNA:41733,f,w120,!
+system_armageddon | system | Armageddon: walkers crowd round the papal magnet at the world centre (F5 view) | @fast1,w9000,SETUP,CLICK:72:348,w30,CLICK:110:732,w90,f8,w30,shift+b,w60,CLICK:100:492,w20,CLICK:110:732,w60,MANNA:65000,w,w200,f5,w20,!
 menu_game_setup | menu | Game Setup: players, sides, Paint Map, options, save, load | @start,SETUP,!
 options_evil | options | Options for Evil: powers, aggression and rate | @start,b,w60,!
 options_good | options | Options for Good: powers, aggression and rate | @start,shift+b,w60,!
 save_dialog | save | Save Game: drive list, folder and file name | @start,SETUP,CLICK:196:500,w30,CLICK:110:732,w90,!
-env_paint_grass | gameplay | Paint Map: Grassy Plains, empty sea | @paint,!
-env_paint_desert | gameplay | Paint Map: Desert landscape | @paint,NEXTLAND,!
-env_paint_snow | gameplay | Paint Map: Snow and Ice landscape | @paint,NEXTLAND*2,!
-env_paint_lava | gameplay | Paint Map: Rock and Lava landscape, a sea of lava | @paint,NEXTLAND*3,!
-env_paint_bitplains | gameplay | Paint Map: Bit Plains (Promised Lands) | @paint,NEXTLAND*4,!
-env_paint_wildwest | gameplay | Paint Map: Wild West (Promised Lands) | @paint,NEXTLAND*5,!
-env_paint_blockland | gameplay | Paint Map: Blockland (Promised Lands) | @paint,NEXTLAND*6,!
-env_paint_silly | gameplay | Paint Map: Silly World (Promised Lands) | @paint,NEXTLAND*7,!
-# Planned, routes still to find (capture run):
-# hud_full | hud | Whole screen with settlements, leader, manna marker mid-bar | (play Genesis ~1-2 min, F8)
-# gameplay_castle | gameplay | A Good castle on flattened 5x5 land | (raise/flatten, `/` key helps build castles)
-# gameplay_desert_land | gameplay | SCOQUEMET desert settlements | @desert,f8,...
-# system_swamp | system | Swamp squares on flat land near Evil | (s key spends ~5000 manna; find the swamp on screen)
-# system_flood | system | Flood | (F/W did not fire in scout tests: check Options for Good flags)
-# system_armageddon | system | Armageddon: both sides marching to the centre | (same)
-# system_query_shield | system | Query shield on a walker: shield panel filled | (Num Lock / ? icon)
-# system_behaviour_settle, _gather, _fight, _gotomagnet | system | behaviour icons | shift+f1..f4
-# battle_walkers | battle | Good and Evil walkers fighting | (F4 zoom to battle)
-# map_book_of_worlds | map | Book of Worlds with both sides' settlements | (late in a world)
-# gameover_lost | gameover | Game Lost | (surrender via Game Setup or let Evil win)
-# gameplay_won | ending | World won, next battle offered | (needs winning a world; Evil on GENESIS is very slow)
-# menu_tutorial | gameplay | Tutorial world (starts paused) | @title,f1,w120,type:ryz\n,w120,enter,w200,!
-# load_dialog | save | Load Game dialog | sav:01_start,TITLE,CONQUEST,STARTGAME,w600,g,w60,CLICK:196:532,w30,CLICK:110:732,w90,!
+load_dialog | save | Load Game: drive list, folder and file name | sav:01_start,TITLE,CONQUEST,STARTGAME,w600,g,w60,CLICK:196:532,w30,CLICK:110:732,w90,!
+gameover_surrender | gameover | Game Lost after Surrender this Game: battles, knights, towns, castles, score | @start,SETUP,CLICK:196:660,w30,CLICK:110:732,w120,!
+gameover_flood | gameover | Game Lost: a flood on Genesis (water is fatal) drowned every Good walker | @town,MANNA:41733,f,w120,!
+gameover_armageddon | gameover | Game Lost after Armageddon: 89 battles won against 186, score 5030 | @fast1,w9000,SETUP,CLICK:72:348,w30,CLICK:110:732,w90,f8,w30,shift+b,w60,CLICK:100:492,w20,CLICK:110:732,w60,MANNA:65000,w,w900,!
+gameplay_first_towns | gameplay | Genesis, computer playing Good: huts, a tower and the first castle walls | @fast1,w9000,f8,w30,!
+gameplay_walkers_castles | gameplay | Walkers crossing flattened land between castles (F4 view) | @fast1,w4500,f4,w20,!
+gameplay_castles | gameplay | Flattened Genesis covered with castles (F4 view) | @fast1,w18000,f4,w30,!
+gameplay_castles_late | gameplay | Late Genesis: castles side by side on flat land, book almost all green | @fast1,w36000,f8,w30,!
+hud_play_screen | hud | Play screen: Book of Worlds, shield, manna bar, close-up map, icon panel | @fast1,w9000,SETUP,CLICK:72:348,w30,CLICK:110:732,w90,f8,w30,!
+system_swamp | system | Swamp: flat land around the close-up centre turned to swamp squares | @fast1,w9000,SETUP,CLICK:72:348,w30,CLICK:110:732,w90,f8,w30,MANNA:21733,s,w60,!
+ending_game_won | ending | Game Won: 446 battles won, 69 towns, 67 castles, score 500 | @won
+ending_conquered | ending | Well done mortal, you conquered Genesis; now battle Hurtoutord | @conquered
+menu_world_hurtoutord | menu | World to conquer: HURTOUTORD, battle 1, offered after Genesis | @conquered,CLICK:320:688,w200,AT:600:300,w20,!
+menu_world_desert | menu | World to conquer: SCOQUEMET, battle 5, Desert, water harmful | @world5
+gameplay_desert_start | gameplay | SCOQUEMET: desert slopes, palm trees and the Good leader (F6 view) | @desert,f6,w30,!
+gameplay_tutorial | gameplay | Tutorial world: green hills and rocks, walkers (F6 view) | @title,f1,w120,type:ryz\n,w120,enter,w200,f6,w30,!
+options_game | options | Custom game: Set Game Options (water, swamps, building rules) | @custom,SETUP,CLICK:196:468,w30,CLICK:110:732,w90,!
+ending_custom_won | ending | Custom game won: 123 battles, 3 knights, 39 castles, score 148650 | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w18000,f8,w30,!
+env_paint_grass | gameplay | Paint Map: Grassy Plains, land shaped by the computer, a pond | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,!
+env_paint_desert | gameplay | Paint Map: the same land as Desert | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND,!
+env_paint_snow | gameplay | Paint Map: the same land as Snow and Ice | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*2,!
+env_paint_lava | gameplay | Paint Map: the same land as Rock and Lava, lava in the hollows | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*3,!
+env_paint_bitplains | gameplay | Paint Map: the same land as Bit Plains (Promised Lands) | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*4,!
+env_paint_wildwest | gameplay | Paint Map: the same land as Wild West (Promised Lands) | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*5,!
+env_paint_blockland | gameplay | Paint Map: the same land as Blockland (Promised Lands) | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*6,!
+env_paint_silly | gameplay | Paint Map: the same land as Silly World, a chequered board | @custom,SETUP,CLICK:340:348,w30,CLICK:110:732,w90,alt+s:200,w6000,SETUP,CLICK:340:264,w30,CLICK:110:732,w90,f8,w30,NEXTLAND*7,!

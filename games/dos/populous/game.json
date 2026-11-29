@@ -62,6 +62,6 @@
       "size": 2
     }
   },
-  "work": "scouted 2026-11-29: boot, 7 checkpoints, pointer and manna RAM, save/load; not captured",
-  "open": "world-name generator not decoded (only 5 Conquest names known); Flood and Armageddon did not fire in tests; Promised Lands worlds reachable only in Custom/Paint Map"
+  "work": "main 41 shots, start 18 (title to first save); lenses; Genesis won (PC vs PC); flood, armageddon, swamp, 8 landscapes; 3 saves",
+  "open": "world-name generator (5 Conquest names known); knight and query shield not seen; behaviour modes and a battle close-up not shot; score rule"
 }
