@@ -215,7 +215,7 @@ Offsets table at file 0x48 (19 longs); [6] is the room's init script, [7] its ma
 here: 0x0C door (26 bytes), 0x18 item pick-up (26 bytes, +10 id, +11 count), 0x0D check/message area (18 bytes:
 type 0x02 message, 0x07 message chain, 0x08/0x09 item box or typewriter, 0x10 "no time" message), 0x04 flag test
 and 0x05 flag set (4 bytes: group, bit, value), 0x01 if (2 bytes, length), 0x03 endif, 0x12 area reset (10 bytes),
-0x1B character/creature (22 bytes). Room files load at 0x80122C00. The hall's ink ribbons and its doors are
+0x1B character/creature (22 bytes). Room files load at 0x80122C00 in the dining room; the base differs per room (the attic's at 0x80122400): find it per room before poking. The hall's ink ribbons and its doors are
 switched by flag group 1 bit 5 ("hall not searched"). Stage files: 1 mansion 1F, 2 mansion 2F, 3 courtyard and
 caves, 4 guardhouse, 5 laboratory, 6 and 7 mansion revisited (warp survey, `tools/warps.txt`).
 
