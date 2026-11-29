@@ -30,7 +30,26 @@
     "PT": "mouse:-3000:-3000,w2,mouse:{0}:{1},w2,mouse:{0}:{1},w4",
     "CLICK": "PT:{0}:{1},mouse1",
     "RCLICK": "PT:{0}:{1},mouse2",
-    "PARTY": "CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle,enter,w60,settle,enter,w60,settle,CLICK:288:78,w60,CLICK:281:180,w60,type:condi,w20,enter,w60,settle,CLICK:35:150,w60,down*6,enter,w60,settle,down*3,enter,w60,settle,enter,w60,settle,CLICK:224:78,w60,settle,CLICK:243:162,w30,settle,CLICK:281:180,w60,type:ebo,w20,enter,w60,settle,CLICK:95:150,w60,down*2,enter,w60,settle,down*2,enter,w60,settle,enter,w60,settle,CLICK:256:78,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,w1,settle,CLICK:281:180,w60,type:cubi,w20,enter,w60,settle"
+    "PARTY": "CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle,enter,w60,settle,enter,w60,settle,CLICK:288:78,w60,CLICK:281:180,w60,type:condi,w20,enter,w60,settle,CLICK:35:150,w60,down*6,enter,w60,settle,down*3,enter,w60,settle,enter,w60,settle,CLICK:224:78,w60,settle,CLICK:243:162,w30,settle,CLICK:281:180,w60,type:ebo,w20,enter,w60,settle,CLICK:95:150,w60,down*2,enter,w60,settle,down*2,enter,w60,settle,enter,w60,settle,CLICK:256:78,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,w1,settle,CLICK:281:180,w60,type:cubi,w20,enter,w60,settle",
+    "WARP": "poke:3292A={0},poke:3292C={1},kp7,w20,kp9,w30"
   },
-  "ram": {}
+  "ram": {
+    "level": {
+      "addr": "32928",
+      "size": 1
+    },
+    "pos": {
+      "addr": "3292A",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "face": {
+      "addr": "3292C",
+      "size": 1
+    },
+    "hp1": {
+      "addr": "322FB",
+      "size": 1
+    }
+  }
 }
