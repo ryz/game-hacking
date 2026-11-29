@@ -37,8 +37,14 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
     The 2F landing is closed off at that point.
   - Kenneth's zombie bites if Jill waits: run back to the dining room and Barry shoots it (`s_after_barry`).
   - Status screen and PRESS ANY BUTTON never settle: end routes with `!` or a fixed wait.
-- **State:** `start` set 35 shots and `main` set published and verified 2026-11-29; open: dogs, crows, Yawn,
-  Neptune, Tyrant fight, ending; RADIO; Chris's and Arrange's own events.
+- **Action (round 2):** fire = `r1:40,r1+cross:8`; the muzzle flash is the frame 12 after the press
+  (`r1+cross:6,r1:1*6,!`); pick blood and death frames with `?` marks every 2-6 frames (section "Creatures and
+  action"). Hold HP with `gs:800C51AC 0060`. Shotgun without the box: `poke:800C8784=0307,WARP:...` then EQUIP slot 1
+  (`start,w60,cross,w30,cross,w30,triangle,w60`) after the door. Dog window scene: `@start,WARP:010000010008a8610000d46200040081,square+up:80,square+up:40` + `w8*N`.
+- **Creatures:** `tools/rdt_creatures.py` (type bytes per room) and `tools/rdt_doorwarp.py` (warp into any room).
+  Crows, Yawn, wasps, adders, sharks, Neptune stay away after a warp (story flags; flag array not found).
+- **State:** `start` set 35 shots, `main` 119 shots published and verified 2026-11-29; open: crows, Yawn,
+  wasps, adders, sharks, Neptune, the ending; RADIO; Chris's and Arrange's own events.
 
 ## Identity
 | Field | Value |
@@ -135,8 +141,13 @@ saves) or the door warp:
 - [x] 28 `env_*` views (mansion 1F/2F, courtyard, caves, guardhouse, laboratory); zombies, giant spider, Hunter,
   Plant 42 (`boss_plant42`), Tyrant tank, Chris's cell, Barry
 - [x] gameover `gameover_death`, `gameover_you_died` (HP poked to 6 in the zombie corridor)
-- [ ] dogs (Cerberus), crows, Yawn, Neptune, Chimera, Black Tiger, the Tyrant fight, the ending; RADIO; Chris's
-  own opening events with Rebecca; a second save later in the game
+- [x] round 2: pistol vs zombies (`battle_pistol_profile`, `battle_zombie_hit/falls/down/rises`, `battle_pistol_flash`,
+  `battle_zombie_bite_blood`), dog window scene (`cutscene_dogs_glass/leap`, `battle_dog_lands/bite`), courtyard
+  dogs, spiders, Black Tiger, Hunter, Chimera, Plant 42 fight, Tyrant scene and fight, shotgun retake, deaths by
+  lab zombies (`gameover_zombies_*`), door types (`gameplay_door_*`, `gameplay_stairs_*`, `system_door_locked`)
+- [ ] crows, Yawn, wasps, adders, sharks, Neptune (story-gated: see "Creatures and action"); a zombie crawling or
+  feeding on Jill (not seen: zombies stand over the body); the ending; RADIO; Chris's own opening events with
+  Rebecca; a second save later in the game
 Reach: early mansion by play from `@start`; every other room by `WARP` (`tools/warps.txt`); HP held with `gs:800C51AC 0060`; weapons and ammunition by inventory
 pokes (check icons).
 
@@ -180,6 +191,8 @@ None downloaded: GameFAQs (the usual "Saves" source) answers 403 to automated ac
 | 800C8662 | 1 | camera of the room | verified (changes with the view) |
 | 800C8663 | 1 | previous room | verified |
 | 800C8784 | 16 | inventory: 8 x (item id, count) | verified by pokes on the status screen |
+| 800C5126 | 1 | equipped weapon id (02 Beretta, 03 shotgun) | equip diff, RAM (a poke does not arm) |
+| 800C8689 | 1 | equipped slot, 1-based | equip diff, RAM |
 | 800C8724 | 96 | item box: 48 x (item id, count), shared by all boxes; Jill starts with CLIP 15 x2 in slots 1-2 | dump search, verified by take-out (`system_item_box_take`) |
 | 8014AC24 | 26 | dining-room hall door record (room file loaded at 80122C00); `WARP` writes +10..+25 | room file, verified by 98 warps |
 | 8014AC2C | 16+ | (scout) dining-room hall door record: ... `8014AC33` target room, `8014AC34` X, `8014AC38` Z | dump search, room poke verified |
@@ -205,6 +218,36 @@ and 0x05 flag set (4 bytes: group, bit, value), 0x01 if (2 bytes, length), 0x03 
 0x1B character/creature (22 bytes). Room files load at 0x80122C00. The hall's ink ribbons and its doors are
 switched by flag group 1 bit 5 ("hall not searched"). Stage files: 1 mansion 1F, 2 mansion 2F, 3 courtyard and
 caves, 4 guardhouse, 5 laboratory, 6 and 7 mansion revisited (warp survey, `tools/warps.txt`).
+
+## Creatures and action (verified 2026-11-29, capture round 2)
+- **Where the creatures are** (warp, then what shows): zombies `w10e` (lamp-lit corridor, side view, best for
+  pistol fire), `w003`, `w301`, Kenneth's zombie on the start route (profile view, falls after ~8 rounds, rises
+  ~380 frames later), three naked zombies `w409`; dogs: 1F L-corridor `w008` (window scene on the first walk),
+  courtyard `w200` (a dog runs at Jill), `w202`; giant spiders `w508` (drops from the ceiling), `w304`; Black
+  Tiger `w20c` (on arrival); Hunter `w501` (attacks at once); Chimera `w410` (on the ceiling); Plant 42 `w30c`;
+  Tyrant `w413`: tank scene, then `w300,w200*6`, 8 cross presses through Wesker's lines, then `cross,w300` x N:
+  N=4 glass breaks, 6 claw through Wesker, 9 Wesker's body, 10-12 the fight (Tyrant strikes Jill at 12).
+- **Not shown after a warp:** crows (`w017`, `w112`, `w517`), Yawn (`w110`, `w610` black, `w60c`), wasps (hive in
+  `w308`), adders (`w201`), sharks (`w30e`), Neptune (`w30f` likely). Yawn's attic init script tests flag group 0
+  bit 0 = 1 and bit 0x10 (file offset 0x2D6A8, in RAM at 0x8014FAA8 = file base 0x80122400 for this room); holding
+  the test byte at 0 from the load (frames 100-200 of the door scene) did not bring Yawn. Candidate flag bytes
+  800C870C and 800C87A1 change during the hall search (bit 0x08 each; not confirmed as the story flags); poking
+  800C8708/870B/879C/87A0 did not bring Yawn either.
+- **Frames:** the Beretta's muzzle flash is the 12th frame after the press (`r1+cross:6` then 6 x `r1:1`), the
+  game draws at 30 fps (pairs of identical frames); blood shows 4-14 frames after a hit; the shotgun's flash in the
+  second shot after `r1:2*2`. Hurt animations: dog `w008` `w8*19`, courtyard dog shot 7, Hunter (shotgun) `r1:2*2`
+  after the first shot, Tyrant N=12, zombie bite `w10e` after 7 shots.
+- **Death by zombies:** `@start,WARP:<w409>,poke:800C51AC=0A00,w20` + `w9*K`: K=2 bite with blood, K=9 Jill sinks
+  among three zombies, ~K=13 white fade, then the YOU DIED sequence as before. No zombie feeds on the body (seven
+  deaths in five rooms).
+- **Equipped weapon:** 800C5126 = weapon id, 800C8689 = slot (1-based); poking them does not arm Jill. A weapon
+  poked into a slot is equipped through the status screen once a door has been passed (icon shows the knife).
+- **Door scenes:** the model comes from the door record (`WARP` argument bytes 0-3): `03..` single wooden with a
+  lever, `01..`/`02..` single wooden, `06..`/`09..` carved double, `0b0109..` green ornate double, `0b010b..`
+  X-braced double, `0c..` riveted metal double, `0001..` riveted single (opens late), `0a0c..` lab steel sliding,
+  `0008..` iron gate, `0109..` steel stairs, `0004..` carpeted stairs, `0005..` wooden stairs. The door moves at
+  frames 250-290 after the press (`cross,w180,w15*N`). A lock byte 0x89 with key 0x33 in the record gives
+  "It's locked." (`system_door_locked`).
 
 ## Start-set route (Jill, Original, played)
 `@start` -> run along the table to the far end (Barry's blood scene plays by itself near the fireplace) -> back

@@ -99,3 +99,15 @@ w614 | 6 14 | - | 0100000100f4c02b0000606d000c0081
 w615 | 6 15 | - | 0000000400f5a41f0000d80e00080081
 w616 | 6 16 | - | 00001e0500f6b80b0000100e00000081
 w617 | 6 17 | - | 03001e0500f7302a0000740e00080081
+# Added by capture round 2 (2026-11-29) from tools/rdt_doorwarp.py: rooms with creatures
+w017 | 0 17 | 1F gallery with paintings (crows not shown on arrival) | 02001e050017540b0000102700000081
+w014 | 0 14 | 1F outdoor walkway with ivy | 0201080000142e270000995b00040081
+w01a | 0 1a | 1F dark side passage | 00010800001a94110000041000080081
+w110 | 1 10 | 2F attic (Yawn's room; Yawn not shown) | 020007010050d4170000100e00000081
+w112 | 1 12 | 2F corridor with a pillar, a S.T.A.R.S. member kneeling (Richard, inferred) | 000006040052904c0000786900000081
+w202 | 2 02 | courtyard: dogs on a stone yard | 01080f400062ac0d0000045b00000081
+w203 | 2 03 | courtyard lift with a warning sign | 000000000063fc210000b41400080081
+w20c | 2 0c | caves: Black Tiger's web-filled den | 0b010800006ccc290000d43000040081
+w304 | 3 04 | guardhouse bar, giant spider drops | 0c0005010084502d00009c3100000081
+w409 | 4 09 | lab room with bookcase, three naked zombies | 00010c0700a9100e00008c0a000c0081
+w410 | 4 10 | lab corridor, Chimera on the ceiling | 00010b0300b0f0550000744000040081
