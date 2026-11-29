@@ -12,3 +12,4 @@ kobold1_won | Level 1 (15,12) facing E: CUBI's Magic Missile killed the first ko
 gameover | Game over: "All of your party has been defeated. The minions of evil will be able to carry out their plans unhindered!" (HP poked to 1, the kobold left to finish them) | @kobold1,poke:322FB=01,poke:323EE=01,poke:324E1=01,poke:325D4=01,w12000
 premade | The game's own pre-generated party ALLABAR, ARIEL, VALANAW, TENMIYANA (shipped EOBDATA.SAV, "Load game in progress") at the level 1 start square | @title,enter,w300,settle
 l2 | Level 2 (Middle Sewer Level) (3,3) facing E, the scout's party warped there: needs rom/saves/eye-of-the-beholder/l2_warp.sav (tools/mksave.py l2_warp 2 3,3 E) | sav:l2_warp,TITLE,enter,w400,settle
+l3 | Level 3 (Lower Sewer Level) (12,17) facing E, the 01_start party warped there: needs rom/saves/eye-of-the-beholder/l3_warp.sav (tools/mksave.py l3_warp 3 12,17 E) | sav:l3_warp,TITLE,enter,w400,settle

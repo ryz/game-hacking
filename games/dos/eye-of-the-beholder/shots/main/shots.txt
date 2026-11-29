@@ -1,0 +1,85 @@
+boot_launcher | boot | START.EXE: Eye of the Beholder Version 1.7, choose the graphics mode | w120,down*2,enter,w200
+boot_launcher_mouse | boot | Launcher: VGA, no sound; "A mouse has been detected ... use your mouse?" | w120,down*2,enter,w200,4,w100,4,w100
+boot_westwood | boot | Intro: Westwood Associates | BOOT,w100,!
+boot_ssi | boot | Intro: Strategic Simulations, Inc. | BOOT,w100,w240*3,!
+boot_add | boot | Intro: An Official Advanced Dungeons & Dragons computer product | BOOT,w100,w240*6,!
+title_intro | title | Eye of the Beholder: A Legend Series, Fantasy Role-Playing Saga, Vol. 1 | BOOT,w100,w240*8,!
+cutscene_lords | cutscene | The Lords of Waterdeep: "...gathered to purge our city of an ancient evil." | BOOT,w100,w240*11,!
+cutscene_champions | cutscene | "Give call to the heroes of the land, and let us choose our champions." | BOOT,w100,w240*12,!
+cutscene_master | cutscene | A crystal ball: "Master...." | BOOT,w100,w240*13,!
+cutscene_solution | cutscene | Waterdeep in the ball: "They think they have found a solution." | BOOT,w100,w240*15,!
+cutscene_throne | cutscene | The throne room of Waterdeep | BOOT,w100,w240*20,!
+title_menu | title | Title menu: Load game in progress / Start a new party / Exit to DOS | @title
+menu_chargen | menu | Character Generation: four empty boxes | @chargen
+system_race | system | Character Generation: select race and sex | @chargen,CLICK:35:85,w60
+system_class | system | Select class for a human male: fighter, ranger, paladin, mage, cleric, thief | @chargen,CLICK:35:85,w60,enter,w60
+system_alignment | system | Select alignment: nine choices | @chargen,CLICK:35:85,w60,enter,w60,enter,w60
+system_faces | system | Choose a face; the rolled abilities of a human male fighter | @chargen,CLICK:35:85,w60,enter,w60,enter,w60,enter,w60
+system_modify | system | Modify: STR selected, + and - buttons and OK | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:281:162,w60
+system_faces_more | system | Faces button: back to the portrait row, the rolled abilities kept | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:180,w60
+system_party_done | menu | All four made: "Your party is complete. Select the PLAY button" | @party
+gameplay_first_view | gameplay | First control: the cave-in that closed the way back | @start
+hud_adventure | hud | Adventure screen: view, portraits with hands and HP, arrows, compass, CAMP | @saved,PT:316:196
+env_l1_corridor_east | gameplay | Level 1: the sewer corridor east of the start | @saved,kp9,w20,kp8,w20,PT:316:196
+env_l1_corridor_west | gameplay | Level 1: a corridor looking west, a wall switch on the right | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,kp7,w20,PT:316:196
+env_l1_corridor_long | gameplay | Level 1: a long sewer corridor | @saved,WARP:A702:01,PT:316:196
+env_l1_junction | gameplay | Level 1: a corridor with side openings | @saved,WARP:4C03:01,PT:316:196
+env_l1_dark | gameplay | Level 1: a corridor ending in darkness | @saved,WARP:3001:01,PT:316:196
+env_l1_ladder | gameplay | Level 1: a dead end with a ladder on the wall | @saved,WARP:8100:02,PT:316:196
+item_rock_taken | gameplay | "Rock taken.": the rock on the mouse pointer | @saved,kp9,w20,CLICK:45:114,w20
+item_rock_thrown | gameplay | The rock thrown from the pointer down the corridor | @saved,kp9,w20,CLICK:45:114,w20,CLICK:88:30,w4,!
+gameplay_door_bones | gameplay | Level 1: a closed door, a skeleton on the floor | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,PT:316:196
+gameplay_drain | gameplay | Level 1: a drain grate in the wall, bones on the floor | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,kp9,w20,PT:316:196
+gameplay_lever | gameplay | Level 1: the wall switch next to the door | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,kp4,w20,PT:316:196
+gameplay_door_open | gameplay | Level 1: the door open after the switch | @door1,PT:316:196
+inventory_ryz | inventory | RYZ's equipment screen: backpack, body slots, HP and food | @saved,i,w60
+inventory_ryz_info | inventory | RYZ's character info: fighter, abilities, 5000 EXP, level 3 | @saved,i,w60,p,w60
+inventory_condi | inventory | CONDI's equipment screen | @saved,f2,w10,i,w60
+inventory_ebo_info | inventory | EBO's character info: fighter/cleric | @saved,f3,w10,i,w60,p,w60
+inventory_cubi | inventory | CUBI's equipment screen, spell book in hand | @saved,f4,w10,i,w60
+inventory_cubi_info | inventory | CUBI's character info: mage | @saved,f4,w10,i,w60,p,w60
+menu_camp | menu | Camp menu | @saved,c,w60
+system_memorize | system | Memorize Spells: CUBI's level 1 spells, Magic Missile twice, 0 of 2 remaining | @saved,c,w60,CLICK:60:41,w60
+system_pray_pick | system | Pray for Spells: select a character | @saved,c,w60,CLICK:60:58,w60
+system_pray | system | Pray for Spells: EBO's level 1 spells, Bless and Cure Light Wounds chosen | @saved,c,w60,CLICK:60:58,w60,CLICK:200:75,w60
+system_scribe | system | Scribe Scrolls: "You don't have any scrolls to be scribed." | @saved,c,w60,CLICK:60:76,w60
+options_prefs | options | Preferences: tunes, sounds, bar graphs, mouse | @saved,c,w60,CLICK:60:93,w60
+options_tunes_off | options | Preferences: Tunes switched OFF | @saved,c,w60,CLICK:60:93,w60,CLICK:60:24,w60,PT:316:196
+menu_game_options | menu | Game Options: Load Game, Save Game, Drop Character, Quit Game | @saved,c,w60,CLICK:60:110,w60
+save_prompt | save | "Are you sure you wish to SAVE the game?" | @saved,c,w60,CLICK:60:110,w60,CLICK:60:41,w60
+system_drop_prompt | menu | Drop Character: "You cannot have less than four characters." | @saved,c,w60,CLICK:60:110,w60,CLICK:60:58,w60
+system_quit_prompt | menu | Quit Game: "Are you sure you wish to exit the game?" | @saved,c,w60,CLICK:60:110,w60,CLICK:60:76,w60
+system_rest | system | Camp: "Resting party. All characters are fully rested." | @saved,c,w60,CLICK:60:24,w60
+battle_kobold | battle | A kobold in the corridor | @kobold1,!
+battle_hit | battle | RYZ hits the kobold: 3 damage shown on his hand | @kobold1,RCLICK:238:16,w2,!
+battle_kobold_attack | battle | The kobold swings at the front rank | @kobold1,RCLICK:238:16,w2,w6*5,!
+battle_spell_menu | battle | CUBI's spell menu: Magic Missile twice, Abort Spell | @kobold1,RCLICK:300:85,w20,!
+battle_magic_missile | battle | "CUBI casts Magic Missile." | @kobold1,RCLICK:300:85,w20,CLICK:110:133,w6,!
+battle_cleric_menu | battle | EBO's holy symbol: Bless, Cure Light Wounds | @kobold1,RCLICK:238:85,w20,!
+battle_cure_target | battle | "EBO casts Cure Light Wounds. Cast spell on which character?" | @kobold1,RCLICK:238:85,w20,CLICK:110:140,w20,!
+battle_cure_done | battle | Cure Light Wounds cast on RYZ: "Cast spell on which character? RYZ" | @kobold1,RCLICK:238:85,w20,CLICK:110:140,w20,CLICK:213:22,w20,!
+battle_won | battle | The kobold gone after "CUBI casts Magic Missile." | @kobold1_won
+system_levelup | battle | Kobold killed: "RYZ has gained a level of experience." | @kobold1,set:32307=7998:4,RCLICK:300:85,w20,CLICK:110:133,w120,!
+inventory_levelup | inventory | RYZ after the level up: fighter, 8001 EXP, level 4 | @kobold1,set:32307=7998:4,RCLICK:300:85,w20,CLICK:110:133,w120,settle,f1,w10,i,w60,p,w60
+battle_leech | battle | A giant leech in the corridor | @saved,WARP:6603:00,PT:316:196,w200,w400,!
+battle_knocked_out | battle | RYZ and CONDI unconscious (grey portraits), the kobold still there | @kobold1,poke:322FB=01,poke:323EE=01,poke:324E1=01,poke:325D4=01,w3000
+battle_dead | battle | RYZ and CONDI dead (skulls), EBO and CUBI unconscious | @kobold1,poke:322FB=01,poke:323EE=01,poke:324E1=01,poke:325D4=01,w6000
+gameover_defeat | gameover | "All of your party has been defeated. The minions of evil will ..." | @gameover
+env_l2_door | gameplay | Level 2 (Middle Sewer Level): a corridor ending at a door | @l2,PT:316:196
+env_l2_corridor | gameplay | Level 2: a long corridor | @l2,kp9,w30,PT:316:196
+env_l2_drain | gameplay | Level 2: a drain at the end of a corridor | @l2,WARP:6A01:00,PT:316:196
+env_l2_pipe | gameplay | Level 2: a pipe in the wall | @l2,WARP:1201:01,PT:316:196
+env_l2_side | gameplay | Level 2: a corridor | @l2,WARP:7802:01,PT:316:196
+env_l2_door_button | gameplay | Level 2: a door with a button beside it | @l2,WARP:8402:01,PT:316:196
+system_button_door | system | Level 2: the button pressed, the door rises, skeletons behind it | @l2,WARP:8402:01,PT:135:37,w10,mouse1,!
+battle_skeletons | battle | Level 2: two skeletons with axes come through the door | @l2,WARP:8402:01,PT:135:37,w10,mouse1,w15*5,!
+battle_skeleton_hit | battle | Level 2: a skeleton hits RYZ for 4 | @l2,WARP:8402:01,CLICK:135:37,w120
+battle_zombie | battle | Level 2: a zombie; "EBO uses the power to turn undead!" | @l2,WARP:BC01:02,PT:316:196,w600,!
+battle_zombie_hit | battle | Level 2: RYZ swings at the zombie and misses | @l2,WARP:BC01:02,PT:316:196,w600,RCLICK:238:16,w2,!
+battle_zombies_two | battle | Level 2: two zombies in a corridor | @l2,WARP:0602:03,PT:316:196,w600,w600,!
+env_l3_corridor | gameplay | Level 3: a long corridor | @l3,PT:316:196
+env_l3_lock | gameplay | Level 3: a lock in the wall | @l3,WARP:AE01:02,PT:316:196
+battle_kuotoa | battle | Level 3: a kuo-toa hits CONDI | @l3,WARP:5403:01,PT:316:196,w300,w150,!
+battle_kuotoa_pair | battle | Level 3: two kuo-toa, bones on the floor | @l3,WARP:CB02:01,PT:316:196,w600,w600,!
+extra_premade | extra | The game's own pre-generated party: Allabar, Ariel, Valanaw, Tenmiyana | @premade
+inventory_premade | extra | Pre-generated party: ALLABAR's equipment screen | @premade,i,w60
