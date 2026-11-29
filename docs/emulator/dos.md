@@ -105,6 +105,10 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
 - `w30` is still "wait 30 frames"; the W key is `w`, held longer `w:30`.
 - `type:Some Text` types a string (US layout, shift handled; `\n` = Enter). A comma ends the token: `type:sailor,comma,type: hello\n`.
 - Mouse: `mouse1 mouse2 mouse3` are buttons (tokens like keys), `mouse:DX:DY` moves the pointer relatively.
+  A reproducible pointer: one large negative move pushes it to (0,0) (the driver clamps at the edge), then move
+  by counts from there (macros `HOME`, `AT:X:Y`, `CLICK:X:Y` in `games/dos/populous/game.json`). In Populous
+  (320x200) one count is 1/2 pixel horizontally and 1/4 pixel vertically; measure a new game against its own
+  pointer variable (find it with `dump`/`diff` around one move) before trusting that ratio.
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of

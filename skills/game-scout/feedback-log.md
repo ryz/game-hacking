@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-29 - Populous (DOS)
+- Task: scout Populous (DOS): boot, pointer and manna RAM, checkpoints title/conquest/start/town/world5/desert/custom/paint, save 01_start, shot plan, playbook.
+- Worked: one preview batch per question (boot arguments, shield answers, landscapes, interventions, world names); dump/diff around a single mouse move found the pointer RAM at once, measuring counts against `--peek` gave an exact counts-to-pixels rule; real-time DOS with no sound device was deterministic, also after a state load with input.
+- Friction: `play.py find` narrows on every call: running it again only to list results emptied the set twice (~6 calls); `WORLD:name` typing sometimes lost the whole name; decoding the 16-bit world-name generator without a segment-aware disassembler cost ~10 calls for nothing; GameFAQs 403.
+- Proposed rule change: README "RAM: find it once": save find output instead of repeating it; dos.md mouse: counts/2 x, counts/4 y, HOME by one large negative move; backlog: `tools/dis86.py` for DOS EXEs.
+- Corrected: none (8/8 checkpoints reproduced by the coordinator from an empty cache; sheet matches the descriptions).
+- Status: find -> built 2026-11-29 (`find list`, repeated find not narrowed; second ask after Sword of Vermilion); mouse -> `docs/emulator/dos.md`; dis86 -> backlog.
+
 ### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
 - Task: scout RE3: macros, checkpoints, RAM map, door warp, playbook, previewed shot plan.
 - Worked: the RE1 approach carried over: finding the loaded room file by searching a RAM dump for its pieces,
