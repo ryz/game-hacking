@@ -2,6 +2,13 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Resident Evil DC Dual Shock (PS1) capture round 2 (main 119)
+- game-capture: pistol hits with blood, zombie falls and rises, dog window scene (via WARP), courtyard dogs,
+  Black Tiger, spiders, Chimera, Hunter attacks, Plant 42 fight, Tyrant awakening and fight, seven door/stair
+  transitions, locked door, zombies over Jill's body, shotgun retake; creature records read from the room files
+  (`tools/rdt_creatures.py`). Commits 982419db 07b7ab45. Not found: crows, Yawn, wasps, adders, sharks, Neptune
+  (story-gated after a warp), no zombie-feeding death animation in seven deaths.
+
 ## 2026-11-29 - Resident Evil DC Dual Shock (PS1) captured; cache lock names its holder
 - game-capture: start set 35 (Jill, Original, played from power-on to the first typewriter save, LOAD GAME),
   main set 80 (menus, opening, status, item box, herbs, lockpick, saving, 28 environments, zombies, spider,
