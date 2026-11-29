@@ -1,0 +1,41 @@
+01_launcher_graphics | boot | START.EXE: Eye of the Beholder Version 1.7, which graphics mode? | w120,down*2,enter,w200
+02_launcher_sound | boot | Graphics 4 (VGA) chosen; which type of sound? | w120,down*2,enter,w200,4,w100
+03_launcher_mouse | boot | No sound chosen; "A mouse has been detected... use your mouse?" | w120,down*2,enter,w200,4,w100,4,w100
+04_intro_westwood | boot | Westwood Associates | BOOT,w100,!
+05_intro_ssi | boot | SSI logo | BOOT,w100,w240*3,!
+06_intro_add | boot | An Official Advanced Dungeons & Dragons computer product | BOOT,w100,w240*6,!
+07_intro_title | title | Eye of the Beholder, A Legend Series, Fantasy Role-Playing Saga, Vol. 1 | BOOT,w100,w240*8,!
+08_intro_lords | cutscene | The Lords of Waterdeep: "...gathered to purge our city of an ancient evil." | BOOT,w100,w240*11,!
+09_intro_champions | cutscene | "Give call to the heroes of the land, and let us choose our champions." | BOOT,w100,w240*12,!
+10_intro_master | cutscene | The crystal ball: "Master...." | BOOT,w100,w240*13,!
+11_intro_solution | cutscene | The city in the ball: "They think they have found a solution." | BOOT,w100,w240*15,!
+12_intro_throne | cutscene | The throne room of Waterdeep | BOOT,w100,w240*20,!
+13_intro_commission | cutscene | The throne room: "We commission you to find the nature of this evil..." | BOOT,w100,w240*22,!
+14_intro_ring | cutscene | A ring handed over: "Prepare for the dangerous journey." | BOOT,w100,w240*24,!
+15_intro_city | cutscene | Waterdeep from above: the chosen heroes march out | BOOT,w100,w240*28,!
+16_intro_gate | cutscene | The sewer grate in the city wall: "Begin your search below the city." | BOOT,w100,w240*34,!
+17_intro_trap | cutscene | In the sewer tunnel: "We have them." | BOOT,w100,w240*37,!
+18_intro_cavein | cutscene | The tunnel behind the heroes caves in | BOOT,w100,w240*39,!
+19_title_menu | menu | Title menu: Load game in progress / Start a new party / Exit to DOS | @title
+20_chargen | menu | Character Generation: four empty boxes | @chargen,PT:316:196
+21_race | system | Select race and sex for the first box | @chargen,CLICK:35:85,w60,settle
+22_class | system | Select class for a human male | @chargen,CLICK:35:85,w60,settle,enter,w60,settle
+23_alignment | system | Select alignment: nine choices | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle
+24_faces | system | Choose a face; the rolled abilities of a human male fighter | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle
+25_face_chosen | system | Face chosen: Reroll / Modify / Faces / Keep | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle
+26_reroll | system | Abilities rerolled | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle
+27_name | system | Kept: name typed | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20
+28_ryz_done | system | RYZ in the first box | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle
+29_condi_class | system | Second box: human female, class list, paladin picked | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle
+30_condi_done | system | CONDI the paladin added | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle,enter,w60,settle,enter,w60,settle,CLICK:288:78,w60,CLICK:281:180,w60,type:condi,w20,enter,w60,settle
+31_ebo_class | system | Third box: dwarf male, class list, fighter/cleric picked | @chargen,CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle,enter,w60,settle,enter,w60,settle,CLICK:288:78,w60,CLICK:281:180,w60,type:condi,w20,enter,w60,settle,CLICK:35:150,w60,down*6,enter,w60,settle,down*3
+32_party_done | menu | All four made: "Your party is complete. Select the PLAY button" | @party
+33_first_view | gameplay | First control: the cave-in that closed the way back | @start
+34_camp | menu | Camp menu | @start,c,w60
+35_memorize | system | Memorize Spells: CUBI picks Magic Missile twice, 0 of 2 remaining | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle
+36_pray_pick | system | Pray for Spells: select a character | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle,CLICK:150:131,w60,CLICK:60:58,w60,settle,PT:316:196
+37_pray | system | Pray for Spells: EBO chooses Bless and Cure Light Wounds | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle,CLICK:150:131,w60,CLICK:60:58,w60,settle,CLICK:200:75,w60,settle,CLICK:60:53,w30,CLICK:60:61,w30,PT:316:196
+38_rest | system | "Resting party. All characters are fully rested." | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle,CLICK:150:131,w60,CLICK:60:58,w60,settle,CLICK:200:75,w60,settle,CLICK:60:53,w30,CLICK:60:61,w30,CLICK:150:131,w60,settle,CLICK:60:24,w60,settle,PT:316:196
+39_game_options | menu | Game Options: Load, Save, Drop Character, Quit Game | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle,CLICK:150:131,w60,CLICK:60:58,w60,settle,CLICK:200:75,w60,settle,CLICK:60:53,w30,CLICK:60:61,w30,CLICK:150:131,w60,settle,CLICK:60:24,w60,settle,w120,settle,CLICK:60:110,w60
+40_save_prompt | save | "Are you sure you wish to SAVE the game?" | @start,c,w60,CLICK:60:41,w60,CLICK:60:61,w30,CLICK:60:61,w30,settle,CLICK:150:131,w60,CLICK:60:58,w60,settle,CLICK:200:75,w60,settle,CLICK:60:53,w30,CLICK:60:61,w30,CLICK:150:131,w60,settle,CLICK:60:24,w60,settle,w120,settle,CLICK:60:110,w60,CLICK:60:41,w60,settle,PT:316:196
+41_saved | gameplay | Back in the sewers after saving | @saved
