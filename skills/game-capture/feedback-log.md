@@ -12,6 +12,19 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-29 - Eye of the Beholder (DOS 1.7, `start` and `main`)
+- Task: shoot, verify and publish `start` and `main`, write the three lenses.
+- Worked: the scout's previewed plan shot at once; survey sheets of generated `WARP` lines cropped to the 3-D view
+  with `w600 ?,w600,!` found every monster in 4 previews; `--timeline 8:15` for the door rising; real time did not
+  hurt (126/126 from an empty cache).
+- Friction: hand-computed `WARP` hex (y*32+x) gave a wrong spot once; a RAM search for the monster table failed
+  (dropped); `--only` then a full `--verify` replays every shot twice.
+- Proposed rule change: decimal warp (`WARPXY:x:y:F`) or arithmetic in macro arguments (backlog); skill note:
+  in real-time games, a cropped survey with two `?` frames per spot finds monsters cheaply.
+- Corrected: `l3_warp.sav` was not in the vault (the `l3` checkpoint needs it): pushed by the coordinator.
+  Coordinator: cold verify start 41/41, main 85/85, lenses clean, all three sheets looked at. ~81 of 240 calls.
+- Status: macro arithmetic -> backlog; survey lesson -> open lesson (first case); ladder after a warp -> playbook.
+
 ### 2026-11-25 - Doom (DOS registered 1.1, `start` and `main`)
 - Task: capture `start` (honest) and `main` (Ultimate Doom mirror plus 1.1 differences), verify, publish, lenses.
 - Worked: dplan spec -> `?`-frame preview -> dpick, 8-12 action lines per look; `bosskill.py` for real kills of

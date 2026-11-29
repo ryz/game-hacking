@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Eye of the Beholder (DOS 1.7) registered, vaulted, scouted and captured
+- Boot through START.EXE (VGA, no sound, mouse); EOB.EXE alone exits. First DOS game played with the mouse:
+  2 counts per pixel, PT/CLICK/RCLICK macros (dos.md). EOBDATA.SAV in the release is the pre-made party.
+- Warp saves written from the game's own save (`tools/mksave.py`; l2 and l3 in the vault); cachecheck 17/17.
+- `start` 41 (honest, party created in the game), `main` 85; coordinator cold verify 41/41, 85/85; lenses clean.
+
 ## 2026-11-25 - Tooling: backlog wishes asked two or three times built
 - `play.py`: `undo [N]` (10 levels); `checkpoint --scratch` (work/scratch/<id>/checkpoints.txt, `@NAME` works in
   the container; a committed checkpoint cannot start from one; `shoot.py --publish` refuses shots built on them,

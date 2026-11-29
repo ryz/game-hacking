@@ -52,6 +52,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `play.py checkpoint --scratch` (work/scratch/, publish refuses shots on them) and in-place replace | 3 | 2026-11-25 |
 | `snap` warns about a long `wN` while values are frozen (`emu.long_waits_held`) | 3 | 2026-11-25 |
 | Contact sheets in pages of 50 shots (`SHEET_PAGE`) | 2 | 2026-11-25 (Spear of Destiny, Bard's Tale III asks) |
+| Arithmetic in macro arguments (`{y*32+x}`), e.g. a decimal warp `WARPXY:x:y:F` for square = y*32+x; today the hex is computed by hand | 1 | Eye of the Beholder capture 2026-11-29 |
 | `preview.py --grid`: pixel ticks on the sheet (or tiles without the label) so click coordinates can be read off it | 1 | Eye of the Beholder scout 2026-11-29 |
 | `preview.py --timeline` prints `--peek` at every frame; `X ?` = `X,?` | 1 each | 2026-11-25 |
 | `play.py dump` without a name (d1, d2 ...), output says keys are hex; `diff` without args prints usage | 1 each | 2026-11-25 |
