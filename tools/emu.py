@@ -549,6 +549,60 @@ def _lock(path):
     return held()
 
 
+def run_forked(fn, jobs, n):
+    """fn(job) for every job, yielded in list order; each job runs in its own forked process, at most n at once.
+    A fresh process per job: an emulator core that leaks cannot grow (PS1 workers grew to 5-7 GB over 60
+    routes in a shared pool). A process that dies without a result (killed: out of memory) stops the run with
+    a message instead of waiting forever like multiprocessing.Pool does. An exception in fn is raised here."""
+    import multiprocessing
+    from multiprocessing.connection import wait
+    ctx = multiprocessing.get_context("fork")
+
+    def child(conn, job):
+        try:
+            conn.send(("ok", fn(job)))
+        except SystemExit as e:
+            conn.send(("exit", e.code))
+        except BaseException as e:
+            import traceback
+            conn.send(("err", "%s: %s\n%s" % (type(e).__name__, e, traceback.format_exc())))
+        conn.close()
+
+    todo, running, results, upto = list(enumerate(jobs)), {}, {}, 0
+    try:
+        while upto < len(jobs):
+            while todo and len(running) < max(1, n):
+                i, job = todo.pop(0)
+                r, w = ctx.Pipe(duplex=False)
+                p = ctx.Process(target=child, args=(w, job))
+                p.start()
+                w.close()
+                running[r] = (i, p)
+            for r in wait(list(running)):
+                i, p = running.pop(r)
+                try:
+                    kind, val = r.recv()
+                except EOFError:
+                    p.join()
+                    raise SystemExit("job %d of %d: its process died without a result (exit code %s%s)"
+                                     % (i + 1, len(jobs), p.exitcode,
+                                        ": killed, probably out of memory; use fewer --jobs" if p.exitcode == -9 else ""))
+                r.close()
+                p.join()
+                if kind == "exit":
+                    raise SystemExit(val)
+                if kind == "err":
+                    raise RuntimeError("job %d of %d failed: %s" % (i + 1, len(jobs), val))
+                results[i] = val
+            while upto in results:
+                yield results.pop(upto)
+                upto += 1
+    finally:
+        for r, (i, p) in running.items():
+            p.kill()
+            p.join()
+
+
 def at_checkpoint(game, name, model, cache=True):
     """Emulator at checkpoint NAME. Cache hit: power on, load the state. Miss: go to the checkpoint its route
     starts from (cached the same way) and play only this checkpoint's own tokens, then save the state: a chain

@@ -207,9 +207,7 @@ def main(argv=None):
     crop = tuple(int(v) for v in a.crop.split(",")) if a.crop else None
     jobs = [(game.id, a.model or game.model, name, route, timeline, peeks, a.text) for name, route in lines]
     if a.jobs > 1 and len(jobs) > 1:
-        import multiprocessing
-        with multiprocessing.get_context("fork").Pool(min(a.jobs, len(jobs))) as pool:
-            res = pool.map(run, jobs, chunksize=1)
+        res = list(E.run_forked(run, jobs, a.jobs))  # a fresh process per route: no growth, a killed one is reported
     else:
         res = [run(j) for j in jobs]
     out = os.path.join(ROOT, "work", "preview", game.id,
