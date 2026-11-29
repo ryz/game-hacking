@@ -2,6 +2,15 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Resident Evil 3 (PS1) registered and scouted; shoot/preview: a fresh process per job
+- Registered SLUS-00923 (369 MB: vault keeps the owner's link); boot check to the title menu.
+- game-scout: macros (HARD/EASY new game), `WARP`/`WARPL` through a dummy door record in the start alley (~130
+  of 157 rooms), checkpoints title, start, start_easy, live_selection_1, RAM map, 193 item names, 41-line plan;
+  commits dd5c3078 bb018797.
+- `emu.run_forked`: `shoot.py` and `preview.py` run each shot/route in its own forked process. Pooled PS1
+  workers grew to 5-7 GB, and a worker killed for memory left `multiprocessing.Pool` waiting forever (the
+  "stale lock" hangs of the RE1 capture and the RE3 scout); a killed job now stops the run with a message.
+
 ## 2026-11-29 - Resident Evil DC Dual Shock (PS1) capture round 2 (main 119)
 - game-capture: pistol hits with blood, zombie falls and rises, dog window scene (via WARP), courtyard dogs,
   Black Tiger, spiders, Chimera, Hunter attacks, Plant 42 fight, Tyrant awakening and fight, seven door/stair
