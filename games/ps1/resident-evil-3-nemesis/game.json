@@ -1,0 +1,32 @@
+{
+  "slug": "resident-evil-3-nemesis",
+  "title": "SLUS-00923",
+  "platform": "ps1",
+  "region": "na",
+  "model": "ntsc-u",
+  "rom": "rom/resident-evil-3-nemesis.chd",
+  "sha1": "2d631950666a20aea426028cdec0f381dde217e8",
+  "crc32": "5a3554d1",
+  "size": 368776661,
+  "header": {
+    "tracks": 1,
+    "volume": "SLUS_00923",
+    "boot": "SLUS_009.23",
+    "serial": "SLUS-00923",
+    "ram_kib": 128,
+    "header_title": "SLUS-00923",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {},
+  "work": "registered 2026-11-29; boots to the title menu (Sony logo, warning, Capcom, intro film)",
+  "open": "scout, capture"
+}
