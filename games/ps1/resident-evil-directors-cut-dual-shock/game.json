@@ -31,7 +31,8 @@
     "NEWGAME_CHRIS": "cross,w60,cross,w400,cross,w630,start,w4000",
     "NEWGAME_BEGINNER": "cross,w60,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
     "NEWGAME_ARRANGE": "cross,w60,down,w30,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
-    "EQUIP_BERETTA": "start,w60,right,w20,cross,w30,cross,w30,triangle,w60"
+    "EQUIP_BERETTA": "start,w60,right,w20,cross,w30,cross,w30,triangle,w60",
+    "WARP": "poke:8014AC2E={0},right:44,w5,up:10,cross,w700"
   },
   "ram": {
     "hp": {
