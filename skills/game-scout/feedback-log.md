@@ -12,6 +12,21 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-29 - Eye of the Beholder (DOS 1.7)
+- Task: scout EOB DOS (boot, mouse, party, checkpoints, playbook, start/main plan).
+- Worked: mouse scale by diffing two frames (2 counts per 320x200 pixel, linear, clamped): PT/CLICK/RCLICK
+  macros; a warp save written from the game's own save file (level/square/facing at 0x5B2) reached level 2
+  without decoding stairs; preview batches of 6-50 routes for all screen discovery; honest rerolls tested as a batch.
+- Friction: coordinates read off preview sheets were 14 px off (tile label); `--timeline` essential in a real-time
+  game; ladders/plates/buttons need the per-level INF wall mapping; GameFAQs, TCRF, StrategyWiki 403, mocagh.org
+  and gamebanshee.com do not resolve (archive.org text was the only manual source).
+- Proposed rule change: docs/emulator/README.md: read coordinates from single frames; tool wish `preview.py --grid`.
+- Corrected: nothing. Coordinator: cachecheck from an empty cache 17/17 reproduce, sheet looked at (every frame
+  right); `l2_warp.sav` pushed to the vault (the `l2` checkpoint needs it). ~196 tool uses for the 200 budget.
+- Status: README sentence added (it applies to every game; tool-enforced fix not needed while the native frames are
+  written next to the sheet); `--grid` -> backlog; DOS mouse note in dos.md (platform fact, by the scout);
+  backlog row "DOS: mouse tokens ... untested" narrowed (mouse tested).
+
 ### 2026-11-25 - Doom (DOS, registered 1.1)
 - Task: scout Doom 1.1 for `start` and `main`, reusing The Ultimate Doom 1.9's work.
 - Worked: a lump-by-lump compare of the two WADs showed which 1.9 routes could not be reused (E1M1, E1M4, E1M5,

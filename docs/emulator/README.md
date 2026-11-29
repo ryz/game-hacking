@@ -96,7 +96,9 @@ Looking is the expensive part: every screenshot read costs far more than the com
   ```
   The preview frame is the frame the shot will have (same checkpoint cache, same final `settle`), and the line
   says `settled` or not, `= shot ID` when the set already has that picture, and the `--peek ADDR:LEN` bytes.
-  A `?` inside a route takes an extra frame there. Details: `python3 tools/preview.py -h`.
+  A `?` inside a route takes an extra frame there. Details: `python3 tools/preview.py -h`. Pixel coordinates
+  (mouse clicks, crops) come from the native frames in `work/preview/<platform>/<slug>/NAME/<label>.png`, not
+  from the sheet: its tiles have a 14-pixel label above them (Eye of the Beholder scout, 2026-11-29).
 - **Unknown ground: explore with `play.py`** in small steps (below), then write what you found as a macro, a
   checkpoint or plan lines and go back to batches.
 - **`play.py` settles between calls; a route does not.** Keys that worked as separate `play.py` calls can fail

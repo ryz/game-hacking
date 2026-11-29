@@ -42,7 +42,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `--model sgb` hangs on the SGB transfer screen (gbemu-cli handshake) | 1 | Pokémon Blue; capture in `dmg` |
 | `play.py undo`: a route recorded after `undo` replayed differently | 1 | Wizardry II NES; needs a reproduction |
 | DOSBox Pure prints its log to stderr (about 16 lines per shot: 3,600 for a 228-shot verify); silence it in the core patch or the driver | 1 | seen 2026-11-20; until then run `shoot.py ... 2>/dev/null` or filter for `reproduce\|MISMATCH\|check:` |
-| DOS: mouse tokens, CD images, installers, sound card choice | - | untested; expect work with the first game that needs each |
+| DOS: CD images, installers, sound card choice | - | untested; expect work with the first game that needs each (mouse: tested 2026-11-29, Eye of the Beholder: 2 counts per pixel, dos.md) |
 | Wizardry Empire: `floormap --list` per-door gating, connected parts, warp landings; `play.py --dir`; JP variant of `party.py`; emu.py `hold:keys:N`; census segment mode and attributes; `gbdis --rom`; `explore.py` change | 1 each | from the tracer, triage, design-writer and playtester logs (its own tools in `translation/tools/`) |
 
 ## Done
@@ -52,6 +52,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `play.py checkpoint --scratch` (work/scratch/, publish refuses shots on them) and in-place replace | 3 | 2026-11-25 |
 | `snap` warns about a long `wN` while values are frozen (`emu.long_waits_held`) | 3 | 2026-11-25 |
 | Contact sheets in pages of 50 shots (`SHEET_PAGE`) | 2 | 2026-11-25 (Spear of Destiny, Bard's Tale III asks) |
+| `preview.py --grid`: pixel ticks on the sheet (or tiles without the label) so click coordinates can be read off it | 1 | Eye of the Beholder scout 2026-11-29 |
 | `preview.py --timeline` prints `--peek` at every frame; `X ?` = `X,?` | 1 each | 2026-11-25 |
 | `play.py dump` without a name (d1, d2 ...), output says keys are hex; `diff` without args prints usage | 1 each | 2026-11-25 |
 | `preview.py --peek` at every `?` frame | 2 | 2026-11-25 (Wolfenstein 3D scout and capture) |
