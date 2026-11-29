@@ -6,43 +6,39 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 
 ## Read first
 At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
-- **Start:** `python3 tools/play.py start resident-evil-directors-cut-dual-shock --route @start` (Jill, Original
-  mode, dining room, first control). Needs `rom/resident-evil-directors-cut-dual-shock.chd` and the real BIOS
-  `rom/bios/scph5501.bin` (model `ntsc-u`; `vault.py pull` restores both). First PlayStation game here: about
-  400 frames per second, a `do` of 5000 frames takes ~12 s; `preview.py` runs four routes in parallel.
-- **Checkpoints:** `title` (title menu, cursor on NEW GAME), `start` (Jill, Original), `start_chris` (Chris,
-  Original), `start_arrange` (Jill in her alternate costume, Arrange mode). All pass `cachecheck.py`.
-- **Macros:** `TITLE` (power-on to the title menu, 3260 frames), `NEWGAME` (title menu -> Original -> Jill ->
-  skip the film -> wait out the in-engine opening, ~6000 frames), `NEWGAME_CHRIS`, `NEWGAME_BEGINNER`,
-  `NEWGAME_ARRANGE`, `EQUIP_BERETTA` (status screen, equip the Beretta, back: nothing is equipped at the start,
-  R1 does nothing until a weapon is equipped).
-- **Controls (verified):** tank controls: up forward, down step back, left/right turn on the spot; square+up
-  run; R1 hold = get ready (aim) with an equipped weapon, + cross fire; cross = action (doors, check, pick up);
-  start = status screen; triangle = cancel/close. Fire one shot: `r1:40,r1+cross:8` (aim must be up first). The Options CONFIG screen shows the whole layout.
-- **RAM (verified):** HP `800C51AC` (16 bit; Jill 96 and Chris 140 at the start of Original; ECG shows Danger at
-  18-20, Fine at 50+); inventory `800C8784` (pairs item id, count; 8 slots for Jill, 6 for Chris); room
-  `800C8660` (stage, room, camera, previous room: dining room 05, main hall 06); position X `800C5190`,
-  Z `800C5194`, angle `800C5198` (0-4095). Item ids: table under "RAM map" (all 0x01-0x4D read on screen).
-- **Cheats:** `gs:800C51AC 0060` holds HP (verified the `gs:` hold works; the GameShark list's
-  `800C51AC`/`800C867E` health codes match this version's addresses).
-- **Warp (partial, verified):** the dining room's hall door record is in RAM at `8014AC2C`; poke its target room
-  `8014AC33=RR` from `@start` and use the door (`right:44,w5,up:10,cross`): rooms 03 and 04 load cleanly
-  (camera 0), but Jill keeps the hall's arrival coordinates (`8014AC34` X, `8014AC38` Z, 16 bit) and is off
-  screen. Set those too for a clean warp; the address is valid only for this route.
+- **Start:** `python3 tools/play.py start resident-evil-directors-cut-dual-shock --name re --route @start` (Jill,
+  Original, dining room, first control). Needs the CHD and `rom/bios/scph5501.bin` (`vault.py pull`). ~400
+  frames/s. **Memory:** one PS1 worker grows to 1.5-3 GB: run `preview.py`/`shoot.py` with `--jobs 2` and never
+  two of them at once (two OOM kills on 16 GB; a killed worker leaves `.lock` files in work/cache and the next run
+  hangs idle: delete the cache).
+- **Checkpoints:** `title`, `start`, `start_chris`, `start_arrange`; the honest start chain `s_corridor`,
+  `s_after_barry`, `s_hall_alone`, `s_hall_2f`, `s_hall_searched`, `s_saved` (first save made).
+- **Save:** `saves/01_first_save.sav` (Jill, main hall typewriter, slot 1 "Jill /01/M.Hall 1F"); `sav:01_first_save`
+  loads it (LOAD GAME: `sav:01_first_save,TITLE,down,w30,cross,w660,cross,w1200`).
+- **Warp (clean, verified for 98 rooms):** macro `WARP:<32 hex>` from `@start` rewrites the dining room's hall-door
+  record (RAM 8014AC2E, 16 bytes) and walks through it: `@start,WARP:000000040000ac0d0000280a000c0081` = save
+  room. Every room with its argument and what it shows: `tools/warps.txt`; rooms from the disc files with
+  `tools/rdt_extract.py` + `tools/rdt_scan.py` (section "Room data"). Arrival is at the door's real coordinates;
+  rooms place their default creatures (and partners) whatever the story state.
+- **Items with pictures:** never poke slots (800C8784) for a shot: the status screen keeps its own list and shows
+  nothing. Poke the item box (800C8724, 48 pairs id,count) before `WARP` to the save room and take the item out
+  (route in `main` shot `system_item_box_take`). Text-only uses (a lockpick at a door) work with a slot poke.
+- **Macros:** `TITLE`, `NEWGAME` (+ `_CHRIS`, `_BEGINNER`, `_ARRANGE`), `EQUIP_BERETTA`, `WARP`.
+- **Controls (verified):** tank controls; square+up run; R1 aim with an equipped weapon, `r1:40,r1+cross:8`
+  fires; cross action; start status screen; triangle cancel.
+- **Navigation:** `tools/nav.py SESSION X Z [run]` prints the turn and walk tokens toward a point (forward =
+  (cos a, -sin a), a = angle*2pi/4096; right turns add ~48 a frame). Door and item trigger boxes from `rdt_scan.py`.
+- **RAM (verified):** HP 800C51AC; inventory 800C8784; item box 800C8724; room 800C8660 (stage, room, camera,
+  previous room); X/Z/angle 800C5190/94/98 (real position, valid while walking).
 - **Traps that cost calls:**
-  - Never `settle` on the PRESS ANY BUTTON screen: the eye in the background moves, `settle` runs its 300 frames
-    and the game falls into the attract demo (prologue text "this horror.", then a recorded Chris demo). `TITLE`
-    uses fixed waits.
-  - The film and the opening scene are long: any button skips the live-action film (`start` 630 frames after
-    the card), the in-engine hall scene cannot be skipped (mashing does nothing). Start from a checkpoint.
-  - Fades are black frames and `settle` stops on them: after a door use `w300`+ (a door takes ~360 frames).
-  - After Jill's first return to the hall (Wesker sends her back), the dining-room door to the hall no longer
-    opens: the way on is the back door near the fireplace (corridor, Kenneth scene), as in the game.
-  - Status screen icons are drawn from a cache: an item poked into a slot shows its name but may show the old
-    icon or none; get items in play or poke before the room loads, and look before a shot.
-- **Saving:** only at a typewriter with an Ink Ribbon (item 0x2F); none in the dining room, so no `01_start`
-  export yet: the capture run makes the first save at the first typewriter (main hall area) and exports it.
-- **State:** scouted 2026-11-28; plan of 25 shots previewed (`shots.txt`), nothing captured.
+  - Never `settle` on PRESS ANY BUTTON (demo). Fades are black frames: wait `w300`+ after doors.
+  - Jill's opening: after Barry's rescue all 1F hall doors say "I've got to search this hall first!": go up the
+    stairs (they work) and back down; the search scene plays and the hall opens (route in `s_hall_searched`).
+    The 2F landing is closed off at that point.
+  - Kenneth's zombie bites if Jill waits: run back to the dining room and Barry shoots it (`s_after_barry`).
+  - Status screen and PRESS ANY BUTTON never settle: end routes with `!` or a fixed wait.
+- **State:** `start` set 35 shots and `main` set published and verified 2026-11-29; open: dogs, crows, Yawn,
+  Neptune, Tyrant fight, ending; RADIO; Chris's and Arrange's own events.
 
 ## Identity
 | Field | Value |
@@ -133,16 +129,15 @@ saves) or the door warp:
 - [x] gameplay/env: `gameplay_dining_start`, `env_dining_long`, `env_dining_vase`, `gameplay_aim`,
   `gameplay_arrange`; inventory: `inventory_status_jill`, `inventory_status_chris`, `inventory_equip`,
   `inventory_check_beretta`; map: `map_mansion_1f`; system: `system_files`; hud: `hud_danger`
-- [ ] `dialogue_barry_blood` (Barry at the fireplace, Jill's game), `cutscene_kenneth` (first zombie, corridor
-  behind the dining room), `battle_zombie` (Beretta firing at a zombie), `gameplay_door` (door transition)
-- [ ] `save_typewriter` (Ink Ribbon prompt and the save screen), `system_item_box`, `system_combine` (herbs),
-  `inventory_pickup` (pick-up prompt), `system_lockpick` (Jill)
-- [ ] environments `env_*`: main hall, gallery (statue room of the demo), garden/courtyard, guardhouse, caves,
-  laboratory; opponents: zombie, Cerberus (dog), Hunter, Chimera, Web Spinner, Neptune, Yawn (boss), Plant 42
-  (boss), Black Tiger, Tyrant (boss)
-- [ ] gameover "YOU DIED" (HP poked to 1, one bite), `ending` only from a late save
-Reach: early mansion by play from `@start` (Jill, Barry helps); later areas by Ink Ribbon saves of the capture
-run or the door warp with coordinates; HP held with `gs:800C51AC 0060`; weapons and ammunition by inventory
+- [x] `dialogue_barry_blood`, `cutscene_kenneth`, `battle_zombie_fire`, `cutscene_barry_shoots`, `gameplay_door`
+- [x] `save_typewriter`, `save_slots`, `system_item_box`, `system_item_box_take`, `system_combine_*` (herbs),
+  `inventory_pickup`, `system_lockpick`, `inventory_shotgun`, `gameplay_shotgun_fire`, `hud_caution`
+- [x] 28 `env_*` views (mansion 1F/2F, courtyard, caves, guardhouse, laboratory); zombies, giant spider, Hunter,
+  Plant 42 (`boss_plant42`), Tyrant tank, Chris's cell, Barry
+- [x] gameover `gameover_death`, `gameover_you_died` (HP poked to 6 in the zombie corridor)
+- [ ] dogs (Cerberus), crows, Yawn, Neptune, Chimera, Black Tiger, the Tyrant fight, the ending; RADIO; Chris's
+  own opening events with Rebecca; a second save later in the game
+Reach: early mansion by play from `@start`; every other room by `WARP` (`tools/warps.txt`); HP held with `gs:800C51AC 0060`; weapons and ammunition by inventory
 pokes (check icons).
 
 ## Strategy and walkthrough notes
@@ -165,7 +160,7 @@ None: the characters are fixed (Chris Redfield, Jill Valentine); the owner's nam
 | Hold HP | `gs:800C51AC 0060` (Jill full) / `gs:800C51AC 008C` (Chris full) | GameShark lists (supercheats via search snippet) | verified (hold works, address verified) |
 | Second health code | `800C867E 0060` | same | address holds 0x0060 at the start (RAM); purpose unknown |
 | Items | poke `800C8784+2n` = id, `+1` = count | own RAM search | verified (names; icons see Traps) |
-| Room warp | `poke:8014AC33=RR` before the dining-room hall door | own RAM search | partial (rooms 03, 04 load; coordinates not set) |
+| Room warp | `@start,WARP:<hex>` (tools/warps.txt) | room files on the disc | verified (98 rooms, clean arrival) |
 | Skip film | any button during the intro film after the character card | play | verified |
 | Alternate costumes | hold L and R on controller 2 at "July 1998" (search snippet of GameFAQs cheats) | source | not possible: port 2 not set up; Arrange mode has costumes anyway |
 | Unlocks for a fast clear | under 3 hours: special weapon with infinite ammunition (search snippet of GameFAQs cheats) | source | not tried |
@@ -185,7 +180,9 @@ None downloaded: GameFAQs (the usual "Saves" source) answers 403 to automated ac
 | 800C8662 | 1 | camera of the room | verified (changes with the view) |
 | 800C8663 | 1 | previous room | verified |
 | 800C8784 | 16 | inventory: 8 x (item id, count) | verified by pokes on the status screen |
-| 8014AC2C | 16+ | dining-room hall door record: ... `8014AC33` target room, `8014AC34` X, `8014AC38` Z | dump search, room poke verified |
+| 800C8724 | 96 | item box: 48 x (item id, count), shared by all boxes; Jill starts with CLIP 15 x2 in slots 1-2 | dump search, verified by take-out (`system_item_box_take`) |
+| 8014AC24 | 26 | dining-room hall door record (room file loaded at 80122C00); `WARP` writes +10..+25 | room file, verified by 98 warps |
+| 8014AC2C | 16+ | (scout) dining-room hall door record: ... `8014AC33` target room, `8014AC34` X, `8014AC38` Z | dump search, room poke verified |
 
 Item ids (verified: name on the status screen for every id; 00 = empty): 01 COMBAT KNIFE, 02 BERETTA, 03
 SHOTGUN, 04 BERETTA (Arrange's handgun), 05 COLT PYTHON, 06 FLAMETHROWER, 07-09 BAZOOKA (three ammunition
@@ -197,6 +194,24 @@ RED JEWEL, 23 MUSIC NOTES, 24 WOLF MEDAL, 25 EAGLE MEDAL, 26 CHEMICAL, 27 BATTER
 33-36 MANSION KEY (four keys), 37 LAB KEY, 38 SPECIAL KEY, 39-3A DORMITORY KEY, 3B C. ROOM KEY, 3C LAB KEY, 3D
 SMALL KEY, 3E RED BOOK, 3F DOOM BOOK 2, 40 DOOM BOOK 1, 41 F.-AID SPRAY, 42 SERUM, 43 RED HERB, 44 GREEN HERB,
 45 BLUE HERB, 46-4B MIXED HERBS (mixes), 4C none, 4D COM. RADIO, 4E-4F none.
+
+## Room data (verified 2026-11-29)
+The disc (`chdman extractcd` to bin/cue in work/disc, then `tools/rdt_extract.py x OUTDIR RDT`) holds one file per
+room and character: `PSXUSA/STAGEn/ROOMsrrp.RDT` (s = stage 1-7 = RAM stage 0-6, rr = room, p = 0 Chris / 1 Jill).
+Offsets table at file 0x48 (19 longs); [6] is the room's init script, [7] its main script. Script opcodes used
+here: 0x0C door (26 bytes), 0x18 item pick-up (26 bytes, +10 id, +11 count), 0x0D check/message area (18 bytes:
+type 0x02 message, 0x07 message chain, 0x08/0x09 item box or typewriter, 0x10 "no time" message), 0x04 flag test
+and 0x05 flag set (4 bytes: group, bit, value), 0x01 if (2 bytes, length), 0x03 endif, 0x12 area reset (10 bytes),
+0x1B character/creature (22 bytes). Room files load at 0x80122C00. The hall's ink ribbons and its doors are
+switched by flag group 1 bit 5 ("hall not searched"). Stage files: 1 mansion 1F, 2 mansion 2F, 3 courtyard and
+caves, 4 guardhouse, 5 laboratory, 6 and 7 mansion revisited (warp survey, `tools/warps.txt`).
+
+## Start-set route (Jill, Original, played)
+`@start` -> run along the table to the far end (Barry's blood scene plays by itself near the fireplace) -> back
+door by the fireplace (5300,14000) -> corridor (room 04) -> right turn at the end -> Kenneth's zombie (film) ->
+run back to the dining door (10600,0) -> Barry shoots the zombie -> hall door (31600,6300) -> hall with Barry
+(he leaves) -> stairs (15600,15900) up and back down -> search scene -> typewriter table (13000,16000): INK RIBBON
+x2, then the typewriter: save in slot 1. Exact tokens: checkpoints `s_*`.
 
 ## Emulation notes
 - Model `ntsc-u` with the real BIOS SCPH-5501; the disc boots without any setting. Speed ~400 frames/s.
@@ -223,7 +238,8 @@ SMALL KEY, 3E RED BOOK, 3F DOOM BOOK 2, 40 DOOM BOOK 1, 41 F.-AID SPRAY, 42 SERU
 | PSX Data Center, SLUS-00747 | https://psxdatacenter.com/games/U/R/SLUS-00747.html | release identity (search snippet only) | 2026-11-28 |
 | SuperCheats GameShark list (search snippet; site not reachable) | https://www.supercheats.com/playstation/residentevildirectorscutcheats.htm | health codes 800C51AC / 800C867E | 2026-11-28 |
 | GameFAQs cheats (search snippet; site refuses automated access, 403) | https://gamefaqs.gamespot.com/ps/198462-resident-evil-directors-cut/cheats | unlock and costume tips (source) | 2026-11-28 |
-| Unavailable: GameFAQs FAQs (403), TCRF (403), StrategyWiki (403), gamehacking.org (403); official manual (secure.cdn.us.playstation.com) and almarsguides.com not allowed in the network | - | - | 2026-11-28 |
+| Official manual (Director's Cut, English, 10 pages; the Dual Shock Ver. has the same game and menus) | https://secure.cdn.us.playstation.com/manuals/classic/games/resident-evil-directors-cut-manual-en.pdf | names of controls (GET READY, DASH), status screen (USE/EQUIP, CHECK, COMBN, MAP/FILE/RADIO), item boxes, modes, reset, characters | 2026-11-29 |
+| Unavailable: GameFAQs FAQs (403), TCRF (403), StrategyWiki (403), gamehacking.org (403); almarsguides.com not allowed in the network | - | - | 2026-11-28 |
 
 ## Open questions
 - Rate of fire: how many frames between two shots (a second `r1+cross` 20 frames after the first did not fire).
