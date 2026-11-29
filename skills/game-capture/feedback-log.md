@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-29 - Populous (DOS)
+- Task: capture and publish `main` (41) and `start` (18) for Populous DOS, with the lens documents and game.json `work`/`open`.
+- Worked: Game Setup "PC vs PC" plus the game's speed key (alt+s held) gave castles, a won world, the next-world message and end tables in a few waits, no RAM hunting; previews of 6-13 lines per call settled each question in one look; the scout's checkpoints were all reliable. ~75 of 250 calls.
+- Friction: flood/Armageddon hid behind a manna word read as signed (the scout's 32700 test was just under the threshold) and a switch in Options for Good; `--verify` from a wiped cache of chains waiting 72,000 frames runs long.
+- Proposed rule change: capture skill / README "Cataloguing": use the game's own computer-plays-both-sides mode and speed control first in simulation and strategy games; try poked values above 32767 / 127 before calling a feature gated.
+- Corrected: none (coordinator re-verified both sets from an empty cache).
+- Status: open (both lessons in feedback.md).
+
 ### 2026-11-25 - Doom (DOS registered 1.1, `start` and `main`)
 - Task: capture `start` (honest) and `main` (Ultimate Doom mirror plus 1.1 differences), verify, publish, lenses.
 - Worked: dplan spec -> `?`-frame preview -> dpick, 8-12 action lines per look; `bosskill.py` for real kills of
