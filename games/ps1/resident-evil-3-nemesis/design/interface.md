@@ -1,4 +1,4 @@
-# SLUS-00923 - interface (UI/UX lens)
+# Resident Evil 3: Nemesis - interface (UI/UX lens)
 
 Every screen, menu, prompt and on-screen element of the game, described as an interface: what it is for, what
 it shows, what it accepts, how it answers. Read it to study how the game talks to the player. The same shots

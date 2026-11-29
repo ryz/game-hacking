@@ -1,4 +1,4 @@
-# SLUS-00923 - systems (game-design lens)
+# Resident Evil 3: Nemesis - systems (game-design lens)
 
 The index of everything the game lets the player do and every rule that shapes play: one row per feature,
 system or mechanic, with the rule in one line, where the details live and which shots show it. Read it to see
@@ -10,18 +10,20 @@ Notation: [README.md](README.md). Check: `python3 tools/lenses.py PLATFORM/SLUG`
 Status: `shown` (a shot shows it at work), `described` (known, no shot: say why), `open` (not understood).
 
 ## 1. Core loop
-What the player does over and over, in three to five sentences, and what changes between loops.
+Explore fixed-camera rooms, collect items and ammunition, solve item puzzles to open the way, fight or avoid
+creatures, and survive Nemesis encounters, where live selections branch the scene **(verified: live_selection_1;
+source for the branching)**. Saves at typewriters with Ink Ribbons **(source)**.
 
 ## 2. Systems
 Go through every group; write "none" where the game has nothing, do not drop the group.
 
 | Group | System / mechanic | Rule in one line | Player's inputs | Numbers known | Details | Shots | Status |
 |---|---|---|---|---|---|---|---|
-| Player verbs | (every command, action, menu entry the player can use, minor ones included) | | | | | | |
-| Characters and progression | (creation, classes, statistics, levels, abilities, ageing) | | | | | | |
-| Resources and economy | (money, food, ammunition, time; sources and sinks, prices) | | | | | | |
-| Conflict | (turn order, hit and damage rules, defences, status conditions, death, fleeing, bargaining) | | | | | | |
-| Opponents | (kinds, group rules, special attacks, behaviour, where they appear) | | | | | | |
+| Player verbs | walk, run, turn, quick 180-degree turn, aim, fire, dodge, act (doors, check, pick up), status screen, map, pause | tank controls; quick turn = down + run; dodge = aim or fire at the moment of an attack (source) | d-pad, square, R1, cross, circle, L2 | quick turn 180 degrees in ~20 frames (RAM) | ../playbook.md Controls | options_keyconfig, battle_alley_fire | described (verified on screen except dodge) |
+| Characters and progression | Jill throughout, Carlos in one section (source) | no levels or statistics | - | HP 200 (RAM) | - | inventory_status | described |
+| Resources and economy | ammunition, healing items, Ink Ribbons; ammunition made from Gun Powder A/B/C and their mixes with the Reloading Tool | no money (source) | status screen combine | 13 gunpowder kinds in the item list (verified: game text) | ../playbook.md Item ids | inventory_status | described |
+| Conflict | real-time shooting, enemies grab and bite; HP shown only as Fine/Caution/Danger | aim locks on the nearest enemy (R1) | R1, cross | Hand Gun 15 rounds; bites 60 HP (RAM) | - | battle_alley_fire, battle_zombie_grab | shown (preview) |
+| Opponents | zombies, dogs, crows, Hunters, large mutants, Nemesis who pursues Jill through the city | Nemesis appears at scripted points (source) | - | - | content.md | boss_nemesis_first, battle_* | shown (preview) |
 | Items and equipment | (kinds, slots, restrictions, charges, identification) | | | | | | |
 | Abilities and magic | (lists, costs, learning, restrictions) | | | | | | |
 | World and navigation | (structure, movement, maps, travel, light, doors and locks, traps, secrets) | | | | | | |

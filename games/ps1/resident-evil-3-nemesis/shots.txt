@@ -4,3 +4,46 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/ps1/resident-evil-3-nemesis/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+# Plan previewed 2026-11-29 by the scout (sheet work/preview/ps1/resident-evil-3-nemesis/plan.png); WARP arguments from tools/warps.txt.
+# Still to fine-tune: battle_alley_fire (muzzle flash frame), battle_hunter (dark), boss frames by timeline.
+boot_warning | boot | Warning: "This game contains scenes of explicit violence and gore." | w1800,!
+boot_capcom | boot | Capcom logo | w2100,!
+title_screen | title | Title menu: NEW GAME / LOAD GAME / GAME CONFIG | @title
+menu_mode | menu | NEW GAME: HARD MODE / EASY MODE | @title,left,w30,cross,w100,!
+options_config | options | GAME CONFIG: key config, vibration, sound, monitor adjust | @title,right,w30,cross,w200
+options_keyconfig | options | KEY CONFIG, type A | @title,right,w30,cross,w200,cross,w60
+cutscene_raccoon | cutscene | Opening film: Raccoon City street, Umbrella sign | @title,left,w30,cross,w100,cross,w400,w600,!
+cutscene_umbrella | cutscene | Opening film: Umbrella logo over the city | @title,left,w30,cross,w100,cross,w400,w1200,!
+cutscene_jill_face | cutscene | Opening film: Jill | @title,left,w30,cross,w100,cross,w400,w1800,!
+cutscene_last_escape | cutscene | "This is my last chance for survival..." | @title,left,w30,cross,w100,cross,w400,mash:select:600,!
+gameplay_start | gameplay | First control: burning alley, zombies close in | @start
+battle_alley_fire | battle | Jill fires the Hand Gun in the burning alley | @start,r1:20,r1+cross:6,r1:1*6,!
+battle_zombie_grab | battle | A zombie grabs Jill | @start,w120,!
+gameover_you_died | gameover | YOU DIED: Jill falls through the title | @start,w2200,w60*2,!
+inventory_status | inventory | Status screen: Hand Gun, Reloading Tool, game instructions | @start,WARP:dca40000ac98500c00130000050100000000,w60,circle,w90,!
+inventory_easy | inventory | Status screen, EASY MODE: Assault Rifle and First Aid Boxes | @start_easy,WARP:dca40000ac98500c00130000050100000000,w60,circle,w90,!
+map_police | map | Map: Police Station 1F | @start,WARP:dca40000ac98500c00130000050100000000,w60,l2,w60
+env_warehouse_office | gameplay | Warehouse office | @start,WARP:50b00000caae000800000000010000000000
+env_bookshop | gameplay | Uptown: bookshop corner | @start,WARP:13f3000069d2d80f000a0000140000000000
+env_bar | gameplay | Uptown: bar | @start,WARP:cba6000007c2000200070200080000000000
+env_rpd_hall | gameplay | R.P.D. main hall | @start,WARP:68caf8f8c199000c001100010f0200000000
+env_rpd_office | gameplay | R.P.D. office | @start,WARP:8f9900005cbd0000001a0200030100000000
+env_city_hall | gameplay | Downtown: city hall square | @start,WARP:8751000031e20008010800001c0200000000
+env_tram | gameplay | Downtown: inside the tram | @start,WARP:13350000e0a2000a010e0000140000000000
+env_sewer | gameplay | Sewer below the ladder | @start,WARPL:599900005ab9300301010c00360500000040
+env_clocktower_dining | gameplay | Clock tower: dining hall | @start,WARP:010101020202020202020202020202000002
+env_clocktower_hall | gameplay | Clock tower: hall with columns | @start,WARP:ace000003399000c02010a00190100000000
+env_hospital_lobby | gameplay | Hospital lobby | @start,WARP:fd02000076b7140803020000180300000000
+env_hospital_lab | gameplay | Hospital B3 laboratory | @start,WARP:44a90000a191000c030b01003a0000000000
+env_park_fountain | gameplay | Park: gate and fountain | @start,WARP:7ae30000dbae440c030c0000120301000000
+env_factory_control | gameplay | Dead factory: control room | @start,WARP:729300009197000004050100050000000000
+dialogue_ladder | dialogue | "Will you go down the ladder?" Yes / No | @start,WARP:599900005ab9300301010c00360500000040
+cutscene_nemesis_brad | cutscene | Nemesis catches Brad at the police station gate | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w900,!
+boss_nemesis_first | boss | Nemesis advances on Jill at the police station gate | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w1800,!
+system_live_selection | system | Live selection: Fight with the monster / Enter the police station | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w2400,!
+battle_dogs | battle | Dogs feeding on a body in the street | @start,WARP:d92df8f87210000801020301050000000000
+battle_crows | battle | Crows over the park pond | @start,WARP:64eff8f8cdf33008030d0001140100000000,!
+battle_hunter | battle | Hospital ward: a Hunter attacks | @start,WARP:12a2000072b5c80303070000220100000000,!
+battle_creature_alley | battle | Large creature attacking Jill in an alley | @start,WARP:64ba000080d10004061300002e0100000000
+battle_clocktower_zombie | battle | Clock tower: a zombie bites Jill | @start,WARP:ace000003399000c02170700190100000000,!
+cutscene_factory | cutscene | Dead factory: scene at a table | @start,WARP:d5b70000e191150c04010000050000000000

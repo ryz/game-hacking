@@ -1,4 +1,4 @@
-# SLUS-00923 - content (variety lens)
+# Resident Evil 3: Nemesis - content (variety lens)
 
 What the game is filled with: its places, opponents, things and people, shown as a reasonable variety rather
 than a full list. Read it to see the range of what a player meets. The rules behind the content are in
@@ -13,12 +13,12 @@ each visual family. A complete table belongs in its own document (items.md, enem
 ## 1. Kinds of content
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
-| Environments | | | |
-| Opponents | | | |
-| Items | | | |
+| Environments | about 170 room files in 7 disc stages (verified: disc) | 14 env shots planned | ../tools/warps.txt |
+| Opponents | zombies, dogs, crows, Hunters, large mutants, Nemesis (verified: warp survey pictures) | battle_* | - |
+| Items | 193 item ids, about 25 unused ("BOTU") (verified: game text) | inventory_status | ../playbook.md Item ids |
 | Equipment | | | |
 | Abilities / spells | | | |
-| Characters and people | | | |
+| Characters and people | Jill, Carlos, Nicholai, Brad, Nemesis (source; Brad, Carlos, Nicholai seen in warps) | cutscene_nemesis_brad, cutscene_factory | - |
 
 ## 2. Environments
 One row per distinct look or place type (tile or wall set, terrain, interior, special place), not per map.

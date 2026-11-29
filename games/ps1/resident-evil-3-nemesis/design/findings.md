@@ -1,4 +1,4 @@
-# SLUS-00923 - findings: quirks, exploits and likely bugs
+# Resident Evil 3: Nemesis - findings: quirks, exploits and likely bugs
 
 Each entry: what the game does, what was probably intended, how sure we are, and what it means for a player.
 

@@ -4,3 +4,4 @@
 title | Title menu NEW GAME / LOAD GAME / GAME CONFIG, cursor on LOAD GAME (animated background, never settles) | pow,TITLE
 start | Jill, HARD MODE: first control in the burning alley after the opening films (zombies close in at once) | @title,NEWGAME
 start_easy | Jill, EASY MODE (assault rifle and extra items): first control in the burning alley | @title,NEWGAME_EASY
+live_selection_1 | First live selection at the R.P.D. gate: "Fight with the monster. / Enter the police station." (R110 warp: Brad film, Nemesis, then the choice) | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w600,w300*6
