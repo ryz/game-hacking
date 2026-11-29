@@ -1,3 +1,6 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title menu NEW GAME / LOAD GAME / GAME CONFIG, cursor on LOAD GAME (animated background, never settles) | pow,TITLE
+start | Jill, HARD MODE: first control in the burning alley after the opening films (zombies close in at once) | @title,NEWGAME
+start_easy | Jill, EASY MODE (assault rifle and extra items): first control in the burning alley | @title,NEWGAME_EASY
