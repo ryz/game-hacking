@@ -2,6 +2,14 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Resident Evil 3 (PS1) captured
+- game-capture: start 41 (honest from power-on: the alley's exit is the dumpster scene, warehouse office
+  typewriter save, LOAD GAME), main 70 (zombie fights with flash and blood, dogs, crows, Hunters, Drain Deimos,
+  Brain Sucker, Nemesis, death by zombies, YOU DIED, health states, item box, gunpowder and the Reloading Tool,
+  quick turn, live selection, 18 environments), lenses clean, save `01_first_save`; commits bec6ae2f a8b9e7c1.
+  Not reached: dodge on screen, Carlos playable, Grave Digger, rocket-launcher Nemesis, Mercenaries. Manual:
+  not found on Sony's host (404). Coordinator: cold verify of both sets.
+
 ## 2026-11-29 - Resident Evil 3 (PS1) registered and scouted; shoot/preview: a fresh process per job
 - Registered SLUS-00923 (369 MB: vault keeps the owner's link); boot check to the title menu.
 - game-scout: macros (HARD/EASY new game), `WARP`/`WARPL` through a dummy door record in the start alley (~130
