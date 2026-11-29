@@ -18,6 +18,10 @@ and a loaded savestate continues exactly like the run that saved it (test `test_
 region the disc chose, whether its BIOS file was there) and silences the core's info-level log.
 Speed: about 400 frames per second with a real game (Resident Evil, 2026-11-28: a 5000-frame `do` takes about
 12 s), about 300 on the test disc.
+Memory: each `shoot.py` / `preview.py` worker grows to 1.5-3 GB, a `preview.py` parent to about 4.4 GB (Resident
+Evil capture, 2026-11-29): on a 16 GB machine run one of them at a time with `--jobs 2`; two at once (4 jobs each)
+were killed twice. Do not chain runs in one shell line you may kill (`shoot ...; verify`): killing the first
+starts the next, which then holds the checkpoint cache lock while the new run waits (it names the pid).
 
 The target also installs `chdman` (apt `mame-tools`) and a MIPS cross compiler (apt `gcc/g++-mipsel-linux-gnu`),
 and builds OpenBIOS from PCSX-Redux's MIPS tree (`tools/nugget/`, pinned).
@@ -74,6 +78,9 @@ Resident Evil (2026-11-28): 640x480 only for the BIOS logos; everything the game
 (field views letterboxed inside it).
 - Title screens with a moving background never settle: `settle` runs to its limit and the game may start its
   attract demo. Use fixed waits (`w3200,start`) in `TITLE` and look at the checkpoint's frame.
+
+Room data on the disc (3D games): `chdman extractcd` gives a plain `.bin`; its ISO 9660 files (Resident Evil's
+`ROOM*.RDT`) hold door and item records that make a clean warp: see that game's playbook and `tools/`.
 
 A screenshot never advances emulation; savestates carry the frame on screen.
 

@@ -93,7 +93,7 @@ Run from the repo root (how to drive any game: `docs/emulator/README.md`, then t
 - Three lenses per game (owner's request 2026-11-18, `docs/capture-guide.md` "Three lenses"): `design/systems.md`
   (game design: every feature, system, mechanic), `design/interface.md` (UI/UX: every screen, menu, prompt,
   element, conventions, screen flow) and `design/content.md` (a reasonable variety of environments, opponents,
-  items, equipment, abilities, people) index the same shots; `python3 tools/lenses.py SLUG [SET]` lists shots
+  items, equipment, abilities, people) index the same shots; `python3 tools/lenses.py SLUG [SET] [--work]` lists shots
   used by none and rows without a shot.
 - Per game: `games/<platform>/<slug>/playbook.md` is read before playing and updated after; checkpoints are routes (cache
   states are not committed). Milestone saves for the owner: save in the game, then `play.py export NAME "desc"`

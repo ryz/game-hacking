@@ -10,6 +10,29 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-29 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
+- Task: start set to the first save, main set, lenses, save export; first PS1 capture.
+- Worked: extracting the disc (chdman) and parsing the room files' door records gave a clean warp in ~15
+  calls and a 98-room survey in 4 preview sheets; poked items taken out of the item box draw correctly;
+  preview `?` marks chose film frames in one sheet; `play.py sample` for cutscenes.
+- Friction: PS1 workers 1.5-3 GB each, preview parent 4.4 GB: preview and shoot at once got killed twice on
+  16 GB; after a kill the next shoot.py waited at 0% CPU (blamed on stale `.state.lock` files, ~10 calls);
+  a pkill of a chained `shoot; rm cache; verify` started the verify beside the new run; start ids repeating
+  their category drew a warning the capture guide seemed to allow (35 renamed and reshot); lenses.py checked
+  only published sets (grep instead); tank-control navigation by eye ~60 calls until a helper (nav.py).
+- Proposed rule change: ps1.md: `--jobs 2`, never two runs at once, delete the cache after a killed run.
+  Backlog: cache lock detects a dead owner (pid check); lenses.py on a working set. Lesson: 3D games with
+  room files on disc: extract and parse door records first; a door-record warp beats position pokes.
+- Corrected: the stale-lock diagnosis: `flock` locks die with their process, so the wait was a live process
+  holding it (most likely the verify the pkill started); the lock now names its holder's pid while a run
+  waits. `lenses.py --work` already existed (second agent to miss it): now in AGENTS.md and skill.md. The
+  guide's "id repeating its category: accepted" now excludes `start`. Coordinator: cold `--verify --published`
+  of both sets (jobs 2), main sheet looked at; `gameplay_shotgun_fire` retake and `boss_plant42` (arrival,
+  no fight) left open.
+- Status: memory and chaining -> ps1.md; lock wish -> built (pid message), dead-owner check dropped (cannot
+  happen with flock); lenses wish -> superseded (`--work`); door-record lesson + AvP's grid lesson (second case) ->
+  promoted 2026-11-29 into skill.md step 2 "3D games: map data before walking"; start-id -> capture-guide fixed (logged).
+
 ### 2026-11-28 - Alien vs Predator (Jaguar), round 2
 - Task: second capture round: Alien, Predator and Marine gameplay, enemy kinds, the Queen, endings; 54 new
   shots, main 129/129.
