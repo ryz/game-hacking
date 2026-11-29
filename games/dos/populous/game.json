@@ -1,0 +1,33 @@
+{
+  "slug": "populous",
+  "title": "Populous (DOS)",
+  "platform": "dos",
+  "region": "eu",
+  "model": "svga-7800",
+  "rom": "rom/populous.zip",
+  "sha1": "2d7e0cc1cccbc991ecd8ddf9f4b40bcbced4415d",
+  "crc32": "10e25b48",
+  "size": 952379,
+  "header": {
+    "files": 45,
+    "programs": [
+      "Populous/ASKECHO.COM",
+      "Populous/POPULOUS/POP.BAT",
+      "Populous/POPULOUS/POPULOUS.EXE",
+      "Populous/POPULOUS/TRANS.EXE",
+      "Populous/POPULOUS/run.bat",
+      "Populous/network.bat",
+      "Populous/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}
