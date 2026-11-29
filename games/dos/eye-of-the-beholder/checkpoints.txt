@@ -1,3 +1,7 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title menu: Load game in progress / Start a new party / Exit to DOS (intro skipped with Esc) | pow,TITLE
+chargen | Character Generation: four empty boxes, 'Select the box of the character you wish to create or view.' | @title,down,enter,w300,settle
+party | Character Generation done: RYZ (human fighter), CONDI (human paladin), EBO (dwarf fighter/cleric), CUBI (elf mage); "Your party is complete" + PLAY | @chargen,PARTY
+start | Sewers level 1, first control: party facing the cave-in rubble (just after PLAY) | @party,p,w300,settle

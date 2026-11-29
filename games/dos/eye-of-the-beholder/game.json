@@ -1,6 +1,6 @@
 {
   "slug": "eye-of-the-beholder",
-  "title": "eye-of-the-beholder",
+  "title": "Eye of the Beholder",
   "platform": "dos",
   "region": "na",
   "model": "svga-7800",
@@ -24,6 +24,13 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
+  "macros": {
+    "BOOT": "w120,down*2,enter,w200,4,w100,4,w100,y",
+    "TITLE": "BOOT,w400,esc,w300",
+    "PT": "mouse:-3000:-3000,w2,mouse:{0}:{1},w2,mouse:{0}:{1},w4",
+    "CLICK": "PT:{0}:{1},mouse1",
+    "RCLICK": "PT:{0}:{1},mouse2",
+    "PARTY": "CLICK:35:85,w60,settle,enter,w60,settle,enter,w60,settle,enter,w60,settle,CLICK:192:78,w60,settle,CLICK:243:162,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,settle,CLICK:281:180,w60,settle,type:ryz,w20,enter,w60,settle,CLICK:95:85,w60,down,enter,w60,down*2,w10,settle,enter,w60,settle,enter,w60,settle,CLICK:288:78,w60,CLICK:281:180,w60,type:condi,w20,enter,w60,settle,CLICK:35:150,w60,down*6,enter,w60,settle,down*3,enter,w60,settle,enter,w60,settle,CLICK:224:78,w60,settle,CLICK:243:162,w30,settle,CLICK:281:180,w60,type:ebo,w20,enter,w60,settle,CLICK:95:150,w60,down*2,enter,w60,settle,down*2,enter,w60,settle,enter,w60,settle,CLICK:256:78,w60,settle,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,CLICK:243:162,w30,w1,settle,CLICK:281:180,w60,type:cubi,w20,enter,w60,settle"
+  },
   "ram": {}
 }
