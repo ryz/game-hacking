@@ -5,29 +5,29 @@ Status of each fact: **verified** (seen in the emulator, with the route) or **so
 checked). Never delete a fact that turned out wrong: strike it and say what is true.
 
 ## Read first
-Scouted 2026-11-29 (game-scout). Model `svga-7800`, `rom/populous.zip` (eXoDOS ZIP, Promised Lands installed).
-- **Start:** `@start` (Genesis, first control), `@conquest` (World to Conquer screen), `@custom`, `@paint`
-  (Paint Map, cycle landscapes with `NEXTLAND`), `@town` (a raised hill on Genesis), `@world5`/`@desert`
-  (SCOQUEMET, Desert). All reproduce from power-on (cachecheck "same" incl. memory, also after mouse input).
-- **Boot:** `TITLE` goes through DOSBox Pure's "Go to Command Line" and runs `populous vga` (no sound
-  arguments: deterministic; `POPULOUS.EXE` without arguments quits at once). The title and loading pictures
-  are EGA (16 colours) even in VGA mode: the game loads `egatitle.dat` for VGA; play screens are 256-colour VGA.
-  320x200 throughout, so the 640x200 aspect warning (from the DOS prompt) does not apply.
-- **Name and shield:** name `ryz` + Enter; the shield copy-protection question accepts any answer, even an
-  empty Enter (`CONQUEST` macro). The shield picture changes between routes.
-- **Pointer:** `HOME` pushes it to (0,0); `AT:CX:CY` / `CLICK:CX:CY` = HOME + move CX,CY counts (+ left
-  click). **Pixel = counts/2 in x, counts/4 in y** (x 0-318, y 0-199): screen (70,186) is `CLICK:140:744`.
-  Use x counts divisible by 4 (odd remainders are lost). RAM `15299`/`1529B` = pointer x/y (watch `mx`, `my`).
-- **Keys beat clicks:** interventions and zooms have keys (Controls table). `q` earthquake, `v` volcano,
-  `s` swamp, `k` knight act at once (at the close-up centre / the leader); `p` then a click places the papal
-  magnet. Left click on the close-up = raise land, right click (`mouse2`) = lower.
-- **Manna:** `MANNA:N` pokes Good's manna (word `17FEE`; Evil `17FFE`); costs seen: earthquake ~2500,
-  swamp ~5000, knight ~7500, volcano ~10000. Manna shows only as the marker on the bar: any value is "realistic".
-- **Traps:** the game never settles: end in-play routes with `!` and a fixed wait. `type:` into the world
-  name box sometimes loses the name (field empty, still GENESIS): always look at the World to Conquer screen.
-  Flood (`f`) and Armageddon (`w`) did not fire even at 32700 manna (open). Conquest `STARTGAME` from a
-  world can show only sea: `f6` (zoom to leader) / `f8` (settlement) find the people.
-- **Open:** world-name generator not decoded (known names below); Flood/Armageddon; winning a world.
+Scouted 2026-11-29 (game-scout); captured 2026-11-29 (game-capture: `main` 41 shots, `start` 18 shots, lenses).
+Model `svga-7800`, `rom/populous.zip` (eXoDOS ZIP, Promised Lands installed).
+- **Start:** `@start` (Genesis, first control), `@conquest`, `@custom`, `@paint`, `@town`, `@world5`/`@desert`.
+  Developed worlds: `@pcvpc` (Game Setup set to PC vs PC: the computer plays Good too), `@fast1` (PC vs PC with
+  alt+s held 200 frames = top speed, 4 min in: castles), `@won` (Genesis GAME WON, = `@fast1,w72000`),
+  `@conquered` (the "Well done mortal ... now battle Hurtoutord" picture). All reproduce (cachecheck "same").
+- **Back to human control** on a developed world: `@fast1,w9000,SETUP,CLICK:72:348,w30,CLICK:110:732,w90`
+  (Human vs PC box), then `f8,w30` to look at a settlement; powers then act for the player.
+- **Boot:** `TITLE` = DOS prompt + `populous vga` (no sound arguments: deterministic). EGA title, VGA play, 320x200.
+- **Name and shield:** `ryz` + Enter; the shield question accepts any answer (`CONQUEST` macro).
+- **Pointer:** `HOME`, `AT:CX:CY`, `CLICK:CX:CY`; pixel = counts/2 in x, counts/4 in y. Game Setup boxes:
+  right column x 340 (Paint Map y 264, PC vs PC y 348), left column x 72 (Human vs PC 348); actions x 196:
+  Game Options 468, Save 500, Load 532, Next map 564, Restart 596, Surrender 660; OK `CLICK:110:732`.
+  Game Won NEW GAME `CLICK:320:732`; conquered CONTINUE `CLICK:320:688`.
+- **Manna:** `MANNA:N` (unsigned word `17FEE`, 0-65535). Flood (`f`) costs ~40000 and needs more than 32767.
+  Armageddon (`w`) fires only after ticking "Can use Armageddon" in Options for Good: `shift+b,w60,
+  CLICK:100:492,w20,CLICK:110:732,w60`, then `MANNA:65000,w`; `f5` (zoom to papal magnet) shows the march.
+- **Speed:** hold `alt+s` (`alt+s:200`) for top speed: minutes of play in one wait.
+- **Traps:** the game never settles: in-play routes end with `!`. `type:` into the world box can lose the
+  name: look at the World to Conquer screen. A flood on Genesis after `@town` = instant Game Lost.
+  Paint Map does nothing in Conquest: use `@custom` (Custom PC vs PC + top speed `w6000` gives land to paint).
+- **Open:** world-name generator; knight not seen (k with manna on the developed world did nothing); query
+  shield not filled; the fight animation itself not caught; score rule (Genesis tables always 500).
 
 ## Identity
 | Field | Value |
@@ -64,12 +64,12 @@ in this ZIP (= KEYS.DEF; scan codes checked).
 | Close-up map | left click / right click | raise / lower land at the pointer | verified (`town`) |
 | Play | `q` `s` `k` `v` | earthquake, swamp, knight, volcano (act at once) | verified (manna spent) |
 | Play | `p` + click | place papal magnet | verified |
-| Play | `f` / `w` | flood / armageddon | did not fire (open) |
+| Play | `f` / `w` | flood / armageddon | verified: flood needs > 32767 manna (cost ~40000); armageddon only when ticked in Options for Good |
 | Play | kp+ / Enter | raise / lower mode (keyboard) | source |
 | Play | `g` | Game Setup | verified |
 | Play | `b` / `shift+b` | Options for Evil / for Good (his/your game balance) | verified |
 | Play | `z` | pause | source (`z` showed no change in one frame) |
-| Play | `shift+s` / `alt+s` (hold) | slower / faster | source |
+| Play | `shift+s` / `alt+s` (hold) | slower / faster | alt+s held 200 frames: top speed, verified (`fast1`) |
 | Play | F1-F8 | swap view to map cursor, zoom to shield, knight, battle, magnet, leader, small settlement, settlement | F6 verified (view moved, shield shows the leader) |
 | Play | shift+F1 / F2 / F3 / F4 | settle / go to papal magnet / gather then settle / fight then settle | source |
 | Play | `/`, kp* | computer helps build castle / raise | source |
@@ -107,6 +107,7 @@ OK at `CLICK:110:732`. In the save/load dialog click the FILE NAME field (`CLICK
   from 0) asks for "the Populous landscape disk in A:" (Revolution Francaise is listed in WORLD.DAT).
 
 ## Shot plan
+Captured 2026-11-29: `main` 41 (all planned lines but knight, query shield, behaviour modes, battle close-up), `start` 18 (title to the first save, RYZ02).
 Routes in `shots.txt` (22 lines previewed 2026-11-29: `work/preview/dos/populous/plan.png`; planned lines as comments).
 - title 1: `title_screen`. menu 6: deity name, shield check, World to Conquer (Genesis, Desert), Game Setup.
 - options 2: Options for Evil / Good. save 1 (+ load planned).
@@ -149,7 +150,7 @@ The world number -> syllable rule was not found (LCG 9377/9439 and MSC rand with
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
 | none downloaded | GameFAQs refuses automated access | - | - | - |
-Own save: `games/dos/populous/saves/01_start.sav` (RYZ01.GAM, Genesis at first control); loaded back through
+Own saves: `02_genesis_settlements.sav` (RYZ02.GAM, end of the start set: three settlements). `games/dos/populous/saves/01_start.sav` (RYZ01.GAM, Genesis at first control); loaded back through
 Game Setup > Load a Game, verified (`LOADGAME:ryz01` after `sav:01_start`).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
@@ -173,6 +174,9 @@ Game Setup > Load a Game, verified (`LOADGAME:ryz01` after `sav:01_start`).
 ## Checkpoints
 | Name | What |
 |---|---|
+| pcvpc / pc1 | Genesis with PC vs PC set / 4 min later at normal speed |
+| fast1 | PC vs PC at top speed (alt+s held), castles |
+| won / conquered | Genesis GAME WON table / the next-world message (Hurtoutord) |
 | title | title screen (EGA picture) |
 | conquest | World to Conquer GENESIS, after name and shield |
 | start | Genesis, first control (2 s after START GAME) |
@@ -193,6 +197,7 @@ Game Setup > Load a Game, verified (`LOADGAME:ryz01` after `sav:01_start`).
 | tetracorp Populous analysis, popre.net manual PDF | tetracorp.github.io, ts.popre.net | unavailable (hosts not allowed) | 2026-11-29 |
 
 ## Open questions
+- Solved 2026-11-29: Flood (needs > 32767 manna), Armageddon (Options for Good tick), winning a world (PC vs PC at top speed).
 - World number -> name rule (would open all Conquest worlds); a RAM address for the battle number.
 - Why Flood and Armageddon keys do nothing on Genesis (Options for Good flags? manna cap? only from the icons?).
 - Whether music/sound play with `populous vga` (cannot be heard here); whether `adlib sound` changes determinism.
