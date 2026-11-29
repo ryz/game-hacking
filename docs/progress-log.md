@@ -2,6 +2,19 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Resident Evil DC Dual Shock (PS1) captured; cache lock names its holder
+- game-capture: start set 35 (Jill, Original, played from power-on to the first typewriter save, LOAD GAME),
+  main set 80 (menus, opening, status, item box, herbs, lockpick, saving, 28 environments, zombies, spider,
+  Hunter, Plant 42 room, game over), lenses clean, save `01_first_save` exported and loaded, manual from Sony's
+  host (allowed in the environment). Clean room warp: `WARP:<32 hex>` rewrites a door record (98 rooms in
+  `tools/warps.txt`; room files read from the extracted disc). Commits 4a60ec6 6dd0eac. Coordinator: cold
+  verify of both published sets.
+- emu.py: a run waiting for a checkpoint cache lock prints the pid that holds it (flock locks die with their
+  process; the capture's "stale lock" hang was a live run started by a killed chained command).
+- Docs: ps1.md memory per worker (1.5-3 GB; `--jobs 2`, one run at a time), room data on disc; capture guide:
+  start ids do not repeat their category; `lenses.py --work` in AGENTS.md and the capture skill; capture
+  skill: "3D games: map data before walking" promoted (second case).
+
 ## 2026-11-28 - Resident Evil DC Dual Shock (PS1) scouted; play.py dump --bin, diff --wide --stable
 - game-scout: TITLE/NEWGAME macros (Original Jill, Chris, Beginner, Arrange), checkpoints title, start,
   start_chris, start_arrange (cachecheck 4/4), controls verified, RAM map (HP 800C51AC, room block 800C8660,
