@@ -526,14 +526,22 @@ def checkpoint_cache(game, name, model):
 
 def _lock(path):
     """Exclusive lock for building one cache file: parallel runs that need the same checkpoint wait for the
-    first one instead of replaying the route several times (shoot.py --jobs, preview.py)."""
+    first one instead of replaying the route several times (shoot.py --jobs, preview.py). The lock ends with its
+    process (a killed run leaves no stale lock); a waiting run names the pid that holds it."""
     import contextlib, fcntl
 
     @contextlib.contextmanager
     def held():
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path + ".lock", "w") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
+        with open(path + ".lock", "a+") as f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:                 # say who holds it: a live run (the lock dies with its process)
+                f.seek(0)
+                sys.stderr.write("waiting for the cache lock of %s, held by pid %s\n"
+                                 % (os.path.basename(path), f.read().strip() or "?"))
+                fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0); f.truncate(); f.write(str(os.getpid())); f.flush()
             try:
                 yield
             finally:
