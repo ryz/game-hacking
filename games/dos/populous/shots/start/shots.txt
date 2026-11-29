@@ -1,0 +1,18 @@
+01_title_screen | title | Title screen: F1 Tutorial, F2 Conquest, F3 Custom | @title
+02_deity_name | menu | Conquest chosen: Deity please type in thy name | @title,f2,w120
+03_name_typed | menu | The deity name RYZ typed | @title,f2,w120,type:ryz,w30
+04_shield_check | menu | Deity verification check: what world uses this shield | @title,f2,w120,type:ryz\n,w120
+05_world_genesis | menu | World to conquer: GENESIS, battle 0, Grassy Plains | @conquest
+06_first_control | gameplay | START GAME: Genesis, a Good walker by the first hut on the coast | @start,!
+07_raise_coast | system | Four left clicks raise the coast out of the sea next to the hut | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,!
+08_first_huts | gameplay | About 25 seconds later: two huts stand on the raised corner | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,!
+09_zoom_settlement | gameplay | F8 zooms to a settlement: two huts with flags among hills | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,!
+10_zoom_leader | gameplay | F6 zooms to the leader, carrying the ankh, on flat land | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f6,w30,!
+11_book_view | map | A click on the Book of Worlds moves the close-up: wooded land elsewhere | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,CLICK:120:180,w30,!
+12_raise_by_huts | system | Back at the huts (F8): three more clicks raise land beside them | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,!
+13_settlements_grow | gameplay | 50 seconds later: more flat land, a new hut on the hill top | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w3600,f8,w30,!
+14_three_settlements | gameplay | Two minutes on: three settlements, walkers on the slopes | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w7200,f8,w30,!
+15_game_setup | menu | Key G: Game Setup, with Save a Game | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w7200,f8,w30,SETUP,!
+16_save_dialog | save | Save Game dialog: drive list, folder, empty file name | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w7200,f8,w30,SETUP,CLICK:196:500,w30,CLICK:110:732,w90,!
+17_save_name | save | File name RYZ02 typed, SAVE next | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w7200,f8,w30,SETUP,CLICK:196:500,w30,CLICK:110:732,w90,CLICK:300:652,w30,type:ryz02,w30,!
+18_saved_play | gameplay | Saved; back on Genesis, the game runs on | @start,CLICK:340:640,w20,CLICK:360:600,w20,CLICK:380:560,w20,CLICK:420:600,w20,w60,w1800,f8,w30,CLICK:440:680,w20,CLICK:470:720,w20,CLICK:410:720,w20,w60,w7200,f8,w30,SAVEGAME:ryz02,w60,!

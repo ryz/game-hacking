@@ -36,7 +36,8 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `"fmt": "bcd-le"` RAM watch (`set:...:bcd` already writes it) | 1 | Ultima III scout |
 | `intake.py` records a DOS ZIP's `dosbox*.conf` autoexec lines and cycles in `game.json` | 1 | Might and Magic II scout |
 | `preview.py --repeat TOKENS N`: a sheet of the route after 1..N repetitions | 1 | Sword of Vermilion scout (one more step per line) |
-| `play.py find` warns when nothing ran since the last narrowing (0 candidates without a hint); `preview.py --timeline` per route, not per call | 1 | Sword of Vermilion capture run 3 |
+| `preview.py --timeline` per route, not per call | 1 | Sword of Vermilion capture run 3 |
+| Real-mode x86 disassembler for DOS EXEs (`tools/dis86.py SLUG FILE OFFSET`): MZ relocations, segment-aware display, xref of a DS offset | 1 | Populous DOS scout 2026-11-29 (world-name generator not decoded, ~10 calls) |
 | `shoot.py --verify`/`--publish-only` take captions and categories from the work `shots.txt` when they differ from `index.json` (or warn); `preview.py --set` flags identical frames within an unshot plan | 1 | Wizardry II Apple II capture (second `recaption` pass; stairs-down = dark warp found only at shoot) |
 | `lenses.py`: a row that names a whole sequence set (`seq-NAME`) covers all its steps | 1 | Bard's Tale III Apple II sequences |
 | `dis68k.py`: hint when an address points inside an instruction or string (pointer searches off by a few bytes) | 1 | Sword of Vermilion capture run 3 |
@@ -52,6 +53,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| `play.py find` repeated with nothing run in between emptied the candidate set; `find list` | 2 | 2026-11-29 the same find with no input since is not narrowed again, `find list` reprints (Sword of Vermilion, Populous DOS scout) |
 | `dis68k.py --route ROUTE ADDR [N]` / `--xref`: disassemble live RAM at the platform's addresses (Amiga chip RAM, Jaguar DRAM: compressed carts run from RAM) | 2 | 2026-11-27 (Dragonflight capture, Alien vs Predator Jaguar scout) |
 | `play.py undo N` (stack of 10) | 3 | 2026-11-25 |
 | `play.py checkpoint --scratch` (work/scratch/, publish refuses shots on them) and in-place replace | 3 | 2026-11-25 |

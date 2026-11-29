@@ -208,7 +208,7 @@ Most shortcuts come from a few addresses: lives, health, money, level/stage, pos
 1. Look in the playbook and its sources first (Data Crystal RAM maps, TCRF, cheat-code lists: a RAM code names
    the address directly; formats per platform in [gb.md](gb.md), [nes.md](nes.md) and [snes.md](snes.md)).
 2. Otherwise search: `find reset`, change the value in game (lose a life), `find "new == old - 1"`, repeat with
-   `find "new == old"` while nothing changes, until 1-3 candidates remain; confirm with `poke` and a screenshot.
+   `find "new == old"` while nothing changes, until 1-3 candidates remain (`find list` shows the last result again; every find narrows); confirm with `poke` and a screenshot.
    16-bit values: add `--wide`.
    If the search runs dry (one of the test steps did not do what you thought, e.g. walked into a wall): dump RAM
    before and after one confirmed step (`peek` a block, or a small script over the backend) and diff the dumps.

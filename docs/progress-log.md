@@ -2,6 +2,16 @@
 
 Append-only, newest first.
 
+## 2026-11-29 - Populous (DOS) registered, scouted and captured; `play.py find list`
+- Registered the owner's eXoDOS ZIP (UK release, Promised Lands data already installed); vault push with the
+  boot route through "Go to Command Line" (`populous vga`; without arguments it quits).
+- game-scout: shield check takes any answer, pointer macros HOME/AT/CLICK (pointer RAM 15299/1529B, counts/2 x,
+  counts/4 y), Good manna 17FEE, 8 checkpoints, save 01_start, 5 Conquest world names; commit 2687b66.
+- game-capture: main 41 (powers incl. flood and Armageddon, castles and a won Genesis via PC vs PC + alt+s, three
+  game-over tables, Tutorial, Custom, 8 Paint Map landscapes), start 18 honest to the save RYZ02, lenses, saves
+  02/03; commits 533bc3d 91383c1 9177088 37feb00. Open: world-name rule, knight, query shield, battle close-up.
+- `play.py find`: the same find with no input since is no longer narrowed again; `find list` reprints the last
+  result (asked twice). Backlog: `tools/dis86.py` for DOS EXEs.
 ## 2026-11-29 - Eye of the Beholder (DOS 1.7) registered, vaulted, scouted and captured
 - Boot through START.EXE (VGA, no sound, mouse); EOB.EXE alone exits. First DOS game played with the mouse:
   2 counts per pixel, PT/CLICK/RCLICK macros (dos.md). EOBDATA.SAV in the release is the pre-made party.
