@@ -13,7 +13,7 @@ warp survey of 98 rooms)**.
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
 | Environments | 7 stage sets on the disc for Jill: mansion 1F (16 rooms), mansion 2F (12), courtyard and caves (12), guardhouse (12), laboratory (15), mansion 1F and 2F revisited (22, 20) **(verified, disc files)** | 40 rooms | playbook "Warp" |
-| Opponents | zombies, giant spiders, Hunters, Plant 42, the Tyrant; dogs, crows, snakes, sharks, Chimeras **(source)** | zombie, spider, Hunter, Plant 42, Tyrant in its tank | - |
+| Opponents | creature records in the room files (type byte): 00/01/11 zombies, 02 Cerberus, 03 giant spider, 05 crows, 06 Hunter, 07 wasps, 08 Plant 42, 09 Chimera, 0A adders (courtyard), 0B small sharks, 0C Tyrant, 0D/12 Yawn, 0E Neptune (likely), 13 with Black Tiger **(RAM, room files; names of 05, 07, 0A, 0B, 0D, 0E, 12 inferred from their rooms)** | zombies (three kinds), Cerberus, giant spider, Black Tiger, Hunter, Chimera, Plant 42, Tyrant | playbook "Creatures" |
 | Items | 77 item names in the item table **(verified)** | knife, Beretta, shotgun, spray, herbs, ink ribbon, clip, lockpick | playbook "RAM map" |
 | Equipment | knife, Beretta, shotgun, Colt Python, flamethrower, bazooka, rocket launcher **(verified names)** | knife, Beretta, shotgun | playbook "RAM map" |
 | Abilities / spells | none | - | - |
@@ -34,18 +34,22 @@ warp survey of 98 rooms)**.
 ## 3. Opponents
 | Opponent | Where met | Behaviour seen | Shots |
 |---|---|---|---|
-| Zombie | everywhere | shambles up, grabs and bites (48 of Jill's 96 health in one grab) **(verified, RAM)** | `cutscene_kenneth`, `battle_zombie_fire`, `battle_zombie_bite`, `battle_zombie_hall`, `battle_zombie_guardhouse` |
-| Giant spider | mansion revisited | hangs from the ceiling of a corridor **(verified)** | `battle_spider` |
-| Hunter | mansion revisited | crouched green creature by the stairs **(verified)** | `battle_hunter` |
-| Plant 42 | guardhouse | boss: roots and tentacles fill its room **(verified)** | `boss_plant42` |
-| Tyrant | laboratory | floats in a green tank before the fight **(verified tank; fight source)** | `cutscene_tyrant_tank` |
+| Zombie | everywhere | shambles up, grabs and bites (48 of Jill's 96 health in one grab) **(verified, RAM)**; bleeds where the rounds hit; falls after about 8 Beretta rounds and can get up again **(verified, Kenneth's room)**; the lab's naked zombies come in threes **(verified)** | `cutscene_kenneth`, `battle_zombie_fire`, `battle_pistol_profile`, `battle_zombie_hit`, `battle_zombie_falls`, `battle_zombie_down`, `battle_zombie_rises`, `battle_pistol_flash`, `battle_zombie_bite_blood`, `battle_zombie_bite`, `battle_zombie_hall`, `battle_zombie_guardhouse`, `gameover_zombies_bite` |
+| Cerberus (dog) | 1F L-shaped corridor, courtyard | two dogs crash through the corridor windows the first time Jill walks along it; leap and bite, blood sprays **(verified)** | `cutscene_dogs_glass`, `cutscene_dogs_leap`, `battle_dog_lands`, `battle_dog_bite`, `battle_dog_courtyard_fire`, `battle_dog_courtyard_bite` |
+| Giant spider | mansion revisited, guardhouse | drops from the ceiling on a thread, then scuttles at Jill **(verified)** | `battle_spider`, `battle_spider_drop`, `battle_spider_fire`, `battle_spider_guardhouse` |
+| Black Tiger | caves, web-filled den | boss spider, much larger, bleeds purple **(verified)** | `boss_black_tiger_fire`, `boss_black_tiger_hit` |
+| Hunter | mansion revisited | crouched green reptile; leaps and claws, blood sprays **(verified)** | `battle_hunter`, `battle_hunter_leap`, `battle_hunter_fire`, `battle_hunter_slash` |
+| Chimera | laboratory | crawls on the walls and ceiling of the lab corridors **(verified)** | `battle_chimera` |
+| Plant 42 | guardhouse | boss: roots fill its room, tentacles lash across it **(verified)** | `boss_plant42`, `boss_plant42_fight` |
+| Tyrant | laboratory | wakes in its tank, breaks out, kills Wesker, then fights Jill with its claw **(verified scene and first blows)** | `cutscene_tyrant_tank`, `cutscene_tyrant_wakes`, `cutscene_tyrant_glass`, `cutscene_tyrant_wesker`, `boss_tyrant`, `boss_tyrant_hit` |
+| Crows, Yawn, wasps, adders, sharks, Neptune | 1F gallery and 2F corridor; 2F attic and library; guardhouse; courtyard; guardhouse basement | not seen: their rooms hold the records but a warp arrival does not show them (Yawn's attic tests a story flag; patching the test at load did not make it appear); the wasps' hive hangs in the guardhouse vine hall **(verified rooms; behaviour not seen)** | - |
 
 ## 4. Items and equipment
 | Item | Type | Got from | What it does | Shots |
 |---|---|---|---|---|
 | Combat knife | weapon | start | close attack **(source, manual)** | `inventory_status_jill` |
 | Beretta (9mm hand gun) | weapon | Jill's start | 15-round clip, reloads itself from spare clips **(verified count; reload source)** | `inventory_check_beretta`, `battle_zombie_fire` |
-| Shotgun | weapon | later (here: item box) | spreads its shot, strong at close range **(source)** | `inventory_shotgun`, `gameplay_shotgun_fire` |
+| Shotgun | weapon | later (here: item box) | spreads its shot, strong at close range **(source)**; one shell per shot (7, 6, 5) **(RAM)** | `inventory_shotgun`, `gameplay_shotgun_fire`, `battle_hunter_slash` |
 | F.-Aid Spray | healing | start | restores health **(source)** | `inventory_status_chris` |
 | Green herb, red herb, mixed herbs | healing | rooms, item box | mix into one slot **(verified)** | `system_combine_result` |
 | Ink Ribbon | save item | main hall typewriter table | one per save **(verified)** | `inventory_pickup` |
@@ -60,10 +64,10 @@ None.
 |---|---|---|---|
 | Jill Valentine | playable | - | `menu_character_jill`, `gameplay_aim` |
 | Chris Redfield | playable; in Jill's game found in a laboratory cell **(verified scene)** | - | `menu_character_chris`, `inventory_status_chris`, `gameplay_chris_cell` |
-| Albert Wesker | Alpha team leader | main hall | `cutscene_hall_team`, `cutscene_hall_wesker` |
+| Albert Wesker | Alpha team leader; killed by the Tyrant he releases in the laboratory **(verified scene)** | main hall, laboratory | `cutscene_hall_team`, `cutscene_hall_wesker`, `cutscene_tyrant_wesker`, `cutscene_wesker_dead` |
 | Barry Burton | Jill's partner | dining room, hall, later rooms | `dialogue_barry_blood`, `cutscene_barry_shoots`, `dialogue_barry_library` |
 | Kenneth J. Sullivan | Bravo team, found dead | corridor behind the dining room | `cutscene_kenneth` |
 
 ## Open questions
-Dogs, crows, snakes (Yawn), sharks (Neptune), Chimeras and the Tyrant fight were not reached in this run; the
-rooms that hold them are on the warp list (playbook).
+Crows, Yawn, wasps, adders, sharks and Neptune were not brought on screen (see the opponents table); the
+ending was not reached.

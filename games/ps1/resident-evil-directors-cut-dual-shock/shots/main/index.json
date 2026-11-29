@@ -375,6 +375,71 @@
    "pixel_sha1": "1b952b770da43146a86f4f1eca6711a635d375d9"
   },
   {
+   "id": "battle_pistol_profile",
+   "category": "battle",
+   "caption": "Jill fires the Beretta in profile at the zombie over Kenneth's body (flash)",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,w900,settle,right:11,up:150,settle,right:8,up:98,settle,up:20,cross,w400,settle,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,r1:40,r1+cross:6,r1:1,r1:1,r1:1,r1:1,r1:1,r1:1,r1:1,r1:1,r1+cross:8,r1:40,r1+cross:6,r1:1,r1:1,r1:1,r1:1,r1:1,r1:1,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_pistol_profile.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "b08c11ffee6b9f2cece93c3e10e9f4006de608c3"
+  },
+  {
+   "id": "battle_zombie_hit",
+   "category": "battle",
+   "caption": "A Beretta round hits the zombie: blood sprays from its back",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,w900,settle,right:11,up:150,settle,right:8,up:98,settle,up:20,cross,w400,settle,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,r1:40,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_zombie_hit.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "467c8fb87331b35ca212ce3c0689f7a27bc845f5"
+  },
+  {
+   "id": "battle_zombie_falls",
+   "category": "battle",
+   "caption": "The zombie collapses onto Kenneth's body after the last shots",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,w900,settle,right:11,up:150,settle,right:8,up:98,settle,up:20,cross,w400,settle,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,r1:40,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:6,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_zombie_falls.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "4706d99083c704b1b335a47d23d1e3fdf2153b67"
+  },
+  {
+   "id": "battle_zombie_down",
+   "category": "battle",
+   "caption": "The zombie lies on the rug beside Kenneth's body; Jill lowers the gun",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,w900,settle,right:11,up:150,settle,right:8,up:98,settle,up:20,cross,w400,settle,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,r1:40,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:2,w60,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_zombie_down.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "c46eab9632c340f89e854ba8ad80c2c1e33d291c"
+  },
+  {
+   "id": "battle_zombie_rises",
+   "category": "battle",
+   "caption": "The downed zombie gets back up",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,w900,settle,right:11,up:150,settle,right:8,up:98,settle,up:20,cross,w400,settle,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,r1:40,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:4,r1:2,r1:2,r1:2,r1:2,r1:2,r1:2,r1:24,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:30,r1+cross:8,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:6,r1:2,w60,w120,w200,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_zombie_rises.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "7f8daa4fc07b1cba9e401d5a28437da8034d83e0"
+  },
+  {
    "id": "cutscene_barry_shoots",
    "category": "cutscene",
    "caption": "Barry shoots the zombie that followed Jill into the dining room",
@@ -399,6 +464,110 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "7ce149ed8926dc84f03360631121b2ce8d410221"
+  },
+  {
+   "id": "gameplay_door_wooden",
+   "category": "gameplay",
+   "caption": "Door transition: a single wooden door with a lever handle swings open",
+   "route": "@start,poke:8014AC2E=030000040001fc210000dc1e00040081,right:44,w5,up:10,cross,w180,w15*5,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_door_wooden.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "8371a3eeb24b1eae6562a10b112900d66aeb02a0"
+  },
+  {
+   "id": "gameplay_door_green",
+   "category": "gameplay",
+   "caption": "Door transition: ornate green double doors part (mansion 2F)",
+   "route": "@start,poke:8014AC2E=0b0109050045803e0000841c00080081,right:44,w5,up:10,cross,w180,w15*6,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_door_green.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "7e43ce06748da4af27d40b2f4a96a835d87e225a"
+  },
+  {
+   "id": "gameplay_door_metal",
+   "category": "gameplay",
+   "caption": "Door transition: riveted metal double doors open (outbuildings)",
+   "route": "@start,poke:8014AC2E=0c010800001b082000000c1700080081,right:44,w5,up:10,cross,w180,w15*6,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_door_metal.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "a708af6b61db7f322802686c0dbd4c132d7aeac2"
+  },
+  {
+   "id": "gameplay_door_lab",
+   "category": "gameplay",
+   "caption": "Door transition: the laboratory's steel doors slide apart",
+   "route": "@start,poke:8014AC2E=0a0c0d4000b35c1200009c6300040081,right:44,w5,up:10,cross,w180,w15*5,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_door_lab.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "f925fcd308dc04cfc764bd7645179241a4c3d4cb"
+  },
+  {
+   "id": "gameplay_door_gate",
+   "category": "gameplay",
+   "caption": "Door transition: an arched iron gate swings open (courtyard)",
+   "route": "@start,poke:8014AC2E=00080f40006180570000100e000c0081,right:44,w5,up:10,cross,w180,w15*7,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_door_gate.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "51b6c4b467a2e1fe7663a291500db0757fa416b2"
+  },
+  {
+   "id": "gameplay_stairs_carpet",
+   "category": "gameplay",
+   "caption": "Stair transition: carpeted stairs of the mansion",
+   "route": "@start,poke:8014AC2E=000416600043cc420000d462000c0081,right:44,w5,up:10,cross,w60,w60,w60,w60,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_stairs_carpet.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "46551867d5b06219f0891b9f963da6d694e7536f"
+  },
+  {
+   "id": "gameplay_stairs_lab",
+   "category": "gameplay",
+   "caption": "Stair transition: steel stairs climb into the dark (laboratory)",
+   "route": "@start,poke:8014AC2E=0109196000a5ac0d00003c5a00040081,right:44,w5,up:10,cross,w60,w60,w60,w60,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_stairs_lab.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "01a01fdf8fbde0ab9572009b333c5c7199aa854b"
+  },
+  {
+   "id": "system_door_locked",
+   "category": "system",
+   "caption": "A locked door answers \"It's locked.\" (lock flag poked on the dining-room door)",
+   "route": "@start,poke:8014AC2E=020000018908480d0000a00f00003381,right:44,w5,up:10,cross,w60,settle",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_system_system_door_locked.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "578530ccfd7775a701b4778e8f1b3b2ae4e21fa1"
   },
   {
    "id": "inventory_pickup",
@@ -518,19 +687,6 @@
    "pixel_sha1": "456465333e374a0c8b2844b9ddee47c6fa55e691"
   },
   {
-   "id": "gameplay_shotgun_fire",
-   "category": "gameplay",
-   "caption": "Jill fires the shotgun in the save room (muzzle flash by the item box)",
-   "route": "@start,poke:800C8724=0307,WARP:000000040000ac0d0000280a000c0081,settle,right:21,up:45,settle,right:43,settle,w200,settle,up:20,settle,right:20,up:31,right:20,up:60,right:21,up:5,cross,w120,settle,down,w20,right,w20,cross,w30,cross,w30,triangle,w60,start,w60,down,w20,right,w20,cross,w30,cross,w30,!,settle,triangle,w60,r1:40,r1+cross:8,w3,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "play.py snap",
-   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_shotgun_fire.png",
-   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
-   "captured": "2026-11-29",
-   "pixel_sha1": "cb1bbd7b5a1a9042dbe17fd441ba127061c0f108"
-  },
-  {
    "id": "system_lockpick",
    "category": "system",
    "caption": "Locked door: \"Use the lockpick to open the door.\"",
@@ -568,6 +724,32 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "8920643aed72d5ff9dd493a7b0992e4f3d2da591"
+  },
+  {
+   "id": "gameover_zombies_bite",
+   "category": "gameover",
+   "caption": "Laboratory: three zombies close in and bite Jill (health poked low)",
+   "route": "@start,WARP:00010c0700a9100e00008c0a000c0081,poke:800C51AC=0A00,w20,w9*2,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameover_gameover_zombies_bite.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "9130f3b6f448f1c6a5771cfb308a4b0beed48100"
+  },
+  {
+   "id": "gameover_zombies_body",
+   "category": "gameover",
+   "caption": "Jill sinks to the floor as three zombies close around her",
+   "route": "@start,WARP:00010c0700a9100e00008c0a000c0081,poke:800C51AC=0A00,w20,w9*9,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameover_gameover_zombies_body.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "f9c42dd062bccbe11869a99689d49900a0222acc"
   },
   {
    "id": "gameover_death",
@@ -633,6 +815,58 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "b4a1d94270ab62747894872bafde57b888c8f249"
+  },
+  {
+   "id": "cutscene_dogs_glass",
+   "category": "cutscene",
+   "caption": "L-shaped corridor: the window shatters inward",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:010000010008a8610000d46200040081,square+up:80,square+up:40,w8*3,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_dogs_glass.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "8e4017bb09b975408831064bbffc1b0a29601680"
+  },
+  {
+   "id": "cutscene_dogs_leap",
+   "category": "cutscene",
+   "caption": "A Cerberus dog leaps through the broken window",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:010000010008a8610000d46200040081,square+up:80,square+up:40,w8*8,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_dogs_leap.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "34ed1e2894ceae04b9195c3ce4f73664240309a2"
+  },
+  {
+   "id": "battle_dog_lands",
+   "category": "battle",
+   "caption": "The dog lands in the corridor beside Jill amid the glass",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:010000010008a8610000d46200040081,square+up:80,square+up:40,w8*9,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_dog_lands.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "1d7bbf627409dc1cb3d0899579d03f8546095ea2"
+  },
+  {
+   "id": "battle_dog_bite",
+   "category": "battle",
+   "caption": "The dog leaps at Jill and bites: blood sprays",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:010000010008a8610000d46200040081,square+up:80,square+up:40,w8*19,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_dog_bite.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "6944d63a3d7d31478b865f722a108f1232c7a52b"
   },
   {
    "id": "env_cracked_room",
@@ -791,6 +1025,45 @@
    "pixel_sha1": "ee96f2d7cbd1139271d165ae5479af9534219707"
   },
   {
+   "id": "battle_dog_courtyard_fire",
+   "category": "battle",
+   "caption": "Courtyard: Jill fires at a Cerberus dog by a gate in the wall",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0b0108000060a46a0000e01500000081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_dog_courtyard_fire.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "d75b2a64398606af4407981645a194ed8cd52f87"
+  },
+  {
+   "id": "battle_dog_courtyard_bite",
+   "category": "battle",
+   "caption": "A dog bites Jill in the courtyard: blood sprays",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0b0108000060a46a0000e01500000081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_dog_courtyard_bite.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "bdb602429ef8e48d3a5c6e58e2ec6faebcbc7d74"
+  },
+  {
+   "id": "gameplay_shotgun_fire",
+   "category": "gameplay",
+   "caption": "Courtyard: Jill fires the shotgun in profile, muzzle flash at the barrel",
+   "route": "@start,gs:800C51AC 0060,poke:800C8784=0307,WARP:0b0108000060a46a0000e01500000081,start,w60,cross,w30,cross,w30,triangle,w60,r1:30,r1+cross:6,r1:2,r1:2,r1:2,r1:2,r1:2,r1:40,r1+cross:6,r1:2,r1:2,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_gameplay_gameplay_shotgun_fire.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "0c4c9d128ab87b0640edd132a8fe69b7d6286bdb"
+  },
+  {
    "id": "env_waterway",
    "category": "gameplay",
    "caption": "Courtyard: stone channel with a ladder and water",
@@ -828,6 +1101,32 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "85b369f4fd11664c8d3482e4e737831299c02119"
+  },
+  {
+   "id": "boss_black_tiger_fire",
+   "category": "boss",
+   "caption": "Caves: Jill fires at Black Tiger, the giant spider, in its web-filled den",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0b010800006ccc290000d43000040081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_boss_boss_black_tiger_fire.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "b9e9269670a95fab013c4acd04d3bbf36bb06e79"
+  },
+  {
+   "id": "boss_black_tiger_hit",
+   "category": "boss",
+   "caption": "Black Tiger takes a hit: purple blood bursts from the giant spider",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0b010800006ccc290000d43000040081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_boss_boss_black_tiger_hit.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "20470815c8ac69c5b4ab9a064eaa639ce2242740"
   },
   {
    "id": "env_guardhouse_statue",
@@ -882,6 +1181,19 @@
    "pixel_sha1": "2b8514c5765929312fdd18d4d157054c51afa622"
   },
   {
+   "id": "battle_spider_guardhouse",
+   "category": "battle",
+   "caption": "Guardhouse: Jill fires at a giant spider that dropped from the ceiling",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0c0005010084502d00009c3100000081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_spider_guardhouse.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "6e7907c95bcfde8826482986955eea1459019f7e"
+  },
+  {
    "id": "env_flooded_corridor",
    "category": "gameplay",
    "caption": "Guardhouse basement: corridor under water",
@@ -934,6 +1246,19 @@
    "pixel_sha1": "b0acd9c5f094d6594eb546a3ad1fc50fef098012"
   },
   {
+   "id": "battle_chimera",
+   "category": "battle",
+   "caption": "Laboratory: a Chimera crawls along the ceiling above a door",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:00010b0300b0f0550000744000040081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_chimera.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "0fa2bd11f931de1ef76f936f2f450991b9062764"
+  },
+  {
    "id": "env_gallery",
    "category": "gameplay",
    "caption": "Mansion: dark gallery with paintings and a statue",
@@ -958,6 +1283,32 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "51869a5819aeece7a4de2ba44588b58ae4562591"
+  },
+  {
+   "id": "battle_pistol_flash",
+   "category": "battle",
+   "caption": "Muzzle flash: Jill fires at a bloodied zombie in a lamp-lit corridor",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:02000001004e8c0a0000540b00000081,r1:40,r1+cross:8,r1:30,r1+cross:8,r1:30,r1+cross:8,r1:30,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_pistol_flash.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "463c52c9964e6ce18a271d3f544fd9d3da8d8e0b"
+  },
+  {
+   "id": "battle_zombie_bite_blood",
+   "category": "battle",
+   "caption": "The zombie seizes Jill and bites: blood bursts from her neck",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:02000001004e8c0a0000540b00000081,r1:40,r1+cross:8,r1:30,r1+cross:8,r1:30,r1+cross:8,r1:30,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,r1:16,r1+cross:8,r1:2,r1:2,r1:2,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_zombie_bite_blood.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "2c56efdd6138356f07d5ef119a103e906f501d6e"
   },
   {
    "id": "battle_zombie_guardhouse",
@@ -986,6 +1337,45 @@
    "pixel_sha1": "0c5b74d19e012f99cf3fdbd0a1a102f0fc605be8"
   },
   {
+   "id": "battle_hunter_leap",
+   "category": "battle",
+   "caption": "A Hunter crouches at Jill's feet by the stairs, blood on the floor",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0300000400c1fc210000dc1e00040081,w30,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_hunter_leap.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "40e80b438344409fde1b55871d0a2a4a40892033"
+  },
+  {
+   "id": "battle_hunter_fire",
+   "category": "battle",
+   "caption": "Jill fires down at the Hunter at point-blank range",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0300000400c1fc210000dc1e00040081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_hunter_fire.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "7d5af2960ab3f7916e75761bd8c0cfd299463c66"
+  },
+  {
+   "id": "battle_hunter_slash",
+   "category": "battle",
+   "caption": "A Hunter claws Jill by the stairs: blood sprays (shotgun equipped)",
+   "route": "@start,gs:800C51AC 0060,poke:800C8784=0307,WARP:0300000400c1fc210000dc1e00040081,start,w60,cross,w30,cross,w30,triangle,w60,r1:30,r1+cross:6,r1:2,r1:2,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_hunter_slash.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "31fefe22bb322e52ee9f10ef46150a9f8ceb7c37"
+  },
+  {
    "id": "battle_spider",
    "category": "battle",
    "caption": "A giant spider hangs from the ceiling of a corridor",
@@ -999,6 +1389,32 @@
    "pixel_sha1": "4a7374c37a2a994c874c67190e38d26a11eb1f65"
   },
   {
+   "id": "battle_spider_drop",
+   "category": "battle",
+   "caption": "A giant spider drops from the ceiling of a mansion corridor",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0200000100c8480d0000a00f00000081,w30,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_spider_drop.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "df598a5e3a9dd320d1d1863116fb798dd5600fd5"
+  },
+  {
+   "id": "battle_spider_fire",
+   "category": "battle",
+   "caption": "The giant spider scuttles toward Jill along the corridor floor",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0200000100c8480d0000a00f00000081,w30,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,r1:20,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_battle_battle_spider_fire.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "31e0eab5fd8e989a9a1200cb283230b3cdb497c6"
+  },
+  {
    "id": "boss_plant42",
    "category": "boss",
    "caption": "Plant 42: tentacle roots fill a guardhouse room",
@@ -1010,6 +1426,19 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "06c4152fdc8969cfbb8949752e207d2f6ddbafc4"
+  },
+  {
+   "id": "boss_plant42_fight",
+   "category": "boss",
+   "caption": "Plant 42 lashes a tentacle at Jill across its room",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0c000001008cb80b0000d82700000081,w30,r1:30,r1+cross:8,r1:4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_boss_boss_plant42_fight.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "24a034d1a435e137a2d14a158e537110c6450c3b"
   },
   {
    "id": "dialogue_barry_library",
@@ -1049,6 +1478,84 @@
    "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
    "captured": "2026-11-29",
    "pixel_sha1": "daabbde5b010e24b0d6d1902a3dbadf2e4e4fbd9"
+  },
+  {
+   "id": "cutscene_tyrant_wakes",
+   "category": "cutscene",
+   "caption": "Film: the Tyrant stirs inside its tank",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200,w200,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_tyrant_wakes.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "c49d3142e12e8afbf3ea40c64101a8e0395a6d52"
+  },
+  {
+   "id": "cutscene_tyrant_glass",
+   "category": "cutscene",
+   "caption": "The Tyrant smashes through the glass of its tank",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200*6,cross,w100,cross,w100,cross,w100,cross,w100,cross,w100,cross,w200,cross,w200,cross,w200,w300,w300,cross,w300,cross,w300,cross,w300,cross,w300,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_tyrant_glass.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "bbb2ca25a13d98bee802e30cb6a6974a72785787"
+  },
+  {
+   "id": "cutscene_tyrant_wesker",
+   "category": "cutscene",
+   "caption": "The Tyrant drives its claw through Wesker",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200*6,cross,w100,cross,w100,cross,w100,cross,w100,cross,w100,cross,w200,cross,w200,cross,w200,w300,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_tyrant_wesker.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "cfd6d50a2456d3e0e3d73a0112c8ac7df5b1dd42"
+  },
+  {
+   "id": "cutscene_wesker_dead",
+   "category": "cutscene",
+   "caption": "Wesker lies in his blood as the Tyrant turns toward Jill",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200*6,cross,w100,cross,w100,cross,w100,cross,w100,cross,w100,cross,w200,cross,w200,cross,w200,w300,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_cutscene_cutscene_wesker_dead.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "a4a5a5c38daf45fc107029804e8b0edcb4e20d82"
+  },
+  {
+   "id": "boss_tyrant",
+   "category": "boss",
+   "caption": "Boss: the Tyrant stalks Jill past Wesker's body",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200*6,cross,w100,cross,w100,cross,w100,cross,w100,cross,w100,cross,w200,cross,w200,cross,w200,w300,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_boss_boss_tyrant.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "d5cd4b184d8d530e7f9f052a320076569a9760be"
+  },
+  {
+   "id": "boss_tyrant_hit",
+   "category": "boss",
+   "caption": "The Tyrant's claw strikes Jill: blood sprays",
+   "route": "@start,EQUIP_BERETTA,gs:800C51AC 0060,WARP:0a0c0d4000b35c1200009c6300040081,w300,w200*6,cross,w100,cross,w100,cross,w100,cross,w100,cross,w100,cross,w200,cross,w200,cross,w200,w300,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,cross,w300,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "resident-evil-directors-cut-dual-shock_ps1_na_boss_boss_tyrant_hit.png",
+   "rom_sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+   "captured": "2026-11-29",
+   "pixel_sha1": "bf7313bb46dfe342c1a6e14149e003b37e945666"
   }
  ]
 }

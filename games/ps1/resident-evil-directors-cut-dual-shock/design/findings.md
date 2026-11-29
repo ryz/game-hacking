@@ -29,3 +29,28 @@ screen; the same item put into the item box and taken out shows with its picture
 **Intended:** the status screen keeps its own list, rebuilt when items move.
 **Confidence:** (RAM).
 **Impact:** none for a player; matters only for cheats and save editors.
+
+## A weapon written into a slot can still be equipped after the next room load
+**Behavior:** an item poked into slot 1 (`poke:800C8784=0307`, shotgun with 7 shells) shows as the knife's
+picture with the count 7 on the status screen, but once a door has been passed EQUIP on that slot arms the
+shotgun: Jill fires it and the count drops 7, 6, 5 (`gameplay_shotgun_fire`, `battle_hunter_slash`). Writing the
+equipped-weapon bytes (800C5126 = weapon id, 800C8689 = slot) without the menu leaves Jill unarmed.
+**Intended:** the status screen draws from its own copy of the list, refreshed on room load.
+**Confidence:** (RAM).
+**Impact:** none for a player; a shortcut for captures (no item-box route needed).
+
+## Warped rooms keep story-gated creatures away
+**Behavior:** rooms whose creatures sit inside a flag test in the init script (Yawn's attic: `04 00 00 01`, then
+`04 00 10 01`) show no creature after a door warp; holding the test byte at 0 while the room loads (RAM
+0x8014FAAD, file offset 0x2D6AD + 0x80122400) did not bring Yawn either. Crows, wasps, adders and sharks also
+stayed away in their rooms.
+**Intended:** the creatures belong to story moments (Richard's poisoning, the painting puzzle).
+**Confidence:** (RAM) for the test; the reason for the others (inferred).
+**Impact:** none for a player; these creatures need the real story flags (flag array not found yet).
+
+## Zombies do not feed on a dead Jill
+**Behavior:** in seven deaths by zombies (five rooms, one to three zombies) the killer stands over the body until
+the white fade; no zombie kneels to feed, although the game has a feeding pose (Kenneth's zombie).
+**Intended:** unclear; the feeding pose is used for the scripted Kenneth scene only.
+**Confidence:** (verified) for the seven deaths.
+**Impact:** none.
