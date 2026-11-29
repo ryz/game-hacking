@@ -12,6 +12,26 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
+- Task: scout RE3: macros, checkpoints, RAM map, door warp, playbook, previewed shot plan.
+- Worked: the RE1 approach carried over: finding the loaded room file by searching a RAM dump for its pieces,
+  then its AOT pointer table, gave a working warp in ~10 calls; 6-column preview sheets surveyed 157 rooms in
+  five looks; item names read from the executable's text (relative search) instead of ~190 poke-and-look runs.
+- Friction: preview workers grew per route (5-7 GB after ~60), one was OOM-killed and the pool waited idle
+  (~15 calls, two runs); a checkpoint on an animated scene landed later than the `--timeline` frame of the
+  same tokens; `play.py diff` over all PS1 RAM is useless (100k changed bytes a frame), narrowing worked; the
+  Sony manual host did not resolve; GameFAQs, TCRF, StrategyWiki 403.
+- Proposed rule change: ps1.md: under ~40 routes per run, delete `*.lock` after an OOM kill. Backlog: preview
+  recycles workers and fails loudly when one dies; checkpoint building says when it settles, or a `!`.
+- Corrected: the hang was `multiprocessing.Pool` (it waits forever for a task whose worker was killed), not
+  the lock files (flock locks end with their process); deleting `.lock` files does nothing. Built instead:
+  `emu.run_forked`, a fresh process per shot/route in shoot.py and preview.py, a killed one stops the run with
+  a message (tests/test_forked.py). The settle: `play.py do` settles, `do!` does not (documented, now also in
+  ps1.md). The Sony host answered 200 from the coordinator's shell afterwards (transient). Coordinator:
+  report read; cachecheck and plan sheet left to the capture run's first step.
+- Status: pool wish -> built 2026-11-29 (second report after the RE1 capture); route limit and lock deleting
+  -> superseded; settle -> ps1.md (logged); diff narrowing -> logged.
+
 ### 2026-11-28 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
 - Task: scout Resident Evil DC Dual Shock (PS1, the first real game on Beetle PSX): boot macros, checkpoints,
   controls, RAM, warp lead, playbook, design start, shot plan.
