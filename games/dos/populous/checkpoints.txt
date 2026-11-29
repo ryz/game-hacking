@@ -1,3 +1,11 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title screen: F1 Tutorial / F2 Conquest / F3 Custom | pow,TITLE,settle
+conquest | Conquest: World to conquer GENESIS (battle 0), deity ryz, shield check passed | @title,CONQUEST
+start | First control: Genesis (world 0), close-up view on the Good walkers, game running | @conquest,STARTGAME,w120
+custom | Custom game: deity ryz, shield check passed, flat sea world, game running | @title,f3,w120,type:ryz\n,w120,enter,w200
+town | Genesis about 10 s after raising a hill on the start island (5 raise clicks), close-up on it, manna low | @start,CLICK:400:600,w20,mouse1,w20,mouse1,w20,CLICK:320:480,w20,mouse1,w20,w600
+world5 | Conquest screen: SCOQUEMET, battle 5, Desert | @conquest,CLICK:530:744,w60,type:scoquemet\n,w90
+desert | First control on world 5 SCOQUEMET (Desert): close-up shows sea, use F6/F8 to find land | @world5,STARTGAME,w120
+paint | Custom game in Paint Map mode (Game Setup > Paint Map > OK), Grassy Plains; NEXTLAND (=) cycles the 9 landscapes | @custom,SETUP,CLICK:340:264,w30,CLICK:110:732,w90

@@ -3,4 +3,43 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/populous/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Scout draft 2026-11-29: routes below were seen in preview sheets unless marked "untested". In-play lines end
+# in `!` (the game never settles). Manna pokes (MANNA:N) do not show as numbers, only as the bar marker.
+title_screen | title | Title screen: F1 Tutorial, F2 Conquest, F3 Custom | @title
+menu_deity_name | menu | Deity please type in thy name | @title,f2,w120
+menu_shield_check | menu | Deity verification check: what world uses this shield | @title,f2,w120,type:ryz\n,w120
+menu_world_to_conquer | menu | World to conquer: GENESIS, battle 0, Grassy Plains, both sides' powers | @conquest
+menu_world_desert | menu | World to conquer: SCOQUEMET, battle 5, Desert, water harmful | @world5
+gameplay_genesis_start | gameplay | Genesis at first control: Good walker by its first hut | @start,!
+system_raise_land | system | Land raised into a hill with left clicks on the close-up map | @town,!
+system_earthquake | system | Earthquake: the close-up land broken up | @town,MANNA:9137,q,w40,!
+system_volcano | system | Volcano: rocks thrown up over the close-up | @town,MANNA:20000,v,w90,!
+# system_knight | system | Knight made from the leader (k spent ~7500 manna; knight not visible in the scout frame) | @town,MANNA:9137,k,w60,!
+system_papal_magnet | system | Papal magnet placed on the hill | @town,MANNA:9137,p,w10,CLICK:420:560,w40,!
+menu_game_setup | menu | Game Setup: players, sides, Paint Map, options, save, load | @start,SETUP,!
+options_evil | options | Options for Evil: powers, aggression and rate | @start,b,w60,!
+options_good | options | Options for Good: powers, aggression and rate | @start,shift+b,w60,!
+save_dialog | save | Save Game: drive list, folder and file name | @start,SETUP,CLICK:196:500,w30,CLICK:110:732,w90,!
+env_paint_grass | gameplay | Paint Map: Grassy Plains, empty sea | @paint,!
+env_paint_desert | gameplay | Paint Map: Desert landscape | @paint,NEXTLAND,!
+env_paint_snow | gameplay | Paint Map: Snow and Ice landscape | @paint,NEXTLAND*2,!
+env_paint_lava | gameplay | Paint Map: Rock and Lava landscape, a sea of lava | @paint,NEXTLAND*3,!
+env_paint_bitplains | gameplay | Paint Map: Bit Plains (Promised Lands) | @paint,NEXTLAND*4,!
+env_paint_wildwest | gameplay | Paint Map: Wild West (Promised Lands) | @paint,NEXTLAND*5,!
+env_paint_blockland | gameplay | Paint Map: Blockland (Promised Lands) | @paint,NEXTLAND*6,!
+env_paint_silly | gameplay | Paint Map: Silly World (Promised Lands) | @paint,NEXTLAND*7,!
+# Planned, routes still to find (capture run):
+# hud_full | hud | Whole screen with settlements, leader, manna marker mid-bar | (play Genesis ~1-2 min, F8)
+# gameplay_castle | gameplay | A Good castle on flattened 5x5 land | (raise/flatten, `/` key helps build castles)
+# gameplay_desert_land | gameplay | SCOQUEMET desert settlements | @desert,f8,...
+# system_swamp | system | Swamp squares on flat land near Evil | (s key spends ~5000 manna; find the swamp on screen)
+# system_flood | system | Flood | (F/W did not fire in scout tests: check Options for Good flags)
+# system_armageddon | system | Armageddon: both sides marching to the centre | (same)
+# system_query_shield | system | Query shield on a walker: shield panel filled | (Num Lock / ? icon)
+# system_behaviour_settle, _gather, _fight, _gotomagnet | system | behaviour icons | shift+f1..f4
+# battle_walkers | battle | Good and Evil walkers fighting | (F4 zoom to battle)
+# map_book_of_worlds | map | Book of Worlds with both sides' settlements | (late in a world)
+# gameover_lost | gameover | Game Lost | (surrender via Game Setup or let Evil win)
+# gameplay_won | ending | World won, next battle offered | (needs winning a world; Evil on GENESIS is very slow)
+# menu_tutorial | gameplay | Tutorial world (starts paused) | @title,f1,w120,type:ryz\n,w120,enter,w200,!
+# load_dialog | save | Load Game dialog | sav:01_start,TITLE,CONQUEST,STARTGAME,w600,g,w60,CLICK:196:532,w30,CLICK:110:732,w90,!

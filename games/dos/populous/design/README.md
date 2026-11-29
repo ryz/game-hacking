@@ -23,8 +23,24 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Populous is a real-time "god game" seen from an isometric close-up of an 8x8 patch of a 64x64 world, with the
+whole world drawn in the Book of Worlds above it **(source)**. The player is the Good deity: they never command
+people directly but raise and lower land (left / right click on the close-up) so that their walkers find flat
+ground, settle and grow from tents to castles; population produces manna, and manna buys Divine Interventions
+(papal magnet, earthquake, swamp, knight, volcano, flood, armageddon) that are used against the Evil deity's
+people, who are run by the computer **(source; raising, lowering, earthquake, swamp, knight, volcano, papal
+magnet verified)**. A world is won when all Evil walkers and settlements are gone **(source)**.
+Modes: Tutorial, Conquest (a chain of named worlds starting at GENESIS, each name a password; the next world
+depends on the result) and Custom (Game Setup: game options, Paint Map, landscape choice, two players by
+serial link) **(source; the three title choices, Game Setup and Paint Map verified)**. Four landscapes of
+the original (Grassy Plains, Desert, Snow and Ice, Rock and Lava) plus, in this install, the five of the
+Promised Lands data disk (Bit Plains, Wild West, Blockland, Silly World, Revolution Francaise) in Paint Map
+**(verified, checkpoint `paint`)**. Games are saved to and loaded from .GAM files through Game Setup
+**(verified, save `01_start`)**.
+
+Planned documents (started by the capture run): `interventions.md` (the eight powers, costs, order on the
+manna bar), `population.md` (walkers, settlement sizes, leader and knights, behaviour modes), `worlds.md`
+(Conquest chain, world parameters shown on the World to Conquer screen, landscapes).
 
 ## Documents
 | Document | Covers |
@@ -40,3 +56,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Populous manual (scan, OCR text), archive.org | https://archive.org/stream/populousmanual/Populous-Manual_djvu.txt | screen layout, icon names, modes, population, win/loss |
+| Populous IBM/Tandy reference card, archive.org | https://archive.org/stream/populousmanual/Populous-ReferenceCard-PC_djvu.txt | PC keys, menus, TRANS.EXE, saving |
