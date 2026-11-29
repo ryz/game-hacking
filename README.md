@@ -50,13 +50,16 @@ reverse-engineering notes. No game data is included: everything runs from your o
 | [Dungeon Master](games/amiga/dungeon-master/playbook.md) | Amiga (v3.60, cracked ADF, A500 with Kickstart 1.3) | screenshot set (111, to the ending: all 14 levels, 22 creature kinds, Lord Chaos fused, the Grey Lord), `start` set (37, played honestly to the first save), three lens documents, maps of all 14 levels, level warp, pointer macros, saves |
 | [Phantasie](games/c64/phantasie/playbook.md) | c64 | captured 2026-11-21: main set 77 shots (town, guild, wilderness, dungeon 1, three fights), start set 39 shots (power-on to the first save), three lenses, 21 checkpoints, BASIC-variable RAM map with a position warp |
 | [Wasteland](games/c64/wasteland/playbook.md) | c64 | captured 2026-11-22: start set (49 shots, power-on to the first save in Highpool, honest) and main set (124: title, Ranger Center, creation, world map, field commands, Highpool, Agricultural Center, combat, and the side 2-4 locations Quartz, Needles, Las Vegas, Guardian Citadel, Darwin Village, Sleeper Base, Base Cochise); lenses written; world map decoded, WARP macro |
+| [Resident Evil 3: Nemesis](games/ps1/resident-evil-3-nemesis/playbook.md) | ps1 | start set 41 shots (power-on to the first typewriter save, played) and main set 70 shots (fights with zombies, dogs, Hunters, Drain Deimos, Brain Sucker, Nemesis; death, item box, Reloading Tool, 18 environments), three lenses, save 01_first_save |
+| [Resident Evil: Director's Cut - Dual Shock Ver.](games/ps1/resident-evil-directors-cut-dual-shock/playbook.md) | ps1 | captured 2026-11-29: start set 35 shots (Jill, Original, played from power-on to the first save) and main set 119 shots (menus, opening, status, item box, herbs, saving, 28 environments, pistol and shotgun action with muzzle flash and blood, the dogs' window ambush, zombies, dogs, spiders, Black Tiger, Hunter, Chimera, Plant 42 and the Tyrant fight, Jill hurt, deaths by zombies, door transitions); first save exported; clean room warp; three lens documents |
+| [Alien vs Predator](games/jaguar/alien-vs-predator/playbook.md) | jaguar | captured 2026-11-28 (2 rounds): main 129 shots (all three species in combat, cocooning, Marines/Predators/facehuggers/eggs as enemies, the Alien Queen in both ships, all endings, 15 areas, 8 weapons, terminals, lift, save, high score), start 28 shots (honest Marine start to the first save), three lenses |
 <!-- games:end -->
 
 This table is written by `python3 tools/gamestable.py` from each game's `game.json`; sets, lens documents and
 open items per game: [docs/status.md](docs/status.md).
 
 Platforms: Game Boy / Game Boy Color, NES / Famicom, SNES / Super Famicom, Master System / Mark III and Mega Drive / Genesis cartridges, DOS games (a ZIP of the
-game's files), Apple II disks and Amiga floppies. Another system is one backend class in
+game's files), Apple II disks, Amiga floppies, Commodore 64 disks, PlayStation discs and Atari Jaguar cartridges. Another system is one backend class in
 `tools/platforms.py`. Current state of the tooling: [docs/status.md](docs/status.md).
 
 ## Layout
@@ -67,7 +70,7 @@ game's files), Apple II disks and Amiga floppies. Another system is one backend 
 | `games/_template/` | Starting files for a new game. |
 | `tools/` | Shared tooling for every game: register a ROM, drive the emulators, play, capture and verify screenshot sets. |
 | `tests/` | Tests for the shared tooling. |
-| `docs/` | How the tooling is used: [emulator guide](docs/emulator/README.md) (general rules, plus one file per platform: Game Boy, NES, SNES, Master System, Mega Drive, DOS, Apple II, Amiga), [capture guide](docs/capture-guide.md), status and history. |
+| `docs/` | How the tooling is used: [emulator guide](docs/emulator/README.md) (general rules, plus one file per platform: Game Boy, NES, SNES, Master System, Mega Drive, DOS, Apple II, Amiga, C64, PlayStation, Jaguar), [capture guide](docs/capture-guide.md), status and history. |
 | `skills/` | Working procedures for the AI agents that do much of the work, each with its open lessons and a feedback log ([index](skills/skill-index.md)). |
 | `agent-log/` | One line per agent run: who, what, which files, outcome. |
 | `AGENTS.md` | Rules for all work in this repository (also read through `CLAUDE.md`). |

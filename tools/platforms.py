@@ -2396,8 +2396,447 @@ class C64(Libretro):
         return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
 
 
+# ------------------------------------------------------------------ PlayStation (Beetle PSX libretro core)
+def _ps1_sector(f, lba, size=2048):
+    """User data of one sector of a raw (2352-byte) data track: Mode 2 Form 1 at offset 24, Mode 1 at 16."""
+    f.seek(lba * 2352)
+    raw = f.read(2352)
+    if len(raw) < 2352:
+        return b""
+    return raw[24:24 + size] if raw[15] == 2 else raw[16:16 + size]
+
+
+def _ps1_dir(f, lba, size):
+    """{NAME: (lba, size, is_dir)} of an ISO 9660 directory (names without ;1)."""
+    out, data = {}, b"".join(_ps1_sector(f, lba + i) for i in range((size + 2047) // 2048))
+    pos = 0
+    while pos < len(data):
+        n = data[pos]
+        if n == 0:                                  # records do not cross sectors: skip to the next one
+            pos = (pos // 2048 + 1) * 2048
+            continue
+        rec = data[pos:pos + n]
+        name = rec[33:33 + rec[32]]
+        if name not in (b"\0", b"\1"):
+            out[name.split(b";")[0].decode("latin-1").upper()] = (
+                int.from_bytes(rec[2:6], "little"), int.from_bytes(rec[10:14], "little"), bool(rec[25] & 2))
+        pos += n
+    return out
+
+
+def _chdman(args):
+    import subprocess
+    r = subprocess.run(["chdman"] + args, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if r.returncode:
+        raise SystemExit("chdman %s failed:\n%s" % (args[0], r.stderr.decode(errors="replace")[-2000:]))
+
+
+class Ps1(Libretro):
+    """Beetle PSX (Mednafen's PlayStation, libretro core, software renderer, CPU interpreter; in-process through
+    tools/lrcore.py, patched with tools/beetle-psx-debug.patch: retro_gamedb_pc, quiet log). Deterministic, exact
+    savestates (stored zlib-compressed: about 17 MB raw, mostly empty buffers).
+    A game is a CHD disc image (one file; tools/intake.py converts a .cue with its .bin tracks with chdman).
+    Model: REGION[-openbios]: ntsc-u (North America), ntsc-j (Japan), pal (Europe); the real BIOS of that region
+    is looked up in rom/bios/ (never committed) by the core's file names (BIOSES) or SHA-1; -openbios boots the
+    free OpenBIOS (PCSX-Redux, built by setup_emu.sh) instead: no Sony logo, fewer games run, tests only.
+    Buttons: cross circle square triangle l1 r1 l2 r2 start select up down left right (a digital pad in port 1).
+    Memory: CPU addresses; main RAM 80000000-801FFFFF (also 00000000- and A0000000-, 2 MB mirrored to 8 MB),
+    scratchpad 1F800000-1F8003FF. The battery save is memory card 1 (128 KiB raw image, .mcr)."""
+    PAD = {"cross": "b", "circle": "a", "square": "y", "triangle": "x", "l1": "l", "r1": "r", "l2": "l2",
+           "r2": "r2", "start": "start", "select": "select", "up": "up", "down": "down", "left": "left",
+           "right": "right"}
+    keys = set(PAD)
+    extensions = (".chd", ".cue")
+    native_size = (320, 240)
+    emulator = "Beetle PSX libretro core"
+    SO = os.path.join(HERE, "beetle-psx", "mednafen_psx_libretro.so")
+    OPENBIOS = os.path.join(HERE, "nugget", "openbios", "openbios.bin")
+    BIOSDIR = os.path.join(HERE, "..", "rom", "bios")
+    MODELS = {"ntsc-u": "ntsc-u", "ntsc-j": "ntsc-j", "pal": "pal"}
+    # region -> (file names the core looks for, SHA-1 of the BIOS it expects: SCPH-5500 / 5501 / 5502, v3.0)
+    BIOSES = {"ntsc-j": (("scph5500.bin",), "b05def971d8ec59f346f2d9ac21fb742e3eb6917"),
+              "ntsc-u": (("scph5501.bin", "scph5503.bin", "scph7003.bin"), "0555c6fae8906f3f09baf5988f00e55f88e9f30b"),
+              "pal": (("scph5502.bin", "scph5552.bin"), "f6bc2d1f5eb6593de7d089c425ac681d6fffd3f0")}
+    PC_FORMAT = "%08x"
+    SEARCH = [(0x80000000, 0x200000), (0x1F800000, 0x400)]
+    STATE = b"GAMEDB-PS1-STATE-1\n"
+    SAVE_HELP = ("`.sav` = memory card 1 as a raw 128 KiB image (the `.mcr` format): rename it to `.mcr` for "
+                 "other emulators, or to the game's `.srm` for RetroArch's Beetle PSX.")
+
+    # ---- the disc
+    @staticmethod
+    def cue_files(cue):
+        """The track files a .cue sheet names, in order (paths next to the sheet)."""
+        import re as _re
+        out = []
+        for line in open(cue, encoding="latin-1"):
+            m = _re.match(r'\s*FILE\s+"?(.*?)"?\s+\w+\s*$', line)
+            if m:
+                out.append(os.path.join(os.path.dirname(os.path.abspath(cue)), m.group(1)))
+        return out
+
+    @classmethod
+    def convert(cls, path, workdir):
+        """intake: a .cue (with its .bin tracks) -> one CHD in workdir, and the files it was made from (name,
+        size, SHA-1: these are what Redump lists). A .chd is used as it is."""
+        import hashlib, shutil
+        if os.path.splitext(path)[1].lower() != ".cue":
+            return path, None
+        if not shutil.which("chdman"):
+            raise SystemExit("chdman missing: run sh tools/setup_emu.sh ps1 (installs mame-tools)")
+        dump = []
+        for p in [path] + cls.cue_files(path):
+            if not os.path.exists(p):
+                raise SystemExit("%s names %s, which is not there" % (path, p))
+            h = hashlib.sha1()
+            with open(p, "rb") as f:
+                for block in iter(lambda: f.read(1 << 22), b""):
+                    h.update(block)
+            dump.append({"name": os.path.basename(p), "size": os.path.getsize(p), "sha1": h.hexdigest()})
+        os.makedirs(workdir, exist_ok=True)
+        out = os.path.join(workdir, os.path.splitext(os.path.basename(path))[0] + ".chd")
+        if os.path.exists(out):
+            os.remove(out)
+        _chdman(["createcd", "-i", path, "-o", out])
+        return out, dump
+
+    @staticmethod
+    def disc_info(cue):
+        """SYSTEM.CNF facts of the disc's first track: boot file, serial, volume id."""
+        files = Ps1.cue_files(cue)
+        info = {"tracks": sum(1 for l in open(cue, encoding="latin-1") if l.strip().upper().startswith("TRACK"))}
+        with open(files[0], "rb") as f:
+            pvd = _ps1_sector(f, 16)
+            if pvd[1:6] != b"CD001":
+                info["header_title"] = None
+                return info
+            info["volume"] = pvd[40:72].decode("latin-1").strip()
+            root = _ps1_dir(f, int.from_bytes(pvd[158:162], "little"), int.from_bytes(pvd[166:170], "little"))
+            boot = None
+            if "SYSTEM.CNF" in root:
+                lba, size, _ = root["SYSTEM.CNF"]
+                cnf = _ps1_sector(f, lba)[:size].decode("latin-1")
+                m = re.search(r"BOOT\s*=\s*cdrom:\\?\\?([^\s;]+)", cnf, re.I)
+                boot = m and m.group(1).replace("\\", "/").upper()
+            elif "PSX.EXE" in root:
+                boot = "PSX.EXE"
+            info["boot"] = boot
+            m = boot and re.match(r"([A-Z]{4})[_-](\d{3})\.?(\d{2})$", os.path.basename(boot))
+            if m:
+                info["serial"] = "%s-%s%s" % m.groups()
+        return info
+
+    @classmethod
+    def identify(cls, data):
+        """data: the CHD file (extracted with chdman to read SYSTEM.CNF from its first track)."""
+        import shutil, tempfile
+        d = tempfile.mkdtemp(prefix="gamedb-ps1")
+        try:
+            chd = os.path.join(d, "disc.chd")
+            open(chd, "wb").write(data)
+            if not shutil.which("chdman"):
+                raise SystemExit("chdman missing: run sh tools/setup_emu.sh ps1 (installs mame-tools)")
+            _chdman(["extractcd", "-i", chd, "-o", os.path.join(d, "disc.cue"), "-ob", os.path.join(d, "disc.bin")])
+            os.remove(chd)
+            info = cls.disc_info(os.path.join(d, "disc.cue"))
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+        region = {"U": "ntsc-u", "E": "pal", "P": "ntsc-j"}.get((info.get("serial") or "xxx")[2])
+        info.update({"platform": "ps1", "model": region or "ntsc-u", "ram_kib": 128,
+                     "header_title": info.get("serial") or info.get("volume") or None})
+        if region:
+            info["region"] = {"ntsc-u": "North America", "pal": "Europe", "ntsc-j": "Japan"}[region]
+        return info
+
+    @classmethod
+    def bios(cls, region):
+        """Path of the real BIOS for a region in rom/bios/: one of the core's file names, or any file there
+        with the expected SHA-1."""
+        import hashlib
+        names, sha = cls.BIOSES[region]
+        have = os.listdir(cls.BIOSDIR) if os.path.isdir(cls.BIOSDIR) else []
+        for n in names:
+            for h in have:
+                if h.lower() in (n, n.replace("scph", "scph-")):
+                    return os.path.join(cls.BIOSDIR, h)
+        for h in have:
+            p = os.path.join(cls.BIOSDIR, h)
+            if os.path.getsize(p) == 512 * 1024 and hashlib.sha1(open(p, "rb").read()).hexdigest() == sha:
+                return p
+        raise SystemExit("PlayStation BIOS for %s missing: put your dump into rom/bios/ as %s (SHA-1 %s; another "
+                         "BIOS of that region also boots under that name), or use the model %s-openbios (free "
+                         "OpenBIOS, tests only)" % (region, names[0], sha, region))
+
+    @staticmethod
+    def gameshark(code):
+        """'80AAAAAA VVVV' (16-bit write) or '30AAAAAA 00VV' (8-bit) -> (None, 80AAAAAA, bytes), for the gs: token
+        (written every frame, like the device). Conditional and other code types are refused."""
+        c = re.sub(r"[\s:-]", "", code).upper()
+        if not re.fullmatch(r"[0-9A-F]{12}", c):
+            raise ValueError("PlayStation GameShark code must be TTAAAAAA VVVV (12 hex digits): %r" % code)
+        kind, addr, v = c[:2], 0x80000000 | int(c[2:8], 16), int(c[8:], 16)
+        if kind == "80":
+            return None, addr, v.to_bytes(2, "little")
+        if kind == "30" and v <= 0xFF:
+            return None, addr, bytes([v])
+        raise ValueError("GameShark %s: only constant writes (80 = 16 bit, 30 = 8 bit) can be held; use "
+                         "freeze:ADDR=HEX for others" % code)
+
+    # ---- running
+    def open(self, rom, model=None, seed=1, turbo=True, sav=None):
+        import ctypes, shutil, tempfile
+        import lrcore
+        if not os.path.exists(self.SO):
+            raise SystemExit("%s missing: run sh tools/setup_emu.sh ps1" % self.emulator)
+        model = model or "ntsc-u"
+        free = model.endswith("-openbios")
+        region = model[:-len("-openbios")] if free else model
+        if region not in self.MODELS:
+            raise SystemExit("PlayStation model %r unknown (REGION[-openbios]; regions: %s)" % (
+                model, " ".join(self.MODELS)))
+        self.tmp = tempfile.mkdtemp(prefix="gamedb-core")
+        if free:
+            if not os.path.exists(self.OPENBIOS):
+                raise SystemExit("OpenBIOS missing: run sh tools/setup_emu.sh ps1")
+            shutil.copyfile(self.OPENBIOS, os.path.join(self.tmp, "openbios.bin"))
+        else:
+            names, _ = self.BIOSES[region]
+            shutil.copyfile(self.bios(region), os.path.join(self.tmp, names[0]))
+        options = {"beetle_psx_renderer": "software", "beetle_psx_gpu_thread": "disabled",
+                   "beetle_psx_cpu_dynarec": "disabled", "beetle_psx_cpu_freq_scale": "100%(native)",
+                   "beetle_psx_cd_access_method": "sync", "beetle_psx_cd_fastload": "2x(native)",
+                   "beetle_psx_skip_bios": "disabled", "beetle_psx_region": self.MODELS[region],
+                   "beetle_psx_override_bios": "openbios" if free else "disabled",
+                   "beetle_psx_use_mednafen_memcard0_method": "libretro", "beetle_psx_enable_memcard1": "disabled",
+                   "beetle_psx_shared_memory_cards": "disabled", "beetle_psx_crop_overscan": "static",
+                   "beetle_psx_image_crop": "disabled", "beetle_psx_display_osd": "disabled",
+                   "beetle_psx_aspect_ratio": "uncorrected", "beetle_psx_internal_resolution": "1x(native)",
+                   "beetle_psx_dither_mode": "1x(native)", "beetle_psx_deinterlacer": "weave",
+                   "beetle_psx_frame_duping": "disabled", "beetle_psx_analog_toggle": "disabled",
+                   "beetle_psx_widescreen_hack": "disabled", "beetle_psx_pgxp_mode": "disabled",
+                   "beetle_psx_gte_overclock": "disabled", "beetle_psx_display_internal_fps": "disabled",
+                   "beetle_psx_display_vram": "disabled", "beetle_psx_initial_scanline": "0",
+                   "beetle_psx_last_scanline": "239", "beetle_psx_initial_scanline_pal": "0",
+                   "beetle_psx_last_scanline_pal": "287"}
+        self.c = lrcore.Core(self.SO, os.path.abspath(rom), system_dir=self.tmp, save_dir=self.tmp,
+                             options=options, defaults=True, av_info=True)
+        L = self.c.L
+        L.retro_set_controller_port_device(0, 1)            # RETRO_DEVICE_JOYPAD: digital pad
+        L.retro_gamedb_pc.restype = ctypes.c_uint32
+        # The disc's own region picks the console region and the BIOS file (the region option is only the
+        # core's fallback); a disc of another region would boot without the BIOS given here: refused.
+        L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
+        disc = {0: "ntsc-j", 1: "ntsc-u", 2: "pal"}.get(L.retro_gamedb_region())
+        if disc != region or L.retro_gamedb_bios_found() != 1:
+            self.close()
+            raise SystemExit("this disc is a %s disc; the model is %s (game.json \"model\": %s%s)" % (
+                disc, model, disc, "-openbios" if free else ""))
+        if sav:
+            data, card = open(sav, "rb").read(), self.c.memory(lrcore.MEM_SAVE_RAM)
+            if len(data) != len(card):
+                raise SystemExit("%s is %d bytes; a memory card image is %d" % (sav, len(data), len(card)))
+            ctypes.memmove(card, data, len(data))
+        self.c.size = self.native_size
+        self._search = None
+        return self
+
+    def input(self, keys):
+        self.c.keys = {self.PAD[k] for k in keys}
+
+    def save_state(self, path):
+        open(os.path.abspath(path), "wb").write(self.STATE + zlib.compress(self.c.serialize(), 1))
+
+    def load_state(self, path):
+        data = open(os.path.abspath(path), "rb").read()
+        if not data.startswith(self.STATE):
+            raise RuntimeError("not a PlayStation savestate of this tool version (delete work/cache): %s" % path)
+        self.c.unserialize(zlib.decompress(data[len(self.STATE):]))
+
+    @staticmethod
+    def _phys(addr):
+        a = addr & 0x1FFFFFFF
+        return a & 0x1FFFFF if a < 0x800000 else a
+
+    def peek(self, addr, n, bank=None):
+        if bank is not None:
+            raise NotImplementedError("peek reads the CPU address space only (no bank argument)")
+        return self.c.peek_map(self._phys(addr), n)
+
+    def poke(self, addr, data):
+        self.c.poke_map(self._phys(addr), bytes(data))
+
+    def _snapshot(self, wide):
+        out = {}
+        for base, size in self.SEARCH:
+            d = self.peek(base, size + (1 if wide else 0))
+            if wide:
+                out.update({base + i: d[i] | d[i + 1] << 8 for i in range(size)})
+            else:
+                out.update(zip(range(base, base + size), d))
+        return out
+
+    def regs(self):
+        return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
+
+
+# ------------------------------------------------------------------ Atari Jaguar (Virtual Jaguar libretro core)
+class Jaguar(Libretro):
+    """Virtual Jaguar (the libretro continuation, in-process through tools/lrcore.py, patched with
+    tools/virtualjaguar-debug.patch: retro_gamedb_pad/peek/poke/pc). Cartridges only (.j64, .jag); Jaguar CD is
+    not set up. No BIOS file needed: the boot ROMs are built into the core.
+    Models: ntsc (60 Hz, default), pal (50 Hz): the core's high-level boot (no logo, straight into the game, the
+    core's recommended setting); ntsc-bios, pal-bios: the real Series K boot ROM first (the Jaguar logo; only
+    signed cartridges pass it).
+    Buttons: up down left right a b c option pause, keypad 0-9 star hash (all 21 of the controller, port 1).
+    Memory is the 68000's 24-bit address space: 000000-1FFFFF DRAM (2 MiB), 800000- the cartridge, F00000-
+    the chips' registers and RAM (F03000 GPU RAM, F1B000 DSP RAM). peek has no side effects; poke writes RAM
+    only (DRAM, CLUT, line buffer, GPU and DSP RAM). Multi-byte values are big-endian. The battery save is the
+    cartridge EEPROM (128 bytes, 64 big-endian words)."""
+    # button -> bit: the core's joystick.h BUTTON_* slots
+    PAD = {"up": 0, "down": 1, "left": 2, "right": 3, "star": 4, "7": 5, "4": 6, "1": 7, "0": 8, "8": 9, "5": 10,
+           "2": 11, "hash": 12, "9": 13, "6": 14, "3": 15, "a": 16, "b": 17, "c": 18, "option": 19, "pause": 20}
+    keys = set(PAD)
+    extensions = (".j64", ".jag")
+    native_size = (352, 240)
+    emulator = "Virtual Jaguar libretro core"
+    SO = os.path.join(HERE, "virtualjaguar", "virtualjaguar_libretro.so")
+    MODELS = {"ntsc": ("disabled", "disabled"), "pal": ("enabled", "disabled"),
+              "ntsc-bios": ("disabled", "enabled"), "pal-bios": ("enabled", "enabled")}   # (pal, bios)
+    PC_FORMAT = "%06x"
+    ENDIAN = "be"
+    DRAM = 0x200000
+    SEARCH = [(0x000000, 0x200000)]
+    STATE = b"GAMEDB-JAGUAR-STATE-1\n"
+    SAVE_HELP = ("`.sav` = the cartridge EEPROM (128 bytes, 64 big-endian words): rename it to the game's `.srm` "
+                 "for RetroArch's Virtual Jaguar core.")
+
+    @staticmethod
+    def identify(data):
+        """A Jaguar cartridge has no title in its header: size, the universal header's entry vector (800404)."""
+        head = data[0x400:0x408] if len(data) >= 0x408 else b""
+        entry = int.from_bytes(head[4:8], "big") if head else None
+        info = {"platform": "jaguar", "model": "ntsc", "rom_kib": len(data) // 1024, "header_title": None,
+                "ram_kib": 0.125, "crc32": crc32(data)}     # the 128-byte EEPROM (the core gives every cart one)
+        if entry is not None:
+            info["entry"] = "%06X" % (entry & 0xFFFFFF)
+            info["rom_config"] = head[:4].hex().upper()
+        return info
+
+    def open(self, rom, model=None, seed=1, turbo=True, sav=None):
+        import ctypes
+        model = model or "ntsc"
+        if model not in self.MODELS:
+            raise SystemExit("Jaguar model %r unknown (have: %s)" % (model, ", ".join(self.MODELS)))
+        pal, bios = self.MODELS[model]
+        # fixed setup: the console as it was (no enhancements, no per-title tweaks, no frame skipping, no link
+        # cable, the accurate blitter); the core's defaults for the rest (defaults=True), as a real frontend
+        self._open(rom, {
+            "virtualjaguar_pal": pal, "virtualjaguar_bios": bios, "virtualjaguar_bios_type": "k",
+            "virtualjaguar_usefastblitter": "disabled", "virtualjaguar_true_color": "disabled",
+            "virtualjaguar_internal_resolution": "1x", "virtualjaguar_widescreen": "disabled",
+            "virtualjaguar_pertitle_defaults": "disabled", "virtualjaguar_enhancement_hooks": "disabled",
+            "virtualjaguar_frameskip": "disabled", "virtualjaguar_risc_clock_scale": "1x",
+            "virtualjaguar_netlink": "disabled", "virtualjaguar_voice_chat": "disabled",
+            "virtualjaguar_texture_dump": "disabled", "virtualjaguar_texture_replace": "disabled",
+            "virtualjaguar_gdb_stub": "disabled", "virtualjaguar_alt_inputs": "disabled",
+            "virtualjaguar_crash_detect": "disabled"}, sav)
+        return self
+
+    def _open(self, rom, options, sav):
+        import ctypes, tempfile
+        import lrcore
+        if not os.path.exists(self.SO):
+            raise SystemExit("%s missing: run sh tools/setup_emu.sh jaguar" % self.emulator)
+        self.tmp = tempfile.mkdtemp(prefix="gamedb-core")
+        self.c = lrcore.Core(self.SO, os.path.abspath(rom), system_dir=self.tmp, save_dir=self.tmp,
+                             options=options, defaults=True, av_info=True)
+        self._bind(self.c.L)
+        # The EEPROM goes in before the first frame (the core unpacks its save buffer then). Without a save, an
+        # erased chip (all FF): the core means to start blank, but would unpack its zero-filled buffer over it.
+        ram = self.c.memory(lrcore.MEM_SAVE_RAM)
+        data = open(sav, "rb").read() if sav else b"\xff" * len(ram or b"")
+        if sav and (ram is None or len(data) != len(ram)):
+            raise SystemExit("%s is %d bytes; this cartridge's save is %d" % (sav, len(data), len(ram or b"")))
+        if ram is not None:
+            ctypes.memmove(ram, data, len(data))
+        self.c.size = self.native_size
+        self._search = None
+        self.input([])
+        return self
+
+    def _bind(self, L):
+        import ctypes
+        L.retro_gamedb_pad.restype, L.retro_gamedb_pad.argtypes = None, [ctypes.c_uint, ctypes.c_uint32]
+        L.retro_gamedb_peek.restype, L.retro_gamedb_peek.argtypes = ctypes.c_int, [ctypes.c_uint32]
+        L.retro_gamedb_poke.restype, L.retro_gamedb_poke.argtypes = ctypes.c_int, [ctypes.c_uint32, ctypes.c_uint8]
+        L.retro_gamedb_pc.restype = ctypes.c_uint32
+        # The disc's own region picks the console region and the BIOS file (the region option is only the
+        # core's fallback); a disc of another region would boot without the BIOS given here: refused.
+        L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
+        disc = {0: "ntsc-j", 1: "ntsc-u", 2: "pal"}.get(L.retro_gamedb_region())
+        if disc != region or L.retro_gamedb_bios_found() != 1:
+            self.close()
+            raise SystemExit("this disc is a %s disc; the model is %s (game.json \"model\": %s%s)" % (
+                disc, model, disc, "-openbios" if free else ""))
+
+    def input(self, keys):
+        mask = 0
+        for k in keys:
+            mask |= 1 << self.PAD[k]
+        self.c.L.retro_gamedb_pad(0, mask)
+
+    def save_state(self, path):
+        open(os.path.abspath(path), "wb").write(self.STATE + zlib.compress(self.c.serialize(), 1))
+
+    def load_state(self, path):
+        data = open(os.path.abspath(path), "rb").read()
+        if not data.startswith(self.STATE):
+            raise RuntimeError("not a Jaguar savestate of this tool version (delete work/cache): %s" % path)
+        self.c.unserialize(zlib.decompress(data[len(self.STATE):]))
+
+    def _dram(self):
+        import lrcore
+        return self.c.memory(lrcore.MEM_SYSTEM_RAM)
+
+    def peek(self, addr, n, bank=None):
+        if bank is not None:
+            raise NotImplementedError("peek reads the 68000 address space only (no bank argument)")
+        addr &= 0xFFFFFF
+        if addr + n <= self.DRAM:
+            return bytes(self._dram()[addr:addr + n])
+        out, f = bytearray(), self.c.L.retro_gamedb_peek
+        for i in range(n):
+            v = f((addr + i) & 0xFFFFFF)
+            if v < 0:
+                raise ValueError("%06X cannot be read" % ((addr + i) & 0xFFFFFF))
+            out.append(v)
+        return bytes(out)
+
+    def poke(self, addr, data):
+        addr, data = addr & 0xFFFFFF, bytes(data)
+        if addr + len(data) <= self.DRAM:
+            self._dram()[addr:addr + len(data)] = data
+            return
+        for i, b in enumerate(data):
+            if not self.c.L.retro_gamedb_poke((addr + i) & 0xFFFFFF, b):
+                raise ValueError("%06X is not RAM (DRAM, CLUT, line buffer, GPU or DSP RAM)" % ((addr + i) & 0xFFFFFF))
+
+    def _snapshot(self, wide):
+        out = {}
+        for base, size in self.SEARCH:
+            d = self.peek(base, size + (1 if wide else 0))
+            if wide:
+                out.update({base + i: d[i] << 8 | d[i + 1] for i in range(size)})     # 68000: big-endian
+            else:
+                out.update(zip(range(base, base + size), d))
+        return out
+
+    def regs(self):
+        return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
+
+
 PLATFORMS = {"gb": GameBoy, "gbc": GameBoy, "nes": Nes, "snes": Snes, "sms": Sms, "md": MegaDrive, "dos": Dos, "apple2": Apple2,
-             "amiga": Amiga, "c64": C64}
+             "amiga": Amiga, "c64": C64, "ps1": Ps1, "jaguar": Jaguar}
 
 
 def backend(platform):

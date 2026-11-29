@@ -1,0 +1,129 @@
+title_screen | title | Title: ALIEN vs PREDATOR logo, 1994 copyright lines | @title
+menu_main | menu | Main menu: Select Character, Restore Game, High Scores, Credits | @menu
+select_alien | menu | Character select: the Alien in front | @select
+select_predator | menu | Character select: the Predator | @select,right,w120
+select_marine | menu | Character select: the Colonial Marine | @select,left,w120
+brief_alien | cutscene | Alien briefing: "Queen is gone... Find Queen... Rescue..." | @select,a,w600
+brief_predator | cutscene | Predator briefing: claim the skull of the Alien Queen | @select,right,w60,a,w600
+brief_marine | cutscene | Marine briefing: brig release record of Pvt. Lance J. Lewis | @select,left,w60,a,w1000
+intro_signal | cutscene | Attract intro: signal received, tug sent to retrieve the vessel | @menu,w1500,!
+intro_docked | cutscene | Attract intro: vessel docked at Service Bay 5, intruder alert | @menu,w2400,!
+intro_proximity | cutscene | Attract intro: proximity alert, new vessel entering the sector | @menu,w3300,!
+highscores | menu | High score table | @menu,down*2,a,w120
+credits | credits | Credits scroll: producer and programmers | @menu,down*3,a,w200,!
+marine_brig | gameplay | Marine start: brig cell on sublevel 3, no weapons | @start
+marine_cell_open | gameplay | Marine opens the cell bars: a dead Marine lies in the corridor | @start,a,w60
+pickup_shotgun | inventory | SHOTGUN COLLECTED from the dead Marine | @start,a,w60,up:16,up:16,up:11,up:7,up:16,up:14,up:9,right:12,!
+pickup_rounds | inventory | SHOTGUN ROUNDS COLLECTED at a wall locker | @start,poke:2F1CE=00208000,poke:2F1D2=00064000,poke:2F1D6=C000,w30,!
+hud_marine | hud | Marine HUD: score, security 07, four weapons with ammo bars, pulse rifle | @start,WARP:02,w180,GEAR,poke:30AD0=07,poke:30A76=0001FBD0,2,w60,!
+env_sublevel1 | gameplay | Sublevel 1: storage hall with barrels | @start,WARP:01,w180,!
+env_sublevel2 | gameplay | Sublevel 2: corridor with barrels and crates | @start,WARP:02,w180,!
+env_sublevel3 | gameplay | Sublevel 3: a long corridor of the brig block | @start,a,w60,up:16,up:16,up:11,up:7,up:16,up:14,up:9,right:12,w4,right:12,w4,right:12,w4,right:7,w4,right:5,w4,right:3,w4,right:3,w4,up:16,right:12,w4,right:6,w4,right:4,w4,right:2,w4,right:2,w4,right:2,w4,right:2,w4,up:16,right:5,w4,right:3,w4,up:8,left:6,w4,up:16,up:16,up:9,up:16,left:6,w4,left:4,w4,left:2,w4,up:16,up:8,up:6,up:16,up:15,up:8,right:12,w4,right:12,w4,right:12,w4,right:12,w4,right:10,w4,right:4,w4,right:2,w4,right:2,w4,right:2,w4,right:2,w4,up:16,right:11,w4,right:6,w4,right:3,w4,right:3,w4,right:1,w4,up:16,up:8,up:6,up:16,up:14,left:7,w4,left:2,w4,left:2,w4,left:2,w4,left:2,w4,up:9,up:16,!
+env_sublevel3_office | gameplay | Sublevel 3: brig office with a terminal at the end | @start,poke:2F1CE=002C8000,poke:2F1D2=000F8000,poke:2F1D6=4000,w60,!
+marine_alien_office | gameplay | Brig office: an Alien beside a dead Marine | @start,poke:2F1CE=002A8000,poke:2F1D2=00108000,poke:2F1D6=4000,w60,!
+env_sublevel4 | gameplay | Sublevel 4: corridor with pipes | @start,WARP:04,w100,!
+marine_alien_sublevel4 | gameplay | Sublevel 4: an Alien right in front of the Marine | @start,WARP:04,w180,right:64,w10,!
+entering_sublevel | system | Arrival on a new level: "ENTERING SUBLEVEL 5" | @start,WARP:05,!
+marine_alien_sublevel5 | gameplay | Sublevel 5: an Alien charges across the resin-covered hall | @start,WARP:05,w200,left:64,w10,!
+env_alien_ship | gameplay | The Alien ship: ribbed organic corridor and door | @start,WARP:0e,w180,!
+env_predator_ship | gameplay | The Predator ship: patterned walls and a sliding door | @start,WARP:0f,w180,!
+airduct_alien | gameplay | Air duct: an Alien attacks the Marine, the screen flashes red | @start,WARP:07,w180,!
+marine_shotgun | gameplay | Shotgun in hand, an Alien right in front of the Marine | @start,WARP:04,GEAR,1,w10,right:32,right:32,b,w4,w4,w4,w20,b,w4,!
+marine_pulse_rifle_hit | gameplay | Pulse rifle burst: hit sparks on an Alien | @start,WARP:04,GEAR,2,w10,right:32,right:32,b:6,b:6,!
+marine_pulse_rifle_kill | gameplay | Pulse rifle: the Alien is thrown back as it dies | @start,WARP:04,GEAR,2,w10,right:32,right:32,b:6,b:6,b:6,!
+marine_alien_dead | gameplay | Alien killed: score 10000, acid splash on the floor | @start,WARP:04,GEAR,2,w10,right:32,right:32,b:6,b:6,b:6,b:20,w30
+marine_flamethrower | gameplay | Flamethrower fired at an Alien | @start,WARP:04,GEAR,3,w10,right:32,right:32,b:6,b:6,b:6,!
+marine_smartgun | gameplay | Smart gun firing at an Alien | @start,WARP:04,GEAR,4,w10,right:32,right:32,b:6,b:6,!
+marine_hurt | gameplay | Marine hit by the Alien: red damage flash | @start,WARP:04,GEAR,4,w10,right:32,right:32,b:6,b:6,b:6,!
+marine_tracker | system | Motion tracker on (debug Option+8) | @start,DEBUG,w30,settle,pause,w60,settle,up:30,settle,option+8,w60,!
+marine_alien_group | gameplay | Sublevel 1: a pack of Aliens advances through the barrel store | @start,WARP:01,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=C000,2,w10,w200,!
+marine_tracker_blips | system | Motion tracker: blips and 05.85 m to the nearest Alien of a pack | @start,DEBUG,w30,settle,pause,w60,settle,up:30,settle,option+8,w60,WARP:01,w60,freeze:30A6A=03A2,poke:2F1D6=C000,w100,!
+marine_shotgun_fire | gameplay | Shotgun fired at Aliens across the hall: muzzle flash | @start,WARP:01,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=C000,1,w10,w200,b:6,w4,!
+marine_pulse_fire | gameplay | Pulse rifle fired at the advancing Aliens | @start,WARP:01,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=C000,2,w10,w200,b:6,w4,!
+marine_flamer_fire | gameplay | Flamethrower fireballs roll toward the Aliens | @start,WARP:01,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=C000,3,w10,w200,b:6,b:6,b:6,!
+marine_smartgun_fire | gameplay | Smart gun firing a burst at mid range | @start,WARP:01,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=C000,4,w10,w200,b:6,w4,b:6,!
+marine_facehuggers | gameplay | Sublevel 2: two facehuggers scuttle down the corridor | @start,WARP:02,w180,poke:2F1CE=00068000,poke:2F1D2=00198000,poke:2F1D6=8000,w20,w30,!
+marine_facehugger_close | gameplay | Sublevel 4: a facehugger right in front of the Marine | @start,WARP:04,w180,poke:2F1CE=000B8000,poke:2F1D2=00178000,poke:2F1D6=0000,w20,w30,!
+marine_facehugger_attached | gameplay | A facehugger clamps onto the Marine's face: red screen | @start,WARP:04,w180,freeze:30A6A=03A2,poke:2F1CE=000B8000,poke:2F1D2=00178000,poke:2F1D6=0000,w20,up:8,w20,w20,!
+marine_predator | gameplay | Sublevel 5: a Predator, visible, attacks the Marine | @start,WARP:05,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=1B00,w4,w20*5,!
+marine_predator_cloaked | gameplay | The Predator turns invisible: a shimmer at right, red damage flash | @start,WARP:05,w60,GEAR,freeze:30A6A=03A2,poke:2F1D6=1B00,w4,w20*6,!
+marine_queen | boss | Alien ship: the Alien Queen comes at the Marine | @start,WARP:0e,w180,GEAR,freeze:30A6A=03A2,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,w30,!
+marine_alien_facehugger_ship | gameplay | Alien ship: a warrior Alien and a facehugger | @start,WARP:0e,w180,poke:2F1CE=001B8000,poke:2F1D2=00068000,poke:2F1D6=0000,w20,w30,!
+predator_egg | gameplay | Alien ship: an opened egg in a side chamber | @start_predator,WARP:0e,w180,poke:2F1CE=000C8000,poke:2F1D2=00118000,poke:2F1D6=0000,w20,w30,!
+self_destruct | system | Self-destruct running: red alert lighting, TIME 1:59 to escape | @start,poke:30A66=0001,w60,w200,!
+ending_marine_launch | ending | Escape capsule launch countdown: "Five Four Three" | @start,poke:30A68=0001,poke:30A62=0001,w60,w200,!
+ending_marine_zero | ending | "Zero": the base explodes behind the escape capsule | @start,poke:30A68=0001,poke:30A62=0001,w60,w200,w300,!
+ending_marine_report | ending | Transport Irata report: escape pod retrieved from Golgotha | @start,poke:30A68=0001,poke:30A62=0001,w60,w200,w300,w400,w300,!
+ending_marine_survivor | ending | "One Survivor: Private Lewis", mental condition under evaluation | @start,poke:30A68=0001,poke:30A62=0001,w60,w200,w300,w400,w300,w300,w200,!
+ending_marine_destroyed | ending | Failure: the base destroyed, no escape pods launched | @start,poke:30A62=0001,w60,w200,!
+terminal | gameplay | A computer terminal on sublevel 3 | @start,poke:2F1CE=00174000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,!
+terminal_menu | menu | Terminal main menu: Level Schematic, General Log | @start,poke:2F1CE=0017B000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,a,w400
+map_level3 | map | Level schematic: sublevel 3 with the room legend | @start,poke:2F1CE=0017B000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,a,w400,b,w300,!
+log_page1 | dialogue | General Log page 1: the Aliens have mastered the airducts | @start,poke:2F1CE=0017B000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,a,w400,down,w30,b,w600,!
+log_page2 | dialogue | General Log page 2: no response to the distress signals | @start,poke:2F1CE=0017B000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,a,w400,down,w30,b,w600,a,w600,!
+log_page3 | dialogue | General Log page 3: weapons and ammo in the armouries on levels 2 and 4 | @start,poke:2F1CE=0017B000,poke:2F1D2=00068000,poke:2F1D6=0000,w30,a,w400,down,w30,b,w600,a,w600,a,w600,!
+sign_brig | gameplay | Wall sign: BRIG | @start,poke:2F1CE=00204000,poke:2F1D2=000C8000,poke:2F1D6=0000,w30
+sign_sublevel | gameplay | Wall sign: SUB LEVEL 3 | @start,poke:2F1CE=001FC000,poke:2F1D2=00158000,poke:2F1D6=8000,w30
+door_closed | gameplay | A closed door on sublevel 3 | @start,poke:2F1CE=00174000,poke:2F1D2=00088000,poke:2F1D6=0000,w30
+airlock_door | gameplay | Airlock doors on sublevel 3 | @start,poke:2F1CE=00168000,poke:2F1D2=00294000,poke:2F1D6=C000,w30
+vent | gameplay | An air duct vent in the wall | @start,poke:2F1CE=001A4000,poke:2F1D2=00038000,poke:2F1D6=0000,w30
+vent_entered | gameplay | Through the vent: inside an air duct | @start,poke:2F1CE=001AB000,poke:2F1D2=00038000,poke:2F1D6=0000,w30,a,w120,!
+lift_hatch | gameplay | Lift hatch, closed | @start,poke:2F1CE=00216000,poke:2F1D2=00158000,poke:2F1D6=0000,w30
+lift_inside | gameplay | Inside the lift: up and down arrows | @start,poke:2F1CE=00216000,poke:2F1D2=00158000,poke:2F1D6=0000,w30,a,w90,!
+lift_arrived | gameplay | Lift doors open on sublevel 4: an Alien is waiting | @start,poke:2F1CE=00216000,poke:2F1D2=00158000,poke:2F1D6=0000,w30,a,w90,up:40,w30,a+down:30,w600,right:128,w20,a,w90,!
+pause_paused | menu | Game paused | @start,pause,w30
+pause_options | save | Pause/Option menu: HUD brightness, GAME 1-3 save slots | @start,pause,w30,option,w30,down,w20
+menu_restore | save | Restore Game list: GAME 1 in Marine type, two empty slots | sav:01_start,MENU,down,w30,a,w120
+gameover | gameover | Death: USCM badge, "SIMULATION TERMINATED" | @start,WARP:04,poke:30A76=0006AC02,poke:30A6A=0010,w300,w300
+highscore_entry | menu | New high score: name entry, R and Y set in fourth place | @start,WARP:04,poke:30A76=0006AC02,poke:30A6A=0010,w300,w300,w300,a,w200,up*15,right,up*7,!
+highscore_ryz | menu | High score table with RYZ 437250 in fourth place | @start,WARP:04,poke:30A76=0006AC02,poke:30A6A=0010,w300,w300,w300,a,w200,up*15,right,up*7,right,up*6,a,w400,a,w400,down,w30,down,w30,a,w150
+alien_start | gameplay | Alien start inside the Alien ship | @start_alien,!
+alien_sublevel1 | gameplay | Alien on sublevel 1: barrel store, claw HUD | @start_alien,WARP:01,w180,!
+alien_sublevel2 | gameplay | Alien on sublevel 2: long office corridor | @start_alien,WARP:02,w180,!
+alien_hurt | gameplay | Alien under attack on sublevel 4: purple damage flash | @start_alien,WARP:04,w180,!
+alien_predator_ship | gameplay | Alien in the Predator ship | @start_alien,WARP:0f,w180,!
+alien_marine_enemy | gameplay | Alien ship: a Marine stands in the doorway ahead | @start_alien,poke:2F1D6=8000,w40,!
+alien_marine_fires | gameplay | The Marine fires at the Alien from close range: muzzle flash | @start_alien,poke:2F1D6=8800,w10,up:8,w4,w8*4,!
+alien_hurt_marine | gameplay | Alien hit by the Marine's fire: purple damage flash | @start_alien,poke:2F1D6=8800,w10,up:8,w4,w8*7,!
+alien_claw | gameplay | Claw attack: the Marine staggers back, bleeding | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,a:8,w4,c:8,w4,a:8,!
+alien_marine_dying | gameplay | The Marine slumps to the floor | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,a:8,w4,c:8,w4,a:8,w10,!
+alien_marine_killed | gameplay | Marine killed: his body on the floor, score 20000 | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,a:8,w4,c:8,w4,a:8,w10,w20,!
+alien_cocoon_enemy | system | Claw, tail, claw: "COCOON THE ENEMY" over the stunned Marine | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,poke:3A7F6=04C8,a:8,w4,c:8,w4,a:8,!
+alien_cocoon_complete | system | "COCOON COMPLETED" after walking over the Marine | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,poke:3A7F6=04C8,a:8,w4,c:8,w4,a:8,w10,w20,w30,up:10,w20,!
+alien_cocoon | gameplay | A cocooned Marine left behind in the Alien ship | @start_alien,freeze:30A6A=0401,poke:2F1D6=8800,w10,up:8,w4,poke:3A7F2=0008,poke:3A7F6=04C8,a:8,w4,c:8,w4,a:8,w10,w20,w30,up:10,w60,down:30,w150,!
+alien_queen_cage | boss | Predator ship: the Alien Queen behind a cage of electric pylons | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00244000,poke:2F1D2=00100000,poke:2F1D6=0000,w10,w8*7,!
+alien_queen_hall | gameplay | Predator ship: the Queen's cage seen from the hall | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00218000,poke:2F1D2=00100000,poke:2F1D6=0000,w20,!
+alien_queen_freed | boss | Cage generators down: the Alien Queen walks free | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00238000,poke:2F1D2=00100000,poke:2F1D6=0000,w20,poke:4B7C8=0000,w20,w40,w60,!
+alien_queen_close | boss | The freed Queen towers over the Alien, a Predator behind | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00238000,poke:2F1D2=00100000,poke:2F1D6=0000,w20,poke:4B7C8=0000,w120,poke:2F1D6=E000,w4,w10*3,!
+alien_predator_enemy | gameplay | Predator ship: a Predator stalks the Alien | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00238000,poke:2F1D2=00100000,poke:2F1D6=0000,w20,poke:4B7C8=0000,w120,poke:2F1D6=E000,w4,w10*7,!
+ending_alien | ending | Alien ending: "THE HIVE IS WHOLE AGAIN / EXPANSION CONTINUES" | @start_alien,WARP:0f,w180,freeze:30A6A=0401,poke:2F1CE=00238000,poke:2F1D2=00100000,poke:2F1D6=0000,w20,poke:4B7C8=0000,w20,w40,w60,w120,w200,!
+alien_gameover | gameover | Alien dead: GAME OVER across its view | @start_alien,poke:30A6A=0000,w30,!
+predator_start | gameplay | Predator start inside the Predator ship | @start_predator,!
+predator_cloak | system | Predator invisible: vision filter on, mask icon in the HUD | @start_predator,option,w120,!
+predator_filter | system | Predator vision filter changed with keypad 6 | @start_predator,option,w120,6,w60,!
+predator_sublevel1 | gameplay | Predator on sublevel 1: honor display and weapon list | @start_predator,WARP:01,w180,!
+predator_alien_ship | gameplay | Predator in the Alien ship | @start_predator,WARP:0e,w180,!
+predator_attained | system | Honor points pass 750,000: SHOULDER CANNON ATTAINED | @start_predator,poke:30A76=000BEC26,WARP:05,2,w36,!
+predator_combistick | gameplay | Predator with the combistick, an Alien ahead | @start_predator,poke:30A76=000BEC26,WARP:05,w240,1,w30,b,w6,!
+predator_cannon | gameplay | Shoulder cannon bolt flies at an Alien | @start_predator,poke:30A76=000BEC26,WARP:05,2,w30,b,w6,w10,!
+predator_cannon_kill | gameplay | Shoulder cannon kill: acid on the floor, honor points up | @start_predator,poke:30A76=000BEC26,WARP:05,2,w30,b,w6,w10,b,w6,!
+predator_smartdisc | gameplay | Smart disc selected, an Alien closes in | @start_predator,poke:30A76=000BEC26,WARP:05,w240,3,w30,b,w4,w8,w8,!
+predator_hurt | gameplay | Predator hit by an Alien: yellow-green flash | @start_predator,poke:30A76=000BEC26,WARP:05,w240,3,w30,b,w4,w8,w8,w20,!
+predator_marines | gameplay | Sublevel 1: Marine fire bursts on the Predator, green-yellow flash | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w4,w20,!
+predator_blade_marine | gameplay | Wrist blade slashes a Marine at close range | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w40,poke:2F1CE=00129C00,poke:2F1D2=00169800,poke:2F1D6=C000,w4,b:8,w4,!
+predator_marine_shoots | gameplay | A Marine fires back at the Predator from point-blank range | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w40,poke:2F1CE=00129C00,poke:2F1D2=00169800,poke:2F1D6=C000,w4,b:8,w4,w8,w20,b:8,w4,!
+predator_marine_killed | gameplay | Marine cut down by the wrist blade: his body on the floor | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w40,poke:2F1CE=00129C00,poke:2F1D2=00169800,poke:2F1D6=C000,w4,b:8,w4,w8,w20,b:8,w4,w8,w20,b:8,!
+predator_invisible_blade | gameplay | Invisible Predator strikes a Marine with the wrist blade | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w40,poke:2F1CE=00129C00,poke:2F1D2=00169800,poke:2F1D6=C000,option,w30,b:8,!
+predator_invisible_hit | gameplay | A Marine's shot flashes on the invisible Predator | @start_predator,WARP:01,w60,freeze:30A6A=0B5E,poke:2F1CE=00138000,poke:2F1D2=00158000,poke:2F1D6=C000,w40,poke:2F1CE=00129C00,poke:2F1D2=00169800,poke:2F1D6=C000,option,w30,b:8,w8,w20,b:8,w8,w20,b:8,w8,w20,!
+predator_egg_chamber | gameplay | Alien ship: the Queen's chamber with eggs and a warrior Alien | @start_predator,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00188000,poke:2F1D2=00118000,poke:2F1D6=4000,w4,w10,!
+predator_queen | boss | Alien ship: the Alien Queen rises from her eggs | @start_predator,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,w30,!
+predator_queen_attack | boss | The Queen strikes the Predator: green flash | @start_predator,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,w30,w30,w30,!
+predator_queen_cannon | boss | Shoulder cannon bolt fired at the Alien Queen | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,2,w30,b:8,w6,!
+predator_queen_dead | boss | The Alien Queen lies dead | @start_predator,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,w30,w30,w30,poke:3BDE2=0000,w10,w20,!
+ending_predator | ending | Predator ending: "HONOR IS YOURS!" over the Queen's body | @start_predator,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,w30,w30,w30,poke:3BDE2=0000,w10,w20,w30,w60,w100,w100,!
+predator_vision_1 | system | Cloaked in the Queen's chamber: first vision filter | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,option,w30,!
+predator_vision_2 | system | Vision filter 2 (keypad 6): edge-lit thermal colours | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,option,w30,6,w20,!
+predator_vision_3 | system | Vision filter 3: green and blue contour view | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,option,w30,6,w20,6,w20,!
+predator_vision_4 | system | Vision filter 4: magenta view | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,option,w30,6,w20,6,w20,6,w20,!
+predator_vision_5 | system | Vision filter 5: rainbow heat view | @start_predator,poke:30A76=000BEC26,WARP:0e,w180,freeze:30A6A=0B5E,poke:2F1CE=00168000,poke:2F1D2=000DD000,poke:2F1D6=E000,w10,option,w30,6,w20,6,w20,6,w20,6,w20,!
+predator_gameover | gameover | Predator dead: GAME OVER across its view | @start_predator,WARP:01,w60,poke:30A6A=0000,w30,!

@@ -2,6 +2,7 @@
 the private repository ryz/game-hacking-r, so a fresh session can restore what this public repository never holds.
 
   python3 tools/vault.py push GAME [PATH ...] --booted "what the boot check showed" [--frames N] [--route TOKS] [-m MSG]
+                         [--url URL]                      --url: a download link for the ROM instead of the file
                                                           smoke-test GAME's ROM, then copy its data from rom/ into
                                                           the vault, commit, push
   python3 tools/vault.py push system/PLATFORM PATH ...    platform files (Amiga Kickstarts: rom/kickstart/...)
@@ -31,7 +32,11 @@ Vault layout (one folder per game, as games/ here):
 
 The vault checkout: $GAMEDB_VAULT, else ../game-hacking-r next to this repository, else work/vault/ (cloned on
 first use). A cloud session must attach the repository first (add_repo ryz/game-hacking-r). push commits straight
-to the vault's main branch (owner's rule 2026-11-21). GitHub refuses files over 100 MB: such a file is refused here.
+to the vault's main branch (owner's rule 2026-11-21). GitHub refuses files over 100 MB, and larger files are not split either (owner's rule 2026-11-28): for a ROM that
+large (most PlayStation discs) the vault keeps the owner's download link instead (push --url URL; files.json
+entry "url", no file), and pull downloads it and checks its SHA-1. The link stays in the private vault, never in
+this repository. Dropbox share links are fetched from dl.dropboxusercontent.com (the host the cloud
+environment allows).
 """
 import argparse, hashlib, json, os, shutil, subprocess, sys, time
 
@@ -180,13 +185,23 @@ def smoke(name, frames=3600, every=300, root=ROOT, route=None):
     return len(seen), colours, rel
 
 
+def download(url, dst):
+    """Fetch a link with curl (it knows the session's proxy). Dropbox share links are fetched from
+    dl.dropboxusercontent.com, which serves the same paths without the www.dropbox.com redirect."""
+    import re
+    url = re.sub(r"^https://(www\.)?dropbox\.com/", "https://dl.dropboxusercontent.com/", url)
+    r = subprocess.run(["curl", "-sSfL", "--retry", "3", "-o", dst, url], capture_output=True, text=True)
+    if r.returncode:
+        raise SystemExit("download failed (%s): %s" % (url.split("?")[0], r.stderr.strip()[-500:]))
+
+
 def load_index(vdir):
     p = os.path.join(vdir, "files.json")
     return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {"files": []}
 
 
 def push(name, extra=(), message=None, root=ROOT, vault=None, remote=True, booted=None, frames=3600, check=smoke,
-         route=None):
+         route=None, url=None):
     vault = vault or vault_dir(root)
     folder, platform, slug, meta = resolve(name, root)
     files = collect(platform, slug, meta, extra, root)
@@ -210,9 +225,10 @@ def push(name, extra=(), message=None, root=ROOT, vault=None, remote=True, boote
     changed = []
     for role, rel in files:
         full = os.path.join(root, rel)
-        if os.path.getsize(full) > MAX_BYTES:
-            raise SystemExit("%s is %d MB: GitHub refuses files over 100 MB; split or compress it first"
-                             % (rel, os.path.getsize(full) >> 20))
+        link = url if role == "rom" else None
+        if os.path.getsize(full) > MAX_BYTES and not link:
+            raise SystemExit("%s is %d MB: files over 100 MB stay out of the vault (GitHub's limit; not split, "
+                             "owner's rule 2026-11-28): give its download link with --url" % (rel, os.path.getsize(full) >> 20))
         sub = ROLE_DIRS[role] if slug else ""
         vname = (sub + "/" if sub else "") + os.path.basename(rel)
         taken = {e["vault"]: e["local"] for e in index["files"]}
@@ -220,14 +236,23 @@ def push(name, extra=(), message=None, root=ROOT, vault=None, remote=True, boote
             raise SystemExit("vault name %s/%s is already used by %s" % (folder, vname, taken[vname]))
         h = sha1(full)
         old = by_local.get(rel)
-        if old and old["sha1"] == h and os.path.exists(os.path.join(vdir, old["vault"])):
+        if old and old["sha1"] == h and (old.get("url") == link if link else
+                                         not old.get("url") and os.path.exists(os.path.join(vdir, old["vault"]))):
             continue
         dst = os.path.join(vdir, vname)
-        os.makedirs(os.path.dirname(dst), exist_ok=True)
-        shutil.copyfile(full, dst)
+        if link:                                        # the link instead of the file
+            if os.path.exists(dst):
+                os.remove(dst)
+        else:
+            os.makedirs(os.path.dirname(dst), exist_ok=True)
+            shutil.copyfile(full, dst)
         entry = {"vault": vname, "local": rel, "sha1": h, "size": os.path.getsize(full), "role": role}
+        if link:
+            entry["url"] = link
         if role == "rom" and result:
             entry["check"] = result
+        elif old and old.get("check") and old["sha1"] == h:      # same ROM stored another way: its check holds
+            entry["check"] = old["check"]
         if old:
             index["files"][index["files"].index(old)] = entry
         else:
@@ -242,7 +267,7 @@ def push(name, extra=(), message=None, root=ROOT, vault=None, remote=True, boote
     with open(os.path.join(vdir, "files.json"), "w", encoding="utf-8") as f:
         json.dump(index, f, indent=2)
         f.write("\n")
-    git(vault, "add", "--", folder)
+    git(vault, "add", "-A", "--", folder)
     msg = message or "%s: %s" % (folder, ", ".join(e["vault"] for e in changed))
     git(vault, "commit", "-q", "-m", msg)
     for e in changed:
@@ -278,6 +303,21 @@ def pull(name, root=ROOT, vault=None, remote=True, force=False):
             continue
         for e in index["files"]:
             src, dst = os.path.join(vault, folder, e["vault"]), os.path.join(root, e["local"])
+            if e.get("url"):
+                if os.path.exists(dst) and sha1(dst) == e["sha1"]:
+                    continue
+                if os.path.exists(dst) and not force:
+                    print("kept %s: differs from the vault (pull --force replaces it)" % e["local"])
+                    continue
+                os.makedirs(os.path.dirname(dst), exist_ok=True)
+                download(e["url"], dst + ".part")
+                if sha1(dst + ".part") != e["sha1"]:
+                    os.remove(dst + ".part")
+                    raise SystemExit("%s: the download does not match its SHA-1 (link changed?)" % e["local"])
+                os.replace(dst + ".part", dst)
+                done.append(e["local"])
+                print("downloaded %s (%d MB)" % (e["local"], e["size"] >> 20))
+                continue
             if sha1(src) != e["sha1"]:
                 raise SystemExit("vault file %s/%s does not match its SHA-1" % (folder, e["vault"]))
             if os.path.exists(dst):
@@ -297,7 +337,8 @@ def listing(vault):
     for d, _, fs in sorted(os.walk(vault)):
         if "files.json" in fs and ".git" not in d:
             index = load_index(d)
-            print("%-36s %s" % (os.path.relpath(d, vault), ", ".join(e["vault"] for e in index["files"])))
+            print("%-36s %s" % (os.path.relpath(d, vault), ", ".join(e["vault"] + (" (link)" if e.get("url") else "")
+                                                                   for e in index["files"])))
 
 
 def main():
@@ -307,6 +348,7 @@ def main():
     p.add_argument("game")
     p.add_argument("paths", nargs="*")
     p.add_argument("-m", "--message")
+    p.add_argument("--url", help="download link of the ROM, kept instead of the file (files over 100 MB)")
     p.add_argument("--booted", help="what the game showed in the boot check (title, menu...)")
     p.add_argument("--frames", type=int, default=3600, help="frames the boot check runs (default 3600)")
     p.add_argument("--route", help="tokens played after power-on, before the check counts pictures (a game that "
@@ -324,7 +366,7 @@ def main():
     if a.cmd == "check":
         smoke(a.game, frames=a.frames, **({"route": a.route} if a.route else {}))
     elif a.cmd == "push":
-        push(a.game, a.paths, a.message, booted=a.booted, frames=a.frames, route=a.route)
+        push(a.game, a.paths, a.message, booted=a.booted, frames=a.frames, route=a.route, url=a.url)
     elif a.cmd == "pull":
         pull(a.game, force=a.force)
     else:

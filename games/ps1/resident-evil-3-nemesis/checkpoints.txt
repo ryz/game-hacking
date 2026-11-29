@@ -1,0 +1,10 @@
+# name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
+# Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
+# title | Title screen, settled | TITLE,settle
+title | Title menu NEW GAME / LOAD GAME / GAME CONFIG, cursor on LOAD GAME (animated background, never settles) | pow,TITLE
+start | Jill, HARD MODE: first control in the burning alley after the opening films (zombies close in at once) | @title,NEWGAME
+start_easy | Jill, EASY MODE (assault rifle and extra items): first control in the burning alley | @title,NEWGAME_EASY
+live_selection_1 | First live selection at the R.P.D. gate: "Fight with the monster. / Enter the police station." (R110 warp: Brad film, Nemesis, then the choice) | @start,WARP:a736e8ea7d9dd00b00100003110200000000,w600,w300*6
+s_warehouse | Start set: warehouse R101 after Dario shuts himself in the container, first control (played from @start over the dumpster) | @start,square+up:500,cross,w100,square+up:200,cross,w200,w90,w1500,w1440,w1800,w750
+s_office | Start set: warehouse office R100, just entered from the warehouse walkway (played) | @s_warehouse,left:49,square+up:60,right:30,square+up:60,left:30,square+up:200,right:30,square+up:200,right:30,square+up:200,right:30,square+up:80,left:30,square+up:150,left:30,up:40,left:14,up:20,cross,w300,w200
+s_saved | Start set: first save made at the warehouse office typewriter (slot 1 Warehouse), Ink Ribbon x3 taken, then 2 left | @s_office,up:90,up:60,left:16,up:50,right:36,up:31,right:7,cross,w60,cross,w30,left:30,up:20,right:30,cross,w60,w30,left:30,up:20,right:30,cross,w60,up:10,cross,w60,w90,cross,w90,cross,w120,cross,w60,right:32,up:20,left:32,cross,w90,up:8,cross,w90,cross,w90,cross,w90,cross,w200,cross,w200,w200

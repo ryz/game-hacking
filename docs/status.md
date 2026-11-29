@@ -23,11 +23,13 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `apple2` | AppleWin libretro core (needs cmake) | 78 s | a disk image or a ZIP of disk images | reset keys, hard disk images with a real game, held keys / auto-repeat | [apple2.md](emulator/apple2.md) |
 | `amiga` | PUAE libretro core | 90 s | an ADF or a ZIP of ADFs; Kickstart ROMs in `rom/kickstart/` | `.ipf`, hard disk / WHDLoad, CD32 / CDTV, write-protected disks | [amiga.md](emulator/amiga.md) |
 | `c64` | VICE x64sc libretro core | 21 s | a D64/G64 (or a ZIP of them), PRG/T64, TAP or CRT | second drive, audio, paddles/mouse/light pen; G64, D71/D81, tapes and cartridges untested; first game Phantasie (2026-11-21) | [c64.md](emulator/c64.md) |
+| `ps1` | Beetle PSX libretro core, software renderer (+ OpenBIOS for tests) | 3 min | a CHD disc image (intake converts .cue/.bin); the region's real BIOS in `rom/bios/` | multi-disc, analog pad, port 2, memory card 2, `.pbp`/`.iso`/`.m3u`, `--patch` on discs; discs over 100 MB do not fit the vault; no game registered yet (backend 2026-11-26) | [ps1.md](emulator/ps1.md) |
+| `jaguar` | Virtual Jaguar libretro core (boot ROMs built in) | 41 s | a `.j64` / `.jag` cartridge | Jaguar CD, port 2 and other controllers, cheat codes; no game registered yet (backend 2026-11-27) | [jaguar.md](emulator/jaguar.md) |
 
 ## Tools
 | Tool | State |
 |---|---|
-| `vault.py` | game data (ROMs, dumps, patches, saves, Kickstarts) to and from the private repository `ryz/game-hacking-r`, one folder per game, SHA-1 checked; ROMs only after a boot check (2026-11-21) |
+| `vault.py` | game data (ROMs, dumps, patches, saves, Kickstarts, PS1 BIOS) to and from the private repository `ryz/game-hacking-r`, one folder per game, SHA-1 checked; ROMs only after a boot check (2026-11-21); ROMs over 100 MB as the owner's download link (`--url`, 2026-11-28) |
 | `intake.py`, `patch.py` | register a ROM (header, hashes, boot probe), owner's patches applied in order (IPS, BPS, UPS) |
 | `emu.py` | tokens, macros with arguments, checkpoints; a checkpoint chain is built once, each link cached, under a lock (2026-11-20) |
 | `play.py` | persistent session for exploring: do / undo / snap / checkpoint / goto / find / dump / diff / sample / record / export / text; native pictures, `call=N` in every status line (2026-11-20) |
@@ -38,8 +40,9 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `x3.py` | enlarged copies on demand; sets hold native pictures only (owner's rule 2026-11-20) |
 | `gamestable.py` | writes the game tables below and in `README.md` from each `game.json` |
 | `dis6502.py` | 6502 disassembler for NES games |
+| `dis68k.py` | 68000 disassembler for Mega Drive and Jaguar games (capstone) |
 
-Tests: `python3 -m pytest -q tests` (62, on generated test ROMs and disks for all eight platforms; a platform's
+Tests: `python3 -m pytest -q tests` (85, on generated test ROMs, disks and a test disc for all eleven platforms; a platform's
 tests are skipped when its emulator is not built).
 
 **Published sets re-verified with the 2026-11-20 tools** (chained checkpoint builds, parallel replays), each
@@ -103,6 +106,9 @@ its lens documents. Do not edit between the markers.
 | Dungeon Master | `games/amiga/dungeon-master/` | [main](../games/amiga/dungeon-master/shots/main/index.md) 111, [start](../games/amiga/dungeon-master/shots/start/index.md) 37 | yes | a teleporter, pressure plate, chest, scroll, three creature kinds, Gando's mirror, a few actions (KICK, WAR CRY, CALM, INVOKE) |
 | Phantasie | `games/c64/phantasie/` | [main](../games/c64/phantasie/shots/main/index.md) 77, [start](../games/c64/phantasie/shots/start/index.md) 39 | yes | game over; other towns and wilderness sections; dungeon floors beyond the first rooms; scroll reading; spell names; greetings result |
 | Wasteland | `games/c64/wasteland/` | [main](../games/c64/wasteland/shots/main/index.md) 124, [start](../games/c64/wasteland/shots/start/index.md) 49 | yes | game over not reached; NPC talk and shop lists in the later towns, Quartz Emporium; Savage Village, mine shaft, Desert Nomads not shot; Sleeper Base/Base Cochise identified by content (reached by a poked entry record); Utils Copy/Restart and the disk-9 editor not tried |
+| Resident Evil 3: Nemesis | `games/ps1/resident-evil-3-nemesis/` | [main](../games/ps1/resident-evil-3-nemesis/shots/main/index.md) 70, [start](../games/ps1/resident-evil-3-nemesis/shots/start/index.md) 41 | yes | dodge not caught on a frame; Carlos as a playable character, Grave Digger and later live selections (story-gated, not present after a warp); Nemesis with the rocket launcher; Mercenaries and epilogues (need a cleared save); about 25 warp targets black or prompt-only; English manual not found |
+| Resident Evil: Director's Cut - Dual Shock Ver. | `games/ps1/resident-evil-directors-cut-dual-shock/` | [main](../games/ps1/resident-evil-directors-cut-dual-shock/shots/main/index.md) 119, [start](../games/ps1/resident-evil-directors-cut-dual-shock/shots/start/index.md) 35 | yes | crows, Yawn, wasps, adders, sharks and Neptune (story-gated rooms, flag array not found); the ending; RADIO; Chris's own events with Rebecca; saves later in the game; the DualShock's analog stick and vibration are not set up (digital pad only) |
+| Alien vs Predator | `games/jaguar/alien-vs-predator/` | [main](../games/jaguar/alien-vs-predator/shots/main/index.md) 129, [start](../games/jaguar/alien-vs-predator/shots/start/index.md) 28 | yes | boot logo (ntsc-bios model, no per-shot model in shoot.py); medkit/food/security card pick-ups, med-lab First Aid, Predator health reserve, the self-destruct and escape-capsule terminal pages (endings and timer shown by poke) |
 <!-- games:end -->
 
 ## Container notes

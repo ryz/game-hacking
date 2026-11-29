@@ -26,6 +26,12 @@
 *.tap
 *.crt
 *.prg
+*.chd
+*.j64
+*.jag
+*.cue
+*.pbp
+*.mcr
 *.sav
 *.state
 rom/
@@ -39,6 +45,9 @@ work/
 **/tools/applewin/
 **/tools/puae/
 **/tools/vice/
+**/tools/beetle-psx/
+**/tools/nugget/
+**/tools/virtualjaguar/
 __pycache__/
 *.bps
 *.ips

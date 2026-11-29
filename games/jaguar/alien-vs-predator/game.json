@@ -1,0 +1,91 @@
+{
+  "slug": "alien-vs-predator",
+  "title": "Alien vs Predator",
+  "platform": "jaguar",
+  "region": "na",
+  "model": "ntsc",
+  "rom": "rom/alien-vs-predator.j64",
+  "sha1": "fd8c89250ebc1e403838b2e589d1f69e3fe2fe02",
+  "crc32": "dc187f82",
+  "size": 4194304,
+  "header": {
+    "rom_kib": 4096,
+    "header_title": null,
+    "ram_kib": 0.125,
+    "crc32": "dc187f82",
+    "entry": "802000",
+    "rom_config": "04040404"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "TITLE": "w600",
+    "MENU": "w780",
+    "SELECT": "MENU,a,w240",
+    "ALIEN": "SELECT,a,w600,a,w600",
+    "PREDATOR": "SELECT,right,w60,a,w600,a,w600",
+    "MARINE": "SELECT,left,w60,a,w1000,a,w300",
+    "NEWGAME": "MARINE",
+    "DEBUG": "pause,w30,option,w30,6,w30,1+3,w30,b,a,9,a,9,a,star,option,6,hash,star,star,option,2,option,w30",
+    "WARP": "poke:2F5AC=00{0},w300",
+    "GODMODE": "poke:30A7A=FFFF",
+    "GEAR": "poke:2F30A=1E,poke:2F214=0021,poke:2F224=00E7,poke:2F234=0041,poke:2F244=004F"
+  },
+  "ram": {
+    "level": {
+      "addr": "02F5AA",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "warp_to": {
+      "addr": "02F5AC",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "energy": {
+      "addr": "030A6A",
+      "size": 2
+    },
+    "security": {
+      "addr": "030AD0",
+      "size": 1
+    },
+    "weapons": {
+      "addr": "02F30A",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "cheat": {
+      "addr": "030A7A",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "pos_x": {
+      "addr": "02F1CE",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "pos_y": {
+      "addr": "02F1D2",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "angle": {
+      "addr": "02F1D6",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "score": {
+      "addr": "030A76",
+      "size": 4
+    }
+  },
+  "work": "captured 2026-11-28 (2 rounds): main 129 shots (all three species in combat, cocooning, Marines/Predators/facehuggers/eggs as enemies, the Alien Queen in both ships, all endings, 15 areas, 8 weapons, terminals, lift, save, high score), start 28 shots (honest Marine start to the first save), three lenses",
+  "open": "boot logo (ntsc-bios model, no per-shot model in shoot.py); medkit/food/security card pick-ups, med-lab First Aid, Predator health reserve, the self-destruct and escape-capsule terminal pages (endings and timer shown by poke)"
+}

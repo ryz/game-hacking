@@ -1,0 +1,161 @@
+# Door warp list (Jill): id | room | what the warp survey showed (2026-11-29, @start + WARP, frame +400) | WARP argument
+# `@start,WARP:<arg>` (ladder prompts: `WARPL:<arg>`). Room = file Rsrr.ARD; RAM stage 800D1F76 = s-1, room 800D1F78 = rr.
+# File stages: 1 Uptown + R.P.D., 2 Downtown, 3 clock tower, 4 hospital + park, 5 dead factory, 6 Uptown later, 7 Downtown later.
+# Made from the disc by tools/rdt_doorwarp.py; arrival at the door record's own coordinates; story-state rooms may differ in play.
+w100 | R100 | warehouse office (first save room: typewriter, item box) | 50b00000caae000800000000010000000000
+w101 | R101 | black, "September" caption (story scene; not a clean arrival) | 88b6e0e32dd3000000010604010100000000
+w102 | R102 | back-alley door, trash cans, notice | b6eaf0f18297000600020002000100000000
+w103 | R103 | long alley with fire escapes, posters | cc550000f8b8800800030100000000000000
+w104 | R104 | brick passage toward a green door | ef580000bcbd000800040000050000000000
+w105 | R105 | narrow alley along a wall, boxes | 7840f0f1cdd3d80900050002050100000000
+w106 | R106 | alley corner, shutter | 286cf8f8aebd000a00060001160100000000
+w107 | R107 | bar interior, bottles, FREE poster (Jill stands still: settled) | cba6000007c2000200070200080000000000
+w108 | R108 | alley with crates and a gate | 0c3000009c9b000c00080000050000000000
+w109 | R109 | alley with graffiti and a gate | 80dc00008bac000c00090000140100000000
+w10a | R10A | bookshop corner (BOOKS sign), gate | 13f3000069d2d80f000a0000140000000000
+w10b | R10B | side alley, wooden planks, door | bc1b0000b6fe0008000b0000160100000000
+w10c | R10C | storeroom seen from above | fba400009798b80c000c0000050000000000
+w10e | R10E | dark alley door | 7c1f00008bbb2808000e0000050000000000
+w10f | R10F | boutique / clothes shop interior | d7c700004ab2000c000f00001d0001000000
+w110 | R110 | black (no picture after 400 frames) | a736e8ea7d9dd00b00100003110200000000
+w111 | R111 | R.P.D. main hall with S.T.A.R.S. emblem floor | 68caf8f8c199000c001100010f0200000000
+w112 | R112 | R.P.D. side room, creature (Nemesis or zombie) next to Jill | 0be9000032d9000800120000040000000000
+w113 | R113 | R.P.D. locker corridor | dca40000ac98500c00130000050100000000
+w114 | R114 | black | ac9b00002ca1000000140000050000000000
+w115 | R115 | R.P.D. room with double doors seen from above | debd00009ed5000c00150400070300000000
+w116 | R116 | R.P.D. waiting room, green chairs | 69aa00001ede000400160000070200000000
+w118 | R118 | black | c49bf0f1e8c2000000180702020000000000
+w119 | R119 | R.P.D. vaulted corridor | a29e0000d0f3000800190500020100000000
+w11a | R11A | R.P.D. office (desks, fax) | 8f9900005cbd0000001a0200030100000000
+w11b | R11B | R.P.D. small room from above | 8ae1000035a8000c001b0000290200000000
+w11c | R11C | R.P.D. stairwell door (EXIT) | 07ae000004c60008001c0000100100000000
+w11d | R11D | back-alley door (same look as 102) | b6eaf0f182970006001d0002000100000000
+w11e | R11E | dark alley, fire escape | cc550000f8b88008001e0100000000000000
+w11f | R11F | alley passage, yellow lamp | ef580000bcbd0008001f0000050000000000
+w120 | R120 | narrow alley, lamp | e8d1f8f8589e000a00200f01080100000000
+w121 | R121 | bar entrance outside, two zombies | 922b00007cc2000600210300080100000000
+w122 | R122 | dark alley, gate | 0c3000009c9b000c00220000050000000000
+w123 | R123 | alley, dog (Cerberus) in front of Jill | e52e000010f0000400230400050100000000
+w124 | R124 | bookshop corner (night) | 13f3000069d2d80f00240000140000000000
+w125 | R125 | R.P.D. front, the gate (Brad/Nemesis scene place) | 2e37e8ea94d50004002501030f0300000000
+w200 | R200 | Downtown: garage entrance, STOP marking | a7f90000b22f0008010005002c0100000000
+w201 | R201 | ladder prompt in the start alley (needs WARPL) | 599900005ab9300301010c00360500000040
+w202 | R202 | street, dogs eating a body | d92df8f87210000801020301050000000000
+w203 | R203 | black | 3cb3000094f8000001030000050100000000
+w204 | R204 | scaffolding | cfcff8f80f44d00f010400011f0500000000
+w205 | R205 | alley with blood on the wall | d9ddf8f824a1000c01050101350100000000
+w206 | R206 | EXIT door, hanging lamp | 5d3e00005d9a000c010600001e0000000000
+w207 | R207 | parking, zombie by a car | 5d58f0f1a741000401070802050100000000
+w208 | R208 | city hall square, statue | 8751000031e20008010800001c0200000000
+w209 | R209 | gas station door, a body | c7310000f2b0000601090000150000000000
+w20a | R20A | CITY HALL sign, gate | a050e0e38cf10008010a0004140000000000
+w20b | R20B | ladder prompt (WARPL) | dbca00007bc1000c010b0000360400000040
+w20c | R20C | black | aea90000689b000c010c00000c0000000000
+w20d | R20D | restaurant or office lounge, party streamers | 4fa10000f09aa00c010d0000090100000000
+w20e | R20E | tram (cable car) interior, broken seats | 13350000e0a2000a010e0000140000000000
+w20f | R20F | black | 6de500005c9c000c010f0700050000000000
+w210 | R210 | office with payphone, red light | a2cb0000aba1000c011000001a0200000000
+w211 | R211 | black | 150b000004c6000801110a001b0300000000
+w212 | R212 | ladder prompt (WARPL) | ecb90000f7b5100401120000360500000040
+w213 | R213 | narrow alley with pipes | 64ba000080d10004011300002e0100000000
+w214 | R214 | black | d8f200002fcff00301140500160000000000
+w217 | R217 | tram interior (other end) | 13350000e0a2000a01170000140000000000
+w218 | R218 | street with posters, gate | b8c00000472a280401180300140100000000
+w219 | R219 | stairwell landing | 6bb8c0c765c91009011907080b0000000000
+w21a | R21A | hallway with bulletin board | c1f5000011f70000011a0000160000000000
+w300 | R300 | clock tower: chapel / save room (typewriter, item box) | 70d50000e1ec000402000000190000000000
+w301 | R301 | clock tower: tiled hall with columns | ace000003399000c02010a00190100000000
+w302 | R302 | clock tower: dining hall | 010101020202020202020202020202000002
+w303 | R303 | clock tower: courtyard garden | d2c200003c1a000002030900200100000000
+w304 | R304 | clock tower: ornate double doors | 1af0000030bc300c02040000130300000000
+w305 | R305 | clock tower: study | f0d20000c60c000402050500340100000000
+w306 | R306 | clock tower: library / chess | f3a700003c98000c02060200340000000000
+w307 | R307 | clock tower: corridor with portraits | 71a800005ea0000c02070000080000000000
+w308 | R308 | clock tower: corridor, green door | f6b900006c9bc90b020800003d0100000000
+w309 | R309 | clock tower: room with a body | 12d2000083a0000802090000340000000000
+w30a | R30A | clock tower: balcony with chandelier | 1cc90000ccbb000c020a0500150100000000
+w30b | R30B | black | 3bcf00005a107103020b0000150000000000
+w30c | R30C | ladder prompt (WARPL) | d0b500009fbc000c020c0000360400000040
+w30d | R30D | black | 0000000000000000020d0000150100000000
+w30f | R30F | clock tower: hall (as 301) | ace000003399000c020f0700190100000000
+w312 | R312 | black | f3a700003c98000c02120200340000000000
+w313 | R313 | clock tower: corridor (as 307) | 71a800005ea0000c02130000080000000000
+w314 | R314 | clock tower: corridor (as 308) | f6b900006c9bc90b021400003d0100000000
+w315 | R315 | clock tower: room with a body (as 309) | 12d2000083a0000802150000340000000000
+w316 | R316 | black | bca30000b398680c02160000170000000000
+w317 | R317 | clock tower hall, zombie biting Jill | ace000003399000c02170700190100000000
+w400 | R400 | hospital: back alley entrance | 33050000d8a5b00903000000150100000000
+w401 | R401 | hospital: reception office | a39c0000d499910c03010000010100000000
+w402 | R402 | hospital: lobby, information sign | fd02000076b7140803020000180300000000
+w403 | R403 | hospital: office, papers | eeb60000f899b00b03030000210000000000
+w404 | R404 | hospital: elevator | 46cd00009eb8f80703040700250500000000
+w405 | R405 | hospital: elevator | 71c900000705000803050000250400000000
+w406 | R406 | hospital: ward | d7a400009db6280403060000220000000000
+w407 | R407 | hospital: ward, Hunter attacks a man | 12a2000072b5c80303070000220100000000
+w408 | R408 | hospital: staff room | 98e0000019ade80703080000240100000000
+w409 | R409 | hospital: elevator | 51db00004109000803090400250500000000
+w40a | R40A | hospital: lab | fab40000bcb90000030a00003c0000000000
+w40b | R40B | hospital: B3 lab, specimen tank (vaccine) | 44a90000a191000c030b01003a0000000000
+w40c | R40C | park: gate and fountain | 7ae30000dbae440c030c0000120301000000
+w40d | R40D | park: pond, crows flying | 64eff8f8cdf33008030d0001140100000000
+w40e | R40E | park: pond, zombies | c201000081e80004030e0400140100000000
+w40f | R40F | park: wooded path | 5bb6000089fa000c030f0000140000000000
+w410 | R410 | ladder prompt (WARPL) | efb6000046b5300d03100000260500000040
+w411 | R411 | ladder prompt (WARPL) | 35ae000047e8400403110000260400000040
+w412 | R412 | park cabin: room | 86c40000d5c20d0c03120000280100000000
+w413 | R413 | park cabin from above | a4940000aaa0000003130000230100000000
+w414 | R414 | park cabin: office | a4b40000d2dc0008031400002d0000000000
+w415 | R415 | ladder prompt (WARPL) | 16b70000a5ed2d0403150700260400000040
+w417 | R417 | hospital back alley (as 400) | 33050000d8a5b00903170000150100000000
+w500 | R500 | dead factory: corridor | 200800002f26000404000500050100000000
+w501 | R501 | dead factory: scene (Nicholai at a table, film bars) | d5b70000e191150c04010000050000000000
+w502 | R502 | dead factory: B1 elevator, steam | 02a7e8eaf4dd000004020003338100000000
+w503 | R503 | dead factory: room from above | c4d1f0f12c05000c040306023b0000000000
+w504 | R504 | dead factory: wire-mesh corridor | a8e4f8f8f69ea80804040001050100000000
+w505 | R505 | dead factory: control room | 729300009197000004050100050000000000
+w506 | R506 | dead factory: stairs | b88fe0e388a5f40f04060004178100000000
+w507 | R507 | black | 88d2f0f167fc0004040704023b0000000000
+w508 | R508 | dark (red light) | dff300007897000c04080300430100000000
+w509 | R509 | black | c6b600001cdfdf0304090000430000000000
+w50a | R50A | dead factory: locker room | 6e4c0000c95f1704040a0000178100000000
+w50b | R50B | ladder prompt (WARPL) | 67ab000036ba200e040b0000360500000040
+w50c | R50C | black | b5920000cec0f80f040c00002a0200000000
+w50d | R50D | black | 60a00000d8c30000040d00002b0000000000
+w600 | R600 | black | 50b00000caae000805000000010600000000
+w601 | R601 | Uptown again: warehouse with a man (Carlos?) and a zombie | 07eff0f1f091400c05010702000000000000
+w607 | R607 | bar (deer head), zombies and Jill | cba6000007c2000205070200080000000000
+w60b | R60B | side alley (as 10b) | bc1b0000b6fe0008050b0400160100000000
+w60e | R60E | alley, creature on Jill | 60ad000089ba0000050e0400160000000000
+w61b | R61B | room from above, creature on the floor | 8ae1000035a8000c051b0000290200000000
+w61c | R61C | stairwell door, creature on Jill | 07ae000004c60008051c0000100100000000
+w61d | R61D | back-alley door (as 102) | b6eaf0f182970006051d0002000100000000
+w61e | R61E | alley, creature attacking | cc550000f8b88008051e0100000000000000
+w61f | R61F | alley passage (as 11f) | ef580000bcbd0008051f0000050000000000
+w620 | R620 | narrow alley (as 120), zombie | e8d1f8f8589e000a05200f01080100000000
+w621 | R621 | bar entrance, creature on the ground | 922b00007cc2000605210300080100000000
+w622 | R622 | dark alley, zombies | 0c3000009c9b000c05220000050000000000
+w623 | R623 | alley, zombies | c3a60000f6eb000005231200050100000000
+w624 | R624 | bookshop corner | 13f3000069d2d80f05240000140000000000
+w700 | R700 | black | de03ff0019130000060046004c0329000002
+w701 | R701 | Downtown: parking garage, Carlos and a soldier | 544b0814170f0a0b06010101020202000032
+w702 | R702 | street, Jill and a creature | d92df8f87210000806020301050000000000
+w703 | R703 | alley with cones | 3cb3000094f8380006030000050100000000
+w704 | R704 | scaffolding (as 204) | cfcff8f80f44d00f060400011f0500000000
+w705 | R705 | alley with blood (as 205) | d9ddf8f824a1000c06050101350100000000
+w706 | R706 | EXIT door (as 206) | 5d3e00005d9a000c060600001e0000000000
+w707 | R707 | brick doorway, newspapers | 0406f8f85ce50008060700011d0100000000
+w708 | R708 | black | 8751000031e20008060800001c0200000000
+w709 | R709 | gas station door (as 209) | c7310000f2b0000606090000150000000000
+w70a | R70A | CITY HALL gate (as 20a) | a050e0e38cf10008060a0004140000000000
+w70b | R70B | street on fire, Jill with a woman (scene) | 60f20000411d0004060b05000d0000000000
+w70c | R70C | black | aea90000689b000c060c00000c0000000000
+w70d | R70D | restaurant lounge, a zombie | 4fa10000f09aa00c060d0000090100000000
+w70e | R70E | tram interior (as 20e) | 13350000e0a2000a060e0000140000000000
+w70f | R70F | alley, City Hall arrow sign | 6de500005c9c000c060f0700050000000000
+w710 | R710 | office with payphone, creature attacking Jill | a2cb0000aba1000c061000001a0200000000
+w711 | R711 | restaurant / bar booths | 150b000004c6000806110a001b0300000000
+w712 | R712 | ladder prompt (WARPL) | ecb90000f7b5100406120000360500000040
+w713 | R713 | alley, large creature attacking Jill | 64ba000080d10004061300002e0100000000
+w714 | R714 | gated alley, creature, dead police officer | d8f200002fcff00306140500160000000000
+w718 | R718 | street with posters, zombie | b8c00000472a280406180300140100000000
+w71a | R71A | hallway (as 21a) | c1f5000011f70000061a0000160000000000

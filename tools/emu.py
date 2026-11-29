@@ -102,10 +102,9 @@ class Game:
         if not os.path.exists(self.rom):
             raise SystemExit("ROM missing: %s (python3 tools/vault.py pull %s, or copy your dump there; SHA-1 %s)" % (
                 os.path.relpath(self.rom, ROOT), self.id, self.meta.get("sha1")))
-        data = open(self.rom, "rb").read()
-        sha = hashlib.sha1(data).hexdigest()
+        sha = file_sha1(self.rom)
         if self.meta.get("sha1") and sha != self.meta["sha1"]:
-            if self.same_disks(data):
+            if self.same_disks(open(self.rom, "rb").read()):
                 return self.meta["sha1"]
             raise SystemExit("ROM %s has SHA-1 %s, game.json expects %s" % (self.rom, sha, self.meta["sha1"]))
         return sha
@@ -484,14 +483,34 @@ def open_game(game, model=None, state=None, opts=None):
     return emu
 
 
+_SHA1 = {}
+
+
+def file_sha1(path):
+    """SHA-1 of a file, kept per process while the file is unchanged (disc images are hundreds of MB)."""
+    st = os.stat(path)
+    key = (os.path.abspath(path), st.st_size, st.st_mtime_ns)
+    if key not in _SHA1:
+        h = hashlib.sha1()
+        with open(path, "rb") as f:
+            for block in iter(lambda: f.read(1 << 22), b""):
+                h.update(block)
+        _SHA1[key] = h.hexdigest()
+    return _SHA1[key]
+
+
 def cache_path(game, toks, model):
     """Cache file for the state at the end of a flat route: keyed by the exact ROM (dump or variant), the save
     file, the model and the tokens."""
     opts, _ = prefix(toks)
-    h = hashlib.sha1(open(game.rom_file(opts.get("rom")), "rb").read())
+    rom = game.rom_file(opts.get("rom"))
     if opts.get("sav"):
+        h = hashlib.sha1(open(rom, "rb").read())
         h.update(open(game.sav_file(opts["sav"]), "rb").read())
-    key = hashlib.sha1((h.hexdigest() + "|" + model + "|" + ",".join(toks)).encode()).hexdigest()[:16]
+        h = h.hexdigest()
+    else:
+        h = file_sha1(rom)                      # the same key as hashing the bytes, without reading a disc again
+    key = hashlib.sha1((h + "|" + model + "|" + ",".join(toks)).encode()).hexdigest()[:16]
     return os.path.join(CACHE_DIR or os.path.join(WORK, "cache"), game.id, key + ".state")
 
 
@@ -507,19 +526,81 @@ def checkpoint_cache(game, name, model):
 
 def _lock(path):
     """Exclusive lock for building one cache file: parallel runs that need the same checkpoint wait for the
-    first one instead of replaying the route several times (shoot.py --jobs, preview.py)."""
+    first one instead of replaying the route several times (shoot.py --jobs, preview.py). The lock ends with its
+    process (a killed run leaves no stale lock); a waiting run names the pid that holds it."""
     import contextlib, fcntl
 
     @contextlib.contextmanager
     def held():
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        with open(path + ".lock", "w") as f:
-            fcntl.flock(f, fcntl.LOCK_EX)
+        with open(path + ".lock", "a+") as f:
+            try:
+                fcntl.flock(f, fcntl.LOCK_EX | fcntl.LOCK_NB)
+            except BlockingIOError:                 # say who holds it: a live run (the lock dies with its process)
+                f.seek(0)
+                sys.stderr.write("waiting for the cache lock of %s, held by pid %s\n"
+                                 % (os.path.basename(path), f.read().strip() or "?"))
+                fcntl.flock(f, fcntl.LOCK_EX)
+            f.seek(0); f.truncate(); f.write(str(os.getpid())); f.flush()
             try:
                 yield
             finally:
                 fcntl.flock(f, fcntl.LOCK_UN)
     return held()
+
+
+def run_forked(fn, jobs, n):
+    """fn(job) for every job, yielded in list order; each job runs in its own forked process, at most n at once.
+    A fresh process per job: an emulator core that leaks cannot grow (PS1 workers grew to 5-7 GB over 60
+    routes in a shared pool). A process that dies without a result (killed: out of memory) stops the run with
+    a message instead of waiting forever like multiprocessing.Pool does. An exception in fn is raised here."""
+    import multiprocessing
+    from multiprocessing.connection import wait
+    ctx = multiprocessing.get_context("fork")
+
+    def child(conn, job):
+        try:
+            conn.send(("ok", fn(job)))
+        except SystemExit as e:
+            conn.send(("exit", e.code))
+        except BaseException as e:
+            import traceback
+            conn.send(("err", "%s: %s\n%s" % (type(e).__name__, e, traceback.format_exc())))
+        conn.close()
+
+    todo, running, results, upto = list(enumerate(jobs)), {}, {}, 0
+    try:
+        while upto < len(jobs):
+            while todo and len(running) < max(1, n):
+                i, job = todo.pop(0)
+                r, w = ctx.Pipe(duplex=False)
+                p = ctx.Process(target=child, args=(w, job))
+                p.start()
+                w.close()
+                running[r] = (i, p)
+            for r in wait(list(running)):
+                i, p = running.pop(r)
+                try:
+                    kind, val = r.recv()
+                except EOFError:
+                    p.join()
+                    raise SystemExit("job %d of %d: its process died without a result (exit code %s%s)"
+                                     % (i + 1, len(jobs), p.exitcode,
+                                        ": killed, probably out of memory; use fewer --jobs" if p.exitcode == -9 else ""))
+                r.close()
+                p.join()
+                if kind == "exit":
+                    raise SystemExit(val)
+                if kind == "err":
+                    raise RuntimeError("job %d of %d failed: %s" % (i + 1, len(jobs), val))
+                results[i] = val
+            while upto in results:
+                yield results.pop(upto)
+                upto += 1
+    finally:
+        for r, (i, p) in running.items():
+            p.kill()
+            p.join()
 
 
 def at_checkpoint(game, name, model, cache=True):

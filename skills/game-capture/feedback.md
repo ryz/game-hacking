@@ -9,6 +9,15 @@ confirms, or that the owner states as a rule, is promoted into `skill.md` (or th
 removed here. Every run's full feedback, newest first: `feedback-log.md` (history, not required reading).
 Tool wishes are not listed here: `docs/backlog.md`.
 
+- **3D games, creatures:** read the room files' creature records too, warp into every creature room in one
+  survey preview; a creature missing after a warp is story-gated: box the flag hunt (Resident Evil PS1 r2,
+  2026-11-29).
+- **Helpers copied from another game** (nav, warp): measure first (one `left:20`, read the angle) before
+  trusting signs and rates (Resident Evil 3 PS1, 2026-11-29).
+- **Real-time enemies:** find the actor pool by diffing two DRAM dumps a few frames apart (moving x/y pairs),
+  then the allocator; identify records by handler/kind, not a state field. Endings: follow the ending text to
+  the code that sets the win flag (Alien vs Predator round 2, 2026-11-28).
+- **`preview.py --crop` takes native coordinates**, not sheet coordinates (Alien vs Predator, 2026-11-28).
 - **Party games: do not poke the facing byte.** Move by position pokes plus the game's own turns; a poked
   facing left the champions' formation unrotated and no blow landed (Dungeon Master, 2026-11-20, ~15 calls).
 - **Clean warps and forced battles:** find the game's main state byte and write its "enter map" / "start

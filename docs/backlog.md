@@ -8,10 +8,14 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `preview.py --crop`: show the crop box on an uncropped tile first (or give y relative to the picture, not the tile with its header): aiming a crop at a text line took two tries | 1 | Resident Evil PS1 scout 2026-11-28 |
+| Resident Evil 2/3 room collision decoder (PS1 RDT): walkable grid and path search to a point, like the 2D games' walk tools; walking an office by probing cost ~15 calls | 1 | Resident Evil 3 PS1 capture 2026-11-29 |
+| `preview.py`: a crop + scale montage of chosen `?` frames at native size (compare flash / no flash side by side); today agents build PIL montages by hand | 1 | Resident Evil PS1 capture round 2 2026-11-29 |
 | `shoot.py SLUG start --renumber`: rewrite `NN_` ids in play order and rename the files; today renumbered ids plus `--prune` delete the renamed shots and the set is reshot (the capture guide promises a rename) | 1 | Ultima III DOS start set 2026-11-22 |
 | `play.py peek` counts toward `call=`: helper scripts that peek inflate the budget counter (~5x); a peek that does not count, or a separate counter | 1 | Ultima I DOS start set 2026-11-22 |
-| `dis68k.py` for Amiga: disassemble a chip-RAM dump (`play.py dump`) at Amiga addresses, `--xref` with a branch-target scan (today it maps addresses as Mega Drive, FF....) | 1 | Dragonflight capture 2026-11-22 |
-| `play.py dump --bin`: write a raw binary dump (today JSON keyed by address) | 1 | Dragonflight capture 2026-11-22 |
+| `tools/actors.py SLUG ROUTE --base ADDR --stride N --fields ...`: list a game's actor records (kind, x/y, energy) so per-game scratch scripts stop being rewritten | 1 | Alien vs Predator Jaguar capture round 2 2026-11-28 |
+| Per-shot model in `shots.txt` (`model:ntsc-bios` route prefix honoured by `shoot.py`, `preview.py`, `--verify`), so a console boot-logo shot can join `main` | 1 | Alien vs Predator Jaguar capture 2026-11-28 |
+| `cachecheck.py`: skip a scratch checkpoint whose parent no longer exists (warning) instead of stopping with "unknown checkpoint" | 1 | Alien vs Predator Jaguar scout 2026-11-27 |
 | Amiga: exact savestate restore (PUAE). A loaded state gives the same frame but game RAM drifts (Dragonflight on A500/A500OG/A500ECS; 10 bytes of slow RAM already 60 frames into the Kickstart boot). Found: the core restores at beam line 0, hpos 0, while our states are saved about 3 lines after the vsync (VHPOSR in the CHIP chunk, ignored by `restore_custom`); `cia_reset` (run by `custom_reset` during a restore) zeroes `kblostsynccnt`; CIA `tol`, BLTX, REFPTR and an INTREQ bit also come back different. Tried 2026-11-22: keep `kblostsynccnt`, and put the beam back (by running chips: double-counts CIA timers; by moving the counters): neither changed the drift in the crack intro, the keyboard fix made the Kickstart boot worse. Shots are unaffected (checkpoints are always rebuilt through the same chain); live play may roll differently from a replay | 1 | Dragonflight scout 2026-11-22 |
 | Research hosts for Amiga scouts: `thalion.exotica.org.uk` (Thalion manuals), `amiga.abime.net` (Hall of Light) not reachable from sessions | 1 | Dragonflight scout 2026-11-22 |
 | Scout plan vs set list: `games/<platform>/<slug>/shots.txt` (scout plan) and `shots/main/shots.txt` duplicate each other and go stale; one source, or `shoot.py` warning when they differ | 1 | Wasteland capture 2026-11-22 |
@@ -48,6 +52,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| `dis68k.py --route ROUTE ADDR [N]` / `--xref`: disassemble live RAM at the platform's addresses (Amiga chip RAM, Jaguar DRAM: compressed carts run from RAM) | 2 | 2026-11-27 (Dragonflight capture, Alien vs Predator Jaguar scout) |
 | `play.py undo N` (stack of 10) | 3 | 2026-11-25 |
 | `play.py checkpoint --scratch` (work/scratch/, publish refuses shots on them) and in-place replace | 3 | 2026-11-25 |
 | `snap` warns about a long `wN` while values are frozen (`emu.long_waits_held`) | 3 | 2026-11-25 |

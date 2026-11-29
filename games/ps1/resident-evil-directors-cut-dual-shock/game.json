@@ -1,0 +1,65 @@
+{
+  "slug": "resident-evil-directors-cut-dual-shock",
+  "title": "Resident Evil: Director's Cut - Dual Shock Ver.",
+  "platform": "ps1",
+  "region": "na",
+  "model": "ntsc-u",
+  "rom": "rom/resident-evil-directors-cut-dual-shock.chd",
+  "sha1": "2ebf416b302ab97a29859926e83e174994743c17",
+  "crc32": "929225af",
+  "size": 301855311,
+  "header": {
+    "tracks": 2,
+    "volume": "SLUS_00747",
+    "boot": "SLUS_007.47",
+    "serial": "SLUS-00747",
+    "ram_kib": 128,
+    "header_title": "SLUS-00747",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "TITLE": "w3200,start,w60",
+    "NEWGAME": "cross,w60,cross,w400,right,w60,cross,w630,start,w4800",
+    "NEWGAME_CHRIS": "cross,w60,cross,w400,cross,w630,start,w4000",
+    "NEWGAME_BEGINNER": "cross,w60,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
+    "NEWGAME_ARRANGE": "cross,w60,down,w30,down,w30,cross,w400,right,w60,cross,w630,start,w4800",
+    "EQUIP_BERETTA": "start,w60,right,w20,cross,w30,cross,w30,triangle,w60",
+    "WARP": "poke:8014AC2E={0},right:44,w5,up:10,cross,w700"
+  },
+  "ram": {
+    "hp": {
+      "addr": "800C51AC",
+      "size": 2
+    },
+    "room": {
+      "addr": "800C8660",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "800C5190",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "z": {
+      "addr": "800C5194",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "angle": {
+      "addr": "800C5198",
+      "size": 2,
+      "fmt": "hex"
+    }
+  },
+  "work": "captured 2026-11-29: start set 35 shots (Jill, Original, played from power-on to the first save) and main set 119 shots (menus, opening, status, item box, herbs, saving, 28 environments, pistol and shotgun action with muzzle flash and blood, the dogs' window ambush, zombies, dogs, spiders, Black Tiger, Hunter, Chimera, Plant 42 and the Tyrant fight, Jill hurt, deaths by zombies, door transitions); first save exported; clean room warp; three lens documents",
+  "open": "crows, Yawn, wasps, adders, sharks and Neptune (story-gated rooms, flag array not found); the ending; RADIO; Chris's own events with Rebecca; saves later in the game; the DualShock's analog stick and vibration are not set up (digital pad only)"
+}

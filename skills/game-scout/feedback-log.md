@@ -26,6 +26,59 @@ Never delete entries.
 - Status: README sentence added (it applies to every game; tool-enforced fix not needed while the native frames are
   written next to the sheet); `--grid` -> backlog; DOS mouse note in dos.md (platform fact, by the scout);
   backlog row "DOS: mouse tokens ... untested" narrowed (mouse tested).
+### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
+- Task: scout RE3: macros, checkpoints, RAM map, door warp, playbook, previewed shot plan.
+- Worked: the RE1 approach carried over: finding the loaded room file by searching a RAM dump for its pieces,
+  then its AOT pointer table, gave a working warp in ~10 calls; 6-column preview sheets surveyed 157 rooms in
+  five looks; item names read from the executable's text (relative search) instead of ~190 poke-and-look runs.
+- Friction: preview workers grew per route (5-7 GB after ~60), one was OOM-killed and the pool waited idle
+  (~15 calls, two runs); a checkpoint on an animated scene landed later than the `--timeline` frame of the
+  same tokens; `play.py diff` over all PS1 RAM is useless (100k changed bytes a frame), narrowing worked; the
+  Sony manual host did not resolve; GameFAQs, TCRF, StrategyWiki 403.
+- Proposed rule change: ps1.md: under ~40 routes per run, delete `*.lock` after an OOM kill. Backlog: preview
+  recycles workers and fails loudly when one dies; checkpoint building says when it settles, or a `!`.
+- Corrected: the hang was `multiprocessing.Pool` (it waits forever for a task whose worker was killed), not
+  the lock files (flock locks end with their process); deleting `.lock` files does nothing. Built instead:
+  `emu.run_forked`, a fresh process per shot/route in shoot.py and preview.py, a killed one stops the run with
+  a message (tests/test_forked.py). The settle: `play.py do` settles, `do!` does not (documented, now also in
+  ps1.md). The Sony host answered 200 from the coordinator's shell afterwards (transient). Coordinator:
+  report read; cachecheck and plan sheet left to the capture run's first step.
+- Status: pool wish -> built 2026-11-29 (second report after the RE1 capture); route limit and lock deleting
+  -> superseded; settle -> ps1.md (logged); diff narrowing -> logged.
+
+### 2026-11-28 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
+- Task: scout Resident Evil DC Dual Shock (PS1, the first real game on Beetle PSX): boot macros, checkpoints,
+  controls, RAM, warp lead, playbook, design start, shot plan.
+- Worked: preview.py --timeline mapped boot and opening in a few calls; batches of 4-80 routes found the skip
+  button, mode and card menus and all 77 item names on one sheet (poke the id, crop the name line); play.py dump
+  plus a Python diff found position, room and the door record. Backend stable and deterministic.
+- Friction: (1) `settle` on the PRESS ANY BUTTON screen ran its full limit (moving background) and the game fell
+  into its attract demo: the first `title` checkpoint silently stood in the demo. (2) `play.py find -h` raised a
+  name error. (3) preview --crop: tile headers made y hard to aim. (4) JSON dumps slow, no 16-bit or
+  "changed only in this step" diff. (5) Most research hosts answer 403 or are outside the network (manual unread).
+- Proposed rule change: ps1.md: moving title screens never settle, use fixed waits; frame sizes and speed.
+  Backlog: find -h, dump --raw + multi-dump/--wide diff, allow secure.cdn.us.playstation.com. Lesson: item tables
+  by poking each id into a visible slot, one cropped sheet.
+- Corrected: none. Coordinator: cold cachecheck 4/4 "same", sheet shows title menu and the dining room for Jill,
+  Chris, Arrange Jill; HP 800C51AC read 96 (Jill) / 140 (Chris), room block 00 05 00 06 in the dining room.
+- Status: (2) and (4) built 2026-11-28 (`find -h`, `dump --bin` was asked a second time, `diff --wide
+  --stable`); (1) and the frame/speed facts -> ps1.md, the settle trap also an open lesson; item-table lesson
+  open; (3) -> backlog; (5) network host is the owner's decision (asked in the report).
+
+### 2026-11-27 - Alien vs Predator (Jaguar)
+- Task: scout Alien vs Predator (Jaguar), the first game on the platform: boot, three starts, RAM, debug, shot plan.
+- Worked: preview.py with --peek and --timeline did nearly all verification in batches (~85 calls); archive.org
+  `/stream/<item>/<file>_djvu.txt` serves a manual's OCR text when the download host is refused; dis68k.py on a
+  DRAM dump renamed .bin decoded the debug-code state machine of a compressed cartridge.
+- Friction: no DRAM dump / live disassembly on jaguar (wrote work/scout/alien-vs-predator/dram.py); unclear that
+  emu.Game(name) is what scripts need (find_game returns a tuple); a scratch checkpoint on a renamed committed
+  checkpoint stopped cachecheck.py ("unknown checkpoint") until edited by hand.
+- Proposed rule change: jaguar.md: compressed carts run from DRAM, read code and text there; backlog: play.py
+  dram / dis68k --live; cachecheck skips scratch checkpoints with a missing parent.
+- Corrected: none. Coordinator: cold cachecheck 7/7 "same", sheet shows each checkpoint on its screen; save
+  01_start pushed to the vault.
+- Status: dis68k.py --route built 2026-11-27 (second ask after Dragonflight); jaguar.md note added; cachecheck
+  scratch-parent wish -> backlog.
 
 ### 2026-11-25 - Doom (DOS, registered 1.1)
 - Task: scout Doom 1.1 for `start` and `main`, reusing The Ultimate Doom 1.9's work.

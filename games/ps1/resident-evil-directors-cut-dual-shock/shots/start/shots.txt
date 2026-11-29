@@ -1,0 +1,36 @@
+
+01_sony | boot | Power-on: the PlayStation BIOS shows the Sony Computer Entertainment logo | w300,!
+02_warning | boot | "This game contains scenes of explicit violence and gore." over the main hall | w1500,!
+03_capcom | boot | Capcom logo | w2100,!
+04_screen | title | Title: DIRECTOR'S CUT / RESIDENT EVIL / DUAL SHOCK Ver., PRESS ANY BUTTON | w3300,!
+05_title | menu | Title menu: NEW GAME, LOAD GAME, OPTION | @title,w20,!
+06_mode | menu | NEW GAME: mode select ORIGINAL, BEGINNER, ARRANGE | @title,cross,w60,w20,!
+07_character_jill | menu | Character select: Jill Valentine's S.T.A.R.S. ID card | @title,cross,w60,cross,w400,right,w60,!
+08_newspaper | cutscene | Live-action film: "HORROR IN RACCOON! MORE VICTIMS DEAD." | @title,cross,w60,cross,w400,right,w60,cross,w30,w2800,!
+09_text | cutscene | Prologue text: "They have escaped into the mansion" | @title,cross,w60,cross,w400,right,w60,cross,w630,start,w220,!
+10_hall_team | cutscene | Opening in the main hall: Wesker, Barry and Jill | @title,cross,w60,cross,w400,right,w60,cross,w630,start,w1050,!
+11_dining_start | gameplay | Dining room: Jill at the door, first control | @start
+12_status | inventory | Status screen: knife, Beretta 15, F.-Aid Spray; ECG Fine | @start,start,w60,!
+13_wesker | cutscene | Back at the hall door: Wesker sends Jill back to the dining room | @start,right:44,w5,up:10,cross,w1000,!
+14_dining_long | gameplay | Dining room: Jill runs along the long table | @start,square+up:60,settle,right:10,settle,left:2,square+up:120,settle
+15_barry_blood | dialogue | Barry kneels by the blood in front of the dining-room fireplace | @start,square+up:60,settle,right:10,settle,left:2,square+up:120,settle,square+up:100,settle,right:5,up:109,settle,right:11,up:60,settle,w300,w300,!
+16_corridor | gameplay | Through the door by the fireplace: a narrow wooden corridor | @s_corridor
+17_corridor_long | gameplay | The long corridor, lamps on both walls | @s_corridor,up:80,settle,right:21,up:100,settle
+18_zombie_turns | cutscene | Film: a zombie feeding on Kenneth turns its head | @s_corridor,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w400,w50,w50,w50,!
+19_zombie_rises | gameplay | The zombie rises from Kenneth's body in front of Jill | @s_corridor,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,!
+20_barry_shoots | cutscene | Back in the dining room Barry shoots the zombie that followed Jill | @s_corridor,up:80,settle,right:21,up:100,settle,up:150,up:200,right:43,square+up:180,right:2,square+up:60,square+up:40,right:21,square+up:40,w200,w300,w400,right:41,square+up:39,left:14,square+up:90,right:17,cross,w500,w450,w50,w50,w50,!
+21_hall_return | gameplay | Back in the main hall with Barry: Wesker is not there | @s_after_barry,right:24,square+up:305,right:15,up:42,right:12,up:12,left:21,square+up:289,left:21,up:40,right:22,cross,w500,w150,!
+22_no_time | dialogue | At the small table by the stairs: "There is no time to check it." | @s_hall_alone,left:13,up:132,settle,left:18,up:10,cross,w60,settle
+23_front_door | cutscene | At the front door: Barry walks over to Jill | @s_hall_alone,left:13,up:132,settle,left:18,up:10,cross,w60,settle,triangle,w20,right:39,square+up:158,settle,w240,w120,!
+24_search_hall | dialogue | At the dining-room door: "I've got to search this hall first!" | @s_hall_alone,left:13,up:132,settle,left:18,up:10,cross,w60,settle,triangle,w20,right:39,square+up:158,settle,w1440,right:31,square+up:144,right:9,square+up:75,left:12,up:10,cross,w450
+25_hall_2f | gameplay | Up the stairs: the landing of the main hall 2F | @s_hall_2f
+26_barry_search | cutscene | Back downstairs: Barry tells Jill to search and leaves | @s_hall_2f,left:43,up:20,cross,w900,settle,up:25,cross,w900,settle,right:16,square+up:143,right:24,square+up:179,right:24,up:10,cross,w450,settle,w200,w400,w400,!
+27_hall_alone | gameplay | Main hall: Jill alone, free to explore | @s_hall_searched
+28_pickup_ribbon | inventory | On the typewriter table: "Will you take the INK RIBBON?" | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle
+29_typewriter_hint | dialogue | Typewriter: "You can save your progress with this." | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle,cross,w120,settle,cross,w60,settle
+30_use_ribbon | save | Typewriter: "Will you use the INK RIBBON?" | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle,cross,w120,settle,cross,w60,settle,cross,w60,settle
+31_checking_card | save | Save screen: CHECKING MEMORY CARD/S, DO NOT PULL OUT THE MEMORY CARD | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle,cross,w120,settle,cross,w60,settle,cross,w60,settle,cross,w200,!
+32_slots | save | MEMORY CARD 1: five slots, all NO DATA, and DO NOT SAVE | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle,cross,w120,settle,cross,w60,settle,cross,w60,settle,cross,w200,settle,w600,settle
+33_done | save | Saved: slot 1 reads "Jill /01/M.Hall 1F" | @s_hall_searched,right:2,up:102,right:15,up:118,right:21,cross,w60,settle,cross,w120,settle,cross,w60,settle,cross,w60,settle,cross,w200,settle,w600,settle,cross,w300,settle
+34_after_save | gameplay | Back in control after saving, Jill at the typewriter table | @s_saved
+35_load_file | save | LOAD GAME after a restart: slot 1 "Jill /01/M.Hall 1F" | sav:01_first_save,TITLE,down,w30,cross,w660,!

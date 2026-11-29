@@ -10,6 +10,94 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
+- Task: start set honest to the first typewriter save, main set with action, lenses, save export, verify.
+- Worked: preview batches with `--peek` on x/y/z found stairs and walkways without pictures (y = floor); one
+  survey preview of 26 creature rooms found every creature; the item box (800D21DC, found by reading the
+  knife's bytes) shows poked items (~4 calls); fresh-process shoot/preview with --jobs 2: no memory trouble
+  over 70 routes.
+- Friction: the copied nav.py had RE1's turn sign and rate (~6 calls); room collision not decoded, walking the
+  office ~15 calls of probing; `gameover_zombies_feed` differed from its earlier preview and was re-picked by
+  timeline; a `--timeline` without a final `!` seemed to start from a settled frame.
+- Proposed rule change: tank-control nav helpers copied from another game: measure turn sign and rate first
+  (one `left:20`, read the angle). Backlog: RE2/RE3 room collision decoder (walkable grid + path search).
+- Corrected: none. `gameover_zombies_feed` (full size) shows two zombies bending over Jill as she sinks at
+  the bar door, as captioned; zombies crouched over her body on the ground are not shown. Coordinator: cold
+  `--verify --published` of both sets, main sheet 2 and that shot looked at.
+- Status: nav lesson -> feedback.md (open); collision decoder -> backlog; timeline/settle -> logged.
+
+### 2026-11-29 - Resident Evil DC Dual Shock (PS1), round 2
+- Task: main set round 2: pistol and zombie action, dog window scene, other monsters, Jill hurt, zombie game
+  over, door transitions (owner's addition); main 80 -> 119.
+- Worked: creature records (opcode 0x1B) from the room files plus one survey preview of ~28 warps found dogs,
+  Black Tiger, Chimera, spiders and the Tyrant room in two looks; `?` marks every 1-2 frames found the muzzle
+  flash (+12 frames; the game draws at 30 fps, frames come in pairs); door types by rewriting only the door
+  record's model bytes.
+- Friction: comparing frames (flash or not) needed hand-made PIL crop montages; the playbook's room-file base
+  0x80122C00 is per room (attic 0x80122400, ~4 calls); story-gated creatures (crows, Yawn, wasps, adders,
+  sharks, Neptune) did not appear after a warp, flag array not found (~12 calls, stopped).
+- Proposed rule change: skill.md step 2 "3D games": read creature records as well as doors, warp into every
+  creature room in one survey, treat a creature missing after a warp as story-gated (box it like code
+  reading). Backlog: preview.py crop + scale per chosen `?` mark.
+- Corrected: none. Coordinator: cold `--verify --published` 119/119 (see progress log), sheets 2-3 looked at;
+  `battle_chimera` small in frame, `gameplay_shotgun_fire` flash still small.
+- Status: creature-record lesson -> feedback.md (open; extends the promoted 3D rule); load base -> playbook;
+  crop/scale montage -> backlog.
+
+### 2026-11-29 - Resident Evil: Director's Cut - Dual Shock Ver. (PS1)
+- Task: start set to the first save, main set, lenses, save export; first PS1 capture.
+- Worked: extracting the disc (chdman) and parsing the room files' door records gave a clean warp in ~15
+  calls and a 98-room survey in 4 preview sheets; poked items taken out of the item box draw correctly;
+  preview `?` marks chose film frames in one sheet; `play.py sample` for cutscenes.
+- Friction: PS1 workers 1.5-3 GB each, preview parent 4.4 GB: preview and shoot at once got killed twice on
+  16 GB; after a kill the next shoot.py waited at 0% CPU (blamed on stale `.state.lock` files, ~10 calls);
+  a pkill of a chained `shoot; rm cache; verify` started the verify beside the new run; start ids repeating
+  their category drew a warning the capture guide seemed to allow (35 renamed and reshot); lenses.py checked
+  only published sets (grep instead); tank-control navigation by eye ~60 calls until a helper (nav.py).
+- Proposed rule change: ps1.md: `--jobs 2`, never two runs at once, delete the cache after a killed run.
+  Backlog: cache lock detects a dead owner (pid check); lenses.py on a working set. Lesson: 3D games with
+  room files on disc: extract and parse door records first; a door-record warp beats position pokes.
+- Corrected: the stale-lock diagnosis: `flock` locks die with their process, so the wait was a live process
+  holding it (most likely the verify the pkill started); the lock now names its holder's pid while a run
+  waits. `lenses.py --work` already existed (second agent to miss it): now in AGENTS.md and skill.md. The
+  guide's "id repeating its category: accepted" now excludes `start`. Coordinator: cold `--verify --published`
+  of both sets (jobs 2), main sheet looked at; `gameplay_shotgun_fire` retake and `boss_plant42` (arrival,
+  no fight) left open.
+- Status: memory and chaining -> ps1.md; lock wish -> built (pid message), dead-owner check dropped (cannot
+  happen with flock); lenses wish -> superseded (`--work`); door-record lesson + AvP's grid lesson (second case) ->
+  promoted 2026-11-29 into skill.md step 2 "3D games: map data before walking"; start-id -> capture-guide fixed (logged).
+
+### 2026-11-28 - Alien vs Predator (Jaguar), round 2
+- Task: second capture round: Alien, Predator and Marine gameplay, enemy kinds, the Queen, endings; 54 new
+  shots, main 129/129.
+- Worked: actor pool found by diffing two DRAM dumps 6 frames apart (moving x/y pairs), kinds named by comparing
+  the three species' pools on one level; ending strings -> end-screen dispatcher -> every end flag (~10 calls);
+  preview `?` marks with --peek on the enemy's energy showed which attack frames landed.
+- Friction: a first scan filtered on a state field and missed every active record until the allocator code
+  showed the layout; scratch helpers lost between sessions; lenses.py counts the published set, not the work set.
+- Proposed rule change: emulator README "RAM": actor pools by frame diffs + allocator, identify records by
+  handler/kind not state; bosses/endings by following the ending text to the win-flag code. Backlog: shared
+  tools/actors.py (list actor records by base/stride/fields).
+- Corrected: none. Coordinator: cold verify 129/129; sheets 2-3 looked at.
+- Status: actor-pool lesson -> feedback.md (open); actors.py -> backlog; lenses.py work-set count -> logged
+  (`lenses.py --work` exists).
+
+### 2026-11-28 - Alien vs Predator (Jaguar)
+- Task: capture the start and main sets plus the three lenses for Alien vs Predator (Jaguar).
+- Worked: DRAM diffs over scripted moves gave position/angle, the code using them gave the 64x64 wall grid (~6
+  calls); position pokes in front of each rare wall id surveyed a sublevel's fixtures in one preview; a
+  path-search walker that stops when energy falls made the honest start set possible; `--crop --scale 2`
+  timelines read high-score letters cheaply. ~125 of 280 calls.
+- Friction: shoot.py takes one model per set (the ntsc-bios boot logo cannot join main); `--crop` coordinates
+  are native but were estimated from the sheet (2 calls); a walker without an energy check died and drifted
+  into a new game through stray inputs.
+- Proposed rule change: per-shot model in shots.txt (`model:ntsc-bios` route prefix honoured by shoot, preview,
+  verify); skill.md step 2: grid-based 3D games: find x/y/angle and the wall grid first, survey fixtures by
+  position pokes in front of rare wall ids.
+- Corrected: none. Coordinator: cold verify start 28/28, main 75/75; both sheets looked at; save
+  02_brig_terminal pushed to the vault.
+- Status: per-shot model -> backlog; grid lesson -> feedback.md (open); --crop native coordinates -> open.
+
 ## Entries
 
 ### 2026-11-29 - Eye of the Beholder (DOS 1.7, `start` and `main`)

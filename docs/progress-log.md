@@ -8,6 +8,127 @@ Append-only, newest first.
 - Warp saves written from the game's own save (`tools/mksave.py`; l2 and l3 in the vault); cachecheck 17/17.
 - `start` 41 (honest, party created in the game), `main` 85; coordinator cold verify 41/41, 85/85; lenses clean.
 
+## 2026-11-29 - Resident Evil 3 (PS1) captured
+- game-capture: start 41 (honest from power-on: the alley's exit is the dumpster scene, warehouse office
+  typewriter save, LOAD GAME), main 70 (zombie fights with flash and blood, dogs, crows, Hunters, Drain Deimos,
+  Brain Sucker, Nemesis, death by zombies, YOU DIED, health states, item box, gunpowder and the Reloading Tool,
+  quick turn, live selection, 18 environments), lenses clean, save `01_first_save`; commits bec6ae2f a8b9e7c1.
+  Not reached: dodge on screen, Carlos playable, Grave Digger, rocket-launcher Nemesis, Mercenaries. Manual:
+  not found on Sony's host (404). Coordinator: cold verify of both sets.
+
+## 2026-11-29 - Resident Evil 3 (PS1) registered and scouted; shoot/preview: a fresh process per job
+- Registered SLUS-00923 (369 MB: vault keeps the owner's link); boot check to the title menu.
+- game-scout: macros (HARD/EASY new game), `WARP`/`WARPL` through a dummy door record in the start alley (~130
+  of 157 rooms), checkpoints title, start, start_easy, live_selection_1, RAM map, 193 item names, 41-line plan;
+  commits dd5c3078 bb018797.
+- `emu.run_forked`: `shoot.py` and `preview.py` run each shot/route in its own forked process. Pooled PS1
+  workers grew to 5-7 GB, and a worker killed for memory left `multiprocessing.Pool` waiting forever (the
+  "stale lock" hangs of the RE1 capture and the RE3 scout); a killed job now stops the run with a message.
+
+## 2026-11-29 - Resident Evil DC Dual Shock (PS1) capture round 2 (main 119)
+- game-capture: pistol hits with blood, zombie falls and rises, dog window scene (via WARP), courtyard dogs,
+  Black Tiger, spiders, Chimera, Hunter attacks, Plant 42 fight, Tyrant awakening and fight, seven door/stair
+  transitions, locked door, zombies over Jill's body, shotgun retake; creature records read from the room files
+  (`tools/rdt_creatures.py`). Commits 982419db 07b7ab45. Not found: crows, Yawn, wasps, adders, sharks, Neptune
+  (story-gated after a warp), no zombie-feeding death animation in seven deaths.
+
+## 2026-11-29 - Resident Evil DC Dual Shock (PS1) captured; cache lock names its holder
+- game-capture: start set 35 (Jill, Original, played from power-on to the first typewriter save, LOAD GAME),
+  main set 80 (menus, opening, status, item box, herbs, lockpick, saving, 28 environments, zombies, spider,
+  Hunter, Plant 42 room, game over), lenses clean, save `01_first_save` exported and loaded, manual from Sony's
+  host (allowed in the environment). Clean room warp: `WARP:<32 hex>` rewrites a door record (98 rooms in
+  `tools/warps.txt`; room files read from the extracted disc). Commits 4a60ec6 6dd0eac. Coordinator: cold
+  verify of both published sets.
+- emu.py: a run waiting for a checkpoint cache lock prints the pid that holds it (flock locks die with their
+  process; the capture's "stale lock" hang was a live run started by a killed chained command).
+- Docs: ps1.md memory per worker (1.5-3 GB; `--jobs 2`, one run at a time), room data on disc; capture guide:
+  start ids do not repeat their category; `lenses.py --work` in AGENTS.md and the capture skill; capture
+  skill: "3D games: map data before walking" promoted (second case).
+
+## 2026-11-28 - Resident Evil DC Dual Shock (PS1) scouted; play.py dump --bin, diff --wide --stable
+- game-scout: TITLE/NEWGAME macros (Original Jill, Chris, Beginner, Arrange), checkpoints title, start,
+  start_chris, start_arrange (cachecheck 4/4), controls verified, RAM map (HP 800C51AC, room block 800C8660,
+  position read-only, inventory 800C8784), all item ids named, `gs:` HP hold, door-record room warp (partial),
+  design reference started, 25-shot plan previewed; commits 3b8dca4 b3e2902. No save yet (first typewriter).
+- play.py: `dump --bin` (raw bytes per range; asked twice), `diff --wide` (16-bit) and `--stable C` (changed by
+  the step only), `find -h` / `diff -h` usage. ps1.md: frame sizes, speed, moving title screens never settle.
+- Most research hosts answer 403 or are outside the network; the official manual host is not allowed.
+
+## 2026-11-28 - Vault history rewritten (owner's request)
+- The four uploaded parts of the Resident Evil CHD (vault commits 5964332, ae87b1d, 4c7fccc) are gone from the
+  vault's `main`: reset to 1a72c34 and one commit with the link entry only (a9cd736), force-pushed with lease.
+  The entry below that says the parts are "still in the vault's history" is no longer true.
+- Scout of `ps1/resident-evil-directors-cut-dual-shock` dispatched (game-scout).
+
+## 2026-11-28 - Resident Evil Director's Cut (Dual Shock Ver., PS1, USA): first PlayStation game
+- Owner sent a Dropbox link to the CHD (288 MB, SLUS-00747). Fetched from dl.dropboxusercontent.com (already
+  allowed; www.dropbox.com is not), registered as `ps1/resident-evil-directors-cut-dual-shock`, model `ntsc-u`.
+  Boot check: BIOS logos, warning, Capcom logo, intro FMV, title by frame 3300 (3600 frames in 9 s).
+- Vault: owner's rule 2026-11-28, ROMs over 100 MB are not uploaded (a split version had already pushed the disc
+  in four parts: removed again, still in the vault's history, commit 5964332). `vault.py push --url` keeps the
+  owner's download link with SHA-1 and boot check instead; `pull` downloads and checks it (288 MB in 30 s). The
+  link stays in the private vault. Backlog row "files over 100 MB" closed by this rule. Tests (vault 4).
+- Open: scout and capture; the analog stick is not set up.
+
+## 2026-11-28 - PlayStation BIOS files (all three regions) in the vault
+- Owner sent `scph5501.bin`, `scph5500.bin`, `scph5502.bin`: exactly the SHA-1s Beetle PSX expects. In
+  `rom/bios/` and the vault (`_system/ps1/`). NA and EU boot their test disc after the Sony logo (about 1000
+  frames); the JP BIOS stays on the Sony logo with the generated Japanese test disc (open until a real JP game).
+- Found: the core takes the console region from the disc, not from the region option; a model of another region
+  booted without its BIOS, silently. Patch: `retro_gamedb_region`, `retro_gamedb_bios_found`; the backend
+  refuses the mismatch (test). `tests/make_ps1_disc.py` takes a serial (region of the disc).
+
+## 2026-11-28 - Alien vs Predator (Jaguar): capture round 2
+- Owner asked for well-rounded shots of all three species plus cocooning, facehuggers, Marines/Predator as
+  enemies, the Queen and more typical combat. main 75 -> 129 (Alien 16, Predator 18, Marine/enemies 20; commits
+  4d989da 1653e6d c811bf5); coordinator cold verify 129/129.
+- Found: actor pool 3989C (kinds, energy), Queen wake cell and cage generators, end flags and all three species'
+  endings, self-destruct timer, cocoon logic; the Alien's "unseen" energy drain is a Marine behind the start cell.
+- Open: bite/tail attacks are not drawn (only the claw), Predator health reserve starts empty, no honor for a
+  visible blade kill of a Marine, pickups (medkit, cards) and First Aid, boot logo.
+
+## 2026-11-28 - Alien vs Predator (Jaguar): first Jaguar game scouted and captured
+- Owner uploaded the World cartridge (filed `na`); registered, boot-checked and pushed to the vault with saves
+  01_start and 02_brig_terminal.
+- Scout (fb651c3): three species starts, WARP:NN, debug code decoded from DRAM code (the cart is compressed),
+  RAM map. Capture (6dbf8b3, c267492, 70ae042): start 28 (honest Marine run to the first save), main 75, three
+  lenses, position/angle/score RAM, the 64x64 wall grid, game tools avpmap.py / avpwalk.py. Coordinator cold
+  verify: 28/28, 75/75.
+- Tools: `dis68k.py --route` (live RAM, second ask). Platform: no freeze or render fault in ~85 preview batches;
+  `ntsc-bios` boots retail carts through the logo; reset needs `star+hash:30`.
+- Open: cocooning, facehuggers, Marines/Predator as enemies, the Queen, self-destruct and ending; the boot-logo
+  shot (one model per set: backlog).
+
+## 2026-11-27 - Atari Jaguar emulator: Virtual Jaguar libretro core
+- Owner asked for a Jaguar emulator. `sh tools/setup_emu.sh jaguar` (41 s from scratch) builds Virtual Jaguar, the
+  libretro continuation (pinned, v3.13.1: actively maintained, savestates, boot ROMs built in), with
+  `tools/virtualjaguar-debug.patch`: `retro_gamedb_pad` (all 21 buttons set directly; RetroPad has too few buttons
+  for the keypad), `retro_gamedb_peek`/`poke` (the core's debugger path), `retro_gamedb_pc`.
+- Backend `platforms.Jaguar`: `.j64`/`.jag` cartridges; models `ntsc`/`pal` (the core's high-level boot) and
+  `ntsc-bios`/`pal-bios` (the real boot ROM and its logo; unsigned carts stop there); every button incl. keypad
+  (`0`-`9`, `star`, `hash`); 68000 address space, big-endian, DRAM read through the core's RAM pointer (fast
+  search); the 128-byte EEPROM as the save. Deterministic, exact states with input, zlib-compressed (2.9 MB ->
+  ~20 KB). Found: the core unpacks its zero-filled save buffer over the blank EEPROM on the first frame, so the
+  backend hands it an erased (FF) one when there is no save.
+- Test cartridge `tests/make_jaguar_rom.py` (hand-assembled 68000, checked byte for byte against GNU as): background
+  colour, frame counter, pad mask of all 21 buttons. Tests `test_jaguar_*` (3). `dis68k.py` reads Jaguar carts at
+  800000. `gamestable.py` ORDER gained `ps1` and `jaguar`.
+- Open: no game yet; Jaguar CD, port 2 and other controllers, cheat codes not set up.
+
+## 2026-11-26 - PlayStation emulator: Beetle PSX libretro core
+- Owner asked for a PS1 emulator. `sh tools/setup_emu.sh ps1` (2 min 54 s from scratch) builds Beetle PSX
+  (pinned, software renderer only) with `tools/beetle-psx-debug.patch` (`retro_gamedb_pc`, quiet log), builds the
+  free OpenBIOS from PCSX-Redux's nugget tree (pinned) and installs chdman and a MIPS cross compiler with apt.
+- Backend `platforms.Ps1`: a game is one CHD (intake converts .cue/.bin with chdman and records the Redump files
+  in "source" "dump"; header from SYSTEM.CNF: serial, region, model); models `ntsc-u`/`ntsc-j`/`pal` with the
+  real BIOS from `rom/bios/` (refused if missing, never guessed), `-openbios` for tests; digital pad; main RAM and
+  scratchpad by CPU address; GameShark 80/30 codes; memory card 1 as the battery save. Interpreter CPU, GPU on
+  the emulation thread, native CD speed: deterministic; states exact with input, zlib-compressed (17 MB -> ~150 KB).
+- Beetle's EXE side-loading patches a fixed Sony BIOS address, so the tests use a generated test disc instead
+  (`tests/make_ps1_exe.py`, `tests/make_ps1_disc.py`: ISO 9660, MODE2/2352, booted by OpenBIOS). Tests
+  `test_ps1_*` (3). `emu.py` keeps a game file's SHA-1 per process (discs are hundreds of MB).
+- Open: no Sony BIOS and no game yet; discs over 100 MB do not fit the vault (backlog); multi-disc, analog pad.
+
 ## 2026-11-25 - Tooling: backlog wishes asked two or three times built
 - `play.py`: `undo [N]` (10 levels); `checkpoint --scratch` (work/scratch/<id>/checkpoints.txt, `@NAME` works in
   the container; a committed checkpoint cannot start from one; `shoot.py --publish` refuses shots built on them,

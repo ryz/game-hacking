@@ -33,3 +33,7 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **C64 chance-dependent chains:** if a `play.py` session rolls differently from a replay, reproduce it with
   `cachecheck.py` (a test checkpoint built on the cached parent) before switching to full routes: the coordinator
   could not reproduce it there (Wasteland, 2026-11-21).
+- **Title screens with a moving background never settle:** `settle` runs to its limit and an attract demo can
+  start; use fixed waits in `TITLE` and look at the checkpoint's frame (Resident Evil PS1, 2026-11-28).
+- **Item tables:** poke each id into a slot whose name line is on screen and preview all ids on one cropped
+  sheet; names are reliable, icons may be cached (Resident Evil PS1, 2026-11-28).

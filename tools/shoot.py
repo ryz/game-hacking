@@ -456,16 +456,14 @@ def _job(job):
 
 
 def run_jobs(jobs, n):
-    """Results of _job in list order. n > 1: n worker processes, each replaced after 25 shots so an emulator
-    core that leaks cannot grow without bound; the checkpoint cache is shared and built once (emu._lock)."""
+    """Results of _job in list order. n > 1: up to n processes, a fresh one per shot (emu.run_forked: a leaking
+    core cannot grow, a killed process stops the run with a message); the checkpoint cache is shared and built
+    once (emu._lock)."""
     if n <= 1 or len(jobs) <= 1:
         for j in jobs:
             yield _job(j)
         return
-    import multiprocessing
-    with multiprocessing.get_context("fork").Pool(min(n, len(jobs)), maxtasksperchild=25) as pool:
-        for r in pool.imap(_job, jobs, chunksize=1):
-            yield r
+    yield from E.run_forked(_job, jobs, n)
 
 
 def start_ids_repeating_category(shots, pub):

@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-11-22 (survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-11-29 (3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -50,6 +50,11 @@ edit anything outside the game's folder.
    open neighbour, or a warp) and preview them as one `--crop` sheet: every fight, message and door of the area
    in one look, captions straight off the sheet (Might and Magic I DOS 2026-11-18; Wasteland C64 2026-11-22:
    four towns in four calls).
+   **3D games: map data before walking.** Find the level data first (the wall grid in RAM: position pokes into
+   the cell before each rare wall survey a level's fixtures in one preview, Alien vs Predator Jaguar
+   2026-11-28; room files on the disc, `chdman extractcd`: one rewritten door record warps cleanly to any room,
+   Resident Evil PS1 2026-11-29). Steering by eye with tank controls costs dozens of calls: turn position and
+   angle into turn and walk tokens with a helper.
    **A port of the game is already captured** (another platform's set): convert its routes with a script
    (position format, warp macro, waits) and preview them in bulk before exploring (Might and Magic I and II
    Apple II, 2026-11-20).
@@ -113,7 +118,7 @@ edit anything outside the game's folder.
    one row per screen, menu, prompt, element; conventions; screen flow) and `design/content.md` (a reasonable
    variety of environments, opponents, items, equipment, abilities, people: a sample that spans the range,
    not a full set; the kinds depend on the game) up to date while capturing; copy the templates from
-   `games/_template/design/` if the game has none. Every shot belongs in at least one of them, most in two. Before finishing run `python3 tools/lenses.py SLUG SET` and clear its list (add the row, or
+   `games/_template/design/` if the game has none. Every shot belongs in at least one of them, most in two. Before finishing run `python3 tools/lenses.py SLUG SET` (`--work`: the unpublished set) and clear its list (add the row, or
    say in the row why there is no shot).
 7. Finish: delete `work/cache/<platform>/<slug>`, then `python3 tools/shoot.py SLUG SET --verify` (in the
    background for a big set; a warm cache holds the states your session made, and a state that its route no

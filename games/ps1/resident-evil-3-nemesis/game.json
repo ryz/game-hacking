@@ -1,0 +1,67 @@
+{
+  "slug": "resident-evil-3-nemesis",
+  "title": "Resident Evil 3: Nemesis",
+  "platform": "ps1",
+  "region": "na",
+  "model": "ntsc-u",
+  "rom": "rom/resident-evil-3-nemesis.chd",
+  "sha1": "2d631950666a20aea426028cdec0f381dde217e8",
+  "crc32": "5a3554d1",
+  "size": 368776661,
+  "header": {
+    "tracks": 1,
+    "volume": "SLUS_00923",
+    "boot": "SLUS_009.23",
+    "serial": "SLUS-00923",
+    "ram_kib": 128,
+    "header_title": "SLUS-00923",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "TITLE": "w3700",
+    "NEWGAME": "left,w30,cross,w100,cross,w400,mash:select:600,w1070",
+    "NEWGAME_EASY": "left,w30,cross,w100,right,w60,cross,w400,mash:select:600,w1070",
+    "WARP": "poke:8011CFAA=610001210000b12f65c3d007d007{0},w2,cross,w400",
+    "WARPL": "poke:8011CFAA=610001210000b12f65c3d007d007{0},w2,cross,w60,cross,w700"
+  },
+  "ram": {
+    "hp": {
+      "addr": "800CCC90",
+      "size": 2
+    },
+    "stage": {
+      "addr": "800D1F76",
+      "size": 1
+    },
+    "room": {
+      "addr": "800D1F78",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "800CCC4C",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "z": {
+      "addr": "800CCC54",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "angle": {
+      "addr": "800CCC32",
+      "size": 2,
+      "fmt": "hex"
+    }
+  },
+  "work": "start set 41 shots (power-on to the first typewriter save, played) and main set 70 shots (fights with zombies, dogs, Hunters, Drain Deimos, Brain Sucker, Nemesis; death, item box, Reloading Tool, 18 environments), three lenses, save 01_first_save",
+  "open": "dodge not caught on a frame; Carlos as a playable character, Grave Digger and later live selections (story-gated, not present after a warp); Nemesis with the rocket launcher; Mercenaries and epilogues (need a cleared save); about 25 warp targets black or prompt-only; English manual not found"
+}

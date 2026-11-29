@@ -8,7 +8,7 @@ one, a fan translation with its patch tools and reverse-engineering notes. Overv
 | Path | What |
 |---|---|
 | `games/<platform>/<slug>/` | everything about one game: `game.json`, `playbook.md`, `checkpoints.txt`, `shots.txt`, `shots/<set>/`, `design/`, `saves/`, `tools/` (game-specific helpers); optional `translation/` and `tech/` |
-| `games/<platform>/` | one folder per platform, named like `game.json` "platform": `gb`, `gbc`, `nes` (NES and Famicom), `snes` (SNES and Super Famicom), `sms` (Master System and Mark III), `md` (Mega Drive and Genesis), `dos`, `apple2`, `amiga`, `c64` (Commodore 64) |
+| `games/<platform>/` | one folder per platform, named like `game.json` "platform": `gb`, `gbc`, `nes` (NES and Famicom), `snes` (SNES and Super Famicom), `sms` (Master System and Mark III), `md` (Mega Drive and Genesis), `dos`, `apple2`, `amiga`, `c64` (Commodore 64), `ps1` (PlayStation), `jaguar` (Atari Jaguar) |
 | `games/_template/` | starting files for a new game (used by `tools/intake.py`) |
 | `tools/`, `tests/` | shared tooling for all games (emulators, play, capture) and its tests |
 | `docs/` | shared tooling docs: `emulator/` (general rules + one file per platform), `capture-guide.md`, `status.md` (snapshot), `backlog.md` (tool wishes), `progress-log.md` (history) |
@@ -27,7 +27,9 @@ documents, open items). Both are written by `python3 tools/gamestable.py` from e
   documented in its `README.md`. Downloaded saves are never committed.
 - Game data lives in the private vault `ryz/game-hacking-r` (owner's rule 2026-11-21): whenever the owner drops a
   ROM, disk image, patch, save or Kickstart, register it (`tools/intake.py`) and then `python3 tools/vault.py push
-  GAME [PATH ...] --booted "what it showed"` in the same session, without being asked. Only working ROMs go in
+  GAME [PATH ...] --booted "what it showed"` in the same session, without being asked. A ROM over 100 MB (most
+  PlayStation discs) is not uploaded: the vault keeps the owner's download link (`push ... --url URL`; owner's rule
+  2026-11-28) and `pull` downloads it; the link stays in the vault, never in this repository. Only working ROMs go in
   (owner's rule 2026-11-21): push runs a boot check (SHA-1, power-on, blank or frozen screen refused; sheet in
   `work/vault/smoke/`), look at the sheet and name what the game showed; a ROM that does not boot is reported, not pushed; exported saves (`rom/saves/`) are pushed too. A fresh
   session restores a game's files with `python3 tools/vault.py pull GAME` (or `--all`). Cloud sessions attach the
@@ -60,13 +62,13 @@ documents, open items). Both are written by `python3 tools/gamestable.py` from e
 ## Shared tooling quick reference
 Run from the repo root (how to drive any game: `docs/emulator/README.md`, then the platform file
 `docs/emulator/<platform>.md`; what to capture: `docs/capture-guide.md`):
-- Setup: `sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64]` builds one emulator (9-90 s; backends, what a
+- Setup: `sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64|ps1|jaguar]` builds one emulator (9 s-3 min; backends, what a
   game file is and what is not supported per platform: `docs/status.md`, "Platforms"). Amiga Kickstart ROMs go
-  into `rom/kickstart/` (never committed).
+  into `rom/kickstart/`, PlayStation BIOS files into `rom/bios/` (never committed).
 - Vault (private game data): `python3 tools/vault.py check GAME [--route TOKS]` (boot check alone: look at its sheet), then `push GAME [PATH ...] --booted "what the sheet showed" [--route TOKS] [--frames N]`, `pull GAME|--all`, `list`.
 - Register a ROM: `python3 tools/intake.py ROM [--slug NAME] [--region jp|na|eu] [--patch PATCH[:headered|unheadered] ...]` -> `games/<platform>/<slug>/` +
   `rom/<slug>.*`; apply/rebuild patches by hand: `python3 tools/patch.py SRC OUT PATCH[:layout] ...`; 6502 code:
-  `python3 tools/dis6502.py SLUG BANK ADDR [N] [--bank-kib 8]` (NES) or `SLUG --route @cp ADDR [N]` (live memory, Apple II); 68000 code: `python3 tools/dis68k.py SLUG ADDR [N]`,
+  `python3 tools/dis6502.py SLUG BANK ADDR [N] [--bank-kib 8]` (NES) or `SLUG --route @cp ADDR [N]` (live memory, Apple II); 68000 code (Mega Drive, Jaguar): `python3 tools/dis68k.py SLUG ADDR [N]`,
   `--xref ADDR` (who reads a variable).
 - SLUG is the game's folder name; write `PLATFORM/SLUG` (`dos/might-and-magic`) when two platforms have the
   same slug. Work files follow the same shape: `work/shots/<platform>/<slug>/`, `work/cache/...`, `work/intake/...`.
@@ -91,7 +93,7 @@ Run from the repo root (how to drive any game: `docs/emulator/README.md`, then t
 - Three lenses per game (owner's request 2026-11-18, `docs/capture-guide.md` "Three lenses"): `design/systems.md`
   (game design: every feature, system, mechanic), `design/interface.md` (UI/UX: every screen, menu, prompt,
   element, conventions, screen flow) and `design/content.md` (a reasonable variety of environments, opponents,
-  items, equipment, abilities, people) index the same shots; `python3 tools/lenses.py SLUG [SET]` lists shots
+  items, equipment, abilities, people) index the same shots; `python3 tools/lenses.py SLUG [SET] [--work]` lists shots
   used by none and rows without a shot.
 - Per game: `games/<platform>/<slug>/playbook.md` is read before playing and updated after; checkpoints are routes (cache
   states are not committed). Milestone saves for the owner: save in the game, then `play.py export NAME "desc"`
