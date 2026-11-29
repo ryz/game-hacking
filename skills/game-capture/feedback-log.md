@@ -10,6 +10,22 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
+- Task: start set honest to the first typewriter save, main set with action, lenses, save export, verify.
+- Worked: preview batches with `--peek` on x/y/z found stairs and walkways without pictures (y = floor); one
+  survey preview of 26 creature rooms found every creature; the item box (800D21DC, found by reading the
+  knife's bytes) shows poked items (~4 calls); fresh-process shoot/preview with --jobs 2: no memory trouble
+  over 70 routes.
+- Friction: the copied nav.py had RE1's turn sign and rate (~6 calls); room collision not decoded, walking the
+  office ~15 calls of probing; `gameover_zombies_feed` differed from its earlier preview and was re-picked by
+  timeline; a `--timeline` without a final `!` seemed to start from a settled frame.
+- Proposed rule change: tank-control nav helpers copied from another game: measure turn sign and rate first
+  (one `left:20`, read the angle). Backlog: RE2/RE3 room collision decoder (walkable grid + path search).
+- Corrected: none. `gameover_zombies_feed` (full size) shows two zombies bending over Jill as she sinks at
+  the bar door, as captioned; zombies crouched over her body on the ground are not shown. Coordinator: cold
+  `--verify --published` of both sets, main sheet 2 and that shot looked at.
+- Status: nav lesson -> feedback.md (open); collision decoder -> backlog; timeline/settle -> logged.
+
 ### 2026-11-29 - Resident Evil DC Dual Shock (PS1), round 2
 - Task: main set round 2: pistol and zombie action, dog window scene, other monsters, Jill hurt, zombie game
   over, door transitions (owner's addition); main 80 -> 119.

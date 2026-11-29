@@ -9,6 +9,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | Wish | Asked | Notes |
 |---|---|---|
 | `preview.py --crop`: show the crop box on an uncropped tile first (or give y relative to the picture, not the tile with its header): aiming a crop at a text line took two tries | 1 | Resident Evil PS1 scout 2026-11-28 |
+| Resident Evil 2/3 room collision decoder (PS1 RDT): walkable grid and path search to a point, like the 2D games' walk tools; walking an office by probing cost ~15 calls | 1 | Resident Evil 3 PS1 capture 2026-11-29 |
 | `preview.py`: a crop + scale montage of chosen `?` frames at native size (compare flash / no flash side by side); today agents build PIL montages by hand | 1 | Resident Evil PS1 capture round 2 2026-11-29 |
 | `shoot.py SLUG start --renumber`: rewrite `NN_` ids in play order and rename the files; today renumbered ids plus `--prune` delete the renamed shots and the set is reshot (the capture guide promises a rename) | 1 | Ultima III DOS start set 2026-11-22 |
 | `play.py peek` counts toward `call=`: helper scripts that peek inflate the budget counter (~5x); a peek that does not count, or a separate counter | 1 | Ultima I DOS start set 2026-11-22 |

@@ -12,6 +12,8 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **3D games, creatures:** read the room files' creature records too, warp into every creature room in one
   survey preview; a creature missing after a warp is story-gated: box the flag hunt (Resident Evil PS1 r2,
   2026-11-29).
+- **Helpers copied from another game** (nav, warp): measure first (one `left:20`, read the angle) before
+  trusting signs and rates (Resident Evil 3 PS1, 2026-11-29).
 - **Real-time enemies:** find the actor pool by diffing two DRAM dumps a few frames apart (moving x/y pairs),
   then the allocator; identify records by handler/kind, not a state field. Endings: follow the ending text to
   the code that sets the win flag (Alien vs Predator round 2, 2026-11-28).
