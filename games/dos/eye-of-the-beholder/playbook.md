@@ -135,7 +135,10 @@ Clicks right after a pointer move work (`PT` ends with `w4`).
 Two sets. Routes are written and were previewed where marked (p); the capture agent previews the rest first.
 
 ### Set `start` (play order, honest new party, ends with the first save; ids `NN_step`)
-Copy into `work/shots/dos/eye-of-the-beholder/start/shots.txt`, preview, fix, shoot.
+Copy into `work/shots/dos/eye-of-the-beholder/start/shots.txt`, preview, fix, shoot. Steps inside party creation:
+`@chargen,` + the first N tokens of the `PARTY` macro text (game.json), cut after a `settle` or a wait; never
+retype them differently (the rolls follow the frames). The main-set lines in `shots.txt` (all previewed) give
+the routes for the shared screens.
 ```
 01_launcher_graphics | boot | START.EXE: Eye of the Beholder Version 1.7, which graphics mode? | w120,down*2,enter,w200
 02_launcher_mouse | boot | Graphics 4 (VGA), no sound; "A mouse has been detected... use your mouse?" | w120,down*2,enter,w200,4,w100,4,w100

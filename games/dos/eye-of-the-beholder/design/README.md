@@ -1,4 +1,4 @@
-# eye-of-the-beholder - design reference
+# Eye of the Beholder (DOS) - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,16 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+A first-person dungeon crawler in real time on AD&D 2nd edition rules: a party of four made by the player
+(race, sex, class or multi-class, alignment, face, rolled abilities; up to six with characters found below)
+moves square by square through the 12 levels under Waterdeep, sewers, dwarven ruins, drow caverns and
+Xanathar's lair **(source)**. Fights happen in the same view while monsters keep moving: the front two attack
+with the weapon in hand, the rear two use ranged weapons and spells, all by right-clicking hands on the
+portraits **(verified)**. Spells are memorized (mages) or prayed for (clerics, paladins) in Camp and come back by
+resting **(verified)**. No automap: the player maps with the compass **(source; none in the menus, verified)**.
+Puzzles are wall switches, pressure plates, keys, illusory walls and teleporters **(source; a wall switch
+verified)**. One save slot, written from Camp **(verified)**. The game ships a pre-generated party in that
+slot **(verified)**.
 
 ## Documents
 | Document | Covers |
@@ -38,5 +46,6 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
      enemies.md (+ table), economy.md (money, shops, prices), world.md (areas, map, secrets), modes.md. -->
 
 ## Sources
+Rulebook, reference card and clue book (archive.org texts) and Wikipedia: links in `../playbook.md` Sources.
 | Source | URL | Used for |
 |---|---|---|

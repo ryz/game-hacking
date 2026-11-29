@@ -105,6 +105,10 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
 - `w30` is still "wait 30 frames"; the W key is `w`, held longer `w:30`.
 - `type:Some Text` types a string (US layout, shift handled; `\n` = Enter). A comma ends the token: `type:sailor,comma,type: hello\n`.
 - Mouse: `mouse1 mouse2 mouse3` are buttons (tokens like keys), `mouse:DX:DY` moves the pointer relatively.
+  Measured with Eye of the Beholder (2026-11-29, INT 33 driver, 320x200 game): 2 counts per pixel on both axes,
+  linear (two moves add up exactly), no acceleration, clamped at the screen edges. Reproducible clicks: slam to
+  (0,0) with a big negative move, then move to the target; game macro `PT`/`CLICK`/`RCLICK`
+  (`games/dos/eye-of-the-beholder/game.json`). Check a new game's scale once (a known button) before relying on it.
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of
