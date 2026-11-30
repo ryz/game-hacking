@@ -36,7 +36,8 @@
     "WARP": "poke:13F7C={0},poke:13F7D={1},kp1,w30,kp3,w30",
     "LOAD": "kp9,w60,CLICK:160:153,w100,type:{0},w20,enter,w400",
     "PARK": "PT:316:4",
-    "HIDE": "PT:319:199"
+    "HIDE": "PT:319:199",
+    "WARPF": "poke:13F7C={0},poke:13F7D={1},poke:13F7E={2},kp1,w30,kp3,w30"
   },
   "ram": {
     "x": {

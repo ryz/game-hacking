@@ -17,3 +17,5 @@ recruit_info | Tavern recruit: Kyrian's card (Ranger, human, level 1) | @tavern,
 vote | Team vote: Aramir OK, member recruited | @recruit_info,CLICK:127:133,w200,settle
 tavern_party2 | Tavern with Kyrian recruited (party of two) | @vote,CLICK:127:133,w200,settle,CLICK:300:131,w100,settle
 party2 | Outside the Angarahn tavern with Aramir and Kyrian | @tavern_party2,CLICK:285:110,w200,settle
+party3 | Second Angarahn village (x=26 y=37): the hooded Occult Monk "Unknown" recruited in its tavern, party of three outside | @party2,WARP:26:37,w30,kp3,w30,kp3,w30,kp8,w100,CLICK:280:131,w150,CLICK:30:30,w150,CLICK:127:133,w200,CLICK:127:133,w200,CLICK:300:131,w100,settle,CLICK:285:110,w200,settle
+c2 | Map section 2 (CONT2.FIC) reached by walking east over land at y=22 from section 1; red-trunked oaks, area name FRAGONIR (x=02 y=22) | @start,WARP:31:22,w30,kp8*8,w300,settle
