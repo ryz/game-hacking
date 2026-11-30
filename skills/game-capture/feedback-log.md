@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
+- Task: capture Fire Emblem (NES) `main` (81) and `start` (38) plus the three lenses.
+- Worked: poke-through-the-unit-window listed all 91 item and 24 class names in two calls; `LOADMAP` + `TALK*14` + 5 B gave clean maps of 15 chapters in one preview; map cursor RAM + routes built by tracking the cursor (`tools/turn.py`) made turns reliable; `--timeline` battle previews picked every message frame.
+- Friction: ~60 calls on input semantics (first D-pad press after selecting swallowed, Select context-dependent, no menu wrap, cursor fenced to the movement range, varying A presses at battle end); the scout's enemy-phase shot was a plain map; a whole honest tactics chapter does not fit ~300 calls with other targets.
+- Proposed rule change: skill step 2: tactics and menu-cursor games: find the map cursor RAM first and build moves by tracking it, check helper routes with a peek of the unit record; capture guide `start`: tactics RPGs may cover 3-4 played turns plus the clear and save from a warp checkpoint, said plainly.
+- Corrected: none; coordinator reran both sets from an empty cache (81/81, 38/38) and looked at the sheet. Start shots 34-38 come from the scout's warp checkpoint `ch1_castle` (stated in the report).
+- Status: cursor-tracking lesson open; tactics start-set rule -> owner's decision (not promoted).
+
 ### 2026-11-30 - River City Ransom (NES) round 2
 - Task: River City Ransom round 2: techniques, weapons, more bosses, Moose retake, wrong password (main 75 -> 94).
 - Worked: same route with the technique bit off and on, peeking the animation state at `?` marks, showed which techniques have their own animation in one preview; decoding the per-area spawn script showed which boss lives where; a time-only preview of the roof showed Simon was there all along (the bot walked the wrong way).

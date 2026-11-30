@@ -68,3 +68,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   fights into routes (River City Ransom, 2026-11-30: `tools/fightbot.py`); spend leftover budget on the action shots.
 - **Bosses that never appear:** decode the area's spawn script and its condition table before more bot runs; a table that
   looks like "skip if beaten" may be "needs these beaten": set all progress bits once (River City Ransom, 2026-11-30).
+- **Tactics and menu-cursor games:** find the map cursor RAM first and build unit moves by tracking it (a helper like
+  `games/nes/fire-emblem/tools/turn.py`), not by list jumps or counted presses (Fire Emblem NES, 2026-11-30, ~60 calls).

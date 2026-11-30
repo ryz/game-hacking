@@ -2,6 +2,23 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Five NES games registered, scouted and captured
+- Owner's uploads: Final Fantasy (USA), Fire Emblem (Famicom) with the Polinym 2022 English retranslation, Little
+  Samson (USA), River City Ransom (USA), Sweet Home (Famicom, untranslated). All vaulted (River City Ransom and Sweet
+  Home with a key route for the boot check: they wait on a still menu/title). The owner's 2017 "Official NoA Names"
+  Fire Emblem beta patch is not used: it needs a Quirino-translated ROM as its base and competes with Polinym's.
+- Five scouts, then five captures in parallel; coordinator cold verify of every set from an empty cache:
+  | Game | main | start | Notable shortcuts |
+  |---|---|---|---|
+  | Final Fantasy | 84 | 40 | entrance-table WARP, FIGHT (every boss), tools/tpath.py |
+  | Fire Emblem | 81 | 38 | LOADMAP via save + checksum, unit warp, tools/turn.py |
+  | Little Samson | 77 | 27 | every password from the ROM table, WARP:xx, boss life $9B, tools/bot.py |
+  | River City Ransom | 94 | 26 | WARP:NN (area-load request), tools/pw.py and fightbot.py, Simon + ending (round 2) |
+  | Sweet Home | 94 | 26 | member-switch room warp, frozen enemy id (all 26), forced battles |
+- `tools/dis6502.py`: `--bank-kib N` removed by position (bank 8 with `--bank-kib 8` printed nothing).
+- Emulator guide (RAM point 3): entrance-table warps, password tables from the ROM, save-file level select.
+- Open per game in each `game.json` "open".
+
 ## 2026-11-30 - Eye of the Beholder: inventory in a hallway, dropping and picking up items
 - Owner's request: `inventory_ryz` and `inventory_ryz_info` retaken in an empty sewer hallway (were in front of
   the cave-in); five new shots: rations taken from the backpack, on the pointer, dropped, picked up, put back.
