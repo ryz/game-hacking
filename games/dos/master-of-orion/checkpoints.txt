@@ -8,3 +8,4 @@ turn130 | About 130 Next Turns from start (T5*26, no orders given): AI colonies 
 audience_alkari | Diplomacy: audience with the Alkari ambassador (greeting) | @turn130,CLICK:159:188,w100,settle,CLICK:262:186,w150,settle,CLICK:28:30,w300,settle
 combat_alert | Space Combat notice: Humans attack Alkaris at Rhilus (2 scouts + colony ship sent from turn130) | @turn130,f6,w400,CLICK:162:108,w100,CLICK:289:186,w100,n,w300,space,w60,n,w300,w300,w300,space,w60,n,w300,settle
 space_combat | Tactical space combat at Rhilus: Human colony ship + 2 scouts vs Alkari planet and ships | @combat_alert,CLICK:254:182,w300,settle,CLICK:268:169,w300,settle
+s_colony | Year 2303: Rhilus colonised by the Humans (start set, played honestly) | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300,settle,w300,settle,space,w200,settle,enter,w200,settle,w300,settle

@@ -1,0 +1,32 @@
+# id | category | caption | route
+01_loading | boot | Loading Master of Orion... after starting ORION.EXE | BOOT,w150,!
+02_microprose | boot | Intro: MicroProse presents | BOOT,w560,!
+03_simtex | boot | Intro: a Simtex Software production | BOOT,w920,!
+04_logo | title | Intro: Master of Orion logo over a planet | @title,!
+05_attack | cutscene | Intro: green fighters sweep in over the planet | BOOT,w1700,!
+06_attack2 | cutscene | Intro: a warship looms out of the dark | BOOT,w2200,!
+07_main_menu | menu | Main menu: Continue Game, Load Game, New Game, Quit To Dos; version 1.3 | @menu
+08_new_game_default | menu | New Game: Galaxy Size Huge, Difficulty Simple, Opponents Five | @menu,n,w100
+09_new_game_set | menu | New Game set to a Medium galaxy, Simple, three opponents | @menu,SETUP
+10_choose_race | menu | Choose Race: ten races; Humans, expert traders and diplomats | @menu,SETUP,CLICK:195:157,w300
+11_choose_banner | menu | Choose Banner: Blue, Green, Purple, Red, White, Yellow | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150
+12_name_default | menu | Your Name: the game suggests an emperor name | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150,CLICK:26:24,w150
+13_name_ryz | menu | Your Name: ryz typed in | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150,CLICK:26:24,w150,backspace*10,type:ryz,w20
+14_home_world | menu | Home World: Sol | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150,CLICK:26:24,w150,backspace*10,type:ryz,w20,enter,w150
+15_help1 | system | First-turn help: the five production ratio bars of a star system | @menu,NEWGAME
+16_help2 | system | Help: population, production, ship building, relocation, transports | @menu,NEWGAME,SP
+17_help3 | system | Help: the bottom buttons (save, ship designs, fleets, races, research) | @menu,NEWGAME,SP*2
+18_help4 | system | Help: designs, reduced galaxy map, colony overview, Next Turn | @menu,NEWGAME,SP*3
+19_first_turn | hud | Year 2300: Sol, the Human home world, 50 population | @start
+20_fleet_deploy | system | Fleet Deployment: 2 scouts and a colony ship at Sol | @start,f6,w400
+21_fleet_eta | system | Destination Rhilus picked: ETA 3 turns | @start,f6,w400,settle,CLICK:160:104,w100
+22_turn2 | gameplay | Next turn: the fleet leaves Sol for Rhilus | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200
+23_colonize | system | Rhilus reached: terran, fertile; build a new colony? | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle
+24_landing | cutscene | In the year 2302 the Humans form a new colony | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300
+25_landed | cutscene | The colony ship sets down on Rhilus | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300,settle,w300
+26_colony_name | menu | Colony Name prompt: Rhilus | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300,settle,w300,settle,space,w200
+27_rhilus | gameplay | Rhilus, the first colony: population 2 | @s_colony,CLICK:160:104,w100
+28_game_menu | options | Game menu: Save, Load, Quit; Sound Silent, FX Only, Music | @s_colony,CLICK:160:104,w100,settle,CLICK:19:188,w60
+29_save_dialog | save | Save Game: six empty slots | @s_colony,CLICK:160:104,w100,settle,CLICK:19:188,w60,settle,CLICK:148:64,w100
+30_save_slot | save | Save Game: slot 1 selected (green), then Ok | @s_colony,CLICK:160:104,w100,settle,CLICK:19:188,w60,settle,CLICK:148:64,w100,settle,CLICK:190:37,w60,settle,CLICK:138:37,w60,settle
+31_load_check | save | Load Game after saving: slot 1 in use (green), the rest empty | @s_colony,CLICK:160:104,w100,settle,CLICK:19:188,w60,settle,CLICK:148:64,w100,settle,CLICK:190:37,w60,settle,CLICK:138:37,w60,settle,CLICK:228:153,w200,settle,CLICK:19:188,w60,settle,CLICK:148:88,w100
