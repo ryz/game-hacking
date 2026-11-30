@@ -1,3 +1,10 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Intro: Master of Orion logo over the planet (title) | pow,BOOT,w1280
+menu | Main menu: Continue/Load greyed, New Game, Quit To Dos | @title,w300,esc,w200,settle
+start | Year 2300, first turn: main screen at Sol (Human, Medium galaxy, 3 opponents, Simple, emperor ryz) | @menu,NEWGAME,SP*5,settle
+turn130 | About 130 Next Turns from start (T5*26, no orders given): AI colonies Rhilus, Laan, Celtsi nearby | @start,T5*26,settle
+audience_alkari | Diplomacy: audience with the Alkari ambassador (greeting) | @turn130,CLICK:159:188,w100,settle,CLICK:262:186,w150,settle,CLICK:28:30,w300,settle
+combat_alert | Space Combat notice: Humans attack Alkaris at Rhilus (2 scouts + colony ship sent from turn130) | @turn130,f6,w400,CLICK:162:108,w100,CLICK:289:186,w100,n,w300,space,w60,n,w300,w300,w300,space,w60,n,w300,settle
+space_combat | Tactical space combat at Rhilus: Human colony ship + 2 scouts vs Alkari planet and ships | @combat_alert,CLICK:254:182,w300,settle,CLICK:268:169,w300,settle

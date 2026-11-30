@@ -23,8 +23,19 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Master of Orion is a turn-based 4X space strategy game (one turn = one game year, starting 2300) played on a
+top-down galaxy map **(verified)**. The player is the emperor of one of ten races (Human, Mrrshan, Silicoid,
+Sakkra, Psilon, Alkari, Klackon, Bulrathi, Meklar, Darlok) **(verified, race list)** and expands from a home
+world by colonising stars, splitting each colony's production between five slider ratios (Ship, Defence,
+Industry, Ecology, Technology) **(verified, start help overlay)**, researching six technology fields
+(Computers, Construction, Force Fields, Planetology, Propulsion, Weapons) **(verified, Tech screen)**, designing
+ships, and dealing with rival empires through diplomacy, espionage and tactical space combat **(verified:
+Races, audience, combat screens)**. Victory comes by conquest or by election as Emperor of the Galaxy in the
+High Council, which forms once two thirds of the planets are colonised (v1.3) **(source: README.TXT)**.
+A game is set up as galaxy size (Small, Medium, Large, Huge), difficulty (Simple first) and number of
+opponents **(verified)**; random events (plague, supernova, comet, pirates, rebellion, accidents, space
+monsters) can be switched off **(source: README.TXT; event names: STARMAP.EXE text)**. Saves: six Load/Save
+slots plus an automatic Continue file (F10 saves to it) **(verified for F10/Continue)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +51,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| README.TXT (v1.3, in the game folder) | in the dump | key controls, v1.3 rule changes, High Council threshold |
+| STARMAP.EXE text | in the dump | event names, cheat words |

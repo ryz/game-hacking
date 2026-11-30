@@ -4,3 +4,31 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/master-of-orion/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+# Plan drafted by the scout 2026-11-30 (routes previewed where marked *; check frames before shooting):
+# boot_microprose | boot | MicroProse presents | BOOT,w560,!
+# boot_simtex | boot | a Simtex Software production | BOOT,w920,!
+# title_logo | title | Master of Orion logo over the planet | @title,!
+# cutscene_attack | cutscene | Intro: fighters attack a planet | BOOT,w1700,!
+# menu_main | menu | Main menu: Continue Game, Load Game, New Game, Quit To Dos | @menu *
+# menu_newgame | menu | New Game: Galaxy Size Medium, Difficulty Simple, Opponents Three | @menu,SETUP *
+# menu_race | menu | Choose Race: ten races, Human highlighted | @menu,SETUP,CLICK:195:157,w300 *
+# menu_name | menu | Your Name: ryz | (NEWGAME steps up to type:ryz) *
+# system_help_overlay | system | First-turn help: the five production ratios | @menu,NEWGAME *
+# hud_main | hud | Main screen at Sol, year 2300: galaxy map, colony panel, buttons | @start *
+# env_galaxy_midgame | gameplay | Galaxy around Sol, 2415: Rhilus, Laan, Celtsi | @turn130 *
+# options_game | options | Game menu: Save, Load, Quit; Sound Silent, FX Only, Music | @start,CLICK:19:188,w60 *
+# map_galaxy | map | Galaxy Map, 2415: colony flags of four races | @turn130,CLICK:126:188,w60 *
+# system_tech | system | Tech screen: six research fields and allocations | @turn130,CLICK:238:188,w60 *
+# system_design | system | Ship design: new design Gunboat | @start,CLICK:57:188,w60 *
+# inventory_fleet | inventory | Fleet screen: 2 scouts and a colony ship at Sol | @turn130,CLICK:93:188,w60 *
+# system_planets | system | Planets screen: colony table, spending, reserve | @start,CLICK:206:188,w60 *
+# system_races | system | Races: Alkari and Meklar contacts, spies, security | @turn130,CLICK:159:188,w100 *
+# system_status | system | Racial Stats graphs | @turn130,CLICK:159:188,w100,CLICK:181:186,w100 *
+# dialogue_audience | dialogue | Alkari ambassador greets the Human emperor | @audience_alkari *
+# dialogue_diplomacy | dialogue | Diplomacy options: treaty, trade, threaten, tribute, exchange | @audience_alkari,CLICK:160:170,w150 *
+# system_fleet_deploy | system | Fleet Deployment: scouts and colony ship to Rhilus, ETA 3 turns | @turn130,f6,w400,CLICK:162:108,w100 *
+# battle_alert | battle | Space Combat notice: Humans attack Alkaris | @combat_alert *
+# battle_tactical | battle | Tactical combat at Rhilus | @space_combat *
+# system_research_choice | system | Choose research: Computer Technology | (frame of @start,T5*6; preview turns to pick)
+# system_breakthrough | system | Force Field breakthrough, ratio prompt | (frame in the T loop, ~turn 100)
+# cutscene_gnn | cutscene | GNN newscast: census rankings | (frame in the T loop, ~turn 35)
