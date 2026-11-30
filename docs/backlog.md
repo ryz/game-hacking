@@ -60,6 +60,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| `preview.py --grid`: pixel rulers on the sheet so click coordinates can be read off it | 2 | 2026-11-30 `--grid N` (dotted every N, numbered every 5N, frame coordinates after --crop/--scale; Eye of the Beholder, Ishar DOS scout) |
 | `play.py find` repeated with nothing run in between emptied the candidate set; `find list` | 2 | 2026-11-29 the same find with no input since is not narrowed again, `find list` reprints (Sword of Vermilion, Populous DOS scout) |
 | `dis68k.py --route ROUTE ADDR [N]` / `--xref`: disassemble live RAM at the platform's addresses (Amiga chip RAM, Jaguar DRAM: compressed carts run from RAM) | 2 | 2026-11-27 (Dragonflight capture, Alien vs Predator Jaguar scout) |
 | `play.py undo N` (stack of 10) | 3 | 2026-11-25 |
@@ -67,7 +68,6 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `snap` warns about a long `wN` while values are frozen (`emu.long_waits_held`) | 3 | 2026-11-25 |
 | Contact sheets in pages of 50 shots (`SHEET_PAGE`) | 2 | 2026-11-25 (Spear of Destiny, Bard's Tale III asks) |
 | Arithmetic in macro arguments (`{y*32+x}`), e.g. a decimal warp `WARPXY:x:y:F` for square = y*32+x; today the hex is computed by hand | 1 | Eye of the Beholder capture 2026-11-29 |
-| `preview.py --grid`: pixel ticks on the sheet (or tiles without the label) so click coordinates can be read off it | 1 | Eye of the Beholder scout 2026-11-29 |
 | `preview.py --timeline` prints `--peek` at every frame; `X ?` = `X,?` | 1 each | 2026-11-25 |
 | `play.py dump` without a name (d1, d2 ...), output says keys are hex; `diff` without args prints usage | 1 each | 2026-11-25 |
 | `preview.py --peek` at every `?` frame | 2 | 2026-11-25 (Wolfenstein 3D scout and capture) |

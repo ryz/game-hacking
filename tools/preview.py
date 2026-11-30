@@ -21,6 +21,9 @@ and one look per route.
   --peek ADDR:LEN      (LEN decimal or 0x..) print these bytes (hex) at every `?` mark, at every --timeline frame (`+K ADDR=..`) and after the last token of every route; several allowed
   --crop x0,y0,x1,y1   keep this part of every frame on the sheet (a message line, a status window)
   --scale N            enlarge the tiles (nearest neighbour); default 1 = native size
+  --grid N             rulers on the sheet tiles in frame pixels (after --crop: still full-frame numbers): a dotted
+                       line every N pixels, a solid numbered one every 5N, to read click coordinates off the
+                       sheet (the native frames in NAME/ stay clean)
   --cols N             tiles per row (default 4); --page N tiles per sheet (default 24; then NAME_2.png ...)
   --set SET            also say when a frame is identical to a shot the working set SET already has
   --out NAME           name of the sheet (default: the file's name, or `routes`); a path gives its base name
@@ -136,7 +139,29 @@ def safe(label):
     return re.sub(r"[^\w.+-]", "_", label)
 
 
-def draw(tiles, out, cols, page, scale, crop):
+def rulers(im, grid, scale, crop):
+    """Draw a coordinate grid onto a tile: dotted every `grid` frame pixels, solid and numbered every 5."""
+    from PIL import ImageDraw
+    dr = ImageDraw.Draw(im)
+    x0, y0 = (crop[0], crop[1]) if crop else (0, 0)
+    for axis in (0, 1):
+        o = (x0, y0)[axis]
+        n = (im.width, im.height)[axis] // scale + o
+        for v in range(((o + grid - 1) // grid) * grid, n, grid):
+            q = (v - o) * scale
+            major = v % (5 * grid) == 0
+            col = (255, 0, 255) if major else (0, 255, 255)
+            line = [(q, 0), (q, im.height - 1)] if axis == 0 else [(0, q), (im.width - 1, q)]
+            if major:
+                dr.line(line, fill=col)
+                dr.text((q + 1, 0) if axis == 0 else (0, q + 1), str(v), fill=col)
+            else:
+                for t in range(0, (im.height if axis == 0 else im.width), 4):
+                    dr.point((q, t) if axis == 0 else (t, q), fill=col)
+    return im
+
+
+def draw(tiles, out, cols, page, scale, crop, grid=0):
     """Sheets of `page` tiles with the label above each tile. Returns the paths written."""
     from PIL import Image, ImageDraw
     from collections import Counter
@@ -147,6 +172,8 @@ def draw(tiles, out, cols, page, scale, crop):
             im = im.crop(crop)
         if scale > 1:
             im = im.resize((im.width * scale, im.height * scale), Image.NEAREST)
+        if grid:
+            im = rulers(im, grid, scale, crop)
         ims.append((label, im))
     paths = []
     for p in range(0, len(ims), page):
@@ -181,6 +208,7 @@ def main(argv=None):
     ap.add_argument("--peek", action="append", default=[])
     ap.add_argument("--crop")
     ap.add_argument("--scale", type=int, default=1)
+    ap.add_argument("--grid", type=int, default=0)
     ap.add_argument("--cols", type=int, default=4)
     ap.add_argument("--page", type=int, default=24)
     ap.add_argument("--set")
@@ -243,7 +271,7 @@ def main(argv=None):
             else:
                 tiles.append((label, png, text))
     if tiles:
-        for p in draw(tiles, out, a.cols, a.page, a.scale, crop):
+        for p in draw(tiles, out, a.cols, a.page, a.scale, crop, a.grid):
             print(os.path.relpath(p, ROOT))
     return 1 if bad else 0
 

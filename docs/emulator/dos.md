@@ -126,7 +126,9 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
 - Mouse menus: find each line's click zone with a hover survey (`PT:X:Y` at 5-10 heights on one preview sheet)
   for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
-  ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
+  ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30). Read coordinates off
+  `preview.py --grid 10` (rulers in frame pixels, also with `--crop`/`--scale`), not off the labelled tiles
+  (Ishar, 2026-11-30: ~6 calls lost to the 14-pixel label offset). Ishar: 4 counts per pixel on both axes.
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of
