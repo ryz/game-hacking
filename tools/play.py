@@ -465,6 +465,9 @@ class Session:
         if cmd == "shot":
             args = list(args)
             scale = opt(args, "--scale")
+            bad = [a for a in args if a.startswith("-")]
+            if bad or len(args) > 1:
+                return "error: shot takes [PATH] [--scale N]; not understood: %s" % " ".join(bad or args[1:])
             return rel(self.shot(args[0] if args else None, scale))
         if cmd == "text":
             if not hasattr(e, "text"):
