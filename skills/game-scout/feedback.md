@@ -39,3 +39,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   sheet; names are reliable, icons may be cached (Resident Evil PS1, 2026-11-28).
 - **Random battles:** name a battle checkpoint only after the cachecheck sheet shows the enemy; the replay can
   roll a different one than the play.py session (Sweet Home, 2026-11-30).
+- **Side-scrolling area games:** exits may be gated by height or flags; read the exit check in the code before
+  trying positions by hand (River City Ransom, 2026-11-30: a ledge exit took three rounds).

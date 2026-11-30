@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - River City Ransom (NES)
+- Task: scout River City Ransom (NES): playbook, password research, RAM map, checkpoints, shot plan.
+- Worked: decoding the password fields from RAM and finding the key table and encoder in the ROM (`dis6502.py`) gave every saved address in ~6 calls (`tools/pw.py`, port of rcrpass.cc); batch previews with `--peek` for controls, menu order and book effects; `?` marks found a typing bug in one look.
+- Friction: three lost-press spots on the password grid (ERASE, menu slide-in, Start after leaving) cost a preview round each; a height-gated exit (ledge) took three rounds; GameFAQs/TCRF/StrategyWiki 403.
+- Proposed rule change: password games: decode the buffer in RAM, the reader points at every saved variable; README RAM: side-scrolling area games may gate exits by height or flags, read the exit check first.
+- Corrected: none (8/8 checkpoints reproduce, coordinator looked at the sheet).
+- Status: password -> already promoted 2026-11-30 (`docs/emulator/README.md`); exit-check lesson -> open.
+
 ### 2026-11-30 - Final Fantasy (NES)
 - Task: scout Final Fantasy (NES, USA): boot/party macros, checkpoints, RAM, shortcuts, shot plan.
 - Worked: decoding the ROM's entrance table plus "poke scroll, open/close menu" gave a one-token warp to every entrance in ~6 calls; formation byte from the encounter code (`STA $6A` search) + freeze gave every boss on demand; preview batches of 10-20 routes kept the run at ~95 calls.
