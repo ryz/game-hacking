@@ -23,8 +23,23 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Turn-based tactical role-playing game on a square grid, seen from above **(verified)**. Prince Mars leads the
+Aritian army through 25 chapters, each one map with an opening talk, a player phase and an enemy phase per turn,
+and ends when Mars moves onto the enemy castle and takes the CASTLE command **(verified: chapter 1)**. Fights
+cut to a side-view battle screen with a terrain window, attack, damage and experience messages **(verified)**.
+Units have fixed classes, weapons wear out, fallen units are lost for good and the game ends when Mars falls
+**(source: Wikipedia)**; "Mars fell" leads to a game-over talk **(verified)**. Money buys weapons in armories
+(chapter 2 armory, verified) and items from vendors; arenas take wagers **(source)**. Saving: two battery files,
+written only when a chapter is cleared ("Save your progress?"), plus a Suspend command **(verified)**. This
+database shows the 2022 Polinym English retranslation, whose names follow the Japanese (Mars, Sheeda, Aritia,
+Oguma, Gazack, Durhua) **(verified)**.
+
+Chapters **(verified, ROM text read from the chapter title bars)**: 1 Mars Embarks, 2 Pirates of Garda,
+3 Devil Mountain, 4 Battle in the Lea, 5 Warriors of Orleans, 6 Fire Emblem, 7 Trap of Lefcandy, 8 Port Town
+Warren, 9 Perati Dragon, 10 Princess Minerva, 11 Knorda Market, 12 Pales, Akaneia, 13 Wooden Cavalry, 14 Gray
+Land of Sorrow, 15 Land of Sorcery, 16 Battle of Aritia, 17 Starlord Mars, 18 The Sable Order, 19 Mamkute
+Princess, 20 Black Knight Camus, 21 Clash at Macedonia, 22 Wyvern Knights, 23 The Dark Pontifex, 24 Mamkute
+Kingdom, 25 The Chosen One. (Titles 7, 9, 13 and 18 were read from a tight crop: check the spelling on screen.)
 
 ## Documents
 | Document | Covers |
@@ -40,3 +55,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Wikipedia | https://en.wikipedia.org/wiki/Fire_Emblem:_Shadow_Dragon_and_the_Blade_of_Light | release facts, permadeath, shops, arena |
+| StanHash fe1 disassembly | https://github.com/StanHash/fe1 | unit record layout, map number, turn |

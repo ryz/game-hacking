@@ -1,3 +1,9 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title screen: sword and FIRE EMBLEM logo, (c)1990 Nintendo | pow,TITLE,!,settle
+start | Chapter 1 Mars Embarks: map, first player phase after the opening talk (File 1 new game) | @title,NEWGAME,settle
+ch1_castle | Chapter 1: Mars moved onto Talis castle (warped next to it, Gazack removed by poke), CASTLE command menu | @start,poke:6AA0=06,poke:6AA1=05,poke:736F=2A,poke:7388=30,poke:7078=00,poke:730E=30,select,w30,a,w60,a,w60,a,w60,up,w20,up,w20,a,w60,settle
+ch2_start | Chapter 2 Pirates of Garda: first player phase after the opening talk; File 1 saved at the chapter 1 clear | @ch1_castle,a,w400,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,settle,b,w30,settle
+ch4_start | Chapter 4 Battle in the Lea: first player phase, loaded from File 1 with the map number poked (save 02_chapter2, chapter 1 roster) | pow,sav:02_chapter2,LOADMAP:04:9D,TALK*7,w60,settle
+ch8_start | Chapter 8 Port Town Warren: first player phase, loaded from File 1 with the map number poked (chapter 1 roster + Caesar) | pow,sav:02_chapter2,LOADMAP:08:A1,TALK*8,w60,settle

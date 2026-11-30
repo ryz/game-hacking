@@ -1,6 +1,51 @@
 # id | category | caption | route
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/nes/fire-emblem/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Scout plan (2026-11-30): every line below was previewed by the scout (work/preview/nes/fire-emblem/plan.png);
+# captions are drafts. Copy lines into work/shots/nes/fire-emblem/main/shots.txt and shoot them; the commented
+# targets at the end still need a route (see playbook "Shot plan").
+boot_nintendo | boot | Power-on: Nintendo | w270,!
+cutscene_attract_text | cutscene | Opening: AT FIRST. THERE ARE DARK DRAGON, FALCION SWORD AND | w960,!
+title_screen | title | Title screen: Falchion sword and FIRE EMBLEM logo | @title
+extra_attract_class | extra | Attract mode class card: Social Knight, stats and description | w1800,!
+menu_beginning | menu | Start menu on a blank cartridge: BEGINNING | @title,start,w60
+menu_file | menu | File select: File 1 / File 2, no map saved | @title,start,w60,a,w60
+cutscene_prologue_pan | cutscene | Chapter start: the map scrolls past the enemy camp | @title,start,w60,a,w60,a,w60,!
+dialogue_ch1_intro | dialogue | 1 Mars Embarks: Talis soldier tells Mars that Princess Sheeda has come | @title,start,w60,a,w60,a,w660
+dialogue_ch1_sheeda | dialogue | Sheeda asks Mars to protect her father | @title,start,w60,a,w60,a,w660,a,w150,a,w150,a,w150,a,w150
+env_ch1_start | gameplay | Chapter 1, Talis: the Aritian army at the start, player phase | @start
+inventory_unit_window | inventory | Unit window: Abel, Social knight, level 1, HP 18/18, Iron lance and Javelin | @start,a,w60
+inventory_unit_status | inventory | Abel's status: strength, skill, weapon level, speed, luck, defense, move | @start,a,w60,a,w60
+menu_map | menu | Map menu: List, Storage, Funds, Suspend, Switch, End turn | @start,select,w30
+inventory_list | inventory | List: the seven units of the Aritian army with level and HP | @start,select,w30,a,w60
+inventory_storage | inventory | Storage: 40 slots open | @start,select,w30,down,w20,a,w60
+system_funds | system | Funds: 2000G, map 1, turn 1 | @start,select,w30,down,w20,down,w20,a,w60
+options_switch | options | Switch: sound, animation and timer settings | @start,select,w30,down*4,a,w60
+save_suspend | save | Suspend: Sheeda asks to hold RESET while turning the power off | @start,select,w30,down*3,a,w60
+gameplay_command_attack | gameplay | Abel moved next to the Garda thief: Attack, Item, Standby | @start,a,w60,left,w20,down,w20,down,w20,a,w60
+battle_weapon_select | battle | Weapon choice before the attack: Javelin | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60
+battle_terrain | battle | Battle screen: terrain window, town 0% against plain 5% | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*4,!
+battle_attack | battle | Abel's attack on the Garda thief | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*5,!
+battle_damage | battle | 11 damage dealt | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*7,!
+battle_exp | battle | 1 hit, Abel got 11 EXP | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*10,!
+gameplay_enemy_phase | gameplay | Enemy phase: the Garda pirates advance | @start,select,w30,up,w20,a,w60,w600,!
+system_castle_command | system | Mars on Talis castle: the CASTLE (seize) command | @ch1_castle
+cutscene_ch1_clear | cutscene | Talis castle freed: the King of Talis thanks Mars | @ch1_castle,a,w400,a,w150
+system_next_story | system | Chapter clear: NEXT STORY | @ch1_castle,a,w400,TALK*13
+save_prompt | save | Save your progress? Yes / No | @ch1_castle,a,w400,TALK*14
+save_done | save | Your data has been saved. Will you continue playing? | @ch1_castle,a,w400,TALK*15
+dialogue_ch2_oguma | dialogue | 2 Pirates of Garda: Oguma, a mercenary of Talis, joins with 3 men | @ch1_castle,a,w400,TALK*17
+env_ch2_start | gameplay | Chapter 2, Garda: the army with Oguma's mercenaries | @ch2_start
+menu_load_file | menu | Start menu with a save: Beginning, Load file, Copy file, Erase file | sav:02_chapter2,w1500,start,w60
+menu_load_file1 | menu | Load file: File 1, map 2 | sav:02_chapter2,w1500,start,w60,down,w20,a,w60
+dialogue_ch4_intro | dialogue | 4 Battle in the Lea: the march to Orleans | sav:02_chapter2,LOADMAP:04:9D,TALK*5
+env_ch4_start | gameplay | Chapter 4, the lea: villages, a river and the army | @ch4_start
+dialogue_ch8_intro | dialogue | 8 Port Town Warren: Caesar's mercenaries | sav:02_chapter2,LOADMAP:08:A1
+env_ch8_start | gameplay | Chapter 8, Port Town Warren: mountains around the walled town | @ch8_start
+dialogue_ch24_intro | dialogue | 24 Mamkute Kingdom: Durhua's kingdom of mysteries | @title,CHAPTER:18,w60
+dialogue_ch25_intro | dialogue | 25 The Chosen One: Gato greets Mars | @title,CHAPTER:19,w60
+boss_gazack | boss | Mars attacks Gazack, pirate leader of Garda | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:707B=03,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,left,w20,a,w80,!
+gameover_mars_fell | gameover | Mars fell | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:6A93=01,poke:71C4=1E,poke:71C3=0F,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,up,w20,a,w600
+gameover_no_save | gameover | Game over without a save: you must start over from the beginning | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:6A93=01,poke:71C4=1E,poke:71C3=0F,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,up,w20,a,w1000,a,w600
+shop_armory | shop | Armory in Garda: Iron sword 320G to Hand axe 450G | @ch2_start,poke:6AA0=0A,poke:6AA1=09,poke:73F8=2A,poke:73E2=30,select,w30,a,w60,a,w60,a,w60,left,w20,left,w20,a,w60,down,w20,a,w180
+# Still need routes (playbook "Shot plan"): village visit, vendor, arena, talk/recruit, promotion, level-up, healing staff, storage deposit.

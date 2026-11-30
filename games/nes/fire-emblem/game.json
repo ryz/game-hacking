@@ -1,6 +1,6 @@
 {
   "slug": "fire-emblem",
-  "title": "fire-emblem",
+  "title": "Fire Emblem: Ankoku Ryuu to Hikari no Tsurugi",
   "platform": "nes",
   "region": "jp",
   "model": "ntsc",
@@ -28,8 +28,41 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {},
+  "macros": {
+    "TITLE": "w1500",
+    "NEWGAME": "start,w60,a,w60,a,w660,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150",
+    "TALK": "a,w150",
+    "CHAPTER": "start,w60,a,w60,a:8,poke:7674={0},w660",
+    "LOADMAP": "poke:6519={0},poke:6542={1},w1500,start,w60,down,w20,a,w60,a,w600",
+    "LOADFILE1": "w1500,start,w60,down,w20,a,w60,a,w600"
+  },
+  "ram": {
+    "map": {
+      "addr": "7674",
+      "size": 1
+    },
+    "turn": {
+      "addr": "7675",
+      "size": 1
+    },
+    "gold10": {
+      "addr": "7678",
+      "size": 2,
+      "fmt": "le"
+    },
+    "mars_hp": {
+      "addr": "6A93",
+      "size": 1
+    },
+    "mars_y": {
+      "addr": "6AA0",
+      "size": 1
+    },
+    "mars_x": {
+      "addr": "6AA1",
+      "size": 1
+    }
+  },
   "source": {
     "note": "rom/fire-emblem.nes is the dump with the patches below applied in order. Rebuild: python3 tools/patch.py rom/src/fire-emblem-base.nes rom/fire-emblem.nes rom/patches/fire-emblem/Fire Emblem (USA).ips:headered. Nothing of this is committed.",
     "base_sha1": "dbb7c47ae41fb1a2ad1c7188946233027dc9e29f",
@@ -43,6 +76,10 @@
         "copy": "rom/patches/fire-emblem/Fire Emblem (USA).ips",
         "layout": "headered"
       }
-    ]
-  }
+    ],
+    "not_used": "Also supplied: a 2017 'Official NoA names' beta patch; not used: it needs a Quirino-translated ROM as base and is unfinished (dispatch 2026-11-30).",
+    "translation": "Polinym 2022 retranslation 'Shadow Dragons and the Blade of Light' (file 'Fire Emblem (USA).ips'); names Mars, Sheeda, Aritia, Oguma, Gazack, Durhua."
+  },
+  "work": "scouted 2026-11-30: boot, 6 checkpoints (to chapters 2, 4, 8), chapter load by save poke, RAM map, 43 previewed shot lines; not captured",
+  "open": "capture main and start sets; find village, vendor, arena and talk/recruit routes; promotion and level-up shots"
 }
