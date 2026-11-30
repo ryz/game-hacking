@@ -2,29 +2,65 @@
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/dos/mechwarrior/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
-# Plan (scout 2026-11-30): routes verified on preview sheets unless marked "# plan".
+# Main set as published (2026-11-30 capture); the start set: shots/start/shots.txt.
+boot_activision | boot | Activision logo | BOOT,w300
 cutscene_story | cutscene | Story text: the age of war between the Star League and Steiner-Davion | STORY
 title_screen | title | MechWarrior title over a battlemech, credits beneath | @title
 boot_authorization | boot | Pilot ID: "Authorization confirmed! Glad to have you aboard." | TITLE,space,w120
+cutscene_intro_text | cutscene | Intro: the Dark Wing crest; find it and the Chalice, five years remain | TITLE,space,w120,space,w120
 env_town_oshika | gameplay | Oshika town screen, April 3024: desert, DropShip, six icons | @start
-env_town_luthien | gameplay | Luthien town screen: tropical, Kurita capital | @luthien
-env_town_tharkad | gameplay | Tharkad town screen: arctic, May 3024 | @start,GO:tharkad
 inventory_unit_status | inventory | Blazing Aces status: commander G. Braver, reputation, wealth, house attitudes | @unit
+inventory_crew | inventory | Crew card: G. Braver, gunnery and piloting poor, Jenner | @unit,kpenter,w120,settle
+menu_news_net | menu | News Net: arrest warrant for Gideon Vandenburg after the Duke's funeral | @unit,down,w20,kpenter,w120,settle
+menu_news_empty | menu | News Net: "No other messages on file!" | @unit,down,w20,kpenter,w120,settle,kpenter,w120,settle
 shop_mech_complex | shop | Mech Complex: Review mechs, Extra ammo, Buy mechs | @mechbay
 inventory_mech_status_jenner | inventory | Mech status: Jenner, 35 tons, 118 kph, jump 150 m, repair options | @mechbay,kpenter,w120,kpenter,w120
 shop_buy_ammo | shop | Buy ammo: cost and stock per ammunition type | @mechbay,down,w20,kpenter,w90
+shop_mechs_for_sale | shop | Mechs for sale on Oshika: Locust, Battlemaster, Shadow Hawk, Rifleman | @mechbay,down,w20,down,w20,kpenter,w120,settle
 shop_locust_offer | shop | Mechs for sale: Locust, 20 tons, price 1,731,000 | @mechbay,down,w20,down,w20,kpenter,w120,kpenter,w120
+shop_offer_battlemaster | shop | Battlemaster offer: 85 tons, price 10,010,000 | @mechbay,down,w20,down,w20,kpenter,w120,settle,down,w20,kpenter,w120,settle
+shop_offer_shadowhawk | shop | Shadow Hawk offer: nonfunctional, 55 tons, price 4,046,000 | @mechbay,down,w20,down,w20,kpenter,w120,settle,down,w20,down,w20,kpenter,w120,settle
+dialogue_bar | dialogue | Bar on Oshika: Order drink, Recruit crew, Leave | @bar
+dialogue_drink_rumour | dialogue | Barman's rumour: pirates with a skull-and-wings marker, the Gray Death Legion | @bar,kpenter,w150,settle
 dialogue_recruit | dialogue | Bar: T.D. Bente offers to pilot for the Blazing Aces | @bar,down,w20,kpenter,w150
+dialogue_recruit_nobody | dialogue | Bar: "There's nobody around right now." | @bar,down,w20,kpenter,w150,settle,kpenter,w150,settle,kpenter,w150,settle
+menu_house_office | menu | House Kurita office on Oshika: Request mission, Leave | @start,HOUSE,settle
 system_contract | system | Mercenary contract: House Kurita, defense of field com unit on Kessel | @contract1
+system_contract_relief | system | Contract: temporary relief of forces on Kessel, 1 medium mech, 170K | @contract1,kpenter,w120,settle
 map_inner_sphere | map | Travel: Inner Sphere map of the five houses from Oshika | @starmap
+map_house_list | map | Travel: planet lists by house | @starmap,down,w20,down,w20,kpenter,w120,settle
+map_planets_kurita | map | Planets of House Kurita | @starmap,down,w20,down,w20,kpenter,w120,settle,kpenter,w120,settle
+map_planets_davion | map | Planets of House Davion, Ander's Moon first | @starmap,down,w20,down,w20,kpenter,w120,settle,down,w20,down,w20,down,w20,down,w20,kpenter,w120,settle
 map_destination_luthien | map | Travel: Luthien, capital of the Draconis Combine, cost 45,000 | @starmap_luthien
+map_destination_mallory | map | Travel: Mallory's World, tropical, cost 20,000 | @start,TRAVEL,kpenter,w60,type:mallory's world,w30,kpenter,w120,settle
+env_town_luthien | gameplay | Luthien town screen: tropical, Kurita capital | @luthien
+env_town_tharkad | gameplay | Tharkad town screen: arctic, May 3024 | @start,GO:tharkad
+cutscene_dropship_launch | cutscene | DropShip lifts off for the mission | @contract1,kpenter,w120,left,w20,kpenter,w120,settle,kpenter,w120,settle
 map_briefing | map | Mission briefing map: Defense of field com unit | @briefing1
 hud_cockpit | hud | Jenner cockpit: compass, weapons list, radar, throttle | @mission1,w30,!
+gameplay_jump | gameplay | Jump jets: the Jenner rises, the desert seen from above | @mission1,j,w10,!
 battle_retreat_prompt | battle | Cockpit: "Do you want to retreat (Y/N)" | @mission1,w60,esc,w60,!
 gameover_debrief_fail | gameover | Debriefing: mission failed, House Kurita's insult | @debrief_fail
+map_briefing_relief | map | Briefing: temporary relief of forces, Kessel | @relief
+env_combat_kessel | gameplay | Kessel: desert and red rocks from the Jenner cockpit | @relief,space,w300,right:200,w60,!
+battle_enemy_sighted | battle | Kessel: an enemy mech walks across the desert ahead | @relief,space,w4500,right:30,w60,right:25,w120,!
+battle_target_lock | battle | Target locked: green box on the enemy, its damage diagram on the right screen | @lock,!
+battle_fire_srm | battle | SRM4 selected and fired at the enemy: ammunition down to 7 | @lock,right:8,space,!
+battle_alpha_strike | battle | Alpha strike: all four medium lasers fire at the locked target | @lock,right:8,tab,!
+battle_reactor_shutdown | battle | Overheated: "Fusion reactor shut down" | @lock,right:9,right:9,right:9,tab,w20,left:9,left:8,tab,w20,right:11,right:11,right:9,right:7,right:7,tab,w20,enter,w10,left:7,left:7,tab,w20,!
+battle_enemy_down | battle | The enemy mech falls, destroyed | @lock,KILL,w60,!
+system_debrief_victory | system | Debriefing: "A most excellent victory!" with salvage and payment | @lock,KILL,w600,settle
+inventory_crew_lance | inventory | Crew of four: Braver, Bente, Seers, Ren with their mechs | @lance_crew,w30,settle
+system_repair_components | system | Repair: Shadow Hawk components (engine junk, heat sinks 10 of 12, laser damaged) | @tharkad_lance,CASH:2163480,MECHBAY,settle,kpenter,w120,settle,down,w20,down,w20,kpenter,w90,settle,settle,kpenter,w120,settle
+system_repair_all | system | Repair all: "All systems are now functional" | @tharkad_lance,CASH:2163480,MECHBAY,settle,kpenter,w120,settle,down,w20,down,w20,kpenter,w90,settle,down,w20,kpenter,w120
+inventory_mechs_lance | inventory | Mechs of the Blazing Aces: Jenner, Rifleman, Shadow Hawk, Locust with pilots | @tharkad_lance,CASH:2163480,MECHBAY,settle,kpenter,w120,settle,down,w20,down,w20,kpenter,w90,settle,settle,down,w20,kpenter,w120,settle,w60,down,w20,settle,down,w20,down,w20,down,w20,kpenter,w90,settle,settle
+system_contract_steiner | system | Steiner contract: defence of a water factory on Winfield, 530K | @tharkad_lance,HOUSE,settle,kpenter,w120,settle
+system_contract_garrison | system | Steiner contract: elimination of garrison forces on Misery | @tharkad_lance,HOUSE,settle,kpenter,w120,settle,kpenter,w120,settle,kpenter,w120,settle
+system_nonfunctional_warning | system | "It's difficult to win a battle with a nonfunctional mech." | @tharkad_lance,HOUSE,settle,kpenter,w120,settle,left,w20,kpenter,w120,settle,kpenter,w120,settle
+map_briefing_winfield | map | Briefing: defence of a water factory on Winfield, lance of four | @tharkad_ready,down,w20,kpenter,w90,settle,kpenter,w120,settle,left,w20,kpenter,w120,settle,kpenter,w120,settle,w300,settle,w300,settle,w300,settle
+env_combat_winfield | gameplay | Winfield: green plains under a blue sky, Jenner cockpit | @tharkad_ready,down,w20,kpenter,w90,settle,kpenter,w120,settle,left,w20,kpenter,w120,settle,kpenter,w120,settle,w300,settle,w300,settle,space,w600,!
 options_menu | options | Options: save, restore, sound, detail, restart, exit | @options
+options_sound | options | Options: sound turned off (Turn sound on) | @options,down,w20,down,w20,kpenter,w90,settle
+options_detail_low | options | Options: detail set to low | @options,down,w20,down,w20,down,w20,kpenter,w90,settle
+save_name | save | Save game: "Enter a name for this game", RYZ | @start,OPTIONS,kpenter,w180,type:ryz,w30
 save_restore_list | save | Restore game: twelve slots, game RYZ | @start,SAVE:ryz,kpenter,w90,down,w20,kpenter,w120
-# plan: menu_news_net, inventory_crew, cutscene_dropship_launch, battle_fire_srm, battle_alpha_strike, gameplay_jump,
-#       enemy mech in view / hit / destroyed, debrief success, dialogue_drink_rumour, map_planet_list_kurita
