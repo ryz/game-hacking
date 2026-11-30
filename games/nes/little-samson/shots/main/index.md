@@ -1,6 +1,6 @@
 # Little Samson - shots: main
 
-Platform nes, region na, model ntsc, ROM SHA-1 `e431682ad1014abb724e46ff31e739dcdf353484`. 70 shots. Contact sheet: [little-samson_nes_na_set_sheet.png](little-samson_nes_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform nes, region na, model ntsc, ROM SHA-1 `e431682ad1014abb724e46ff31e739dcdf353484`. 77 shots. Contact sheet: [little-samson_nes_na_set_sheet.png](little-samson_nes_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -40,19 +40,25 @@ Platform nes, region na, model ntsc, ROM SHA-1 `e431682ad1014abb724e46ff31e739dc
 | boss_green_warlord_beast | boss | Green warlord's life bar gone: a green monster bursts out in flashes | no | [png](little-samson_nes_na_boss_boss_green_warlord_beast.png) |
 | save_password_shown | save | Boss beaten: the next level's password (7XGN), PRESS START | yes | [png](little-samson_nes_na_save_save_password_shown.png) |
 | env_l07 | gameplay | Floating ruins over the sky | yes | [png](little-samson_nes_na_gameplay_env_l07.png) |
+| gameplay_l07_run | gameplay | Floating ruins: Samson throws a bell at a green hopper | no | [png](little-samson_nes_na_gameplay_gameplay_l07_run.png) |
 | env_l08 | gameplay | Lavender sky over a green plain | yes | [png](little-samson_nes_na_gameplay_env_l08.png) |
 | env_l09 | gameplay | Purple crags and pink rock | yes | [png](little-samson_nes_na_gameplay_env_l09.png) |
+| gameplay_l09_ko | gameplay | K.O. the mouse in the purple crags, a red eye flying at him | no | [png](little-samson_nes_na_gameplay_gameplay_l09_ko.png) |
 | env_l0a | gameplay | Red-sky jungle | yes | [png](little-samson_nes_na_gameplay_env_l0a.png) |
 | env_l0b | gameplay | Forest of tall trees | yes | [png](little-samson_nes_na_gameplay_env_l0b.png) |
+| gameplay_l0b_run | gameplay | Forest: Samson climbs the rock steps | no | [png](little-samson_nes_na_gameplay_gameplay_l0b_run.png) |
 | env_l0c | gameplay | Yellow rock and blue crystal | yes | [png](little-samson_nes_na_gameplay_env_l0c.png) |
+| gameplay_l0c_gamm | gameplay | Gamm walks the yellow rock in level 0C | no | [png](little-samson_nes_na_gameplay_gameplay_l0c_gamm.png) |
 | env_l0d | gameplay | Purple sunset and a lava pit | no | [png](little-samson_nes_na_gameplay_env_l0d.png) |
 | env_l0e | gameplay | Slope with an ammonite fossil | yes | [png](little-samson_nes_na_gameplay_env_l0e.png) |
 | env_l0f | gameplay | Red forest | yes | [png](little-samson_nes_na_gameplay_env_l0f.png) |
 | env_l10 | gameplay | Above the clouds again | yes | [png](little-samson_nes_na_gameplay_env_l10.png) |
 | env_l11 | gameplay | Castle interior with skull balconies | yes | [png](little-samson_nes_na_gameplay_env_l11.png) |
+| gameplay_l11_run | gameplay | Castle interior: Samson at the skull balcony steps | no | [png](little-samson_nes_na_gameplay_gameplay_l11_run.png) |
 | cutscene_skull_castle | cutscene | The skull castle rises (before level 12) | no | [png](little-samson_nes_na_cutscene_cutscene_skull_castle.png) |
 | env_l12 | gameplay | Skull castle: overgrown halls | yes | [png](little-samson_nes_na_gameplay_env_l12.png) |
 | env_l13 | gameplay | Skull castle: vines and ledges | yes | [png](little-samson_nes_na_gameplay_env_l13.png) |
+| gameplay_l13_run | gameplay | Skull castle: Samson among the vines | no | [png](little-samson_nes_na_gameplay_gameplay_l13_run.png) |
 | env_l14 | gameplay | Skull castle: stained glass | yes | [png](little-samson_nes_na_gameplay_env_l14.png) |
 | env_l15 | gameplay | Skull castle: stained-glass hall over spikes | yes | [png](little-samson_nes_na_gameplay_env_l15.png) |
 | system_gamm_spikes | system | Gamm the golem stands unharmed on a bed of spikes | no | [png](little-samson_nes_na_system_system_gamm_spikes.png) |
@@ -72,6 +78,7 @@ Platform nes, region na, model ntsc, ROM SHA-1 `e431682ad1014abb724e46ff31e739dc
 | boss_dark_knight | boss | Dark armoured knight in the black hall | no | [png](little-samson_nes_na_boss_boss_dark_knight.png) |
 | boss_bone_dragon | boss | Dark knight beaten: a bone dragon rises, crescent blades fly | no | [png](little-samson_nes_na_boss_boss_bone_dragon.png) |
 | env_final | gameplay | Final stage: the throne hall, a pink-robed figure | yes | [png](little-samson_nes_na_gameplay_env_final.png) |
+| boss_final | boss | Throne hall: the pink-robed sorcerer's double bar; Samson pushed back | no | [png](little-samson_nes_na_boss_boss_final.png) |
 | gameover_screen | gameover | GAME OVER | yes | [png](little-samson_nes_na_gameover_gameover_screen.png) |
 | gameover_continue | gameover | CONTINUE / END after a game over | yes | [png](little-samson_nes_na_gameover_gameover_continue.png) |
 

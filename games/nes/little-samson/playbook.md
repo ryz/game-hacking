@@ -27,8 +27,19 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   Password `3MTT` (table row for level 0A) actually starts level 0C and `FWWF` starts 0A; the checkpoints are named
   after the table (`pw0a` shows 0C). `PWT12` includes the skull-castle cutscene (about 1200 frames); `PWT13/14`
   a short castle scene. While `GOD` is on, Samson blinks a lot (hit invulnerability): choose frames.
-- **Open:** boss HP address (needed to clear a boss fast and see the password screen after it), items on the
-  ground, K.O.'s bomb, wall/ceiling climbing, the ending. Plan: `shots.txt` (35 previewed lines + to-find list).
+- **Boss life = `$9B`** (bar top right; 0x20-0x50 at the start). `BHIT` = `poke:009B=01,b:4,w6`, `BHIT10` = ten of
+  them: from `WARP:xx,GOD,w10*10`, `BHIT10` x8 ends warlord fights; then `w10*30,w10*30` shows the password
+  (7XGN after arena 16). Several bosses then change form (16 green monster, 19 winged demon, 22 bone dragon,
+  1A beast with a second bar whose life is NOT in `$9B`: open). Final boss (`@pw1c`) pushes Samson left; not beaten.
+- **GOD is not enough against big hits:** the 1A beast killed Samson held at 8; hold `0097=14` (his password max 20).
+- **Climbing:** Samson grabs walls; climb by repeating `a+right:14,right:6` against the wall (or the left-hand
+  version). The shaft of Samson's stage needs left-wall climbing past a blue shell creature (open).
+- **Honest stage routes:** `games/nes/little-samson/tools/bot.py` (greedy search over jump/run/attack token groups,
+  scored by $2F/$2E scroll + $5B screen x, vertical $33/$32 + $59; per-run state files) found Kikira's whole
+  opening stage: checkpoint `s_kikira_clear` (stage select after Kikira's clear). Samson's to the shaft; Gamm
+  lost a life; K.O. stuck at a tree-stump wall (needs climbing candidates).
+- **Open:** items other than the heart; Gamm's and K.O.'s opening stages and the opening bosses; Samson's shaft;
+  the 1A beast's life; the final boss and the ending.
 
 ## Identity
 | Field | Value |
@@ -60,13 +71,14 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 | Password entry | B | deletes the last symbol (code at bank 24 $9733) | source (code), not tried |
 | Gameplay | Left/Right | walk | verified |
 | | A | jump; Kikira: A again in the air flaps/hovers | verified (`ctl.txt` sheet) |
-| | B | attack: Samson throws a bell, Kikira breathes fire, Gamm punches, K.O. drops a bomb | verified for Samson, Kikira, Gamm; K.O. bomb not seen |
-| | B held (Kikira) | charged fire | source (Wikipedia); a charging pose was seen |
+| | B | attack: Samson throws a bell, Kikira breathes fire, Gamm punches, K.O. drops a bomb (bursts ~60 frames later, `@ko,b:4,w40`) | verified |
+| | B held (Kikira) | charged fire: glow while held (`b:90`), bigger fireball on release | verified |
 | | Up+B (Gamm) | punch in other directions | source; not seen at `up+b:6` |
 | | Start | character-switch screen (also pauses); Left/Right choose, Start confirms | verified |
 | | Select | nothing seen | verified |
-| Samson / K.O. | press against walls | climb walls and ceilings | source |
-| Gamm | - | walks on spikes, slow, strong | source |
+| Samson | A (short, 14 frames) + toward the wall, repeated | climb a wall by jumping on it again and again | verified (`system_samson_climb`) |
+| K.O. | as Samson | climb walls and ceilings | source |
+| Gamm | - | walks on spikes (verified `system_gamm_spikes`), slow, strong (source) | verified/source |
 | K.O. | - | fits narrow passages, least health | source |
 
 Input timing: the default press (hold 8, wait 40) works everywhere tried; `w20` between moves on the password grid
@@ -107,6 +119,10 @@ is enough. Right after a stage starts, the Start press is ignored for a short wh
   | 1C | final stage: throne hall, pink-robed figure | N0QB |
 
 ## Shot plan
+Done 2026-11-30: `main` 77 shots, `start` 27 shots (see `shots/*/index.md`). Not captured: bell, crystal orb,
+potion, 1-up pick-ups; opening bosses of Samson/Gamm/K.O.; the ending.
+
+Scout plan (kept):
 Previewed plan (35 lines) in `shots.txt` (commented lines with routes; sheet `work/preview/nes/little-samson/plan*.png`):
 boot 1, cutscene 4 (intro x3, skull castle), title 1, menu 2, map 1 (stage select), save 1 (password entry),
 gameplay 15 (four opening stages, 9 later levels, final stage), system 6 (each hero's attack, jump, hover,
@@ -151,6 +167,10 @@ None: the cartridge has no battery; passwords instead.
 | 0091 | 1 | lives (P=) | find after a death, verified |
 | 0093-0096 | 4 | max life Samson, Kikira, Gamm, K.O. (2 per bar segment; start 8, 8, 16, 4) | poke, verified (Samson) |
 | 0097-009A | 4 | current life, same order | poke + damage, verified (Samson) |
+| 009B | 1 | boss life (bar top right); a hit at 1 ends the boss's first form | find + poke, verified |
+| 002E-002F | 2 | horizontal scroll (pixel, page) | diff, verified |
+| 0032-0033 | 2 | vertical scroll (larger = lower) | diff, verified |
+| 0059 / 005B | 1 each | hero screen y / x | diff, verified |
 | 009C | 1 | 80 = Normal mode (set by password check) | code bank 24 $982F |
 | 06F0-06F3 | 4 | password symbols being entered (0-31 = BCDFGHJKLMNPQRSTVWXZ0123456789?&) | find, verified |
 | 0000 | 1 | password cursor (row bits 3-4, column bits 0-2) | code |
@@ -160,7 +180,7 @@ ntsc, deterministic. The title's PUSH START BUTTON and the switch screen's label
 screens never settle (animated enemies): use `!` frames. After a hit (or with `GOD`) Samson blinks.
 
 ## Checkpoints
-See Read first. `pw0a` / `pw0c` start levels 0C / 0A (password table quirk). `title` sits on a frame with PUSH
+See Read first. `s_kikira_clear` (start set): Kikira's opening stage cleared by the bot route, stage select. `pw0a` / `pw0c` start levels 0C / 0A (password table quirk). `title` sits on a frame with PUSH
 START BUTTON blinked off.
 
 ## Sources
@@ -173,7 +193,7 @@ START BUTTON blinked off.
 | ROM | bank 24 $9700-$9A00 | password entry and table | 2026-11-30 |
 
 ## Open questions
-- Boss life address (the right-hand bar); stage-clear and password-shown screens after a boss.
+- ~~Boss life address~~ `$9B` (found 2026-11-30); the second forms' life is elsewhere.
 - What `$A2` (from the password table) means; the second level-07 row (K7W6 / 40N7).
 - Items: names and look of heart, bell, crystal orb, potion, 1-up (source: Wikipedia); where in the opening stages.
 - Item/instruction-manual names (manual not found online from here).

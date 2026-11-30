@@ -33,20 +33,22 @@ numbers (hex, as in the playbook); the game itself shows no stage names.
 | Lavender plain | level 08 | open sky over green grass | `env_l08` |
 | Purple crags | level 09 | dark mountains over pink rock | `env_l09` |
 | Red-sky jungle | level 0A | jungle trees against a red sky | `env_l0a` |
-| Tall forest | level 0B | bright trunks, yellow rock steps | `env_l0b` |
-| Yellow rock and crystal | level 0C | blue crystal cave below yellow rock | `env_l0c` |
+| Tall forest | level 0B | bright trunks, yellow rock steps | `env_l0b`, `gameplay_l0b_run` |
+| Yellow rock and crystal | level 0C | blue crystal cave below yellow rock | `env_l0c`, `gameplay_l0c_gamm` |
 | Lava sunset | level 0D | purple and gold sky, lava pit | `env_l0d` |
 | Ammonite slope | level 0E | steep slope with a giant fossil | `env_l0e` |
 | Red forest | level 0F | pink sky behind dark trunks | `env_l0f` |
 | Clouds again | level 10 | the cloud floor, now with Samson | `env_l10` |
-| Castle interior | level 11 | red hall, skull balconies | `env_l11` |
-| Skull castle halls | levels 12-15 | vines, stained glass, spikes | `env_l12`, `env_l13`, `env_l14`, `env_l15`, `system_gamm_spikes` |
-| Throne hall | final stage | green throne room, pink-robed figure | `env_final` |
+| Castle interior | level 11 | red hall, skull balconies | `env_l11`, `gameplay_l11_run` |
+| Skull castle halls | levels 12-15 | vines, stained glass, spikes | `env_l12`, `env_l13`, `gameplay_l13_run`, `env_l14`, `env_l15`, `system_gamm_spikes` |
+| Throne hall | final stage | green throne room, pink-robed figure | `env_final`, `boss_final` |
 | Boss arenas | stage ends | bridge, green palace, flesh rocks, temple roof, ice hall, star cave, waterfall, black halls | `boss_green_warlord`, `boss_blue_warlord`, `boss_yellow_warlord`, `boss_l1a`, `boss_ice_hall`, `boss_crystal`, `boss_waterfall`, `boss_dark_knight` |
 
 ## 3. Opponents
 | Opponent | Where met | Family / picture | What it does | Shots |
 |---|---|---|---|---|
+| Green hopper | level 07 | green blob-like creature on the ruins | hops toward the hero | `gameplay_l07_run` |
+| Red eye | level 09 | flying red eyeball | flies at the hero | `gameplay_l09_ko` |
 | Slug | Samson's stage | small grey crawler | creeps along ledges | `start` `25_samson_shaft` |
 | Blue shell creature | cave shaft | blue shell hanging under ledges | blocks the climb, hurts on touch **(verified)** | `start` `27_shell`, `system_samson_climb` |
 | Whirlwind | Kikira's stage | small cyan twister | drifts through the air | `start` `13_fire_worms`, `17_floating_blocks` |
@@ -64,6 +66,7 @@ numbers (hex, as in the playbook); the game itself shows no stage names.
 | Crystal creature (boss) | arena 1F | green crystal cluster | floats in the star cave | `boss_crystal` |
 | Serpent-woman (boss) | arena 20 | rises over the waterfall | | `boss_waterfall` |
 | Golden dragon (boss) | arena 21 | dragon rising from water | | `boss_dragon` |
+| Pink-robed sorcerer (final boss) | final stage | robed figure by the throne | double life bar (80 points, RAM); throws red orbs and pushes the hero back toward the left wall **(verified)**; not beaten here | `boss_final` |
 | Dark knight (boss) | arena 22 | armoured knight | second form a bone dragon throwing crescent blades | `boss_dark_knight`, `boss_bone_dragon` |
 
 ## 4. Items and equipment
@@ -92,7 +95,7 @@ numbers (hex, as in the playbook); the game itself shows no stage names.
 | Gamm | golem hero | his stage, switch | `env_gamm_start`, `system_switch_gamm` |
 | K.O. | mouse hero | his stage, switch | `env_ko_start`, `system_switch_ko` |
 | King and guards | story | intro throne room | `intro_throne` |
-| Pink-robed figure | story / final | throne hall | `env_final` |
+| Pink-robed sorcerer | final boss | throne hall | `env_final`, `boss_final` |
 
 ## Open questions
 - Bell, crystal orb, potion and 1-up pick-ups were not met; Gamm's and K.O.'s opening stages were not played

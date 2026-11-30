@@ -1,4 +1,3 @@
-
 boot_logo | boot | Power-on: title logo with Taito / Takeru 1992 copyright | w60,!
 intro_mountain | cutscene | Intro: a light falls on the dark mountain | w360,!
 intro_throne | cutscene | Intro: the throne room, the king's guards | w600,!
@@ -35,19 +34,25 @@ boss_green_warlord | boss | Green warlord on the bridge, his orbs rolling at Sam
 boss_green_warlord_beast | boss | Green warlord's life bar gone: a green monster bursts out in flashes | WARP:16,GOD,w10*10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,!
 save_password_shown | save | Boss beaten: the next level's password (7XGN), PRESS START | WARP:16,GOD,w10*10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,w10*30,w10*30,!
 env_l07 | gameplay | Floating ruins over the sky | @pw07
+gameplay_l07_run | gameplay | Floating ruins: Samson throws a bell at a green hopper | @pw07,right:80,b:4,w10,!
 env_l08 | gameplay | Lavender sky over a green plain | @pw08
 env_l09 | gameplay | Purple crags and pink rock | @pw09
+gameplay_l09_ko | gameplay | K.O. the mouse in the purple crags, a red eye flying at him | @pw09,PAUSE,left,w30,start,w90,right:120,!
 env_l0a | gameplay | Red-sky jungle | @pw0c
 env_l0b | gameplay | Forest of tall trees | @pw0b
+gameplay_l0b_run | gameplay | Forest: Samson climbs the rock steps | @pw0b,GOD,right:90,a+right:30,right:60,!
 env_l0c | gameplay | Yellow rock and blue crystal | @pw0a
+gameplay_l0c_gamm | gameplay | Gamm walks the yellow rock in level 0C | @pw0a,PAUSE,right,w30,right,w30,start,w90,right:120,!
 env_l0d | gameplay | Purple sunset and a lava pit | @pw0d
 env_l0e | gameplay | Slope with an ammonite fossil | @pw0e
 env_l0f | gameplay | Red forest | @pw0f
 env_l10 | gameplay | Above the clouds again | @pw10
 env_l11 | gameplay | Castle interior with skull balconies | @pw11
+gameplay_l11_run | gameplay | Castle interior: Samson at the skull balcony steps | @pw11,GOD,right:150,!
 cutscene_skull_castle | cutscene | The skull castle rises (before level 12) | @pwscreen,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,a,w30,down,w20,left,w20,a,w30,down,w20,down,w20,left,w20,left,w20,left,w20,a,w30,up,w20,up,w20,right,w20,a,w30,start,w320,w500,!
 env_l12 | gameplay | Skull castle: overgrown halls | @pw12
 env_l13 | gameplay | Skull castle: vines and ledges | @pw13
+gameplay_l13_run | gameplay | Skull castle: Samson among the vines | @pw13,GOD,right:150,!
 env_l14 | gameplay | Skull castle: stained glass | @pw14
 env_l15 | gameplay | Skull castle: stained-glass hall over spikes | @pw15
 system_gamm_spikes | system | Gamm the golem stands unharmed on a bed of spikes | @pw15,PAUSE,right,w30,right,w30,start,w90,right:120,right:60,!
@@ -67,5 +72,6 @@ boss_dragon | boss | Golden dragon over the water | WARP:21,GOD,w10*10,w10*20,w1
 boss_dark_knight | boss | Dark armoured knight in the black hall | WARP:22,GOD,w10*10,w10*20,!
 boss_bone_dragon | boss | Dark knight beaten: a bone dragon rises, crescent blades fly | WARP:22,GOD,w10*10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,BHIT10,w10*30,w10*30,w10*30,!
 env_final | gameplay | Final stage: the throne hall, a pink-robed figure | @pw1c
+boss_final | boss | Throne hall: the pink-robed sorcerer's double bar; Samson pushed back | @pw1c,GOD,w10*10,right:200,!
 gameover_screen | gameover | GAME OVER | @start,poke:0091=00,poke:0097=01,a+right:30,right:60,w450,!
 gameover_continue | gameover | CONTINUE / END after a game over | @start,poke:0091=00,poke:0097=01,a+right:30,right:60,w630,!

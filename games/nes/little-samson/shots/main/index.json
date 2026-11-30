@@ -479,6 +479,19 @@
    "pixel_sha1": "15abadca584ceecd5d7fd079c6d97f80d08018e5"
   },
   {
+   "id": "gameplay_l07_run",
+   "category": "gameplay",
+   "caption": "Floating ruins: Samson throws a bell at a green hopper",
+   "route": "@pw07,right:80,b:4,w10,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l07_run.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "ea26b1f6c6ab400b3d6574e4dc252f9b1febf852"
+  },
+  {
    "id": "env_l08",
    "category": "gameplay",
    "caption": "Lavender sky over a green plain",
@@ -503,6 +516,19 @@
    "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
    "captured": "2026-11-30",
    "pixel_sha1": "f44e96094a27983c4ab804a803e7fea84948399c"
+  },
+  {
+   "id": "gameplay_l09_ko",
+   "category": "gameplay",
+   "caption": "K.O. the mouse in the purple crags, a red eye flying at him",
+   "route": "@pw09,PAUSE,left,w30,start,w90,right:120,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l09_ko.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "7874c51e3fe631368bc0047f6b7adad7f585284d"
   },
   {
    "id": "env_l0a",
@@ -531,6 +557,19 @@
    "pixel_sha1": "5c3259ea456d91e540e3dfa46de7b919194d3075"
   },
   {
+   "id": "gameplay_l0b_run",
+   "category": "gameplay",
+   "caption": "Forest: Samson climbs the rock steps",
+   "route": "@pw0b,GOD,right:90,a+right:30,right:60,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l0b_run.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "82c1b037756965c5fd1d1b2af21473cbdb4dab40"
+  },
+  {
    "id": "env_l0c",
    "category": "gameplay",
    "caption": "Yellow rock and blue crystal",
@@ -542,6 +581,19 @@
    "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
    "captured": "2026-11-30",
    "pixel_sha1": "7c6c02e0c728404ea47382e222a8028615120b1d"
+  },
+  {
+   "id": "gameplay_l0c_gamm",
+   "category": "gameplay",
+   "caption": "Gamm walks the yellow rock in level 0C",
+   "route": "@pw0a,PAUSE,right,w30,right,w30,start,w90,right:120,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l0c_gamm.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "593547505ff36abd9b37a1eca467465d24755d8a"
   },
   {
    "id": "env_l0d",
@@ -609,6 +661,19 @@
    "pixel_sha1": "a24555e93ed645dc474f84db61e89be7a23fdce1"
   },
   {
+   "id": "gameplay_l11_run",
+   "category": "gameplay",
+   "caption": "Castle interior: Samson at the skull balcony steps",
+   "route": "@pw11,GOD,right:150,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l11_run.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "d804902af4156a5561337028c0135cf044548dcd"
+  },
+  {
    "id": "cutscene_skull_castle",
    "category": "cutscene",
    "caption": "The skull castle rises (before level 12)",
@@ -646,6 +711,19 @@
    "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
    "captured": "2026-11-30",
    "pixel_sha1": "2b654cb453c693fc9c9afbc254ab546d508072f9"
+  },
+  {
+   "id": "gameplay_l13_run",
+   "category": "gameplay",
+   "caption": "Skull castle: Samson among the vines",
+   "route": "@pw13,GOD,right:150,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_gameplay_gameplay_l13_run.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "83dc217589016c83685f7399034dbb65f3d31ce2"
   },
   {
    "id": "env_l14",
@@ -893,6 +971,19 @@
    "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
    "captured": "2026-11-30",
    "pixel_sha1": "fb4d76d3f18690c7564306ace72bb9e24e55d018"
+  },
+  {
+   "id": "boss_final",
+   "category": "boss",
+   "caption": "Throne hall: the pink-robed sorcerer's double bar; Samson pushed back",
+   "route": "@pw1c,GOD,w10*10,right:200,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "little-samson_nes_na_boss_boss_final.png",
+   "rom_sha1": "e431682ad1014abb724e46ff31e739dcdf353484",
+   "captured": "2026-11-30",
+   "pixel_sha1": "a6dab9872db2ee4e4a9aa4caf52c1e147a1c3f1e"
   },
   {
    "id": "gameover_screen",
