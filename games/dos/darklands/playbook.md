@@ -5,83 +5,197 @@ Status of each fact: **verified** (seen in the emulator, with the route) or **so
 checked). Never delete a fact that turned out wrong: strike it and say what is true.
 
 ## Read first
-At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
-- **Start:** (the checkpoint or macro to begin from; model; what must be in `rom/`)
-- **Macros and checkpoints that matter:** (warp, party, fight setup; the chain to the late game)
-- **Traps that cost calls:** (lost keys, stale HUD, pokes that break something, slow loads)
-- **State:** (what is captured, what is open)
+- **Start:** `rom/darklands.zip` (`python3 tools/vault.py pull dos/darklands`), model `svga-7800`, no sound (the
+  game's own DARKLAND.CFG names the "no sound" driver; run.bat is not used). Pictures are 320x200.
+  `@title` = title menu, `@s_inn` = the New World party (ryz, Gunther, Hans, Ebhard) at the first choice in the
+  Zieher inn, Schleswig; `@s_map` = travel map outside Schleswig; `@s_saved` = after the first save
+  (= `saves/01_start.sav`); `@quick` = the game's own Quickstart party at the same choice.
+- **Boot:** `BOOT` = `w120,down,enter` (DARKLAND.EXE is the 2nd entry of the DOSBox Pure menu). Gray version box
+  "Darklands(TM) - Version 483.07", MPS Labs logo, gargoyles; **Space skips the opening** (acts when the logo has
+  been drawn, about 500 frames later). `TITLE` = `BOOT,w400,space,w800`. Without Space the opening (night town,
+  gargoyle) runs from about +2760 frames (`BOOT,w60,w120*N,!`).
+- **Input = mouse first.** Letter hotkeys (the red first letter) work in menus that show them (title Q/C/T,
+  character menus). Text-choice lists ("...go to the main street") have no letters: **click the line**
+  (`CLICK:X:Y`, X,Y = frame pixels, 2 mouse counts per pixel, verified) or let the pointer hover a line and use
+  `DN` (down) / `OK` (enter). Up/down only move from the line the pointer hovers: with the pointer parked off the
+  list (`PARK`) the keys do nothing. Text pages: `enter` (or `PAGE` = `enter,w200,settle`) shows the choices.
+  **Clicks and keys need long holds**: `mouse1:20` (inside `CLICK`), `down:20`, `enter:20`; 8-frame presses are
+  lost on most screens. Find a line's Y by hovering (`PT:150:Y` for several Y in one preview) rather than reading
+  it off a sheet: estimates from the picture were 10-16 pixels off twice.
+- **Macros:** `RYZ` (creates ryz: Nobility, Recruit, 5 years, a few EPs spent; ends at the skills screen),
+  `PARTY` (ryz + Gunther + Hans + Ebhard from the roster; 4 is the maximum here), `NEWGAME` = `RYZ,b,...,PARTY,b`
+  -> pact text; `QUICK`; `PAGE`; `CLICK:X:Y`, `PT:X:Y`; `DN`, `OK`, `SKP` (keypad + on an attribute/skill),
+  `TOP` (12 x up), `PARK`.
+- **Checkpoints:** title, chargen, s_pact, s_inn, s_mainst, s_markt, s_goods, s_map, s_saved, camp, alchemy,
+  pilgrims, escort, spiders, spiderfight, spiders_won, flensburg, flens_main, quick. cachecheck: 17 same, s_saved
+  and alchemy differ from flat in memory only (cold == hit: shots on them reproduce).
+- **Traps:** ryz starts with gear in his pack but nothing equipped (sheet says "No weapon"): equip it (F1,
+  Equipment) before fights, or he is knocked down first (seen in `spiderfight`). The battle is real time: it
+  starts paused, `space` runs it; end shot routes on battlefields with `!`. Arriving at the city you just left
+  does not trigger the city interaction (clicking Schleswig from right outside does nothing); cities fire their
+  arrival page when you come from elsewhere (Flensburg). Menus remember nothing: the highlight follows the pointer.
+- **Copy protection:** not met in this release. The game holds the quiz (PICS/COPY0-19.PIC, "SELECT THE SYMBOL
+  FOR ...") but leaving Schleswig twice, entering Flensburg and leaving it by the gate asked nothing. Watch for it;
+  the answers are alchemical symbols (manual, "Copy Protection Codes" sheet on archive.org).
+- **Money RAM:** florins `3CC8B`, groschen `3CC8D`, pfennige `3CC8F` (16-bit each; poke verified on F6).
+- **State:** scouted 2026-11-30, nothing captured. Open: game over, saints prayer, alchemy result, guilds and
+  church screens, a dungeon/mine battle, the copy-protection trigger.
 
 ## Identity
 | Field | Value |
 |---|---|
-| Title (EN / original) | |
-| Platform / model used | see `game.json` |
-| Release (region, year) | |
-| Developer / publisher | |
-| Genre | |
-| Players / save system | (battery save, password, none) |
+| Title (EN / original) | Darklands ("Darklands(TM) - Version 483.07", verified on the boot box) |
+| Platform / model used | IBM PC (MS-DOS), VGA 320x200 256 colours; `game.json` model `svga-7800`, no sound |
+| Release (region, year) | 1992, North America (MicroProse); this dump: version 483.07 of 1993-02-26 (README.TXT), files dated 1996-12-24 (a re-release folder `darkland/` with run.bat for SB16/MT-32) |
+| Developer / publisher | MPS Labs ("The MicroProse Design Group", logo verified) / MicroProse Software |
+| Genre | Historical-fantasy role-playing game: party of up to 4 (5 later) in 15th-century Holy Roman Empire; text-and-picture city menus, overhead travel map, real-time-with-pause isometric battles, alchemy and saints |
+| Players / save system | 1 player; up to 100 save slots `SAVES/DKSAVEn.SAV` + `.BSV`, Alt+S (Game menu, F10) on the travel map, at inns, in camp (README.TXT; verified on the map) |
+| Dump | `rom/darklands.zip`, SHA-1 in `game.json`; 670 files; DARKLAND.EXE is the game. The ZIP ships 4 downloaded saves (DKSAVE0-3: a late party Albert/Orpix/Henri/Henny, 1403, Heidelberg and wilderness) and SAVES/DEFAULT (the 4 default characters, needed by character creation): never base routes on DKSAVE0-3 |
 
 ## Boot sequence
-Power-on to the title and to first control. Put the result in `game.json` "macros" (e.g. `TITLE`, `NEWGAME`)
-and make `title` / `start` checkpoints from them.
-- Intake probe: `work/intake/dos/darklands/sheet.png` (frame every 60 frames, no input).
-- Route to the title: `TITLE` = ...
-- Route to first gameplay: `NEWGAME` = ...
+- **verified** Power-on: DOSBox Pure menu (BOOTDISK.EXE first, DARKLAND.EXE second). `w120,down,enter` starts the
+  game. +0: gray box "Darklands(TM) - Version 483.07 / In Medieval Germany, reality is more horrifying than fantasy
+  / Program & Audio-Visual Copyright (C) 1992 by MicroProse" (`BOOT,w60`, about 240 frames); +360 MPS Labs logo;
+  +840..+2640 gargoyles flutter around the logo; +2760 the opening (blue night town). Timeline:
+  `preview.py darklands -r "boot | BOOT,w60" --timeline 24:120`.
+- **verified** `TITLE` = `BOOT,w400,space,w800`: title menu with Quickstart / Create a New World / The Story
+  Continues (gray stone, hand pointer). Hotkeys `q`, `c`, `t`; Enter does nothing here.
+- **verified** `QUICK` (`q`): the default party Gretch(en Wilburg), Gunther (Langer), Hans (Muller), Ebhard (of
+  Achdorf) swear the pact in the Zieher inn in Schleswig; four story pages (`PAGE`) lead to the first choice.
+- **verified** `c` = Create a New World: the party screen (roster on the right with the 4 default characters;
+  Create a Character, Add to the Party, Heraldry, Select Character Image, 1st/2nd/3rd color, Delete from the
+  Party, Kill character, Begin the Adventure, Return to Main Menu). `NEWGAME` makes ryz and starts with ryz,
+  Gunther, Hans, Ebhard: same pact in the Zieher, Schleswig (start city verified twice, both parties; the
+  date differs: Quickstart August 26, New World June 28, 1400).
+- `t` = The Story Continues: Load / Delete Saved Game / Return, list "Place yyyy/m/d hour comment".
 
 ## Controls
-| Context | Button | Action | Status |
+| Context | Key | Action | Status |
 |---|---|---|---|
-| Title | Start | | |
-| Field / gameplay | D-pad | | |
-| | A | | |
-| | B | | |
-| | Start | | |
-| | Select | | |
-| Menus | A / B | confirm / back | |
+| Title / option screens | red letter | the action (q Quickstart, c Create, t Story Continues; a Add, b Begin...) | verified |
+| Text choices ("...") | mouse click on the line | choose | verified |
+| | hover + up/down, Enter | move highlight from the hovered line, choose | verified (only with the pointer on the list) |
+| Text page | Enter / Space | show the choices or the next page | verified |
+| Character creation lists | click | family, occupation; `+`/`-` (keypad, `SKP`) raise/lower the selected attribute or skill | verified |
+| Anywhere | F1-F4 | character sheet of member 1-4 (Equipment, Formulae, Saints buttons) | verified |
+| | F6 | Party information (fame, time, date, location, reputation, wealth, notes, small map) | verified |
+| | F10 | menu bar: Game (Save AltS, Load AltL, Difficulty AltD, Show Changes AltC, Music AltM, Sound FX AltF, Pause AltP, Quit to DOS AltQ), Party | verified |
+| | Alt+S | Save Game Comment box (Enter saves) | verified on the travel map |
+| | Esc | back to the previous screen | source (reference card) |
+| | Ctrl+F1..F5 | make that member leader | source |
+| Travel map | click a spot | the party walks there (time passes, events and arrivals interrupt) | verified |
+| | keypad / cursor keys | step one hex | verified (kp2, kp4, down) |
+| | c / F8 | camp | verified |
+| | F7 | ambush (wait by the road) | source |
+| Battle | Space | pause / run (starts paused) | verified |
+| | 1-5 | pause and select that member | source |
+| | E W F H G Q U O P D S L X | enemy info, walk, flee, halt, group, single file, use door/stairs, open chest, pick lock, disarm, surrender, loot, exit | source (reference card); `x` did not end a running battle (verified) |
+| | arrows / shift+arrows | move target or leader / scroll the view | source |
 
-Input timing: (does the game drop presses shorter than N frames? need `wN` between menu presses? hold-to-run?)
+Input timing: hold keys and mouse buttons 20 frames (`down:20`, `enter:20`, `mouse1:20`); with 8 frames most
+presses are lost (verified on the family list, the inn choices and the travel map). Text pages print at once.
 
 ## Game structure
-Modes, menu tree, areas/levels/worlds in order, what unlocks what. Enough to plan a capture route.
+- **Start:** a party in the Zieher inn, Schleswig (north of the map), July-ish 1400, almost no money (0 fl 9 gr 10 pf).
+- **Cities** are menus of text pages with a picture: inn (stay, relax, residence, stables, store items, party
+  composition), main street (Stadtplatz/city square, Schloss/Burg = the lord's fortress, Rathaus-markt or
+  Schrongen = market, churches, craft guilds and alleys, inn, wharves, side street, grove, main gates). The market
+  holds the Goods Merchant, Foreign Trader (weapons), herbalist/pharmacists (alchemical ingredients), Fugger bank,
+  Medici office, Hanseatic League hall. Gates: guarded, with choices (walk out, hide, alchemical distraction,
+  saint, fight, wall). Arriving at a city: toll, night, wall options (verified Flensburg: toll 8 pf).
+- **Travel map:** hex map of Germany with roads, rivers, cities, villages, castles, monasteries; random events
+  on the road (pilgrims, giant spiders verified).
+- **Battles:** isometric fields, real time with pause; skills rise during combat ("Edged Wpns changed from 17 to
+  21" verified).
+- **Systems:** alchemy (formulae, ingredients, Alchemy work at inn/camp), saints (prayer, divine favor), virtue
+  ("Virtue changed from 52 to 58" after escorting pilgrims, verified), fame, local reputation, aging.
+- **Goals** (source, README.TXT): no fixed ending; the big challenges are raubritters, dragons, mine problems and
+  Baphomet's Citadel of the Apocalypse (the Templar quest).
 
 ## Shot plan
-What this game needs in the database (see `docs/capture-guide.md`): the systems and screens that make it
-distinctive. One line per planned shot id; the routes go into `shots.txt`.
-- [ ] `title_screen` - title
-- [ ] ...
+Routes in `shots.txt` (main) and as comments for `start`; summary:
+- boot/title: version box, MPS Labs logo, gargoyles, opening night town; title menu; load list.
+- chargen: party screen, Create a Character, name entry, family background, attributes, occupation list, skills,
+  roster with ryz, heraldry/image/colour cycling, the pact page.
+- city: inn page + inn options, main street (Schleswig, Flensburg), Stadtplatz, Schloss Gottorf, Rathaus-markt,
+  churches, guild alleys, wharves, side street, grove, gate; Goods Merchant, Foreign Trader, herbalist, Fugger,
+  Medici, Hansa; Flensburg arrival, toll.
+- map/travel: travel map (day and night), the time dial during travel, F6 party information.
+- encounters: pilgrims page + choices, escort result with virtue change, giant spiders page + choices.
+- battle: spiders paused, mid-fight, skill-change message, aftermath page.
+- camp, alchemy book, formulae scroll, saints scroll, character sheets (equipped knight vs empty ryz),
+  equipment list, F10 menu, save comment box.
+- env: travel map plain (day), main street pictures, a battlefield with nothing happening.
+- open: game over (whole party down), saint prayer result, potion made, a dungeon/mine battle.
 
 ## Strategy and walkthrough notes
-How to progress quickly and safely: the critical path, dangerous spots, boss patterns, grinding needs, what to
-buy. Keep it to what an agent needs to reach the shot targets.
+- Early money is tiny (118 pf). The 8 pf toll at Flensburg is the first cost; the pilgrims escort gives virtue,
+  not money. For shots with money, poke the purse (realistic: e.g. 37 fl 14 gr 10 pf).
+- ryz (new character) carries V:Cuirboulli, L:Leather and a Short Sword unequipped; equip before battles. The
+  default characters are equipped (Ebhard: Military Flail, Plate, Chainmail).
+- Spider battle (`spiderfight`, then `space,w3000,w1500`): won by the party unaided in this route, ryz knocked
+  down; Hans knows four formulae (Gerard C's Noxious Aroma, al-Tamimi's Thunderbolt, Albertus M's Stone-tar,
+  Michael S' Essence o'Grace), Ebhard five saints (St. Aidan, St. Clare, St. Eric, St. Finnian, St. Raymond Lull).
+- Battle saves only on the large battlefields (mines, Templar monastery, Baphomet) when no enemy lives on the
+  level (README.TXT).
 
 ## Naming
-Main character: **ryz** (owner's rule); further party members condi, ebo, cubi, deddo, mnz. Name-entry controls
-and the token route that types the name: ...
+Main character: **ryz** (name and nickname both typed). Creation starts with "Michel Miller"; `e` Enter a new
+name, `c` Create a nickname, each a box that takes `type:ryz,w20,enter`. The party is ryz + three of the four
+default characters (Gunther, Hans, Ebhard); Create a New World takes at most 4 members (a 5th could not be
+added, verified), so condi/ebo/cubi were not made (each takes about 20 inputs; the defaults come equipped).
 
 ## Shortcuts
-Cataloguing beats fair play: completed saves, passwords, GameShark (`gs:`) and Game Genie (`rom:` variant)
-codes, debug menus, level select, sound test, RAM pokes. Values that show on screen stay realistic.
 | What | How (tokens / prefix / code) | Source | Status |
 |---|---|---|---|
+| Skip the opening | Space after the MPS logo | README.TXT | verified |
+| Quickstart party | `q` on the title | in game | verified |
+| Money | `set:3CC8B=37:2` (florins), `3CC8D` groschen, `3CC8F` pfennige | RAM search | verified (F6) |
+| `DARKLAND /Q` | no animations at all | README.TXT | not tried (needs the command line) |
+| Character editor | on the clue book disk (not in this ZIP) | README.TXT | n/a |
 
 ### Saves (rom/saves/darklands/, never committed)
-| Name | Contents (progress, party, items) | URL | SHA-1 | Status |
-|---|---|---|---|---|
+none fetched (GameFAQs refused automated access). The ZIP's own DKSAVE0-3 are downloaded saves of a late party
+(Albert, Orpix, Henri, Henny; 1403/10-11, Heidelberg and wilderness): seen in the load list only, not used.
+Own save: `saves/01_start.sav` (slot DKSAVE4, loads from The Story Continues: `sav:01_start,TITLE,settle,t,w300,settle,CLICK:240:91,w60,l,w600,settle`, verified).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
 | Address | Size | Meaning | How found |
 |---|---|---|---|
+| 3CC8B | 2 | party florins | 9 gr 10 pf -> 9 gr 2 pf after the Flensburg toll; poke verified on F6 |
+| 3CC8D | 2 | party groschen (12 pf) | same |
+| 3CC8F | 2 | party pfennige (20 gr = 1 fl) | same |
 
 ## Emulation notes
-Model choice (GB: DMG/CGB/SGB; NES and SNES: ntsc/pal) and why, RNG behaviour, lag, screens that never settle (animations), anything that
-broke a route.
+- svga-7800 runs the game at a normal speed; no sound device (NSOUND driver in DARKLAND.CFG). The `e:\` in
+  DARKLAND.CFG is the install source path; the game never asked for a CD or drive E: (verified: boot, play, save).
+- Battles are real time: in `spiderfight` the result after `space,w3000` in one route differed from the same
+  frames split as `w1500,w1500` in a timeline. Copy routes exactly as printed.
+- `s_saved` and `alchemy` differ from the flat replay in memory only (cold == hit), like other real-time DOS games.
+- The pointer is a hand; its hotspot is the top-left of the sprite (PT:100:100 draws it at 101-125,101-110).
 
 ## Checkpoints
-Named states are in `checkpoints.txt` (built from routes, never committed as files). Describe the important ones
-here if their purpose is not obvious from the name.
+See `checkpoints.txt`. Chain: title -> s_pact -> s_inn -> (s_mainst -> s_markt -> s_goods), (s_map -> s_saved,
+camp -> alchemy, pilgrims -> escort -> spiders -> spiderfight -> spiders_won, flensburg -> flens_main); quick.
+`chargen` stands at the first creation screen.
 
 ## Sources
 | Source | URL | Used for | Accessed |
 |---|---|---|---|
+| README.TXT, README, README.NOW in the ZIP | (game files) | version 483.07, saves, battle saves, /Q, DEFAULT, retire, no ending | 2026-11-30 |
+| Reference card (OCR) | https://archive.org/stream/darklandsdoscdrom1995forwindows10/MicroProse_Darklands_Reference_Card_djvu.txt | key list (general, battle orders, money) | 2026-11-30 |
+| Manual (OCR) | https://archive.org/stream/darklandsdoscdrom1995forwindows10/MicroProse_Darklands_Manual_djvu.txt | travel, saving, alchemy at inn/camp, saints scroll | 2026-11-30 (first 100k characters only) |
+| Copy Protection Codes Quick Sheet (OCR) | https://archive.org/stream/darklandsdoscdrom1995forwindows10/MicroProse_Darklands_Copy_Protection_Codes_Quick_Sheet_djvu.txt | the quiz asks alchemical terms/symbols (Congelation, Digestion, Distillation, Projection, Multiplication, Gold, Mercury, Arsenic ...) | 2026-11-30 |
+| archive.org item darklandsdoscdrom1995forwindows10 | https://archive.org/details/darklandsdoscdrom1995forwindows10 | holds manual, clue book, reference card, map, copy sheet (PDF downloads blocked here) | 2026-11-30 |
+| TCRF | https://tcrf.net/Darklands | unavailable (403) | 2026-11-30 |
+| GameFAQs | https://gamefaqs.gamespot.com/pc/564585-darklands/faqs | unavailable (403) | 2026-11-30 |
+| mocagh.org, darklands.miraheze.org | - | not reachable from this session (host not allowed) | 2026-11-30 |
 
 ## Open questions
+- Copy protection: when does "SELECT THE SYMBOL FOR" appear in this version (never seen in 3 city
+  exits/entries)? If it shows, the answer is the symbol of the named substance or process; the Quick Sheet
+  OCR (above) and the PICS/COPY0-19.PIC pictures give the table. Code: not located (the EXE has an overlay;
+  the strings sit at linear 38A20-38A5C in memory at the title).
+- Game over: does a party with everyone at 0 endurance end the game (screen DEATH.PAN exists)?
+- Why the Schleswig arrival page never fires when clicking the city from just outside it.
+- Saint prayer and potion brewing routes (camp > Alchemy work > Use this formula > Spend a day).

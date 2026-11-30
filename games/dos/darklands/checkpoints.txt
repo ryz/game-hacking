@@ -1,3 +1,21 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
-# title | Title screen, settled | TITLE,settle
+title | Title menu: Quickstart / Create a New World / The Story Continues | TITLE,settle
+chargen | Create a Character: Michel Miller, name and gender menu (before RYZ) | @title,c,w200,c,w200,settle
+s_pact | New World: party ryz (made here) + Gunther, Hans, Ebhard swear the pact at the Zieher inn, Schleswig | @title,NEWGAME
+s_inn | First choice in the Zieher inn, Schleswig: stay / leave the city / main street / side street | @s_pact,PAGE,PAGE,PAGE,PAGE,PAGE
+s_mainst | Schleswig main street, destination menu shown | @s_inn,DN,DN,OK,enter,w100,settle
+s_markt | Schleswig Rathaus-markt menu (merchants, pavilions, pharmacists, Fugger, Medici, Hansa) | @s_mainst,CLICK:150:90,w300,settle,enter,w100,settle
+s_goods | Rathaus-markt: ryz barters with the Goods Merchant (torch, rope, lantern) | @s_markt,CLICK:150:80,w300,settle
+s_map | Travel map just outside Schleswig (left by "immediately leave"), day 1 | @s_inn,down:20,w40,enter:20,w200,settle,kp4:30,w100,settle
+s_saved | Same, after Alt+S save (slot DKSAVE4, comment "Darklands") = saves/01_start.sav | @s_map,alt+s,w200,settle,enter,w300,settle
+camp | Camp screen on the travel map (c): activities per member | @s_map,c,w300,settle
+alchemy | Camp > Hans > Alchemy work: formula book (Gerard C's Noxious Aroma) | @camp,CLICK:110:92,w100,CLICK:265:80,w200,settle
+pilgrims | Road SE of Schleswig: encounter with pilgrims to Saint Mary's shrine (text page) | @s_map,CLICK:300:150,w600,settle,CLICK:300:180,w600,CLICK:300:180,w600,settle
+escort | After escorting the pilgrims: back on the map at Schleswig (virtue 52 -> 58) | @pilgrims,enter,w100,settle,enter:20,w300,settle,down:20,w40,up:20,w40,enter:20,w300,settle,CLICK:150:172,w300,settle,enter,w300,settle,w600,settle,enter,w300,settle,enter,w300,settle,CLICK:212:72,w400,settle,enter:20,w300,settle
+spiders | Giant spider ambush (text page, before the choices) | @escort,CLICK:120:160,w900,CLICK:212:70,w600,settle
+spiderfight | Battle with the giant spiders, paused at the start (party top right, spider left) | @spiders,enter,w100,settle,CLICK:150:109,w600,settle
+spiders_won | After the spider battle: "The dead spiders ooze horrible fluids..." | @spiderfight,space,w3000,w1500,enter,w300,settle
+flensburg | Arriving at Flensburg: walled city choices (gate by day/night, wall, elsewhere) | @s_map,CLICK:190:25,w1200,settle,enter,w100,settle
+flens_main | Flensburg main street after paying the 8 pf toll | @flensburg,CLICK:150:74,w300,settle,settle,enter,w600,settle,settle,enter,w100,settle,w10,settle,CLICK:150:74,w400,settle,settle
+quick | Quickstart party (Gretch, Gunther, Hans, Ebhard) at the first choice in the Zieher inn | @title,QUICK,PAGE,PAGE,PAGE,PAGE,PAGE

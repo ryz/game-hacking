@@ -23,8 +23,16 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Darklands is a role-playing game set in the Holy Roman Empire around 1400, where the supernatural is what the
+people of the time believed in: saints answer prayers and alchemy works **(source)** (README.TXT, manual). A party
+of up to four (made in a long life-path creation: family background, then five-year occupations that age the
+character and buy attributes and skills, **(verified)** `chargen` to `s_pact`) moves between cities, villages and
+castles on an overhead hex map of Germany **(verified)** `s_map`. Cities are menus of illustrated text pages
+(inn, market, fortress, churches, guilds, docks, gates) **(verified)** `s_mainst`; the road brings text events with
+choices **(verified)** `pilgrims`, `spiders`, and fights are isometric battles in real time with pause
+**(verified)** `spiderfight`. There is no fixed ending; the major challenges are robber knights, dragons, mines and
+Baphomet's Citadel **(source)** (README.TXT). Saving: up to 100 slots, on the map, at inns and in camp
+**(source)**; verified on the map (`s_saved`).
 
 ## Documents
 | Document | Covers |

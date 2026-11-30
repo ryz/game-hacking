@@ -33,6 +33,36 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "BOOT": "w120,down,enter",
+    "TITLE": "BOOT,w400,space,w800",
+    "PT": "mouse:-3000:-3000,w2,mouse:{0}:{1},w2,mouse:{0}:{1},w4",
+    "CLICK": "PT:{0}:{1},mouse1:20,w60",
+    "SKP": "kpplus:20,w30",
+    "RYZ": "c,w200,c,w200,settle,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle,CLICK:100:48,w100,settle,CLICK:205:30,SKP,SKP,CLICK:100:47,w100,settle,CLICK:100:47,w100,settle,SKP,SKP,SKP,SKP,settle",
+    "PARTY": "CLICK:225:54,a,w100,CLICK:225:30,a,w100,CLICK:225:38,a,w100,CLICK:225:46,a,w100,settle",
+    "NEWGAME": "RYZ,b,w150,settle,PARTY,b,w300,settle",
+    "QUICK": "q,w300,settle",
+    "PAGE": "enter,w200,settle",
+    "DN": "down:20,w40",
+    "OK": "enter:20,w200,settle",
+    "TOP": "up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30",
+    "PARK": "PT:20:195,w20"
+  },
+  "ram": {
+    "florins": {
+      "addr": "3CC8B",
+      "size": 2
+    },
+    "groschen": {
+      "addr": "3CC8D",
+      "size": 2
+    },
+    "pfennige": {
+      "addr": "3CC8F",
+      "size": 2
+    }
+  },
+  "work": "scouted 2026-11-30: boot, New World party macro (ryz), 19 checkpoints (cities, travel, camp, alchemy, a battle), money RAM, 51-line main plan; not captured",
+  "open": "copy-protection quiz never triggered (trigger unknown); game over, saint prayer, potion brewing, mines/castles not reached"
 }
