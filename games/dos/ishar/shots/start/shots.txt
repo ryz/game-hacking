@@ -1,0 +1,30 @@
+01_silmarils | boot | Silmarils logo; a key starts the intro | BOOT
+02_krogh | cutscene | A hooded sorcerer before a gate of skulls | BOOT,space,w300,!
+03_fortress | cutscene | The fortress of Ishar in the sky above a waterfall | BOOT,space,w600,!
+04_title | title | Title screen: Ishar - Legend of the Fortress | @title
+05_language | menu | Language choice: keypad 1 for English | @language
+06_first_view | gameplay | Aramir alone in a meadow in Fragonir, facing east | @start
+07_action | menu | F1: Aramir's ACTION menu | @start,f1,w40,HIDE
+08_map | map | The map of Kendoria from the ACTION menu: the start in the west | @start,f1,w40,CLICK:170:172,w100
+09_hands | inventory | Aramir's hands: a sword | @start,CLICK:14:150,w60,HIDE
+10_stats | inventory | Aramir's power, experience and 2000 gold | @start,STATS1,HIDE
+11_south | gameplay | Walking south into Angarahn: birches and flowers | @start,kp3,w20,kp8*25,w30
+12_house | gameplay | The wooden wall of a house at the edge of Angarahn | @wall
+13_warriors | battle | Three warriors with maces attack from the south | @fight
+14_won | battle | F2 swings Aramir's sword until all three fall | @fight_won
+15_village | gameplay | Two timber houses on the path into the village | @fight_won,kp8*2,w30
+16_shop | shop | The Angarahn merchant: would you like to buy something? | @shop,HIDE
+17_wares | shop | The merchant's wares and prices | @shop_wares,HIDE
+18_tavern | system | The tavern: Listen, Eat, Sleep, Recruit | @tavern,HIDE
+19_rumour | dialogue | Listening: one of Lord Jarel's mates lives in the village | @tavern,CLICK:30:131,w150,HIDE
+20_meal | system | Eat: a meal costs 500 | @tavern,CLICK:110:131,w150,HIDE
+21_recruit | system | Kyrian is the one character offered for hire | @tavern,CLICK:280:131,w150,HIDE
+22_card | system | Kyrian's card: Ranger, level 1 | @recruit_info,HIDE
+23_vote | system | Team vote: Aramir agrees, Kyrian recruited | @vote,HIDE
+24_party | gameplay | Aramir and Kyrian outside the tavern | @party2,HIDE
+25_tactics | system | Keypad 7: the tactics board with two members | @party2,kp7,w60,HIDE
+26_kyrian_action | menu | F3: Kyrian's ACTION menu with Cast spell | @party2,f3,w40,HIDE
+27_disk | save | Keypad 9: the disk menu | @party2,kp9,w60,HIDE
+28_fee | save | Saving costs 1000 PO | @party2,kp9,w60,CLICK:160:143,w100,HIDE
+29_name | save | The save is named RYZ.SAV | @party2,kp9,w60,CLICK:160:143,w100,CLICK:265:157,w100,type:ryz,w20,HIDE
+30_saved | gameplay | Back in play after saving: Aramir has 1200 gold left | @party2,SAVE:ryz,STATS1,HIDE
