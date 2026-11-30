@@ -724,7 +724,7 @@ def ascii_label(s):
 
 
 def sheet(paths, out, cols=4, labels=None):
-    """Contact sheet at native size with an optional caption under each frame. The cell is the most common
+    """Contact sheet at native size with an optional caption above each frame (like preview and cachecheck sheets). The cell is the most common
     frame size; a bigger frame (SNES hi-res, 239-line overscan) is scaled down to fit, on the sheet only."""
     from PIL import Image, ImageDraw
     from collections import Counter
@@ -742,9 +742,9 @@ def sheet(paths, out, cols=4, labels=None):
     d = ImageDraw.Draw(s)
     for i, im in enumerate(ims):
         x, y = (i % cols) * w, (i // cols) * (h + lh)
-        s.paste(im, (x, y))
+        s.paste(im, (x, y + lh))
         if labels:
-            d.text((x + 2, y + h), ascii_label(labels[i])[:26], fill=(230, 230, 230))
+            d.text((x + 2, y), ascii_label(labels[i])[:26], fill=(230, 230, 230))
     s.save(out)
 
 
