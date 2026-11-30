@@ -28,8 +28,18 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   Leaving the town backwards (`down` from the arrival square) loads the graveyard again.
 - **Map walker:** `python3 games/dos/amberstar/tools/walk.py @CHECKPOINT [STEPS] [--3d]` maps the squares
   reachable from a checkpoint and lists doors/exits and popups (with pictures in `work/scout/amberstar/`).
-- **State:** scouted 2026-11-30: boot, character maker, graveyard, Twinlake (streets, tavern, horse
-  merchant), saving; no fight, no party member, no dungeon yet. Nothing captured.
+- **Warp (any map):** `@gy2,WARP:4A` = walk through the tomb door and poke the map byte `1F98E` 2 frames
+  after the step: the game loads that map at the door's target square 11,13 (maps: playbook "Map list").
+  Map numbers = MAP_DATA.ALL entry number + 1 (64 Graveyard is RAM 0x41).
+- **First fight:** `@battle` (warp to the Old Villa entrance, map 0x4A; four goblins arrive after ~600
+  frames: "Do you want to attack or flee?", click the sword). Battle keys: `kp1` attack -> "ATTACK WHOM?" ->
+  click the monster cell (pointer moves: x 4 counts/px, y 2 counts/px); `kp9` OK runs the round; each
+  message waits for `mouse1`. Melee only against adjacent monsters. Hit/damage cheat: `poke:4AD64=5A`
+  (ATT 90%), `poke:4ADF4=63` (weapon damage). Monster LP: record +0x84 (records 0x8F1 apart from 0x64528).
+- **Game over:** walk into deep water on the world map (`@lyr25` + the route of `gameover` in shots.txt):
+  swimming drains LP, the death text "Warmth surrounds your body..." follows.
+- **State:** captured 2026-11-30: main and start sets. Open: a won fight (a killed goblin stays on the
+  grid, see Open questions), recruiting, shops open.
 
 ## Identity
 | Field | Value |
