@@ -110,6 +110,8 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   a known button or the game's pointer variable (`dump`/`diff` around one move): Eye of the Beholder (INT 33,
   320x200) 2 counts per pixel on both axes (macros `PT`/`CLICK`/`RCLICK`); Populous 2 counts per pixel
   horizontally, 4 vertically (macros `HOME`/`AT`/`CLICK`).
+- Mouse-driven menus may tie the keyboard to the pointer: in Darklands up/down only move while the pointer hovers
+  the list (parked elsewhere, the keys do nothing), and presses shorter than 20 frames are lost (2026-11-30).
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of

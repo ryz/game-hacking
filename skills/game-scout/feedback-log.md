@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Darklands (DOS)
+- Task: scout Darklands (DOS): boot, party macro, checkpoints, playbook, main and start shot plans.
+- Worked: one preview per question (6-12 variants per sheet) settled input questions fast: hotkeys vs Enter, hold length, hover-then-key, equipping. archive.org `/stream/.../_djvu.txt` gave the reference card and manual OCR when every other source was blocked. Searching RAM before and after the 8 pf toll found the money in one step.
+- Friction: ~10 calls reading click coordinates off sheets by eye (text-line estimates 8-16 px off) and keyboard navigation silently depending on the mouse hover. The copy-protection hunt dead-ended on an overlay EXE with no x86 tool in the repository. Real-time battles differ for `w3000` and `w1500,w1500`.
+- Proposed rule change: docs/emulator/README.md "Two loops": mouse-driven menus, find each line's Y with a hover preview before writing CLICK routes. Backlog: `tools/dis86.py`.
+- Corrected: none (cachecheck --flat leaves: 21/23 same, 2 memory-only with cold == hit; coordinator looked at the sheet, every checkpoint on its screen). Copy protection, game over, prayer, potion not reached.
+- Status: hover-Y lesson -> open (feedback.md); mouse-hover keyboard fact -> docs/emulator/dos.md; dis86 -> backlog (Asked 2).
+
 ### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
 - Task: scout Fire Emblem (Famicom, Polinym translation): playbook, shot plan, checkpoints.
 - Worked: `preview.py` with `?` and `--timeline` found text-paging, battle and chapter-clear frames in one call each; map number poked into the save file plus its checksum = chapter load with the army; a map-number poke in a one-frame window after choosing the file = chapter select; units stored in the map squares made a clean warp.
