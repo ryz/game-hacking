@@ -23,8 +23,18 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Amberstar (Thalion, 1992) is a party role-playing game set on the world Lyramion: the hero must gather the
+thirteen pieces of the Amberstar to stop the demon Tarbos from being freed **(source: Wikipedia)**. The hero is
+made before play in a separate character maker (dice for the attributes, name, portrait, sex) **(verified:
+checkpoint `makechar`)**; up to five more adventurers join along the way (six portrait slots at the top of
+every screen) **(verified: start; source: manual)**. The world switches between a top-down 2D view (wilderness,
+the graveyard, building interiors such as the tavern) and a first-person 3D view (the City of Twinlake,
+labyrinths) **(verified: `start`, `twinlake`, `tavern`)**. Every screen has a 3x3 icon panel on the right that
+mirrors the numeric keypad: movement in one mode, actions (look, listen, speak, magic, horse, camp, map,
+formation, disc options) in the other, swapped with the right mouse button **(verified; source: manual)**.
+Combat is turn-based on a separate battle screen with front and back rows **(source: manual)**. Shops keep
+opening hours (a closed shop sends the party back to the street) **(verified: walker in Twinlake)**. Saving: a
+single save game through the Disc icon, anywhere **(verified: save 01_twinlake)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +50,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Amberstar manual (OCR text, archive.org item vgmuseum_miscgame_amberstar-manual) | https://archive.org/details/vgmuseum_miscgame_amberstar-manual | controls, icons, races, classes, spells, camp, battle, save |
+| Wikipedia: Amberstar | https://en.wikipedia.org/wiki/Amberstar | release, credits, plot |

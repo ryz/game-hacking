@@ -3,7 +3,9 @@
 makechar | MAKECHAR.EXE character maker, default hero THALION (before any key) | w120,down*7,enter,w600
 logo | Thalion Fantasy logo (intro, ryz already made) | BOOT,w300
 painting | Intro painting: wizard, dragon and the rider on a giant eagle | BOOT,w800
-title | AMBERSTAR title stone without credits (credits loop follows) | TITLE
+title | AMBERSTAR title stone, first credit "idea & design: Karsten Köper" (the credits loop until a key) | TITLE
 intro | Story text: ryz at his mother's grave, Graveyard of Twinlake | NEWGAME
 start | Graveyard of Twinlake, first control: ryz alone, 2D map view, movement panel | pow,NEWGAME,space,w60,settle
 twinlake | City of Twinlake, arrival from the graveyard (3D view, x7 y15) | @start,right,w10,right,w10,down:4,w10,down,w10,down,w10,down,w10,down,w10,down,w10,down,w10,down,w10,down,w10,down,w10,down,w10,settle,left,w10,left,w10,down,w10,down,w10,down,w60,settle,w300,settle
+horse | Horse merchant of Twinlake (shop screen, door at 14,29 facing south) | @twinlake,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp8,w20,kp4,w20,kp4,w20,kp8,w20,kp8,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w400
+tavern | Tavern The Dancing Dragon, Twinlake (2D interior, door at 18,26) | @twinlake,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp8,w20,kp4,w20,kp4,w20,kp4,w20,kp4,w20,kp4,w20,kp4,w20,kp4,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp8,w20,kp6,w20,kp8,w400

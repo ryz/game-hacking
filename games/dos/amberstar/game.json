@@ -1,8 +1,11 @@
 {
   "slug": "amberstar",
   "title": "Amberstar",
+  "work": "scouted 2026-11-30: boot with character maker (hero ryz), 9 checkpoints (intro, graveyard, Twinlake, tavern, horse merchant), save 01_twinlake, map walker, 15-shot plan with routes; not captured",
+  "open": "first fight and battle screen, recruiting companions, wilderness and dungeons, gold/LP/map RAM, shop opening hours, rest of Twinlake",
   "platform": "dos",
   "region": "eu",
+  "edition": "DOS English release (Thalion 1992, VGA; Home of the Underdogs ZIP, files dated 1996)",
   "model": "vga-7800",
   "rom": "rom/amberstar.zip",
   "sha1": "3802edba832b1ad3b88def46f50ebb9c3eebe161",

@@ -3,4 +3,22 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/amberstar/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+
+boot_thalion | boot | Thalion Fantasy logo | @logo
+cutscene_painting | cutscene | Intro painting: wizard, green dragon, rider on a giant eagle | @painting
+title_screen | title | AMBERSTAR title stone with the first credit | @title
+menu_makechar | menu | Character maker: default hero Thalion, attributes and abilities | @makechar
+menu_makechar_ryz | menu | Character maker after four dice rolls, hero named RYZ | @makechar,kp1,w30,kp1,w30,kp1,w30,kp1,w30,kp4,w30,type:ryz,delete*5,enter,w30
+cutscene_story | cutscene | Story text: ryz at his mother's grave in the Graveyard of Twinlake | @intro
+gameplay_graveyard | gameplay | Graveyard of Twinlake, first control (top-down view) | @start
+env_twinlake_street | gameplay | City of Twinlake: street at the graveyard gate (first-person view) | @twinlake
+inventory_equipment | inventory | ryz's equipment and backpack page: key, LP 4, 76 gold | @twinlake,f1,w60
+hud_actions | hud | Action icons: look, listen, speak, magic, camp, horse, map, formation, disc | @twinlake,ACTIONS
+map_automap | map | Automap of Twinlake after arrival, with its legend | @twinlake,ACTIONS,kp1,w120
+save_disc_options | save | Disc options: quit, exit, music, save, load | @twinlake,ACTIONS,kp3,w60
+save_prompt | save | "Do you really want to save the game?" | @twinlake,ACTIONS,kp3,w60,kp1,w60
+shop_horse | shop | Horse merchant of Twinlake | @horse
+gameplay_tavern | gameplay | Tavern The Dancing Dragon (top-down interior) | @tavern
+# Planned, routes still to find (playbook "Shot plan"): system_loading, dialogue_mist, dialogue_parents_house,
+# dialogue_closed_shop, inventory_stats, system_camp/magic/formation/look/listen, dialogue_tavern, battle_*,
+# gameover, gameplay_wilderness, gameplay_dungeon, gameplay_horse, menu_party_join, env_* in every area.
