@@ -30,6 +30,35 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "BOOT": "w120,down*9,enter,w120,type:cd mwarrior\\n,w20,type:cd mechwar\\n,w20,type:mw 1 S\\n",
+    "STORY": "BOOT,w600",
+    "TITLE": "BOOT,w1950",
+    "NEWGAME": "TITLE,space,w120,space,w120,space,w120",
+    "UNIT": "kpenter,w90",
+    "MECHBAY": "down,w20,kpenter,w90",
+    "HOUSE": "down,w20,down,w20,kpenter,w90",
+    "TRAVEL": "right,w20,kpenter,w120",
+    "BAR": "right,w20,down,w20,kpenter,w90",
+    "OPTIONS": "up,w20,kpenter,w90",
+    "GO": "TRAVEL,kpenter,w60,type:{0},w30,kpenter,w120,down,w30,kpenter,w600",
+    "SAVE": "OPTIONS,kpenter,w180,type:{0},w30,kpenter,w120,up,w20,kpenter,w60",
+    "CASH": "set:0b7e1={0}:4"
+  },
+  "ram": {
+    "wealth": {
+      "addr": "0B7E1",
+      "size": 4
+    },
+    "year": {
+      "addr": "0B7CD",
+      "size": 2
+    },
+    "month": {
+      "addr": "0B7CB",
+      "size": 1
+    }
+  },
+  "work": "scouted 2026-11-30: boot, 14 checkpoints (town icons, star map/jump, contract, briefing, cockpit, debrief), save export, RAM (wealth/date); not captured",
+  "open": "first-mission enemy never seen in the cockpit (no combat shot with an enemy yet); hiring/buying not completed; cockpit keys beyond fire/throttle/turn/jump/zoom/retreat unverified"
 }

@@ -4,3 +4,27 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/mechwarrior/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+# Plan (scout 2026-11-30): routes verified on preview sheets unless marked "# plan".
+cutscene_story | cutscene | Story text: the age of war between the Star League and Steiner-Davion | STORY
+title_screen | title | MechWarrior title over a battlemech, credits beneath | @title
+boot_authorization | boot | Pilot ID: "Authorization confirmed! Glad to have you aboard." | TITLE,space,w120
+env_town_oshika | gameplay | Oshika town screen, April 3024: desert, DropShip, six icons | @start
+env_town_luthien | gameplay | Luthien town screen: tropical, Kurita capital | @luthien
+env_town_tharkad | gameplay | Tharkad town screen: arctic, May 3024 | @start,GO:tharkad
+inventory_unit_status | inventory | Blazing Aces status: commander G. Braver, reputation, wealth, house attitudes | @unit
+shop_mech_complex | shop | Mech Complex: Review mechs, Extra ammo, Buy mechs | @mechbay
+inventory_mech_status_jenner | inventory | Mech status: Jenner, 35 tons, 118 kph, jump 150 m, repair options | @mechbay,kpenter,w120,kpenter,w120
+shop_buy_ammo | shop | Buy ammo: cost and stock per ammunition type | @mechbay,down,w20,kpenter,w90
+shop_locust_offer | shop | Mechs for sale: Locust, 20 tons, price 1,731,000 | @mechbay,down,w20,down,w20,kpenter,w120,kpenter,w120
+dialogue_recruit | dialogue | Bar: T.D. Bente offers to pilot for the Blazing Aces | @bar,down,w20,kpenter,w150
+system_contract | system | Mercenary contract: House Kurita, defense of field com unit on Kessel | @contract1
+map_inner_sphere | map | Travel: Inner Sphere map of the five houses from Oshika | @starmap
+map_destination_luthien | map | Travel: Luthien, capital of the Draconis Combine, cost 45,000 | @starmap_luthien
+map_briefing | map | Mission briefing map: Defense of field com unit | @briefing1
+hud_cockpit | hud | Jenner cockpit: compass, weapons list, radar, throttle | @mission1,w30,!
+battle_retreat_prompt | battle | Cockpit: "Do you want to retreat (Y/N)" | @mission1,w60,esc,w60,!
+gameover_debrief_fail | gameover | Debriefing: mission failed, House Kurita's insult | @debrief_fail
+options_menu | options | Options: save, restore, sound, detail, restart, exit | @options
+save_restore_list | save | Restore game: twelve slots, game RYZ | @start,SAVE:ryz,kpenter,w90,down,w20,kpenter,w120
+# plan: menu_news_net, inventory_crew, cutscene_dropship_launch, battle_fire_srm, battle_alpha_strike, gameplay_jump,
+#       enemy mech in view / hit / destroyed, debrief success, dialogue_drink_rumour, map_planet_list_kurita

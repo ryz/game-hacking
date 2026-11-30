@@ -1,3 +1,16 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | MechWarrior title: logo over the battlemech, before the credits | pow,TITLE,!
+start | First control: town screen on Oshika, April 3024, Blazing Aces with a Jenner | @title,space,w120,space,w120,space,w120,settle
+unit | Unit status window (Blazing Aces: commander, age, reputation, wealth, house attitudes) with its menu | @start,kpenter,w90,settle
+mechbay | Mech Complex menu (Review mechs / Extra ammo / Buy mechs / Done) | @start,down,w20,kpenter,w90,settle
+contract1 | House Kurita office: first mercenary contract offered (Defense of field com unit, Kessel) | @start,down,w20,down,w20,kpenter,w90,kpenter,w120,settle
+bar | Bar menu (Order drink / Recruit crew / Leave) | @start,right,w20,down,w20,kpenter,w90,settle
+options | Options menu (Save / Restore / Sound / Detail / Restart / Exit / Continue) | @start,up,w20,kpenter,w90,settle
+starmap | Travel: Inner Sphere map from Oshika, cursor on the planet name field | @start,right,w20,kpenter,w120,settle
+starmap_luthien | Travel: Luthien typed as destination, cost 45,000 | @starmap,kpenter,w60,type:luthien,w30,kpenter,w120,settle
+luthien | Town screen on Luthien after the jump (April 3024) | @starmap_luthien,down,w30,kpenter,w600,settle
+briefing1 | Mission briefing map before the first contract (Defense of field com unit, Kessel) | @contract1,left,w20,kpenter,w120,settle,kpenter,w120,settle,w300,settle,w300,settle
+mission1 | Cockpit at the start of the first mission (Jenner, Defense of field com unit); real-time | @briefing1,space,w120,!
+debrief_fail | Debriefing after the first mission is lost by waiting (Kurita insult, Jenner 99 %, payment 0); real-time chain | @mission1,w5000

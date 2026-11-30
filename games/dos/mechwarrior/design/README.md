@@ -23,8 +23,16 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+MechWarrior (Dynamix/Activision, 1989) puts the player in command of a mercenary company, the Blazing Aces, led by
+G. Braver, the exiled heir Gideon Braver Vandenburg **(verified** `inventory_unit_status`; **source** Wikipedia). Between battles the game
+is a menu-driven strategy layer on each planet: Mech Complex (review, repair, rearm, buy and sell BattleMechs), the
+ruling house's office (mercenary contracts with pay and salvage terms), the bar (rumours, hiring pilots) and travel
+across the Inner Sphere of the five houses **(verified** checkpoints `mechbay`, `contract1`, `bar`, `starmap`**)**. Contracts lead
+to first-person 3D combat in the mech's cockpit, with throttle, turning, jump jets, single or all-weapon fire and
+heat **(verified** `mission1`**)**, followed by a debriefing with damage, salvage and payment **(verified** `debrief_fail`**)**.
+Time passes with jumps and missions; the story gives five years to find the Dark Wing mercenaries who killed the
+Vandenburg family and stole the Chalice of Herne **(verified** intro text; **source** Wikipedia, ROM text**)**. Saving: 12 named
+slots from the Options icon, any time on a planet **(verified)**.
 
 ## Documents
 | Document | Covers |
