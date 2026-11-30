@@ -10,6 +10,14 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-30 - Questron II (DOS)
+- Task: capture the Questron II DOS main and start sets and write the three lenses from a scouted playbook.
+- Worked: reading the map files directly (header byte 0 = width; Landor 90x90); a path helper (`tools/q2path.py`) plus `WARP:X:Y` (position poke, inventory open/close to redraw) made town and place surveys one preview each (18 places on one sheet); `strings` on the game's text files gave the Hall of Visions location and the rumours.
+- Friction: two wrong scout facts (start pocket closed, town maps packed) cost ~10 calls; 5 scans before it was clear the step count decides the creature; a fight-scan crop at x=100 cut every message; set sheets label below tiles, preview sheets above.
+- Proposed rule change: README "Cataloguing": before trusting a "packed"/"width does not match" note on a map file, check the header bytes for the width; skill step 2: when encounters seem tied to time, scan the step count first.
+- Corrected: none. Coordinator: cold verify from an empty cache main 80/80, start 23/23; both sheets looked at. Halls of Maps/Visions reached by WARP inside Redstone Castle (not a player's way in), stated in the playbook. Second continent, tombs, dungeons, transport not reached.
+- Status: map-header lesson -> open (game-scout feedback: the scout made the claim); step-count lesson -> open; sheet-label wish built 2026-11-30 (second ask): `emu.sheet` labels above tiles.
+
 ### 2026-11-29 - Resident Evil 3: Nemesis (PS1)
 - Task: start set honest to the first typewriter save, main set with action, lenses, save export, verify.
 - Worked: preview batches with `--peek` on x/y/z found stairs and walkways without pictures (y = floor); one

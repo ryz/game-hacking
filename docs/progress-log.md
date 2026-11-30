@@ -2,6 +2,20 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Questron II (DOS) registered, scouted and captured
+- Owner's upload: Questron II (SSI 1988, v1.2, ZIP of the game folder). Vaulted with a boot route through the
+  setup prompts (adapter 3, hard disk 3, key). The dump has no `NAMES` roster: `BOOT` goes through "Go to Command
+  Line" and makes an empty one (`if not exist names copy nul names`; `type nul >` truncated it on every state load,
+  `docs/emulator/dos.md`).
+- Scout: 7 checkpoints (title to the first fight won), RAM, start save. Capture: `main` 80 (towns Folman and
+  Ontaga, shops, card games, magic, death and resurrection, cathedrals, Redstone Castle, Halls of Maps and
+  Visions via `WARP:X:Y`), `start` 23 (honest to the first End Game save), three lenses, `tools/q2path.py`.
+  Coordinator cold verify from an empty cache: 80/80, 23/23.
+- Tools: `play.py shot` refuses unknown options (was writing PNGs named `--crop`, `-h`); contact sheets
+  (`emu.sheet`: sets, intake, vault, play) put labels above the tiles. Other games' committed sheets change on
+  their next publish.
+- Open: `game.json` "open" (second continent, tombs, dungeons, transport).
+
 ## 2026-11-30 - Five NES games registered, scouted and captured
 - Owner's uploads: Final Fantasy (USA), Fire Emblem (Famicom) with the Polinym 2022 English retranslation, Little
   Samson (USA), River City Ransom (USA), Sweet Home (Famicom, untranslated). All vaulted (River City Ransom and Sweet

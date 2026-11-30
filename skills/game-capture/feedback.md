@@ -70,3 +70,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   looks like "skip if beaten" may be "needs these beaten": set all progress bits once (River City Ransom, 2026-11-30).
 - **Tactics and menu-cursor games:** find the map cursor RAM first and build unit moves by tracking it (a helper like
   `games/nes/fire-emblem/tools/turn.py`), not by list jumps or counted presses (Fire Emblem NES, 2026-11-30, ~60 calls).
+- **Encounters that seem tied to time:** scan the step count first: some games roll per step, not per frame
+  (Questron II DOS, 2026-11-30).
