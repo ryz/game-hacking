@@ -45,6 +45,8 @@ Check: `python3 tools/lenses.py nes/river-city-ransom`. Shots by id; (start) = t
 | Status | screen | pause menu | values | ten values for Alex and Ryan side by side | B/Start | - | `inventory_status`, `23_status` (start), `extra_mshin_status` | - |
 | Help | screen | pause menu | explains three pages | green headings, text | Start | - | `menu_help`, `26_help` (start) | - |
 | Password | screen | pause menu | write down / enter progress | both passwords, a 6-row grid, AHEAD BACK ERASE SWAP END | D-pad, A | wrong passwords refused (source) | `save_password`, `27_password` (start) | - |
+| Wrong password | message | Password END | refuses a bad password | "Wrong password." | - | stays on the grid | `save_wrong_password` | - |
+| Ending text and staff roll | screen | Simon beaten | closing | ending line, staff names on black, THE END | - | timed | `ending_simon`, `credits_programmer`, `credits_director`, `ending_the_end` | - |
 | Knock-out message | message | Stamina 0 or a fall | failure | "ALEX has lost all of his power." | - | - | `gameover_ko` | - |
 | Rescue scene | message | classroom | ending of the rescue | Cyndi's and Alex's lines | - | - | `ending_cyndi`, `ending_ciao` | - |
 
@@ -63,4 +65,3 @@ Check: `python3 tools/lenses.py nes/river-city-ransom`. Shots by id; (start) = t
 
 ## Open questions
 - The 2P screens (a second pad is not supported by the emulator here).
-- The wrong-password message (two attempts showed the grid only).

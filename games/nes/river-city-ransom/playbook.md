@@ -33,12 +33,14 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
     through. The girder area ends at x ~0x1F6; the way on is the WARP.
   - `settle` at the end of a checkpoint changes what the gangs do next: a route copied from a preview must be
     built on the same base (s_grotto is built from `@start`, not from `s_fight1`).
-  - Bosses appear by position, not on arrival (except Benny at 08). Rooftop (22): Alex stands still at the
-    door with all progress bits set; Simon not reached (two bot runs).
+  - Bosses come from a per-area spawn script (count of gang members, then boss types) and only when the
+    bosses they depend on are beaten (Bosses below). Simon: `poke:0044=FF,poke:0045=0F,WARP:22`, walk left.
   - Poking enemy Stamina to 0 freezes them instead of knocking them out.
-- **State:** captured 2026-11-30: `main` 75 shots, `start` 26 shots, lenses written. Open: bosses Rocko,
-  Blade, Thor, Ivan, Otis, Tex, Dragon Twins, Simon/Slick and the real ending; techniques in motion; weapons
-  other than sticks; wrong-password message.
+- **State:** captured 2026-11-30 (two rounds): `main` 94 shots incl. Dragon Twins, Simon and the true ending,
+  four techniques, crate; `start` 26 shots. Open: Rocko, Blade, Thor, Ivan, Otis, Tex; Javelin Man and Fatal
+  Steps on screen; chain/trash can/rock/tire.
+- **Tool bug:** `tools/dis6502.py ... 8 ADDR --bank-kib 8` drops the bank (it removes the first "8" from the
+  arguments): use the 16 KiB bank number instead (8 KiB bank 8 = `4 8xxx`).
 
 ## Identity
 | Field | Value |
@@ -101,6 +103,16 @@ Exits are records per area: some need a height (ledge) and some need boss flags 
 area 1C needs bit 4 of 0044, area 20 needs bits 6 and 7; code at bank 3 $8080). Being KO'd returns to the last
 mall (verified once: area 05 pit -> Grotto Mall).
 
+## Techniques (verified 2026-11-30, round 2)
+Bit in 04DF: 0 Stone Hands, 1 Dragon Feet, 2 Grand Slam, 3 Acro Circus, 4 Javelin Man, 5 Fatal Steps. Code bank
+8 $8960 (16 KiB bank 4) picks attack power per animation state (004F,X): punch 1A, kick 1C, weapon swings 22/23;
+table at $D18B turns them into 27 (Stone Hands), 28 (Dragon Feet), 29/2A (Grand Slam). Acro Circus: in-air
+attacks stronger plus a flip flag ($A928); Javelin Man acts on thrown object kind 9 ($A94D), not on a stick;
+Fatal Steps on a knocked-down target ($92D2). Shots: `@pw_max,right:200,down:6,a:4,w4,!` (Stone Hands),
+`...b:4,w4,!` (Dragon Feet), `...b+a:4,w10,b:4,w4,!` (jump kick).
+Weapons: a crate lies by the brick wall in area 0A (`work`-made walk in shots.txt `weapon_crate_*`); a chain
+lies in area 1B (students block the walk); stick from Generic Dudes. Lying objects use slots 4-7.
+
 ## Shops (verified, capture run)
 Door positions after `WARP:NN` (`right:X,up:120,w300`): 02 Grotto: Rise & Shine Cafe X=61, Metro Bakery 151,
 Sushi Bar 241. 06 Waterfront: Waterfront Books 91, Chez Walle's 181. 11 Flatirons: Flatirons Books 91 (Stone
@@ -117,8 +129,15 @@ Text table decoded from bank 2 (8 KiB bank, file offset 0x4000+; letters C0-D9 =
 | Mojo | 10 empty lot | bot from `@pw_max,WARP:10`, step 90 | 0044 bit 4 |
 | Turk | 0F tunnel mouth | bot from `@pw_max,WARP:0f,freeze:04BF=5A`, step 225 | 0044 bit 5 |
 | Cyndi scene | 21 classroom | bot from `@pw_max,WARP:21,freeze:04BF=5A`, steps 20-80 | 0044 bit 2 |
-Not met: Rocko, Blade (Sherman Park 04: nothing with flags 00 or 3F), Thor, Ivan, Otis, Tex, Randy & Andy,
-Simon. Spawn suppression: bank 9 $B717 (8 KiB bank 9 at A000) skips a boss type 09-18 whose bit is set
+| Dragon Twins (Randy 14, Andy 15) | 20 top floor | bot from `@pw_max,poke:0044=3F,poke:0045=00,WARP:20,freeze:04BF=5A`, `--advance right`; intro at step 84, beaten 136 | 0044 bits 7, 6 |
+| Simon (16) + true ending | 22 rooftop | `@pw_max,poke:0044=FF,poke:0045=0F,WARP:22,w60,left:60,w60,left:4,w4,left:40,w200,freeze:04BF=5A` + bot `--until-flag` (not reached: the ending comes first): beaten at step 300, ending text 320, staff roll 340-440, THE END 460 | - |
+Not met: Rocko, Blade (Sherman Park 04: nothing with 0044 = 00/08/39/3F), Thor, Ivan, Otis, Tex.
+Spawn scripts (verified by the Twins and Simon): pointer per area at bank 9 $B502 (8 KiB bank 9 at A000),
+script bytes: count of gang members, gang types, boss types (09 Moose, 0A Mojo, 0B Turk, 0C warehouse boss,
+0D/0E Benny/Clyde, 0F Blade, 10 Thor, 11 Otis, 12 Ivan, 13 Tex, 14/15 Twins, 16 Simon, 17 Roxy, 18 Cyndi);
+0x81 = one, flagged. Boss check at $B717: Y = type-9, byte $B777 (00 = 0044, 81 = 0045), mask $B787: the boss
+spawns only when (flags AND mask) = mask, so the mask lists the bosses it depends on (Simon: 0044 C0 = Twins).
+Inferred, not verified: Blade 0045 bit 6, Thor 0045 B0. Spawn suppression: bank 9 $B717 (8 KiB bank 9 at A000) skips a boss type 09-18 whose bit is set
 (tables $B777 byte index, $B787 mask; types 17/18 use 0045 with $B795 and set it when they spawn).
 
 ## Shot plan
@@ -138,7 +157,7 @@ Main set, about 45 shots. Capture 2026-11-30: 75 shots published ([x] done, [~] 
       (system) - pick up / swing / throw (chain dropped by a gang member at area 01, see `run6` preview)
 - [~] `coins_drop` (system) - beaten student turns into coins
 - [x] `barf_message` (dialogue) - a gang member's last word ("BARF!"), `Ralph: "You Jerk!"` lines
-- [ ] `technique_*` (system) - each of the six techniques in use (Stone Hands, Dragon Feet, Grand Slam, Acro
+- [~] `technique_*` (system) - each of the six techniques in use (Stone Hands, Dragon Feet, Grand Slam, Acro
       Circus, Javelin Man, Fatal Steps) with `pw_max`
 - [x] `mall_grotto` (gameplay) `@pw_grotto`; `shop_bakery_menu` (shop) `@pw_bakery`;
       `shop_buy_confirm` (shop); `shop_eat` (system: the eating picture and stat rise); `shop_bookstore`,
@@ -151,7 +170,7 @@ Main set, about 45 shots. Capture 2026-11-30: 75 shots published ([x] done, [~] 
 - [~] `boss_benny_clyde`, `boss_<each>` (boss) - 4-6 bosses with their opening line
 - [x] `gameover_ko` (gameover) - "ALEX has lost all of his power." (`@pw_sticks5` + walk into the pit;
       the `r5` route `@pw_grotto,RUN*5,w30,!` shows it)
-- [~] `ending_rescue`, `boss_slick` (ending/boss) - River City High rooftop
+- [x] `ending_rescue`, `boss_slick` (ending/boss) - River City High rooftop
 - [ ] `mode_2p` (gameplay) - 2P mode needs a second controller: not supported; skip or show the menu only
 
 Start set (`s_...` checkpoints, honest from `@start`): power-on, mode select, options, letter, title, Cross

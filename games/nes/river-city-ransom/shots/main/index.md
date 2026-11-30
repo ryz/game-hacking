@@ -1,6 +1,6 @@
 # River City Ransom - shots: main
 
-Platform nes, region na, model ntsc, ROM SHA-1 `50ddef044cbcdd681198697093858b82ef26bc8f`. 75 shots. Contact sheet: [river-city-ransom_nes_na_set_sheet.png](river-city-ransom_nes_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform nes, region na, model ntsc, ROM SHA-1 `50ddef044cbcdd681198697093858b82ef26bc8f`. 94 shots. Contact sheet: [river-city-ransom_nes_na_set_sheet.png](river-city-ransom_nes_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -60,7 +60,7 @@ Platform nes, region na, model ntsc, ROM SHA-1 `50ddef044cbcdd681198697093858b82
 | shop_sauna | shop | Pop's Health Club: Sauna 3.50 | yes | [png](river-city-ransom_nes_na_shop_shop_sauna.png) |
 | weapon_pickup | system | Alex picks up a dropped stick | no | [png](river-city-ransom_nes_na_system_weapon_pickup.png) |
 | weapon_throw | system | Alex throws the stick along the road | no | [png](river-city-ransom_nes_na_system_weapon_throw.png) |
-| boss_moose | boss | Girder: Moose blocks the way, "Hold it! Rocko says punks can't..." | no | [png](river-city-ransom_nes_na_boss_boss_moose.png) |
+| boss_moose | boss | Girder: Moose blocks the way, "Hold it! Rocko says punks can't pass." | yes | [png](river-city-ransom_nes_na_boss_boss_moose.png) |
 | barf_message | dialogue | A beaten Sticksville tough's last word: Ralph: "BARF!" | no | [png](river-city-ransom_nes_na_dialogue_barf_message.png) |
 | boss_benny_fight | boss | Below the bridge: Alex grabs Benny, his stick on the grass | no | [png](river-city-ransom_nes_na_boss_boss_benny_fight.png) |
 | boss_benny_down | boss | Benny knocked down at the foot of the stairs | no | [png](river-city-ransom_nes_na_boss_boss_benny_down.png) |
@@ -79,5 +79,24 @@ Platform nes, region na, model ntsc, ROM SHA-1 `50ddef044cbcdd681198697093858b82
 | shop_sushi_menu | shop | Sushi Bar: Egg, Octopus, Squid, Conger Eel, Prawn | yes | [png](river-city-ransom_nes_na_shop_shop_sushi_menu.png) |
 | system_sauna | system | Pop's Health Club: "ALEX was very uptight and the sauna was so relaxing." | no | [png](river-city-ransom_nes_na_system_system_sauna.png) |
 | extra_mshin_status | extra | Hidden password: Shin with every value 63, Stamina 127 | yes | [png](river-city-ransom_nes_na_extra_extra_mshin_status.png) |
+| technique_stone_hands | system | Stone Hands: Alex's flurry of punches on a Generic Dude | no | [png](river-city-ransom_nes_na_system_technique_stone_hands.png) |
+| technique_dragon_feet | system | Dragon Feet: Alex's rapid kicks on a Generic Dude | no | [png](river-city-ransom_nes_na_system_technique_dragon_feet.png) |
+| technique_acro_circus | system | Acro Circus: a jump kick over two Generic Dudes | no | [png](river-city-ransom_nes_na_system_technique_acro_circus.png) |
+| technique_grand_slam | system | Grand Slam: Alex swings the stick in a wide arc | no | [png](river-city-ransom_nes_na_system_technique_grand_slam.png) |
+| weapon_crate_pickup | system | By the brick wall downtown: Alex lifts a crate over his head | no | [png](river-city-ransom_nes_na_system_weapon_crate_pickup.png) |
+| weapon_crate_swing | system | Alex swings the crate at a student | no | [png](river-city-ransom_nes_na_system_weapon_crate_swing.png) |
+| weapon_crate_throw | system | Alex throws the crate | no | [png](river-city-ransom_nes_na_system_weapon_crate_throw.png) |
+| save_wrong_password | save | Password screen: an altered password, "Wrong password." | no | [png](river-city-ransom_nes_na_save_save_wrong_password.png) |
+| boss_twins_intro | boss | RC High top floor: Randy, "We are the infamous Dragon Twins." | no | [png](river-city-ransom_nes_na_boss_boss_twins_intro.png) |
+| boss_twins_fight | boss | A Dragon Twin flies at Alex with a jump kick | no | [png](river-city-ransom_nes_na_boss_boss_twins_fight.png) |
+| boss_twins_beaten | boss | Randy: "I...I give up. You are too strong." | yes | [png](river-city-ransom_nes_na_boss_boss_twins_beaten.png) |
+| boss_twins_andy | boss | Andy: "Yeah, you sure kicked our tails." | no | [png](river-city-ransom_nes_na_boss_boss_twins_andy.png) |
+| boss_simon_intro | boss | Rooftop: Simon, "Long time no see ALEX. Remember me?" | no | [png](river-city-ransom_nes_na_boss_boss_simon_intro.png) |
+| boss_simon_fight | boss | Rooftop: Simon jump-kicks at Alex, a stick on the ground | no | [png](river-city-ransom_nes_na_boss_boss_simon_fight.png) |
+| boss_simon_beaten | boss | Simon: "What's happening? My evil power is gone!" | no | [png](river-city-ransom_nes_na_boss_boss_simon_beaten.png) |
+| ending_simon | ending | "Thanks to ALEX & RYAN that was the end of evil Simon!" | yes | [png](river-city-ransom_nes_na_ending_ending_simon.png) |
+| credits_programmer | credits | Staff roll: PROGRAMMED BY F. GEN | yes | [png](river-city-ransom_nes_na_credits_credits_programmer.png) |
+| credits_director | credits | Staff roll: DIRECTED BY H. SEKIMOTO | yes | [png](river-city-ransom_nes_na_credits_credits_director.png) |
+| ending_the_end | ending | THE END | yes | [png](river-city-ransom_nes_na_ending_ending_the_end.png) |
 
 Routes (replay with `tools/shoot.py`) are in `index.json` and `shots.txt`.

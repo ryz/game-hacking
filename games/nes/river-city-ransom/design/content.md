@@ -42,7 +42,9 @@ Check: `python3 tools/lenses.py nes/river-city-ransom`. Shots by id; (start) = t
 | Benny (boss, with Clyde) | below the bridge | stick | taunts, fights, "I'm exhausted and all punched out." | `boss_benny_intro`, `boss_benny_fight`, `boss_benny_down`, `boss_benny_beaten` |
 | Mojo (boss) | downtown lot | - | beaten: "Look for THOR in the factory's back room." | `boss_mojo_beaten` |
 | Turk (boss, Zombies) | tunnel mouth | - | "I'm a Zombie too and you're a dead man!" | `boss_turk`, `boss_turk_fight` |
-| Rocko, Blade, Thor, Ivan, Otis, Tex, Randy and Andy, Simon (Slick) | later areas (ROM text) | - | not met in this run | none: their appearance needs progress not reached (see Open questions) |
+| Randy and Andy, the Dragon Twins (bosses) | RC High top floor (area 20) | two alike brawlers | jump kicks; "We are the infamous Dragon Twins." | `boss_twins_intro`, `boss_twins_fight`, `boss_twins_beaten`, `boss_twins_andy` |
+| Simon (final boss) | rooftop (22) | stick, jump kicks | "Long time no see ALEX. Remember me?"; beaten: "My evil power is gone!" | `boss_simon_intro`, `boss_simon_fight`, `boss_simon_beaten` |
+| Rocko, Blade, Thor, Ivan, Otis, Tex | later areas (ROM text) | - | not met in this run | none: their prerequisite bosses were not worked out (see Open questions) |
 
 ## 4. Items and equipment
 
@@ -56,13 +58,14 @@ Check: `python3 tools/lenses.py nes/river-city-ransom`. Shots by id; (start) = t
 | Sauna 3.50 | service | Pop's Health Club | "ALEX was very uptight and the sauna was so relaxing." | `shop_sauna`, `system_sauna` |
 | Scandal Rag 4.50 to Indian Lore 28.75 | books | Waterfront Books | raise values; Comic Times: Weapon +2 (verified) | `shop_books_waterfront`, `system_read_book`, `system_book_effect` |
 | Technique books 26.95 to 78.25 | books | Flatirons Books, Oak Hill Book Store, Read All About IT | teach a technique | `shop_books_flatirons`, `shop_book_bought`, `shop_books_oak_hill`, `shop_read_all` |
-| Stick | street weapon | dropped by Generic Dudes | swung with A, thrown with B | `weapon_pickup`, `weapon_throw` |
+| Stick | street weapon | dropped by Generic Dudes | swung with A, thrown with B | `weapon_pickup`, `weapon_throw`, `technique_grand_slam` |
+| Crate | street weapon | lies by the brick wall downtown (area 0A) | lifted overhead, swung with A, thrown with B | `weapon_crate_pickup`, `weapon_crate_swing`, `weapon_crate_throw` |
 
 ## 5. Abilities
 
 | Ability | Who | Cost | What it does | Shots |
 |---|---|---|---|---|
-| Stone Hands, Dragon Feet, Grand Slam, Acro Circus, Javelin Man, Fatal Steps | Alex (and Ryan) | 26.95-78.25 per book | special attacks (source: manual) | `inventory_belongings` (the six books), `shop_books_oak_hill` |
+| Stone Hands, Dragon Feet, Grand Slam, Acro Circus, Javelin Man, Fatal Steps | Alex (and Ryan) | 26.95-78.25 per book | special attacks (source: manual) | `inventory_belongings` (the six books), `shop_books_oak_hill`, `technique_stone_hands`, `technique_dragon_feet`, `technique_acro_circus` |
 
 ## 6. Characters and people
 
@@ -73,8 +76,9 @@ Check: `python3 tools/lenses.py nes/river-city-ransom`. Shots by id; (start) = t
 | Shin | name given by the hidden password | Status | `extra_mshin_status` |
 | Roxy | Slick's girl, gives leads | Capitol Avenue Bridge | `dialogue_roxy` |
 | Cyndi | the hostage | River City High classroom | `ending_cyndi`, `ending_ciao` |
-| Slick | the villain, writer of the letter | rooftop (not met) | `cutscene_letter` |
+| Slick / Simon | the villain: signs the letter as Slick, fought on the roof as Simon | rooftop | `cutscene_letter`, `ending_simon` |
+| Staff | credits | staff roll | `credits_programmer`, `credits_director`, `ending_the_end` |
 | Shopkeepers | one picture per shop | malls | `shop_chicken`, `shop_sauna` |
 
 ## Open questions
-- The eight bosses not met; the street weapons other than sticks (chains, rocks, trash cans, tires, crates).
+- Six bosses not met; street weapons other than sticks and crates (a chain lies in area 1B but students kept Alex from it; trash cans, rocks, tires).
