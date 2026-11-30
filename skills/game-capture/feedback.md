@@ -62,3 +62,7 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **Party games with separated members:** poke another member's room and position while the game waits in a menu,
   then switch to them: the game redraws the room itself (Sweet Home, 2026-11-30). Pokes made before a menu opens
   can be written back when it opens.
+- **Menus that drop presses:** when a `play.py` screen disagrees with the keys sent, replay the keys with `emu.py --seq`
+  before retrying; write menu keys as `key,w40` (Final Fantasy NES, 2026-11-30, ~45 calls).
+- **Warp shots:** compare every warp shot with the start area on the sheet before publishing: a failed warp reproduces
+  and passes verify (Final Fantasy NES, 2026-11-30: two towns showed Corneria).

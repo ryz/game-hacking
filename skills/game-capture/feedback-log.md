@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Final Fantasy (NES)
+- Task: capture main (84) and start (40) of Final Fantasy NES, three lenses.
+- Worked: one long route with `?` marks covered a whole shop or menu sequence per sheet; `--timeline N:45` over a battle round gave every message frame; a shortest-path helper over the town map in RAM + ROM tile properties (`tools/tpath.py`) made the honest start set walkable; forced FIGHT/ENCOUNTER lines right on the first sheet.
+- Friction: ~45 calls lost in menus (presses dropped soon after a screen change; play.py screenshots of the equip screen disagreed with what the game did, emu.py --seq and preview showed the real frames); scratch checkpoints with a committed name make every preview fail; building shots.txt from merged plan dicts let one id take another's route (verify's duplicate check caught it).
+- Proposed rule change: README: menus that drop presses: check with `emu.py --seq` when play.py disagrees, write `key,w40`, preview menu routes with `?`; tool wish: `play.py checkpoint --scratch` refuses a committed name.
+- Corrected: coordinator found `env_lefein` and `env_ordeals` showing the Corneria overworld (failed warps, not caught by verify since they reproduce); sent back for a fix.
+- Status: menu lesson open; scratch-name wish -> backlog.
+
 ### 2026-11-30 - Sweet Home (Famicom)
 - Task: Sweet Home (NES) capture of `main` (94) and `start` (26), three lenses, playbook.
 - Worked: poking another member's room and position, then CHANGE to them, redraws the room cleanly (whole mansion in two survey previews, ~70 rooms); freezing the enemy id before the step gave every monster on one sheet; long `--timeline` previews found auto-advancing battle and death frames.
