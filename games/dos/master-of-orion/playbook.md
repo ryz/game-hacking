@@ -7,33 +7,40 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 ## Read first
 - **Start:** `rom/master-of-orion.zip` (GOG v1.3 folder `mastori/`), model `svga-7800`, default sound (Sound
   Blaster config in the ZIP). `@start` = year 2300, turn 1 at Sol (Human, blue, emperor **ryz**, Medium galaxy,
-  3 opponents: Alkari, Meklar, Klackon; Simple). `@turn130` = year ~2415, contact with Alkari and Meklar.
-- **Macros:** `BOOT` (start menu -> ORION.EXE), `MENU` (intro skipped with Esc -> main menu), `NEWGAME`
-  (from the main menu to the galaxy; then `SP*5` closes the five first-turn help pages), `PT:X:Y` /
-  `CLICK:X:Y` / `RCLICK:X:Y` (mouse at native pixel X,Y; 2 counts per pixel), `T` (one turn: `n` = Next Turn,
-  then Space and a click/Enter that close messages and pick the highlighted research), `T5` = 5x `T`, `CONT`
-  (main menu -> `c` Continue Game: loads SAVE7.GAM), `N`/`N10`/`NT`/`SP`/`SETUP` helpers.
-- **Checkpoints:** `title` (logo), `menu`, `start`, `turn130`, `audience_alkari` (diplomacy greeting),
-  `combat_alert` ("Humans attack Alkaris" notice), `space_combat` (tactical combat screen at Rhilus).
-- **Fast mid-game:** `sav:02_turn130,CONT` (committed save, ~1.5 s) or `@turn130`. Money: `ALT-MOOLA` on the
-  Planets screen (+100 BC per typing, `alt>m,alt>o,alt>o,alt>l,alt>a`), or `tools/moosave.py --reserve N`
-  on a save (reserve offset 0x7414). Empire data is NOT in conventional memory: no RAM pokes (see RAM map).
-- **Keys beat clicks:** `n` Next Turn, `c` Continue (menu), `n` New Game (menu), F6 Fleet Deployment, F10
-  quick-save, F1 help, F2/F3 colonies. Space/Esc close message boxes; `n` does not.
+  3 opponents: Alkari, Meklar, Klackon; Simple). `@turn130` = year 2415, contact with Alkari and Meklar.
+  `@s_colony` = 2303, Rhilus colonised honestly (set `start`).
+- **Captured 2026-11-30:** `main` 86 shots, `start` 31 shots, lenses written. What is still open: end of this block.
+- **Macros:** `BOOT`, `MENU`, `NEWGAME` (then `SP*5`), `PT:X:Y` / `CLICK:X:Y` / `RCLICK:X:Y` (native pixels,
+  2 counts per pixel), `T`/`T5` (turns), `CONT` (main menu -> `c` Continue Game: loads SAVE7.GAM),
+  `N`/`N10`/`NT`/`SP`/`SETUP`.
+- **Save editing is the shortcut to everything late** (live data is in EMS, no RAM pokes): `tools/moosave.py`
+  knows the v1.3 layout (from 1oom `src/game/game_save_moo13.c`): `--owner P=PL --pop P=N --orbit PL:P:D=N
+  --poke OFF:SIZE=VAL --reserve N --info`. `tools/mksaves.py` (recipe copied into "Edited saves" below)
+  builds every `t130_*` save from the committed `saves/02_turn130.sav`; routes load them as
+  `sav:t130_X,CONT`. They live in `rom/saves/master-of-orion/` (vault, not committed).
+- **One turn after loading:** Guardian combat (`t130_guardian`), invasion (`t130_invasion`, `_invasion2` wins),
+  council (`t130_council`; `_council_win3` elects ryz), defeat (`t130_defeat`), conquest victory
+  (`t130_conquest2`), breakthrough (`t130_research2`); the ship quiz on `t130_spies2` after two turns.
+- **Click map (native px):** bottom bar y=188: Game 19, Design 57, Fleet 93, Map 126, Races 159, Planets 206,
+  Tech 238, Next Turn 290. Star panel: SHIPS (269,159), TRANS (269,182), planet picture (275,45) = close-up.
+  Tech tabs: Computers (29,4) Construction (80,4) Force Fields (135,4), Planetology (29,20) Propulsion (80,20)
+  Weapons (135,21). Races: STATUS (181,186) REPORT (222,186)+portrait (28,30) AUDIENCE (262,186)+portrait
+  (28,30 Alkari, 28,94 Meklar). Audience: options (160,170), Propose Treaty (80,149), Trade (80,157).
+  Combat bar y=196: AUTO 108, SCAN 148. Combat notice CONTINUE: (254,182) then (268,169). Council: click
+  (160,100) to advance; choice lines y=171 / 181 / 191 (Yourself or Yes / rival or No / Abstain).
+  Game menu: Save (148,64), Load (148,88); Save dialog slot 1 lamp (138,37), Ok (228,153).
 - **Traps that cost calls:**
-  - Clicking empty map space re-centres the galaxy map: every later map coordinate moves. Take star
-    coordinates from a frame of the exact route (preview native frame), never from another run.
-  - The galaxy is generated from the timing of the whole route: `@menu,NEWGAME` and `MENU,NEWGAME` from
-    power-on give different galaxies (both reproducible). Everything here hangs on the `start` checkpoint.
-  - Clicks on a research list while the highlighted item is under the pointer were sometimes ignored; `T`
-    therefore also presses Enter (Enter picks the highlighted research). On the main screen Enter selects a
-    star (harmless).
-  - Message boxes ("industry maximum", "Master's Notes") wait for Space/Esc or a click on the box.
-  - The game writes a numbered `SAVEnn.GAM` every turn (SAVE8..SAVE117 after 130 turns): `play.py export`
-    then carries 6 MB; strip all but SAVE7.GAM/CONFIG.MOO from the ZIP (done for 02_turn130).
-  - Sheet tiles have a 14-px label: take click coordinates from `work/preview/.../NAME/<label>.png`.
-- **Open:** the ship-identification copy-protection quiz has not appeared in 130 turns (see Open questions);
-  ground invasion, spies, High Council, events/monsters, victory/defeat not reached yet.
+  - Clicking empty map space re-centres the galaxy map; take coordinates from a frame of the exact route.
+  - The galaxy is generated from the timing of the whole route: everything hangs on the `start` checkpoint.
+  - Editing the OWNER of an AI colony in a save freezes Next Turn (nothing happens); empty AI colonies
+    (owner -1, pop 0) or lower their population instead.
+  - A breakthrough needs investment well past the cost (cost-1 did nothing; 2x cost finished at once).
+  - Save slot names: typing into a slot showed nothing; select the lamp and click Ok (saves unnamed).
+  - Message boxes wait for Space/Esc or a click; the council and ground combat wait for clicks or time.
+  - `play.py export` packs every per-turn SAVEnn.GAM: trim to SAVE7.GAM + CONFIG.MOO for long games.
+- **Open:** spy reports (25 spies on espionage, 4 turns, nothing); Map ENVIRONMENTS/MINERALS views (clicks
+  showed no change); what a wrong ship-quiz answer does later; slot names; Game > Quit screen; amoeba and
+  crystal monsters and the other random events.
 
 ## Identity
 | Field | Value |
@@ -102,31 +109,11 @@ security, Status/Report/Audience), Planets (colony table, spending, reserve, Tra
 allocation sliders).
 
 ## Shot plan
-Main set (ids, category; how to reach):
-- [ ] `boot_microprose`, `boot_simtex` - boot (`BOOT,w560`, `BOOT,w920`, end `!`)
-- [ ] `title_logo` - title (`@title`)
-- [ ] `intro_attack` - cutscene (`BOOT,w1700,!` or `--timeline` to pick)
-- [ ] `menu_main` - menu (`@menu`)
-- [ ] `menu_newgame` - menu (`@menu,SETUP`)
-- [ ] `menu_race`, `menu_banner`, `menu_name` - menu (NEWGAME steps)
-- [ ] `hud_main` - hud (`@start`)
-- [ ] `env_galaxy_start`, `env_galaxy_midgame` - gameplay (`@start`, `@turn130`)
-- [ ] `system_help_overlay` - system (`@menu,NEWGAME`)
-- [ ] `map_galaxy` - map (`@turn130,CLICK:126:188,w60`)
-- [ ] `system_tech`, `system_research_choice`, `system_breakthrough` - system (Tech button; T loop frames)
-- [ ] `system_design` - system (`@start,CLICK:57:188,w60`)
-- [ ] `inventory_fleet` - inventory (`@turn130,CLICK:93:188,w60`)
-- [ ] `system_planets` - system (Planets button)
-- [ ] `system_races`, `system_status` - system (Races, Status)
-- [ ] `dialogue_audience`, `dialogue_diplomacy_menu` - dialogue (`@audience_alkari`, +click)
-- [ ] `cutscene_gnn` - cutscene (GNN newscast during the T loop, ~turn 35)
-- [ ] `system_fleet_deploy` - system (`@turn130,f6,w400,CLICK:162:108,w100`)
-- [ ] `battle_alert`, `battle_tactical` - battle (`@combat_alert`, `@space_combat`)
-- [ ] `options_game_menu` - options (`@start,CLICK:19:188,w60`)
-- [ ] to reach by play: colonisation prompt, ground invasion, spy report, random event, monster, High
-  Council vote, victory, defeat (see Strategy).
-Set `start`: 01 boot, 02 title, 03 menu, 04 new game dialog, 05 race, 06 banner, 07 name ryz, 08 home world,
-09 help overlay, 10 first turn, 11-14 first research choice/turns, 15 first save (Game > Save, or F10).
+Done 2026-11-30: every target of the scout's plan is in `main` (86 shots; `shots/main/index.md`), plus
+colonisation, ground invasion (lost and won), Guardian, High Council (all outcomes), victory, exile, final war,
+defeat, random events (comet, donation), research breakthrough and choice, spies screen, copy-protection quiz.
+Set `start` (31 shots): boot, intro, New Game set-up, help pages, first turn, colony ship to Rhilus, colonise,
+name, Game > Save (slot 1), Load list. Not captured: see Read first, Open.
 
 ## Strategy and walkthrough notes
 - `T5*26` from `start` (no orders) reaches ~2415 with contact to Alkari and Meklar; the AI does not attack in
@@ -156,12 +143,34 @@ Emperor name **ryz** (Your Name field: Backspace x10, `type:ryz`, Enter). Home w
 Committed game-made saves: `saves/01_start.sav`, `saves/02_turn130.sav` (`saves/README.md`).
 
 ## Save file (SAVE1-7.GAM, 59036 bytes, v1.3)
+Layout from 1oom `src/game/game_save_moo13.c` (fetched 2026-11-30 from raw.githubusercontent.com; copy in
+`work/1oom/`); offsets checked here where marked. All little-endian, no checksum (verified).
 | Offset | Size | Meaning | How found |
 |---|---|---|---|
-| 0x0000 | 0xB8 x 108 | planet records; name (12 bytes, NUL-padded) at +0; Orion = record 29 (0x14D8), Sol 14 here | save read, names match the map |
-| 0x0014 + n*0xB8 | 1 | per-planet byte that changes every turn/frame (animation?) | save diff |
-| 0x7414 | 2 | player's planetary reserve, BC, little-endian | ALT-MOOLA diff (0 -> 100), edit loaded |
-No checksum: an edited reserve loads (verified).
+| 0x0000 + p*0xB8 | 0xB8 | planet p: name +0 (12), x +0xC, y +0xE, star type +0x10, environment +0x20 (13 terran ... 1 radiated, 0 none), owner +0x36 (0xFFFF none), pop +0x3A, factories +0x3E, ratio sliders +0x50 (5 words), missile bases +0x5E | 1oom; names/owners/pops match the screens (verified) |
+| 0x4DA0 + i*0x1C | | fleets en route (owner, x, y, dest, speed, ships[6]); count 0xE1B6 | 1oom |
+| 0x6A10 + i*0x12 | | transports (owner +0, x +2, y +4, dest +6, pop +8, speed +0x10 byte); count 0xE1B8 | 1oom; a poked transport landed next turn (verified) |
+| 0x7118 + e*0xDD4 | | empire e (0 = player): race +0, banner +2, contact +0xC, treaty +0xD8 (per empire, 0 none 1 pact 2 alliance 3 war), spying +0x2A4, spy funds +0x2B0, spy mode +0x2C8 (0 hide 1 espionage 2 sabotage), security +0x2D4, spies +0x2D6, reserve +0x2FC (32-bit), research +0x332 (percent, slider +0xC, investment +0x18 dwords, project +0x30, cost +0x3C dwords, completed +0x54), designs count +0x3A0, orbit fleets +0x3A2 + p*0x18 (ships per design at +0xC) | 1oom; reserve, spies, orbit, investment verified |
+| 0xC410 + e*0x468 | | ship designs (0x44 each) and research lists | 1oom |
+| 0xDE80 | | events: year, plague/nova/comet/pirates state, amoeba +0x7C, crystal +0x6E, Orion planet +0x9C, Guardian +0x9E, home planet per empire +0xA0 | 1oom |
+| 0xE232 / 0xE2D2 / 0xE2D6 | 2 | year (2415 = 116 at turn130), players, stars | 1oom; verified |
+| 0xE2E2 / 0xE3BA | 2 per planet | what the player has seen: owner, population (moosave writes both) | 1oom |
+| 0xE686 / 0xE688 / 0xE68C | 2 | game end, winner, election held | 1oom |
+
+### Edited saves (rom/saves/master-of-orion/, vault; built by `tools/mksaves.py` from `saves/02_turn130.sav`)
+Recipe (moosave flags) per save; rebuild them in a fresh container before shooting the end-game shots.
+| Save | Edit | What the next turn shows |
+|---|---|---|
+| t130_spies | 8 spies espionage on Alkari, 6 sabotage on Meklar | nothing in 3 turns |
+| t130_spies2 | spies on Alkari (empire 0 +0x2D6+2) 25, mode +0x2C8+2 = 1, next mode +0xFC+2 = 1, spy funds +0x2B0+2 = 40, spying +0x2A4+2 = 40 | Races screen "25 SPIES"; ship quiz on the 2nd Next Turn |
+| t130_council | stars 40,0,3,38,4,25,46,7,43,9,17,39,16,31 owner 0 with pops 43,27,61,35,52,19,38,47,24,56,31,44,29,50, factories 80,34,117,52,96,20,61,88,30,105,45,72,39,90, sliders copied from Sol (0,0,0,33,67); reserve 1873 | GNN "Human empire spans 15 systems", then the High Council (Alkari elected 16/19 if you vote for them) |
+| t130_council_win3 | as council with pops 4x-9 and factories 2x; every AI colony's pop divided by 7 (min 2); reserve 2417 | council elects ryz 10/13 -> Yes -> victory |
+| t130_conquest2 | every AI colony (6,10,11,12,15,18,19,21,22,23,26,28,32,33,34,36,37,44) owner -1, pop 0 | victory sequence at once (same as council victory) |
+| t130_conquest, t130_council_win | AI colonies given to the Humans | Next Turn does nothing (freeze): do not use |
+| t130_defeat | `--owner 14=1` (Sol to the Alkari) | GNN genocide, funeral |
+| t130_guardian | `--orbit 0:29:2=14 --orbit 0:29:1=22` (destroyers, fighters at Orion) | "Guardian attacks Humans" |
+| t130_invasion / _invasion2 | transport count 0xE1B8 = 2; record 1 at 0x6A22: owner 0, x 209, y 52, dest 6 (Rhilus), pop 60 / 190, speed 1 | ground combat, lost / won |
+| t130_research2 | empire 0 investment (+0x332+0x18) of fields 0, 2, 5 = 2x cost + 37*field | Computer breakthrough, then the choice list |
 
 ## RAM map (for `game.json` "ram" watches and pokes)
 | Address | Size | Meaning | How found |
@@ -188,6 +197,7 @@ game keeps them in EMS. Use save editing (`moosave.py`) instead of pokes.
 | audience_alkari | Races > Audience > Alkari |
 | combat_alert | `@turn130`, F6, fleet to Rhilus (162,108), ACCEPT, 3 turns |
 | space_combat | Continue (268,169) on the notice |
+| s_colony | `@start`, F6, Rhilus (160,104), ACCEPT, 3x `n`, YES (289,169), name kept: 2303, start set |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -198,13 +208,14 @@ game keeps them in EMS. Use save editing (`moosave.py`) instead of pokes.
 | Steam discussion (search snippet) | https://steamcommunity.com/app/410970/discussions/0/405692758714899692 | copy protection uses the reference card (ReferenceCard.pdf in GOG/Steam) | 2026-11-30 |
 | TCRF | https://tcrf.net/Master_of_Orion_(DOS) | - | 403, unavailable |
 | GameFAQs cheats | https://gamefaqs.gamespot.com/pc/564692-master-of-orion/cheats | - | 403, unavailable |
-| 1oom (save format) | github.com/1oom-fork/1oom, sources.debian.org | - | not reachable from this session |
+| 1oom (save format) | https://raw.githubusercontent.com/1oom-fork/1oom/master/src/game/game_save_moo13.c | full v1.3 save layout, end and election rules (game_turn.c) | 2026-11-30 (raw files reachable; the GitHub API is not) |
 
 ## Open questions
-- **Copy protection:** README.TXT says failing the "ship identification security check" deletes the Continue
-  file. Not seen in 130 turns of `T` (every 5th turn looked at; a screen in between could have been answered by
-  `T`'s Enter/click). Where it lives (no text in the EXEs/LBX found by grep) and when it fires are open; the
-  GOG/Steam reference card (ReferenceCard.pdf) is not in this ZIP.
-- Why every turn writes a new `SAVE<n>.GAM` (n = 8, 9, ...): game behaviour or a key in `T`?
-- More of the save layout (tech levels, ships, contacts, council) for later shortcuts; 1oom documents it.
-- Hotkeys `l`/`q` in the main menu; Next-turn screens that `T` might answer wrongly (diplomatic proposals).
+- **Copy protection:** seen 2026-11-30 ("Identify this class of ship", pages 59-64, eight names: Piranha,
+  Black Widow, Manta, Corvette, Cheetah, Hydra, Sun Fire, Scorpian) on `sav:t130_spies2,CONT,n,w400,space,w200,
+  n,w400`; not on the other edited saves within 2-4 turns, so it is probably random. Every answer was
+  accepted and play went on for two more turns; whether a wrong one deletes the Continue file later (README)
+  and which answer is right (reference card) are open. The scout's `T` macro clicks (230,64), near the
+  Black Widow button (225,69): probably why 130 turns of `T` never showed it.
+- Spy reports; Map ENVIRONMENTS / MINERALS; save-slot names; Game > Quit; other monsters and events.
+- Why every turn writes a new `SAVE<n>.GAM` (n = 8, 9, ...).

@@ -43,7 +43,7 @@
     "CONT": "MENU,c,w600"
   },
   "ram": {},
-  "work": "scouted 2026-11-30: boot/new game macros, 7 checkpoints to diplomacy and space combat, save editor (reserve); not captured",
-  "open": "copy-protection quiz not seen yet; ground invasion, spies, council, events, victory/defeat not reached; save layout beyond reserve",
+  "work": "main 86 shots (intro, setup, every screen, combat, Guardian, invasion, council, all endings), start 31 shots (New Game to first save), three lenses; v1.3 save editor",
+  "open": "spy reports; Map environments/minerals views; save-slot names; wrong copy-protection answer effect; other monsters and random events",
   "edition": "DOS v1.3 (MicroProse/Simtex 1993; GOG folder, ORION.EXE 2010, STARMAP.EXE 2010-09)"
 }
