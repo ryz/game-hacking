@@ -30,7 +30,8 @@
     "BOOT": "w120,down,down,enter,w60,type:cd questrn2\\n,w30,type:if not exist names copy nul names\\n,w30,type:start\\n,w300,3,w120,3,w120,enter",
     "TITLE": "BOOT,w120",
     "MENU": "TITLE,space,w60",
-    "CONTINUE": "MENU,r,w60,down,enter,w300"
+    "CONTINUE": "MENU,r,w60,down,enter,w300",
+    "WARP": "set:1fe0e={0}:2,set:1fe16={1}:2,i,w60,space,w60,space,w60,space,w60"
   },
   "ram": {
     "hp": {
