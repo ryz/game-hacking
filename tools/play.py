@@ -46,7 +46,7 @@ is reproducible from power-on (states are a cache, routes are the record).
   python3 tools/play.py route                the current route (replay it with emu.py or a shots.txt line)
   python3 tools/play.py status               call number, PC/bank + every game.json "ram" watch value
   python3 tools/play.py peek ADDR [N] | poke ADDR HEX
-  python3 tools/play.py find "EXPR" | find reset
+  python3 tools/play.py find "EXPR" | find list | find reset
                                              RAM search (cheat-search style, narrows each call): e.g. lose a
                                              life, `find "new == old - 1"`; repeat until a few addresses remain
   python3 tools/play.py dump [NAME] [--bin] save work/save RAM to work/play/<session>/dump_NAME.json (default
@@ -584,15 +584,26 @@ class Session:
             return "ok (recorded in the route)"
         if cmd == "find":
             if not args or args[0] in ("-h", "--help"):
-                return ("usage: find EXPR [--wide] | find reset  (EXPR uses new, old, numbers and operators, e.g. "
+                return ("usage: find EXPR [--wide] | find list | find reset  (every find narrows; `find list` shows the last result again; EXPR uses new, old, numbers and operators, e.g. "
                         "\"new == old - 1\"; the first find compares with the RAM at the last reset or now; "
                         "--wide: 16-bit values)")
             if args[0] == "reset":
                 e.ram_search_reset()
+                self._find_last = None
                 return "search reset"
+            last = getattr(self, "_find_last", None)
+            key = (args[0], "--wide" in args, len(self.toks))
+            if args[0] == "list" or (last and last[0] == key):
+                # every find narrows: repeating one with nothing run in between only empties the set
+                if not last:
+                    return "no find since the last reset"
+                why = "" if args[0] == "list" else "nothing ran since the same find: not narrowed again\n"
+                return why + last[1]
             r = e.ram_search(args[0], wide="--wide" in args)
             rows = ["%s bank=%s value=%s" % (x["addr"], x.get("bank"), x["value"]) for x in r["results"][:20]]
-            return "%d candidates\n%s" % (r["count"], "\n".join(rows))
+            out = "%d candidates\n%s" % (r["count"], "\n".join(rows))
+            self._find_last = (key, out)
+            return out
         if cmd == "ping":
             return "pong"
         return "unknown command %r" % cmd

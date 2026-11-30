@@ -1,0 +1,67 @@
+{
+  "slug": "populous",
+  "title": "Populous",
+  "platform": "dos",
+  "region": "eu",
+  "model": "svga-7800",
+  "rom": "rom/populous.zip",
+  "sha1": "2d7e0cc1cccbc991ecd8ddf9f4b40bcbced4415d",
+  "crc32": "10e25b48",
+  "size": 952379,
+  "header": {
+    "files": 45,
+    "programs": [
+      "Populous/ASKECHO.COM",
+      "Populous/POPULOUS/POP.BAT",
+      "Populous/POPULOUS/POPULOUS.EXE",
+      "Populous/POPULOUS/TRANS.EXE",
+      "Populous/POPULOUS/run.bat",
+      "Populous/network.bat",
+      "Populous/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "DOSPROMPT": "w120,down*8,enter,w120,type:cd populous\\n,w30,type:cd populous\\n,w30",
+    "TITLE": "DOSPROMPT,type:populous vga\\n,w600",
+    "HOME": "mouse:-1400:-1400,w4",
+    "AT": "HOME,mouse:{0}:{1},w4",
+    "CLICK": "HOME,mouse:{0}:{1},w4,mouse1",
+    "CONQUEST": "f2,w120,type:ryz\\n,w120,enter,w120",
+    "STARTGAME": "CLICK:140:744",
+    "NEWGAME": "TITLE,CONQUEST,STARTGAME,w120",
+    "NEXTLAND": "equals,w90",
+    "SETUP": "g,w60",
+    "SAVEGAME": "g,w60,CLICK:196:500,w30,CLICK:110:732,w90,CLICK:300:652,w30,type:{0},w30,CLICK:224:732,w120",
+    "LOADGAME": "g,w60,CLICK:196:532,w30,CLICK:110:732,w90,CLICK:300:652,w30,type:{0},w30,CLICK:224:732,w150",
+    "WORLD": "CLICK:530:744,w60,type:{0}\\n,w90",
+    "MANNA": "set:17FEE={0}:2,w10"
+  },
+  "ram": {
+    "mx": {
+      "addr": "15299",
+      "size": 2
+    },
+    "my": {
+      "addr": "1529B",
+      "size": 2
+    },
+    "manna": {
+      "addr": "17FEE",
+      "size": 2
+    },
+    "evil_manna": {
+      "addr": "17FFE",
+      "size": 2
+    }
+  },
+  "work": "main 41 shots, start 18 (title to first save); lenses; Genesis won (PC vs PC); flood, armageddon, swamp, 8 landscapes; 3 saves",
+  "open": "world-name generator (5 Conquest names known); knight and query shield not seen; behaviour modes and a battle close-up not shot; score rule"
+}
