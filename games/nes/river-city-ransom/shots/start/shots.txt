@@ -1,0 +1,26 @@
+01_power_on | boot | Technos Japan Corp. presents | w100,!
+02_mode_select | menu | Mode select: 1P PLAY / 2P PLAY, Alex and Ryan | MODESEL,settle
+03_options | options | Message speed Normal, skill level Novice (the defaults) | MODESEL,start,w120,settle
+04_letter | cutscene | Slick's letter: the city captive and Ryan's girlfriend hostage | MODESEL,start,w120,start,w120,settle
+05_title | title | Title screen: River City Ransom logo | @title
+06_crosstown | gameplay | First control: Alex outside Cross Town High | @start
+07_money | hud | Select shows Alex's money, $20.00, instead of the health bar | @start,select,w60
+08_gang | gameplay | Two Generic Dudes with sticks come for Alex | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,!
+09_fight | gameplay | Alex trades blows with a Generic Dude; a stick lies on the road | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,right:8,right:2,b,right:8,right:2,b,!
+10_ralph | dialogue | A Generic Dude gives up: Ralph: "This blows my day." | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,right:8,right:2,b,right:8,right:2,b,down:6,down:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,!
+11_second | gameplay | More Generic Dudes arrive; dropped sticks lie on the road | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,right:8,right:2,b,right:8,right:2,b,down:6,down:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:2,b,down:6,right:8,right:8,right:8,right:8,!
+12_run | gameplay | Alex heads east along the school wall, a Generic Dude behind | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,right:8,right:2,b,right:8,right:2,b,down:6,down:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:2,b,down:6,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:2,b,up:6,left:2,b,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:2,b,w20,w20,w20,w20,w20,w20,RUN,w20,!
+13_sticksville | gameplay | Sticksville: the area banner as Alex arrives | @start,right:200,up:6,up:6,right:8,right:8,right:8,right:8,right:2,b,right:8,right:2,b,right:8,right:2,b,down:6,down:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:2,b,down:6,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:2,b,up:6,left:2,b,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:2,b,w20,w20,w20,w20,w20,w20,RUN*2,!
+14_grotto_mall | gameplay | Grotto Mall: shop doors and shoppers | @s_grotto
+15_cafe | shop | Rise & Shine Cafe: Coffee .95 to Waffles 4.10, $20.50 | @s_cafe
+16_confirm | shop | Coffee picked: "Is this what you would like?" YES / NO | @s_cafe,a,w60
+17_drank | shop | "ALEX drank the Coffee." $19.55 left | @s_cafe,a,w60,a,w240
+18_will_power | system | Coffee effect: "WILL POWER 2 Up." | @s_cafe,a,w60,a,w240,a,w150
+19_stamina | system | Coffee effect: "STAMINA 4 Up." | @s_cafe,a,w60,a,w240,a,w150,a,w150
+20_anything_else | shop | "Anything else?" | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60
+21_mall_street | gameplay | Back on the Grotto Mall street after the cafe | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,settle
+22_pause | menu | Pause menu: Belongings, Password, Level, Status, Help | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,PAUSE
+23_status | inventory | Status: Alex's values at 15, Will Power 17, Max Power 66 | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,PAUSE,right*3,w20,a,w60
+24_belongings | inventory | Belongings: nothing carried yet (Alex, Ryan) | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,PAUSE,a,w60
+26_help | menu | Help: what Belongings, Levels and Status do | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,PAUSE,right*4,w20,a,w60
+27_password | save | Password screen: Alex's password to write down | @s_cafe,a,w60,a,w240,a,w150,a,w150,a,w60,b,w60,PWSCREEN
