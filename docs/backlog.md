@@ -11,6 +11,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | Shared map walker in `tools/` (position watch + panel-picture popup check; DFS over reachable squares, door/popup pictures) for tile-based DOS/Amiga RPGs; model: `games/dos/amberstar/tools/walk.py` | 1 | Amberstar DOS scout 2026-11-30 |
 | `play.py export` leaves no rows for its temporary names in `saves/README.md` | 1 | Amberstar DOS scout 2026-11-30 |
 | Generic picture-driven aim bot in `tools/` (find a coloured box/marker in a screen region, steer toward it, fire), from `games/dos/mechwarrior/tools/combatbot.py` | 1 | MechWarrior DOS capture 2026-11-30; similar per-game bots: River City Ransom `fightbot.py`, Little Samson `bot.py` |
+| `play.py export --only FILE[,FILE]`: keep only named files in a DOS save ZIP (games that write a save per turn) | 1 | Master of Orion DOS scout 2026-11-30 |
 | `preview.py --cuts 10,20,30`: one long route shown at N cut points instead of one line per prefix | 1 | River City Ransom NES capture 2026-11-30 |
 | `play.py checkpoint` (scratch) refuses a name already in the game's `checkpoints.txt` | 1 | Final Fantasy NES capture 2026-11-30 |
 | `preview.py --timeline` keeps `freeze:` values held (split its long wait into steps) | 1 | Little Samson NES capture 2026-11-30 |
@@ -71,6 +72,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `snap` warns about a long `wN` while values are frozen (`emu.long_waits_held`) | 3 | 2026-11-25 |
 | Contact sheets in pages of 50 shots (`SHEET_PAGE`) | 2 | 2026-11-25 (Spear of Destiny, Bard's Tale III asks) |
 | Arithmetic in macro arguments (`{y*32+x}`), e.g. a decimal warp `WARPXY:x:y:F` for square = y*32+x; today the hex is computed by hand | 1 | Eye of the Beholder capture 2026-11-29 |
+| `preview.py --grid`: pixel ticks on the sheet (or tiles without the label) so click coordinates can be read off it | 2 | Eye of the Beholder scout 2026-11-29; Master of Orion DOS capture 2026-11-30 (council rows misread twice). Asked twice: build before the next mouse-game dispatch |
 | `preview.py --timeline` prints `--peek` at every frame; `X ?` = `X,?` | 1 each | 2026-11-25 |
 | `play.py dump` without a name (d1, d2 ...), output says keys are hex; `diff` without args prints usage | 1 each | 2026-11-25 |
 | `preview.py --peek` at every `?` frame | 2 | 2026-11-25 (Wolfenstein 3D scout and capture) |

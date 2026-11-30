@@ -1,0 +1,49 @@
+{
+  "slug": "master-of-orion",
+  "title": "Master of Orion",
+  "platform": "dos",
+  "region": "na",
+  "model": "svga-7800",
+  "rom": "rom/master-of-orion.zip",
+  "sha1": "4c7e8184496be63f8b4eaf25489a0fd07da9e506",
+  "crc32": "bf3ba255",
+  "size": 5275979,
+  "header": {
+    "files": 55,
+    "programs": [
+      "mastori/INSTALL.EXE",
+      "mastori/MPSCOPY.EXE",
+      "mastori/ORION.EXE",
+      "mastori/STARMAP.EXE",
+      "mastori/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "BOOT": "w120,down,down,enter",
+    "MENU": "BOOT,w300,esc,w200",
+    "PT": "mouse:-2000:-2000,w2,mouse:{0}:{1},w2,mouse:{0}:{1},w4",
+    "CLICK": "PT:{0}:{1},mouse1",
+    "RCLICK": "PT:{0}:{1},mouse2",
+    "SETUP": "n,w100,CLICK:205:37,w40,CLICK:205:37,w40,CLICK:205:115,w40,CLICK:205:115,w40,CLICK:205:115,w40",
+    "NEWGAME": "SETUP,CLICK:195:157,w300,CLICK:30:24,w150,CLICK:26:24,w150,backspace*10,type:ryz,w20,enter,w150,enter,w900",
+    "SP": "space,w60",
+    "NT": "CLICK:290:188,w200",
+    "N": "n,w150",
+    "N10": "N,N,N,N,N,N,N,N,N,N",
+    "T": "n,w200,space,w40,CLICK:230:64,w60,enter,w60",
+    "T5": "T,T,T,T,T",
+    "CONT": "MENU,c,w600"
+  },
+  "ram": {},
+  "work": "main 86 shots (intro, setup, every screen, combat, Guardian, invasion, council, all endings), start 31 shots (New Game to first save), three lenses; v1.3 save editor",
+  "open": "spy reports; Map environments/minerals views; save-slot names; wrong copy-protection answer effect; other monsters and random events",
+  "edition": "DOS v1.3 (MicroProse/Simtex 1993; GOG folder, ORION.EXE 2010, STARMAP.EXE 2010-09)"
+}

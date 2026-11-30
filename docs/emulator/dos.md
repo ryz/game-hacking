@@ -37,6 +37,8 @@ these files.
 With the patch the same route gives the same frames on every boot, and a run loaded from a state continues exactly
 like the run that made it (tests `test_dos_same_route_same_frames`, `test_dos_pipeline`). A machine that was
 just opened runs 4 frames before its first state load; with fewer than 2 the timing differs.
+`cachecheck` may report memory differences at the single byte `1A0D` (DOS kernel area) after a state load
+while frames and written files agree: seen on every chained checkpoint of Master of Orion (2026-11-30); not game data.
 
 ## A game is a ZIP
 `python3 tools/intake.py GAME.zip --region na [--slug S --title "T"]` (the region of the release; a ZIP has no header that says it): the ZIP of the game's folder is the dump (SHA-1 in
@@ -69,6 +71,9 @@ A game whose character maker is a separate program (Amberstar: MAKECHAR.EXE writ
 booted from power-on through both: the maker's route picks its start-menu entry and returns to the menu, then the
 game's entry starts; `play.py` cannot hold a state at the start menu in between, so check such a boot with full
 routes in `preview.py` (Amberstar, 2026-11-30).
+**Game data in EMS/XMS** (Master of Orion, 2026-11-30): when `find` stays empty, the live data is outside
+conventional memory. Diff the save file the game writes (quick-save before and after one change) instead of RAM,
+and poke by editing the save and loading it through the game's own Continue (`games/dos/master-of-orion/tools/moosave.py`).
 
 ## Models
 `game.json` "model" is `MACHINE[-CYCLES]`: machine `svga` (default), `vga`, `ega`, `cga`, `tandy`, `pcjr` or

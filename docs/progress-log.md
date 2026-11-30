@@ -39,6 +39,17 @@ Append-only, newest first.
 - Open: an honest kill, battles on arctic/tropical planets, lancemates in battle, story scenes and the ending.
 - Docs: `docs/emulator/dos.md` keypad-Enter note; game-capture skill: enemy health by a memory diff around one
   visible hit (promoted, second case); backlog: generic aim bot.
+## 2026-11-30 - Master of Orion (DOS) registered, scouted and captured
+- Owner's upload: Master of Orion v1.3 (GOG-style `mastori/` folder, ZIP, NA). Registered as `dos/master-of-orion`, vaulted
+  (boot route `w120,down,down,enter`: ORION.EXE is the 3rd DOSBox Pure menu entry; intro reached).
+- Scout: Esc skips the intro, NEWGAME macro (Human, ryz, Medium, 3 opponents, Simple), mouse 2 counts/px, 7 checkpoints to
+  diplomacy and space combat, cheats ALT-MOOLA/GALAXY/EVENTS, saves 01_start, 02_turn130. Live empire data sits in EMS:
+  pokes go through save edits + Continue (`tools/moosave.py`).
+- Capture: `main` 86, `start` 31 (honest to the Rhilus colony and a slot-1 save), lenses. Late game from edited saves
+  built by `tools/mksaves.py` on the 1oom v1.3 save layout: Guardian, invasion, High Council, all endings, defeat. The
+  copy-protection quiz appears and accepts any of the eight answers. Coordinator cold verify: 86/86, 31/31.
+- `docs/emulator/dos.md`: EMS/XMS games, diff the save file instead of RAM. Backlog: `play.py export --only`,
+  `preview.py --grid` now asked twice.
 ## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
 - Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
   `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route

@@ -1,0 +1,9 @@
+# Master of Orion - saves
+
+Made by the agents while playing (owner's rule 2026-11-15: committed so the owner can jump in). `.sav` = the files the game has written, as a ZIP (DOSBox Pure's save format; folders have their DOS short names): unzip it and copy the files over the ones in your game folder (Might and Magic: `ROSTER.DTA`), or keep it as `<game zip name>.pure.zip` in DOSBox Pure's save folder. `.state` = DOSBox Pure libretro core savestate of the exact moment (that emulator only). In routes: `sav:NAME` prefix (power on with that save).
+
+| Save | Files | What it contains | Route at export | SHA-1 (.sav) | Date |
+|---|---|---|---|---|---|
+| 01_start | `01_start.sav` | Year 2300, turn 1 at Sol: Human, blue, emperor ryz, Medium galaxy, 3 opponents, Simple (F10 Continue file SAVE7.GAM) | `pow,BOOT,w1280,w300,esc,w200,settle,NEWGAME,SP*5,settle,f10,w120,settle` | `c71827c9e282` | 2026-11-30 |
+| 02_turn130 | `02_turn130.sav` | About 130 turns in (no orders given): Sol only, contact with Alkari and Meklar, AI colonies nearby (F10 Continue file SAVE7.GAM; the game's per-turn SAVE8-117.GAM files were left out of the ZIP) | `pow,BOOT,w1280,w300,esc,w200,settle,NEWGAME,SP*5,settle,T5*26,settle,f10,w120,settle` | `9d089f0b0f59` | 2026-11-30 |
+| 03_rhilus_colony | `03_rhilus_colony.sav` | Year 2302-03: Rhilus colonised (start set, played honestly); Game > Save slot 1 (SAVE1.GAM, unnamed) plus the Continue file SAVE7.GAM | `pow,BOOT,w1280,w300,esc,w200,settle,NEWGAME,SP*5,settle,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300,settle,w300,settle,space,w200,settle,enter,w200,settle,w300,settle,CLICK:160:104,w100,settle,CLICK:19:188,w60,settle,CLICK:148:64,w100,settle,CLICK:190:37,w60,settle,CLICK:138:37,w60,settle,CLICK:228:153,w200,settle` | `d0c9db2dc5ef` | 2026-11-30 |

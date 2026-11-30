@@ -35,6 +35,13 @@ Never delete entries.
 - Proposed rule change: docs/emulator/dos.md: menus that ignore Enter, try `kpenter` and `mouse1` in the first key batch. Skill: real-time 3D combat, about 20 calls to find the enemy by hand, then write down the object-table leads and move on.
 - Corrected: dispatch called the hero "Braddock" (scout: G. Braver, fixed). cachecheck --flat leaves 17/17 same; coordinator looked at the sheet, all on their screens.
 - Status: kpenter note -> docs/emulator/dos.md (platform fact); 20-call combat limit -> open lesson in feedback.md.
+### 2026-11-30 - Master of Orion (DOS)
+- Task: scout Master of Orion (DOS): boot/new-game macros, mouse scale, checkpoints to diplomacy and combat, shortcuts, shot plan.
+- Worked: hotkeys found in one preview batch of variants (n, enter, space, mouse); diffing the game's own quick-save before and after a cheat (ALT-MOOLA) found the reserve offset when RAM diffs found nothing; per-5-turn `?` timelines showed the turn-loop screens.
+- Friction: live empire data outside conventional memory (EMS), `find`/`peek` cannot reach it; `play.py export` packs every file the game wrote (110 per-turn saves, 6.5 MB); click coordinates read off sheets wrong by the 14-px label; clicking empty map space re-centres the map.
+- Proposed rule change: docs/emulator/dos.md: games with EMS/XMS data: when `find` stays empty, diff the save file the game writes and use save editing plus Continue as the poke. Backlog: `play.py export --only FILE[,FILE]`.
+- Corrected: none (cachecheck --flat leaves: 7/7 frames and files equal, memory differs only at DOS byte 0x1A0D, cold == hit; coordinator looked at the sheet, every checkpoint on its screen). Copy-protection quiz not seen in 130 turns; invasion, spies, council, events, victory/defeat not reached.
+- Status: EMS save-diff note -> docs/emulator/dos.md (platform fact); export --only -> backlog (Asked 1).
 
 ### 2026-11-30 - Star Control II (DOS)
 - Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
