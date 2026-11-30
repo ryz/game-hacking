@@ -23,3 +23,13 @@ toll | Flensburg gate: toll of 8 pf, choices (pay, charm, sneak, alchemy, saint,
 guards | Battle at the Flensburg gate after attacking the guards, paused at the start | @toll,CLICK:150:158,w600,settle,enter,w300,settle
 guards_lost | Party beaten by the guards: "The victorious guards ... dump them in a neighboring forest." | @guards,space,w1500,w1500,enter,w300,settle,enter,w300,settle
 s_equipped | ryz has armed his pack (short sword, cuirboulli, leather), back at the first inn choice | @s_inn,EQRYZ,esc,w200,settle
+s_street | Start chain: Schleswig main street menu after ryz armed himself in the inn | @s_equipped,CLICK:150:81,w300,settle,enter,w100,settle
+s_shop | Start chain: the Goods Merchant in the Rathaus-markt (from s_street) | @s_street,CLICK:150:90,w300,settle,enter,w100,settle,CLICK:150:80,w300,settle
+s_torch | Start chain: ryz has bought a torch (21 pf, 97 pf left) | @s_shop,PT:100:88,w30,p:20,w100,settle
+s_gate | Start chain: the guarded main gate of Schleswig, choices shown (menu click zones about 16 px below the lines) | @s_torch,l,w200,settle,enter,w100,settle,CLICK:150:146,w300,settle,enter,w100,settle,CLICK:150:176,w300,settle,enter,w100,settle
+s_out | Start chain: travel map outside Schleswig after walking out of the gate, day | @s_gate,CLICK:150:80,w400,settle,enter,w100,settle,enter,w300,settle
+s_boars | Start chain: on the road SE, a sounder of wild boars bursts from the undergrowth (choices shown) | @s_out,CLICK:300:150,w600,settle,CLICK:300:180,w600,CLICK:300:180,w600,settle
+s_boarfight | Start chain: battle with the wild boars, paused at the start (party top right, boars in the grass) | @s_boars,CLICK:160:141,w600,settle,enter,w300,settle
+s_boars_won | Start chain: boars beaten: "All the swine are dead or fled..." (tusks, pork) | @s_boarfight,space,w300,w300*12,enter,w300,settle
+s_night | Start chain: back on the travel map SE of Schleswig at night after the boar fight | @s_boars_won,enter,w300,settle
+s_end | Start chain: Alt+S save on the map after the boar fight (= saves/02_after_boars.sav) | @s_night,alt+s,w200,settle,enter,w300,settle
