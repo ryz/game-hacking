@@ -81,7 +81,9 @@
     "PWT1C": "down,w20,right,w20,right,w20,a,w30,down,w20,right,w20,right,w20,a,w30,up,w20,a,w30,up,w20,left,w20,left,w20,left,w20,left,w20,a,w30,start,w320",
     "PW1C": "PWSCREEN,PWT1C",
     "FIRE": "b:4,w6",
-    "FIRE10": "FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE"
+    "FIRE10": "FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE,FIRE",
+    "BHIT": "poke:009B=01,b:4,w6",
+    "BHIT10": "BHIT,BHIT,BHIT,BHIT,BHIT,BHIT,BHIT,BHIT,BHIT,BHIT"
   },
   "ram": {
     "level": {
