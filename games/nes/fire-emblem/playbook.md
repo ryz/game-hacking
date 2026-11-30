@@ -6,31 +6,29 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 
 ## Read first
 - **Start:** `rom/fire-emblem.nes` = Japanese dump + Polinym 2022 English retranslation (game.json "source").
-  NTSC. Always `play.py --name fire-emblem` (other scouts run in parallel). Checkpoints: `title`, `start`
-  (chapter 1, first player phase), `ch1_castle` (Mars on Talis castle, CASTLE command), `ch2_start` (after the
-  game's own save), `ch4_start`, `ch8_start` (chapters loaded from the save with a poked map number). All six
-  pass `tools/cachecheck.py` (2026-11-30).
-- **Plan:** `shots.txt` has 43 previewed lines (title, menus, map menu, unit windows, a full battle, boss,
-  game over, castle clear, save prompt, armory, chapter intros). Copy them into the working set and shoot.
-- **Controls:** A on a unit = select it (unit window); A again on the same square = status page; move the cursor
-  and A = move there, then the command menu (Attack/Castle/Armory/Item/Standby). A on an empty square or
-  Select = map menu (List, Storage, Funds, Suspend, Switch, End turn). B = cancel. Talk text: one `TALK`
-  (`a,w150`) per press; `mash` does not advance text.
-- **Any chapter, fast:** `sav:02_chapter2,LOADMAP:NN:CC` (NN = chapter in hex, CC = hex(0x99 + chapter), e.g.
-  `LOADMAP:04:9D`, `LOADMAP:08:A1`, `LOADMAP:19:B2` for 25), then `TALK*k` until the map shows (ch4 k=7, ch8 k=8;
-  one more opens the map menu: harmless, B closes it). The army is the chapter 1 roster at level 1 plus whoever
-  the chapter itself adds. `@title,CHAPTER:NN` (new game, map poked) only shows the chapter's intro talk and map:
-  its roster can be empty (chapter 4).
-- **Warping a unit** (no redraw problem if done before the cursor scrolls there): set y/x in its record
-  (record + 0x10/0x11), write the class cell code (jid*2, Mars = 2A) at `72AF + y*32 + x` and restore the old
-  square from the record's +06 byte (terrain under the unit, usually 30). Then `select,w30,a,w60,a,w60,a,w60`
-  (List, jump to Mars, select him) and move with the D-pad. In a single preview route the jump-A is sometimes
-  lost (chapter 4): split it over `play.py do` calls or add waits and check the frame.
-- **Traps:** CASTLE (seize) appears only when Mars *moves* onto the castle gate square (chapter 1: y4 x5), not
-  when poked onto it. `a,w150*13` repeats only the wait: use `TALK*13`. Enemy phases are long (600-1800 frames).
-  The game saves only at chapter clear; no `01_start` save exists.
-- **Open:** village visit, vendor, arena, talk/recruit, level-up and promotion routes (see Shot plan); the
-  `start` set needs chapter 1 played honestly (several turns) up to the save after the clear.
+  NTSC. Always `play.py --name fire-emblem`. Checkpoints: `title`, `start` (chapter 1, first player phase),
+  `ch1_castle` (CASTLE menu), `ch2_start`, `ch4_start`, `ch8_start`, and the start set's `s_t1` ... `s_t4_jeigan`
+  (chapter 1 played, turns 1-4). Sets captured 2026-11-30: `main` 81 shots, `start` 38 (both verified from an
+  empty cache).
+- **Moving units by route (the trap that cost ~60 calls):** do not use List jumps or Select blindly. Use
+  `python3 games/nes/fire-emblem/tools/turn.py CY.CX "UY.UX:path:cmd" ... [end]`: it walks the map cursor (RAM
+  008E/008F, watched as cursor_y/x) from its square to the unit, selects, doubles the first direction (the first
+  press only closes the unit window), moves, and does `stand`, `atk` (6 A + 2 B: survives any battle length) or
+  `none`. At turn start the cursor is on Mars; add `w300` after an enemy phase before the first key.
+  The cursor cannot leave the unit's reachable squares: a path through water or out of range stops short.
+  Acting in place: path out and back (`l1r1`). Select opens the map menu only on an empty square or a moved
+  unit; menu cursors do not wrap (End turn = 5 x down). Each battle ends with messages that need A.
+- **Any chapter, fast:** `sav:02_chapter2,LOADMAP:NN:CC,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60` (NN = chapter
+  hex, CC = hex(0x99 + chapter)): map with the army for every chapter tried (3-25; shots env_ch*).
+- **Warp Mars:** `python3 games/nes/fire-emblem/tools/warp.py CHK OLDY.OLDX CURY.CURX DY.DX PATH` prints the route
+  (pokes record + map cells, then moves him by PATH and opens the command menu). Cells: `72AF + y*32 + x`.
+- **Survey by poke through the unit window** (`@start,...,a,w60` shows Abel's window): item ids 01-5C and class
+  ids 01-18 are listed in the RAM map below; a cleric (13) with Live (36), a mage (12) with Fire (2B), Knight crest
+  (50) at level 10 for promotion: shot routes in `shots/main/shots.txt`.
+- **Buildings:** 47 = arena; 45 = armory (chapter 2) or convoy (chapters 4, 8): command depends on the chapter.
+  No vendor found. Village gates `a5` give VISIT.
+- **Open:** vendor/secret shop; CASTLE after a poke on a later turn (turn 4 gave only Item/Standby: the start
+  set uses `ch1_castle` for its last five shots); other promotion items; Mamkute stones; mid-game bosses; ending.
 
 ## Identity
 | Field | Value |
@@ -83,29 +81,16 @@ you turn the POWER off"), Switch (Sound, Animation, Timer), End turn (verified).
 by chapter script (Oguma + 3 men at chapter 2, Caesar at chapter 8; verified).
 
 ## Shot plan
-Lines with routes are in `shots.txt` (previewed: `work/preview/nes/fire-emblem/plan.png`). Planned ids:
-- [x] boot/title: `boot_nintendo`, `cutscene_attract_text`, `title_screen`, `extra_attract_class`
-- [x] menus: `menu_beginning`, `menu_file`, `menu_load_file`, `menu_load_file1`, `menu_map`, `options_switch`
-- [x] story: `cutscene_prologue_pan`, `dialogue_ch1_intro`, `dialogue_ch1_sheeda`, `dialogue_ch2_oguma`,
-  `dialogue_ch4_intro`, `dialogue_ch8_intro`, `dialogue_ch24_intro`, `dialogue_ch25_intro`, `cutscene_ch1_clear`
-- [x] map/env: `env_ch1_start`, `env_ch2_start`, `env_ch4_start`, `env_ch8_start`, `gameplay_enemy_phase`
-- [x] units: `inventory_unit_window`, `inventory_unit_status`, `inventory_list`, `inventory_storage`, `system_funds`
-- [x] battle: `gameplay_command_attack`, `battle_weapon_select`, `battle_terrain`, `battle_attack`,
-  `battle_damage`, `battle_exp`, `boss_gazack`
-- [x] clear/save/fail: `system_castle_command`, `system_next_story`, `save_prompt`, `save_done`, `save_suspend`,
-  `gameover_mars_fell`, `gameover_no_save`, `shop_armory`
-- [ ] `shop_vendor`, `minigame_arena` (wager screen + fight), `system_village_visit`, `dialogue_recruit_talk`
-  (Sheeda talks to Navarre in chapter 3, Mars to Julian/Lena: source memory, check), `system_levelup`,
-  `system_promotion` (needs a promotion item), `battle_heal_staff` (Lena), `battle_magic`, `battle_dragon`
-  (manakete), `boss_medeus` (chapter 25), `env_*` for castle interiors (ch6, ch12, ch25), desert (ch15), snow?
-  Method: `LOADMAP` to the chapter, warp a unit next to the building, move onto it.
-  Map cell codes seen: 45 = shop building (chapter 2 (10,7) is the Armory, entered from the right; in chapter 4
-  (19,17) could not be entered from above), 47 = a round building (chapters 4, 8, 11, 16, 18, 20: arena or
-  vendor candidate), 3x2 `b6 a6 b7 / a7 a5 a8` = village (a5 the gate, thieves stand on it), 4c = castle gate
-  (seize), 4a/46/48 = houses/decor (no command). Full code grids: `work/scout/fire-emblem/maps_raw.txt` (rebuild:
-  `preview.py ... chapters.txt --peek 7676:2 --peek 72AF:1088`), `grid.py cNN` prints one.
-- `start` set: title, menus, chapter 1 intro, then play chapter 1 honestly (Abel/Kain cavaliers, Jeigan;
-  the thief raids the villages), clear and save. Several turns with enemy phases.
+Captured 2026-11-30 (main 81, start 38; routes in `shots/<set>/shots.txt`):
+- [x] boot/title/menus/story/map menu/unit windows (scout lines)
+- [x] env: chapters 1, 2, 3, 4, 5, 6, 8, 10, 13, 15, 16, 23, 24, 25
+- [x] battle: attack, counter, follow-up, terrain, damage, EXP, level-up, magic (Fire), staff (Live)
+- [x] system: castle, next story, talk command, staff command, item use/discard, promotion, arena, convoy
+- [x] recruit talk Sheeda -> Navarre (chapter 3), boss Gazack, boss Mediuth (chapter 25, transform + breath)
+- [x] gameover, save prompt, suspend, armory
+- [ ] vendor, secret shop, phase banner (PLAYER/ENEMY) shot, other promotions, dragon stone use, ending
+- start set: title, menus, chapter 1 turns 1-4 played (thief, village 10000G, enemy phases, kills by Kain,
+  Sheeda, Gordon, Jeigan), then the clear and save from `ch1_castle` (warp, not played).
 
 ## Strategy and walkthrough notes
 - Chapter 1: Gazack (pirate, level 5, 24 HP, steel axe) waits next to Talis castle at the west end; pirates and a
@@ -146,6 +131,9 @@ Own save: `saves/02_chapter2.sav` (committed; README there), File 1 = chapter 2,
 | 7675 | 1 | turn | sram.asm | verified |
 | 7676 / 7677 | 1+1 | map height / width | sram.asm | verified |
 | 7678 | 2 LE | gold / 10 | poke + Funds | verified |
+| 008E / 008F | 1+1 | map cursor y / x | RAM diff of cursor moves | verified |
+| item ids | | 01-04 swords, 05 Rapier, 0B Falchion, 0C Iron lance, 0F Javelin, 11-14 bows, 1B-1F axes, 22-29 stones, 2B Fire, 2C Thunder, 36 Live, 37 Relive, 38 Recover, 3A Warp, 40 Vulnerary, 42-44 keys, 50 Knight crest, 51 Hero proof, 52 Bishop ring, 53 Orion bolt, 54 Dragon whip, 5C Fire Emblem (full list: design/content.md) | poke + unit window | verified |
+| class ids | | 01 Social knight, 02 Armor, 03 Pegasus, 04 Paladin, 05 Dragon knight, 06 Mercenary, 07 Fighter, 08 Pirate, 09 Thief, 0A Hero, 0B Archer, 0C Hunter, 0D Shooter, 0E Horseman, 0F Sniper, 10 Commando, 11 Mamkute, 12 Mage, 13 Cleric, 14 Bishop, 15 Lord, 16 General, 17 Mamkute, 18 Earth dragon; map cell = id*2 (+1 enemy) | poke + unit window | verified |
 | 6000 | 0x544 | File 1: 24-byte unit records (no position), 6519 map, 651D gold/10, 6542 16-bit sum of 6000-6541 (LE) | diff + sum | verified |
 | 0031-0032 | 2 | RNG (zRngA/B) | disassembly | source |
 | 0304- | | battle work area (attacker stats, hit, damage, crit) | disassembly | source |
@@ -164,6 +152,7 @@ frames on chapter 1. A position poke is drawn only after the map cell is written
 | ch1_castle | Mars warped south of Talis castle, Gazack removed, moved onto the gate: CASTLE menu |
 | ch2_start | after the chapter 1 clear and the game's save; chapter 2 player phase |
 | ch4_start / ch8_start | `sav:02_chapter2` + `LOADMAP`, first player phase |
+| s_t1 ... s_t4_jeigan | start set: chapter 1 turns 1-4 played (after turn-1 actions, each turn start, each turn's moves) |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -175,8 +164,10 @@ frames on chapter 1. A position poke is drawn only after the map cell is written
 | Nintendo eManual (Switch NES release) | csassets.nintendo.com (host not allowed) | unavailable; owner could fetch it | 2026-11-30 |
 
 ## Open questions
-- Which building code is the vendor and which the arena (47?); how to enter 45 in chapter 4.
-- Village visit: the 3x2 village gate did not give VISIT in a quick chapter 2 test (move may have failed).
+- ~~Which building code is the arena (47?)~~ 47 = arena (verified chapter 4 (5,15) from the left); 45 in
+  chapter 4 (19,17) entered from below gives CONVOY. Vendor code still unknown.
+- ~~Village visit failed~~ VISIT works on the gate square (chapter 1 (5,27): 10000G); the scout's test move
+  had lost its first key press (see Read first).
 - Start button on the map: exact function.
 - Chapter-select roster: which chapters give an empty army with `CHAPTER` (use `LOADMAP` instead).
 - Promotion items and the chapters with arenas/secret shops: no source reachable.

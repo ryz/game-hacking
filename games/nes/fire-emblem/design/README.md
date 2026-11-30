@@ -39,7 +39,7 @@ Chapters **(verified, ROM text read from the chapter title bars)**: 1 Mars Embar
 Warren, 9 Perati Dragon, 10 Princess Minerva, 11 Knorda Market, 12 Pales, Akaneia, 13 Wooden Cavalry, 14 Gray
 Land of Sorrow, 15 Land of Sorcery, 16 Battle of Aritia, 17 Starlord Mars, 18 The Sable Order, 19 Mamkute
 Princess, 20 Black Knight Camus, 21 Clash at Macedonia, 22 Wyvern Knights, 23 The Dark Pontifex, 24 Mamkute
-Kingdom, 25 The Chosen One. (Titles 7, 9, 13 and 18 were read from a tight crop: check the spelling on screen.)
+Kingdom, 25 The Chosen One. (Titles 7, 9, 13 and 18 checked on screen 2026-11-30: Trap of Lefcandy, Perati Dragon, Wooden Cavalry, The Sable Order.) Arena, armory, convoy, talk recruits, staves, magic, promotion and level-up: see [systems.md](systems.md) **(verified)**.
 
 ## Documents
 | Document | Covers |
