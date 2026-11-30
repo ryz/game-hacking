@@ -1,3 +1,29 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
-# title | Title screen, settled | TITLE,settle
+title | Title screen PUSH START BUTTON (intro skipped with Start) | TITLE,settle
+menu | Title menu START / PASSWORD, cursor on START | @title,start,w60,settle
+stagesel | Normal mode: stage select, four opening stages (Samson, Kikira, Gamm, K.O.), cursor on Samson | @menu,start,w90,down,start,w120,settle
+start | First control: Samson's opening stage (level 00, mountains), Samson alone, 2 lives | @stagesel,start,w200
+kikira | Kikira's opening stage (level 03, clouds), Kikira alone | @stagesel,down,w30,start,w200
+gamm | Gamm's opening stage (level 01, rocky cave), Gamm alone | @stagesel,down,w30,down,w30,start,w200
+ko | K.O.'s opening stage (level 02, forest), K.O. alone | @stagesel,down,w30,down,w30,down,w30,start,w200
+pwscreen | Password entry screen, empty | @menu,down,start,w90,settle
+pw05 | Normal password GWLH: level 05 start, all four characters, 3 lives | @pwscreen,PWT05
+pw06 | Normal password D6HL: level 06 start, all four characters, 3 lives | @pwscreen,PWT06
+pw07 | Normal password 7XGN: level 07 start, all four characters, 3 lives | @pwscreen,PWT07
+pw08 | Normal password ?2FK: level 08 start, all four characters, 3 lives | @pwscreen,PWT08
+pw09 | Normal password C92K: level 09 start, all four characters, 3 lives | @pwscreen,PWT09
+pw0a | Normal password 3MTT: level 0C start, all four characters, 3 lives | @pwscreen,PWT0A
+pw0b | Normal password V5?3: level 0B start, all four characters, 3 lives | @pwscreen,PWT0B
+pw0c | Normal password FWWF: level 0A start, all four characters, 3 lives | @pwscreen,PWT0C
+pw0d | Normal password XBQQ: level 0D start, all four characters, 3 lives | @pwscreen,PWT0D
+pw0e | Normal password XSRR: level 0E start, all four characters, 3 lives | @pwscreen,PWT0E
+pw0f | Normal password ZW4&: level 0F start, all four characters, 3 lives | @pwscreen,PWT0F
+pw10 | Normal password KK7B: level 10 start, all four characters, 3 lives | @pwscreen,PWT10
+pw11 | Normal password GPLH: level 11 start, all four characters, 3 lives | @pwscreen,PWT11
+pw12 | Normal password JR6P: level 12 start, all four characters, 3 lives | @pwscreen,PWT12
+pw13 | Normal password 0ZZ6: level 13 start, all four characters, 3 lives | @pwscreen,PWT13
+pw14 | Normal password BN7Z: level 14 start, all four characters, 3 lives | @pwscreen,PWT14
+pw15 | Normal password ?9MW: level 15 start, all four characters, 3 lives | @pwscreen,PWT15
+pw1a | Normal password 8NBX: level 1A start, all four characters, 3 lives | @pwscreen,PWT1A
+pw1c | Normal password N0QB: level 1C start, all four characters, 3 lives | @pwscreen,PWT1C

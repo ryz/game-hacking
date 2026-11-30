@@ -1,4 +1,4 @@
-# little-samson - design reference
+# Little Samson - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,18 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Little Samson is a side-scrolling action platformer (Takeru / Taito, 1992) **(source)**. The player controls
+four heroes and switches between them at any time from the Start screen, which shows each hero's life bar and the
+shared lives **(verified: `@pw05,PAUSE`)**: Samson throws bells and climbs walls and ceilings, Kikira the dragon
+breathes fire and hovers, Gamm the golem punches hard, walks on spikes and has the longest life bar, K.O. the
+mouse drops bombs, climbs and fits narrow passages with the shortest bar **(verified: attacks of Samson, Kikira
+and Gamm, hover, bar lengths 8/8/16/4; rest source)**. The game opens with a stage select of four short stages,
+one per hero, played alone in any order **(verified: `@stagesel`)**; then linear stages with the whole party,
+ending in a floating skull castle **(verified: levels 05-15 and the castle cutscene; order source)**. Each hero
+has a separate life bar; lives are shared; hearts refill, crystal orbs lengthen a bar, potions refill fully and
+revive a fallen hero **(source)**. Progress is kept by four-symbol passwords from a 32-symbol alphabet, one per
+stage and difficulty **(verified: all Normal passwords)**. Modes: Easy and Normal; Easy has no passwords for the
+castle stages **(verified: ROM table)** and per the source does not reach the true final boss.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +50,4 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Wikipedia | https://en.wikipedia.org/wiki/Little_Samson | heroes' abilities, items, modes |
