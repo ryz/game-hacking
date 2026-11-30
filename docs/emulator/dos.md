@@ -54,6 +54,11 @@ is the model's cycle count, and its `[autoexec]` may do more than start the prog
 (the folder has its DOS short name). The intake probe presses no key and cannot show such failures. GOG's
 `mount ... -t overlay` of `cloud_saves` is not reproduced: the game reads the files in its own folder.
 
+**Dropped first key after a state load** (Star Control II, 2026-11-30): on some screens the first key after
+loading a cached checkpoint is lost, while the same keys in one unbroken run arrive. Start continuation routes
+with a harmless key (`kp5,w10`, the game's macro `K`) and compare `@cp,key` with the unbroken route in one
+preview before writing macros.
+
 ## Models
 `game.json` "model" is `MACHINE[-CYCLES]`: machine `svga` (default), `vga`, `ega`, `cga`, `tandy`, `pcjr` or
 `hercules`; cycles = emulated instructions per millisecond, fixed (default `7800`, about a 386DX-33; `315` =

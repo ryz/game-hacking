@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Star Control II (DOS)
+- Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
+- Worked: preview batches with `?` and `--timeline`; position bytes by diffing three RAM dumps -> `IP`/`HW` warp macros; star table found in RAM by searching Sol's coordinates; the crack loader's string list gave the star names.
+- Friction: DOS dropped-first-key-after-state-load trap (~6 calls); `play.py shot --crop`/`--help` wrote files named after the flags into the repo root; ships enter a planet only by moving into it (several rounds); GameFAQs/StrategyWiki/TCRF 403, archive.org manual OCR the only source.
+- Proposed rule change: docs/emulator/dos.md: after a cached state load some DOS games drop the first key, start continuation routes with a harmless key (`kp5,w10`); backlog: `play.py shot` rejects unknown flags.
+- Corrected: none (28/28 checkpoints reproduce, coordinator looked at the sheet).
+- Status: dropped-key note -> docs/emulator/dos.md (platform fact); `play.py shot` flag check built 2026-11-30.
+
 ### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
 - Task: scout Fire Emblem (Famicom, Polinym translation): playbook, shot plan, checkpoints.
 - Worked: `preview.py` with `?` and `--timeline` found text-paging, battle and chapter-clear frames in one call each; map number poked into the save file plus its checksum = chapter load with the army; a map-number poke in a one-frame window after choosing the file = chapter select; units stored in the map squares made a clean warp.
