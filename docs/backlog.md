@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| Set contact sheets (`shoot.py`) put labels above tiles like preview and cachecheck sheets do (now below: the coordinator matched two labels to the wrong pictures) | 1 | coordinator, Final Fantasy NES review 2026-11-30 |
 | `play.py checkpoint` (scratch) refuses a name already in the game's `checkpoints.txt` | 1 | Final Fantasy NES capture 2026-11-30 |
 | `preview.py --timeline` keeps `freeze:` values held (split its long wait into steps) | 1 | Little Samson NES capture 2026-11-30 |
 | `preview.py`/`emu.py` warn on `X,wN*K` right after a button token ("repeats only the wait: a macro?") | 1 | Fire Emblem NES scout 2026-11-30 |
