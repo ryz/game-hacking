@@ -116,6 +116,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Master of Orion (DOS)
+- Task: capture and publish `main` and `start` for Master of Orion DOS, write the three lenses, set game.json.
+- Worked: the full v1.3 save layout from the open-source reimplementation 1oom (raw.githubusercontent.com) turned reach-by-play targets into one-turn save edits (`tools/mksaves.py`): Guardian, invasion, council, all endings, defeat; one `?`-frame preview line per edited save showed each event chain; all eight copy-protection answers tried in one preview.
+- Friction: 3 calls on the save dialog's invisible name field; preview tile origins worked out by hand for click coordinates, two reads wrong (council rows); a heredoc edit failed on a last section with no following heading.
+- Proposed rule change: skill step 2 / docs/emulator/README "Cataloguing": check for an open-source reimplementation or save editor (1oom, OpenXcom, ...) for the save layout; raw.githubusercontent.com works when the GitHub API does not. Backlog: `preview.py --grid`. Platform: held click `mouse1:20` opens the planet close-up.
+- Corrected: none (coordinator cold verify from an empty cache: main 86/86, start 31/31; both sheets looked at). Edited saves (`t130_*`) are in the vault, rebuilt from the committed 02_turn130 by `mksaves.py`. Some edited populations look high on hostile worlds (system_planets_empire).
+- Status: reimplementation lesson -> feedback.md (open); --grid -> backlog (Asked 2); held-click note already in docs/emulator/dos.md (mouse menus, 20-frame holds).
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: publish main and start sets plus three lenses for Star Control II (DOS); unblock the Starbase.
 - Worked: preview batches with `--peek` and `--crop --scale 2` found the moon base in ~12 calls (landing cross lined up with the energy dot on the dispatch map); `--timeline` for combat and game-over frames; `lenses.py` clean first run.
