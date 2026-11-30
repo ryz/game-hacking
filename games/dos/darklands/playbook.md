@@ -25,12 +25,14 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 - **Macros:** `RYZ` (creates ryz: Nobility, Recruit, 5 years, a few EPs spent; ends at the skills screen),
   `PARTY` (ryz + Gunther + Hans + Ebhard from the roster; 4 is the maximum here), `NEWGAME` = `RYZ,b,...,PARTY,b`
   -> pact text; `QUICK`; `PAGE`; `CLICK:X:Y`, `PT:X:Y`; `DN`, `OK`, `SKP` (keypad + on an attribute/skill),
-  `TOP` (12 x up), `PARK`.
-- **Checkpoints:** title, chargen, s_pact, s_inn, s_mainst, s_markt, s_goods, s_map, s_saved, camp, alchemy,
-  pilgrims, escort, spiders, spiderfight, spiders_won, flensburg, flens_main, quick. cachecheck: 17 same, s_saved
-  and alchemy differ from flat in memory only (cold == hit: shots on them reproduce).
-- **Traps:** ryz starts with gear in his pack but nothing equipped (sheet says "No weapon"): equip it (F1,
-  Equipment) before fights, or he is knocked down first (seen in `spiderfight`). The battle is real time: it
+  `TOP` (12 x up), `PARK`, `EQRYZ` (F1 > Equipment, click each item, `a` arms it: ryz wears his pack).
+- **Checkpoints:** title, chargen, s_pact, s_inn, s_equipped, s_mainst, s_markt, s_goods, s_map, s_saved, camp,
+  alchemy, pilgrims, escort, spiders, spiderfight, spiders_won, flensburg, flens_main, toll, guards, guards_lost,
+  quick. cachecheck (`--flat leaves`): 21 same, s_saved and alchemy differ from flat in memory only (cold == hit:
+  shots on them reproduce); the sheet shows every one on its screen.
+- **Traps:** ryz starts with gear in his pack but nothing equipped (sheet says "No weapon"): `EQRYZ` arms it
+  (`s_equipped`); the s_map chain was made before that, so ryz is knocked down first in `spiderfight`. The pointer
+  stands in most frames: end shot routes with `PARK` (or `PT` to an empty corner) where it covers text. The battle is real time: it
   starts paused, `space` runs it; end shot routes on battlefields with `!`. Arriving at the city you just left
   does not trigger the city interaction (clicking Schleswig from right outside does nothing); cities fire their
   arrival page when you come from elsewhere (Flensburg). Menus remember nothing: the highlight follows the pointer.
@@ -38,8 +40,12 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   FOR ...") but leaving Schleswig twice, entering Flensburg and leaving it by the gate asked nothing. Watch for it;
   the answers are alchemical symbols (manual, "Copy Protection Codes" sheet on archive.org).
 - **Money RAM:** florins `3CC8B`, groschen `3CC8D`, pfennige `3CC8F` (16-bit each; poke verified on F6).
-- **State:** scouted 2026-11-30, nothing captured. Open: game over, saints prayer, alchemy result, guilds and
-  church screens, a dungeon/mine battle, the copy-protection trigger.
+- **Losing a battle is not game over:** beaten by the Flensburg guards, the party is stripped of gear and dumped
+  in a forest (`guards_lost`). A real game over (DEATH.PAN) needs the whole party dead: not reached.
+- **State:** scouted 2026-11-30, nothing captured; `shots.txt` = 58 previewed main lines + the start plan as
+  comments. Open: game over, saint prayer (a click in the Saints scroll only highlights; prayer seems to be offered
+  inside events and camp), a brewed potion, guild/church interiors, a mine or castle battle, the copy-protection
+  trigger.
 
 ## Identity
 | Field | Value |
@@ -133,6 +139,11 @@ Routes in `shots.txt` (main) and as comments for `start`; summary:
   not money. For shots with money, poke the purse (realistic: e.g. 37 fl 14 gr 10 pf).
 - ryz (new character) carries V:Cuirboulli, L:Leather and a Short Sword unequipped; equip before battles. The
   default characters are equipped (Ebhard: Military Flail, Plate, Chainmail).
+- Item actions on the character sheet (F1-F4 > Equipment): click the item, then `a` arms/wears it (verified);
+  Enter or Esc closes the list. Hovering "use an alchemical distraction" at a gate pops up who carries which
+  potion (Hans: Noxious Aroma (1), verified `toll`).
+- Guard battle (`guards`, `space,w1500,w1500`): the party loses; Enter shows "BattleResults - defeat", Enter again
+  the forest page, Enter the travel map (verified).
 - Spider battle (`spiderfight`, then `space,w3000,w1500`): won by the party unaided in this route, ryz knocked
   down; Hans knows four formulae (Gerard C's Noxious Aroma, al-Tamimi's Thunderbolt, Albertus M's Stone-tar,
   Michael S' Essence o'Grace), Ebhard five saints (St. Aidan, St. Clare, St. Eric, St. Finnian, St. Raymond Lull).
@@ -175,8 +186,9 @@ Own save: `saves/01_start.sav` (slot DKSAVE4, loads from The Story Continues: `s
 - The pointer is a hand; its hotspot is the top-left of the sprite (PT:100:100 draws it at 101-125,101-110).
 
 ## Checkpoints
-See `checkpoints.txt`. Chain: title -> s_pact -> s_inn -> (s_mainst -> s_markt -> s_goods), (s_map -> s_saved,
-camp -> alchemy, pilgrims -> escort -> spiders -> spiderfight -> spiders_won, flensburg -> flens_main); quick.
+See `checkpoints.txt`. Chain: title -> s_pact -> s_inn -> (s_equipped), (s_mainst -> s_markt -> s_goods), (s_map ->
+s_saved, camp -> alchemy, pilgrims -> escort -> spiders -> spiderfight -> spiders_won, flensburg -> flens_main,
+toll -> guards -> guards_lost); quick.
 `chargen` stands at the first creation screen.
 
 ## Sources

@@ -55,6 +55,13 @@ battle_aftermath | battle | "The dead spiders ooze horrible fluids..." | @spider
 gameplay_flensburg_arrival | gameplay | Before the walled city of Flensburg | @flensburg
 gameplay_flensburg_toll | gameplay | The Flensburg gate: toll of 8 pfennige | @flensburg,CLICK:150:74,w300,settle,settle,enter,w600,settle,settle,enter,w100,settle
 env_flensburg_main_street | gameplay | Flensburg: the main street with its fountain | @flens_main
+inventory_ryz_armed | inventory | ryz after arming his pack: short sword, cuirboulli, leather | @s_inn,EQRYZ,enter:20,w200,settle
+system_formula_page | system | Formula page: al-Tamimi's Thunderbolt, mystical number 180, ingredients | @s_inn,f3,w200,settle,CLICK:228:170,w200,settle,CLICK:100:66,w200,settle
+system_alchemical_distraction | system | At the gate: "use an alchemical distraction" shows Hans's Noxious Aroma potion | @toll,PT:150:136,w30
+battle_guards_start | battle | Battle at the Flensburg gate: party below, town guards on the road | @guards
+battle_guards_melee | battle | The guards close in on the party | @guards,space,w1200,!
+battle_defeat_result | battle | BattleResults - defeat, over the beaten party | @guards,space,w1500,w1500,enter,w300,settle
+dialogue_defeat_forest | dialogue | "The victorious guards ... dump them in a neighboring forest." | @guards_lost
 # Still to plan (capture agent): game over (DEATH.PAN), saint prayer result, potion brewed, a church/guild
 # interior, a city-lord audience, a mine or castle battle, the copy-protection quiz if it ever appears.
 #

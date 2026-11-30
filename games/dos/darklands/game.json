@@ -47,7 +47,8 @@
     "DN": "down:20,w40",
     "OK": "enter:20,w200,settle",
     "TOP": "up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30,up:20,w30",
-    "PARK": "PT:20:195,w20"
+    "PARK": "PT:20:195,w20",
+    "EQRYZ": "f1,w200,settle,CLICK:205:150,w200,settle,CLICK:110:48,w100,a,w200,settle,CLICK:110:40,w100,a,w200,settle,CLICK:110:56,w100,a,w200,settle"
   },
   "ram": {
     "florins": {
@@ -63,6 +64,6 @@
       "size": 2
     }
   },
-  "work": "scouted 2026-11-30: boot, New World party macro (ryz), 19 checkpoints (cities, travel, camp, alchemy, a battle), money RAM, 51-line main plan; not captured",
+  "work": "scouted 2026-11-30: boot, New World party macro (ryz), 23 checkpoints (cities, travel, camp, alchemy, two battles), money RAM, 58-line main plan; not captured",
   "open": "copy-protection quiz never triggered (trigger unknown); game over, saint prayer, potion brewing, mines/castles not reached"
 }

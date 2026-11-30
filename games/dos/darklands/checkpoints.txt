@@ -19,3 +19,7 @@ spiders_won | After the spider battle: "The dead spiders ooze horrible fluids...
 flensburg | Arriving at Flensburg: walled city choices (gate by day/night, wall, elsewhere) | @s_map,CLICK:190:25,w1200,settle,enter,w100,settle
 flens_main | Flensburg main street after paying the 8 pf toll | @flensburg,CLICK:150:74,w300,settle,settle,enter,w600,settle,settle,enter,w100,settle,w10,settle,CLICK:150:74,w400,settle,settle
 quick | Quickstart party (Gretch, Gunther, Hans, Ebhard) at the first choice in the Zieher inn | @title,QUICK,PAGE,PAGE,PAGE,PAGE,PAGE
+toll | Flensburg gate: toll of 8 pf, choices (pay, charm, sneak, alchemy, saint, fight, reconsider) | @flensburg,CLICK:150:74,w300,settle,settle,enter,w600,settle,settle,enter,w100,settle,w10,settle
+guards | Battle at the Flensburg gate after attacking the guards, paused at the start | @toll,CLICK:150:158,w600,settle,enter,w300,settle
+guards_lost | Party beaten by the guards: "The victorious guards ... dump them in a neighboring forest." | @guards,space,w1500,w1500,enter,w300,settle,enter,w300,settle
+s_equipped | ryz has armed his pack (short sword, cuirboulli, leather), back at the first inn choice | @s_inn,EQRYZ,esc,w200,settle
