@@ -57,7 +57,9 @@ is the model's cycle count, and its `[autoexec]` may do more than start the prog
 **Dropped first key after a state load** (Star Control II, 2026-11-30): on some screens the first key after
 loading a cached checkpoint is lost, while the same keys in one unbroken run arrive. Start continuation routes
 with a harmless key (`kp5,w10`, the game's macro `K`) and compare `@cp,key` with the unbroken route in one
-preview before writing macros.
+preview before writing macros. Check that the padding key is a no-op on that screen (`@cp,K,w60` against
+`@cp,w60`): in Star Control II keypad 5 acts as Enter when the load does not swallow it. Prefer one long flat
+chain from a proven checkpoint to short links that load mid-menu or mid-report.
 
 ## Models
 `game.json` "model" is `MACHINE[-CYCLES]`: machine `svga` (default), `vga`, `ega`, `cga`, `tandy`, `pcjr` or

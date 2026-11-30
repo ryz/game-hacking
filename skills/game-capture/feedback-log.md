@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Star Control II (DOS)
+- Task: publish main and start sets plus three lenses for Star Control II (DOS); unblock the Starbase.
+- Worked: preview batches with `--peek` and `--crop --scale 2` found the moon base in ~12 calls (landing cross lined up with the energy dot on the dispatch map); `--timeline` for combat and game-over frames; `lenses.py` clean first run.
+- Friction: ~30 calls on the dropped-first-key problem: the padding key `K` (keypad 5) acts as Enter in this game when the load does not swallow it, so chains built from mid-report checkpoints shifted every later key; in-session checkpoints behaved differently once loaded from the cache (~8 previews); Ilwrath crew not found with `find` (real-time combat structures need a dump-diff helper).
+- Proposed rule change: docs/emulator/dos.md "Dropped first key": check the padding key is a no-op on that screen (`@cp,K,w60` vs `@cp,w60`); prefer one long flat chain from a proven checkpoint over short links that load mid-menu or mid-report.
+- Corrected: none (coordinator reran both sets from a clean cache).
+- Status: dropped-key lesson -> docs/emulator/dos.md (platform fact, amended 2026-11-30).
+
 ### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
 - Task: capture Fire Emblem (NES) `main` (81) and `start` (38) plus the three lenses.
 - Worked: poke-through-the-unit-window listed all 91 item and 24 class names in two calls; `LOADMAP` + `TALK*14` + 5 B gave clean maps of 15 chapters in one preview; map cursor RAM + routes built by tracking the cursor (`tools/turn.py`) made turns reliable; `--timeline` battle previews picked every message frame.
