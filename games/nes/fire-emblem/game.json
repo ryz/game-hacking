@@ -61,6 +61,14 @@
     "mars_x": {
       "addr": "6AA1",
       "size": 1
+    },
+    "cursor_y": {
+      "addr": "008E",
+      "size": 1
+    },
+    "cursor_x": {
+      "addr": "008F",
+      "size": 1
     }
   },
   "source": {
