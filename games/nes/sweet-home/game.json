@@ -1,0 +1,33 @@
+{
+  "slug": "sweet-home",
+  "title": "sweet-home",
+  "platform": "nes",
+  "region": "jp",
+  "model": "ntsc",
+  "rom": "rom/sweet-home.nes",
+  "sha1": "e18bc87875bc94a8dcf05ae0decc565728c78b84",
+  "crc32": "6ab7673a",
+  "size": 262160,
+  "header": {
+    "format": "NES 2.0",
+    "mapper": 1,
+    "submapper": 0,
+    "prg_kib": 256,
+    "chr_kib": 0,
+    "battery": true,
+    "ram_kib": 8,
+    "mirroring": "horizontal",
+    "trainer": false,
+    "region": "NTSC"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}

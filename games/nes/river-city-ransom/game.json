@@ -1,0 +1,33 @@
+{
+  "slug": "river-city-ransom",
+  "title": "river-city-ransom",
+  "platform": "nes",
+  "region": "na",
+  "model": "ntsc",
+  "rom": "rom/river-city-ransom.nes",
+  "sha1": "50ddef044cbcdd681198697093858b82ef26bc8f",
+  "crc32": "527a65d6",
+  "size": 262160,
+  "header": {
+    "format": "NES 2.0",
+    "mapper": 4,
+    "submapper": 0,
+    "prg_kib": 128,
+    "chr_kib": 128,
+    "battery": false,
+    "ram_kib": 0,
+    "mirroring": "horizontal",
+    "trainer": false,
+    "region": "NTSC"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}

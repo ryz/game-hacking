@@ -1,0 +1,48 @@
+{
+  "slug": "fire-emblem",
+  "title": "fire-emblem",
+  "platform": "nes",
+  "region": "jp",
+  "model": "ntsc",
+  "rom": "rom/fire-emblem.nes",
+  "sha1": "1cf306dd131e173d75774a12f5416c62bc896a98",
+  "crc32": "8d8926e1",
+  "size": 393232,
+  "header": {
+    "format": "NES 2.0",
+    "mapper": 10,
+    "submapper": 0,
+    "prg_kib": 256,
+    "chr_kib": 128,
+    "battery": true,
+    "ram_kib": 8,
+    "mirroring": "horizontal",
+    "trainer": false,
+    "region": "NTSC"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {},
+  "source": {
+    "note": "rom/fire-emblem.nes is the dump with the patches below applied in order. Rebuild: python3 tools/patch.py rom/src/fire-emblem-base.nes rom/fire-emblem.nes rom/patches/fire-emblem/Fire Emblem (USA).ips:headered. Nothing of this is committed.",
+    "base_sha1": "dbb7c47ae41fb1a2ad1c7188946233027dc9e29f",
+    "base_name": "Fire_Emblem_1_Ankoku_Ryuu_to_Hikari_no_Tsurugi_(NES)_(J).nes",
+    "base_copy": "rom/src/fire-emblem-base.nes",
+    "patches": [
+      {
+        "name": "Fire Emblem (USA).ips",
+        "format": "ips",
+        "sha1": "4a4150e9db553a8abbb894c5c3ab471c9a1923d5",
+        "copy": "rom/patches/fire-emblem/Fire Emblem (USA).ips",
+        "layout": "headered"
+      }
+    ]
+  }
+}
