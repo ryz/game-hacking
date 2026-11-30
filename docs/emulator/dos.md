@@ -133,6 +133,9 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
   ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
 
+Mouse scale can differ per axis inside one game: measure x and y separately (Amberstar battle grid: 4 counts
+per pixel across, 2 down; 2026-11-30).
+
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of
 lines; None in a graphics mode). Use it instead of looking at a screenshot for DOS prompts, installers,

@@ -72,3 +72,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   `games/nes/fire-emblem/tools/turn.py`), not by list jumps or counted presses (Fire Emblem NES, 2026-11-30, ~60 calls).
 - **Encounters that seem tied to time:** scan the step count first: some games roll per step, not per frame
   (Questron II DOS, 2026-11-30).
+- **Places behind a map-number variable:** preview a warp into every map (map byte poked during a door load) before
+  decoding exits or events: one sheet shows each place and any monster that walks up (Amberstar DOS, 2026-11-30: first fight found).

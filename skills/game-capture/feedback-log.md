@@ -116,6 +116,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Amberstar (DOS)
+- Task: Amberstar DOS capture: main and start sets, lenses, first fight.
+- Worked: poking the map number (`1F98E`) two frames after stepping into a door works as a warp to any of the 151 maps; one 22-line warp-survey preview covered 14 environments and found the first fight (goblins walked up in the Old Villa); a dump diff of 25 -> 16 LP found the monster records in one call; batches of 20-24 lines kept the capture cheap.
+- Friction: ~60 calls finding a fight (exit records in packed maps, the dark sewer warp, random outdoor walks) before the broad warp survey; the battle grid's mouse scale is 4 counts/px across but 2 down (playbook said 4); Enter during battle messages starts a new target selection; `walk.py` 3D walker stops at the first one-way door.
+- Proposed rule change: skill.md "3D games: map data before walking": when the game has a map-number variable, preview a warp into every map before decoding events. docs/emulator/dos.md Keys: mouse scale can differ per axis inside one game.
+- Corrected: none (coordinator cold verify from an empty cache: main 42/42, start 20/20; sheet looked at; lenses: no unused shot). Weak frames kept: `gameplay_dark_sewers` and `env_realm_manyeye` are mostly black (darkness, as the game shows it), `map_automap` nearly empty (early game). Not reached: won fight, companions, open shops, magic, horse riding.
+- Status: warp-survey lesson -> feedback.md (open); per-axis mouse scale -> docs/emulator/dos.md (platform fact).
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: publish main and start sets plus three lenses for Star Control II (DOS); unblock the Starbase.
 - Worked: preview batches with `--peek` and `--crop --scale 2` found the moon base in ~12 calls (landing cross lined up with the energy dot on the dispatch map); `--timeline` for combat and game-over frames; `lenses.py` clean first run.

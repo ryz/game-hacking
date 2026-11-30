@@ -2,6 +2,17 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Amberstar (DOS) registered, scouted and captured
+- Owner's upload: Amberstar (Thalion 1992), Home of the Underdogs ZIP (files dated 1996, folder `ambrstar/`; a stray
+  Shadow Warrior batch `.ba1` in it). Registered as `dos/amberstar` (eu), vaulted (boot route `w120,enter`: AMBER.EXE,
+  intro reached).
+- Scout: boot through MAKECHAR.EXE (hero ryz) then AMBER.EXE, model `vga-7800`, keypad icon panel, save macro (Enter on
+  Yes/No answers No), save 01_twinlake, map walker `games/dos/amberstar/tools/walk.py`.
+- Capture: `main` 42 (title, maker, 2D/3D views, first fight with goblins, game over by drowning, 14 environments via a
+  map-byte warp, camp, save), `start` 20 (honest to the first save question), lenses, RAM map. Coordinator cold verify
+  from an empty cache: 42/42, 20/20. Open: won fight, companions, open shops, magic, horse.
+- `docs/emulator/dos.md`: separate character-maker programs, Yes/No-on-Enter, per-axis mouse scale. Backlog: shared map
+  walker, `export` temp-name rows.
 ## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
 - Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
   `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route
