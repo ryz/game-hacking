@@ -65,6 +65,11 @@ preview before writing macros. Check that the padding key is a no-op on that scr
 `@cp,w60`): in Star Control II keypad 5 acts as Enter when the load does not swallow it. Prefer one long flat
 chain from a proven checkpoint to short links that load mid-menu or mid-report.
 
+A game whose character maker is a separate program (Amberstar: MAKECHAR.EXE writes the hero, AMBER.EXE plays) is
+booted from power-on through both: the maker's route picks its start-menu entry and returns to the menu, then the
+game's entry starts; `play.py` cannot hold a state at the start menu in between, so check such a boot with full
+routes in `preview.py` (Amberstar, 2026-11-30).
+
 ## Models
 `game.json` "model" is `MACHINE[-CYCLES]`: machine `svga` (default), `vga`, `ega`, `cga`, `tandy`, `pcjr` or
 `hercules`; cycles = emulated instructions per millisecond, fixed (default `7800`, about a 386DX-33; `315` =
@@ -148,6 +153,8 @@ memory; Infocom's DOS interpreter keeps its own 2-byte word tables little-endian
 money) stays big-endian as in the story file (Beyond Zork, 2026-11-21).
 
 ## Saves
+Yes/No prompts may answer No on Enter (Amberstar: only a click on the thumbs-up saves): compare the files of two
+`export`s before trusting a save macro (2026-11-30).
 DOS games save to files on `C:`. DOSBox Pure keeps the changed files in a save ZIP; the backend gives every
 power-on a private one, empty unless the route starts with `sav:NAME`, so each route starts from the pristine
 game. Checked 2026-11-18 with Might and Magic 1 (signing in at an inn writes ROSTER.DTA) and with the test

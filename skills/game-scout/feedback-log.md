@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Amberstar (DOS)
+- Task: scout Amberstar (DOS): boot through MAKECHAR, controls, checkpoints into Twinlake, save, shot plan.
+- Worked: preview batches for key tests (8 variants per look) found the keypad layout, the intro skip and the save prompt quickly; a depth-first walker over the x/y watch (`games/dos/amberstar/tools/walk.py`) found the graveyard exit and the Twinlake doors; comparing the files of two exports showed that Enter on the save prompt answers No.
+- Friction: the walker's first versions lost ~15 calls to timed message popups that swallow keys (fixed by checking the movement panel picture); `play.py` cannot hold a state at the DOSBox start menu, so a two-program boot (MAKECHAR, then AMBER) is only checked with full routes; the absolute `PT` pointer macro was not exact on dialog screens (relative moves were, ~4 counts per pixel); `play.py export` temp names left rows in `saves/README.md`.
+- Proposed rule change: docs/emulator/dos.md: a game whose character maker is a separate program is booted from power-on through both programs; Yes/No prompts may answer No on Enter: compare the written files of two exports before trusting a save macro. Backlog: shared map walker (position watch + panel-picture popup check) in `tools/` for tile-based DOS/Amiga RPGs.
+- Corrected: none (cachecheck --flat leaves 11/11 reproduce; coordinator looked at the sheet, every checkpoint on its screen). First fight and companions not reached.
+- Status: maker boot + Yes/No-on-Enter -> docs/emulator/dos.md (platform facts); map walker -> backlog (Asked 1); export temp-name rows -> backlog (Asked 1).
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
 - Worked: preview batches with `?` and `--timeline`; position bytes by diffing three RAM dumps -> `IP`/`HW` warp macros; star table found in RAM by searching Sol's coordinates; the crack loader's string list gave the star names.
