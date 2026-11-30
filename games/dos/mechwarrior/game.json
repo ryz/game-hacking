@@ -1,0 +1,35 @@
+{
+  "slug": "mechwarrior",
+  "title": "MechWarrior",
+  "platform": "dos",
+  "region": "na",
+  "model": "ega-2750",
+  "rom": "rom/mechwarrior.zip",
+  "sha1": "a190547bfba4464f2e12268d6aef5fb42e980db2",
+  "crc32": "a5011a46",
+  "size": 1034158,
+  "header": {
+    "files": 132,
+    "programs": [
+      "mwarrior/MECHWAR/BTECH.EXE",
+      "mwarrior/MECHWAR/MRESET.COM",
+      "mwarrior/MECHWAR/MW.EXE",
+      "mwarrior/MECHWAR/MW_CPICS.EXE",
+      "mwarrior/MECHWAR/MW_EGA.EXE",
+      "mwarrior/MECHWAR/MW_MAIN.EXE",
+      "mwarrior/MECHWAR/MW_TANDY.EXE",
+      "mwarrior/MECHWAR/NEV_UNIV.EXE",
+      "mwarrior/MECHWAR/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}
