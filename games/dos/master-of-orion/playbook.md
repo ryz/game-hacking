@@ -33,7 +33,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
     then carries 6 MB; strip all but SAVE7.GAM/CONFIG.MOO from the ZIP (done for 02_turn130).
   - Sheet tiles have a 14-px label: take click coordinates from `work/preview/.../NAME/<label>.png`.
 - **Open:** the ship-identification copy-protection quiz has not appeared in 130 turns (see Open questions);
-  ground invasion, spies, High Council, events/monsters, victory/defeat not reached yet; ALT-GALAXY effect not seen.
+  ground invasion, spies, High Council, events/monsters, victory/defeat not reached yet.
 
 ## Identity
 | Field | Value |
@@ -76,7 +76,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 | Main screen | F1 help, F2/F3 next/prev colony, F4/F5 new fleets, F7 prev fleet, F8/F9 threatened colony (needs Advanced Scanner) | README.TXT | source |
 | Main screen | Alt-M | 5x5 parsec grid on the map | verified |
 | Main screen | Alt-P | change all emperor personalities at random | source |
-| Main screen | Alt held + E,V,E,N,T,S | random events off/on ("No Events" message) | source (strings) |
+| Main screen | Alt held + E,V,E,N,T,S | random events off/on ("No Events" message) | verified (off) |
 | Main screen | Alt-C centre on planet, Alt-R all RELOC to selected planet, C spies caught, B scrap missile bases | README.TXT | source |
 | Main screen | Enter | select a star under the cursor (panel shows it) | verified |
 | Messages | Space / Esc / click on box | close | verified (`n` does not) |
@@ -144,8 +144,8 @@ Emperor name **ryz** (Your Name field: Backspace x10, `type:ryz`, Enter). Home w
 | What | How (tokens / prefix / code) | Source | Status |
 |---|---|---|---|
 | +100 BC reserve | Planets screen, `alt>m,alt>o,alt>o,alt>l,alt>a` (Alt held while typing MOOLA) | web cheat lists, STARMAP.EXE text | verified (Reserve 0 -> 100 BC) |
-| Reveal galaxy | main screen, Alt + G,A,L,A,X,Y | web cheat lists | tried, no visible change on the main map: open |
-| Random events off/on | main screen, Alt + E,V,E,N,T,S | README.TXT | source |
+| Reveal galaxy | main screen, `alt>g,alt>a,alt>l,alt>a,alt>x,alt>y` | web cheat lists | verified: the Galaxy Map (Map button) then shows every empire's flags (2300: Alkari, Klackon, Meklar home worlds); main map unchanged |
+| Random events off/on | main screen, `alt>e,alt>v,alt>e,alt>n,alt>t,alt>s` | README.TXT | verified ("No Events" top left; typing again presumably turns them back on) |
 | Any reserve | `moosave.py SRC.sav OUT --reserve N` then `sav:OUT,CONT` | this scout | verified (4873 BC shown) |
 | Mid-game | `sav:02_turn130,CONT` | this scout | verified (loads year 2415) |
 
@@ -171,8 +171,9 @@ The live game data (empire records, reserve) are not in conventional memory (`fi
 game keeps them in EMS. Use save editing (`moosave.py`) instead of pokes.
 
 ## Emulation notes
-- Default Sound Blaster config. Frames reproduce: `cachecheck` shows `start` cold == hit, equal frames; memory
-  differs from the flat replay only in one byte at 0x1A0D (DOS area, not game data). The game's own Sound
+- Default Sound Blaster config. `cachecheck --flat leaves` (2026-11-30, all 7 checkpoints): frames and written
+  files equal everywhere, cold == hit; memory differs from the flat replay only in one byte at 0x1A0D (DOS area,
+  not game data), so shots on any checkpoint reproduce. The sheet shows every checkpoint on its intended screen. The game's own Sound
   setting (Game > Silent) was not needed.
 - Main menu and map never settle (animated); `do` reports "still changing": normal.
 - Galaxy depends on route timing (see Read first).
@@ -205,6 +206,5 @@ game keeps them in EMS. Use save editing (`moosave.py`) instead of pokes.
   `T`'s Enter/click). Where it lives (no text in the EXEs/LBX found by grep) and when it fires are open; the
   GOG/Steam reference card (ReferenceCard.pdf) is not in this ZIP.
 - Why every turn writes a new `SAVE<n>.GAM` (n = 8, 9, ...): game behaviour or a key in `T`?
-- ALT-GALAXY: what it changes. ALT-EVENTS not tried.
 - More of the save layout (tech levels, ships, contacts, council) for later shortcuts; 1oom documents it.
 - Hotkeys `l`/`q` in the main menu; Next-turn screens that `T` might answer wrongly (diplomatic proposals).

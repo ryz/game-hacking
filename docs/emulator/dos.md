@@ -37,6 +37,8 @@ these files.
 With the patch the same route gives the same frames on every boot, and a run loaded from a state continues exactly
 like the run that made it (tests `test_dos_same_route_same_frames`, `test_dos_pipeline`). A machine that was
 just opened runs 4 frames before its first state load; with fewer than 2 the timing differs.
+`cachecheck` may report memory differences at the single byte `1A0D` (DOS kernel area) after a state load
+while frames and written files agree: seen on every chained checkpoint of Master of Orion (2026-11-30); not game data.
 
 ## A game is a ZIP
 `python3 tools/intake.py GAME.zip --region na [--slug S --title "T"]` (the region of the release; a ZIP has no header that says it): the ZIP of the game's folder is the dump (SHA-1 in
