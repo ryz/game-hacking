@@ -31,9 +31,18 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   needs $6012 (CANOE macro), the item $6031 alone only lists it. Inside dungeons, rooms behind doors are drawn
   white/blank until entered (not a bug). Exits are one step from the arrival square: a step "down" from the Earth
   Cave arrival square gave a black (leaving) frame; test steps elsewhere with up/left/right.
-- **State:** scouted 2026-11-30; nothing captured. Open: honest route to Garland for the `start` set if wanted
-  (the set ends at the first save, the Inn), King/Princess scenes, deep dungeon floors (only floor 1 of each
-  dungeon is reachable by WARP; deeper floors need walking with NOENC, or a teleport recipe - see Open questions).
+- **Menus drop early presses:** after a screen change (shop list, menu opened, battle command) a press within
+  ~40 frames can be lost. Write every menu key as `key,w40` (equip screens: `a,w40,down,w40`) and preview;
+  `play.py` screenshots of the equip screen looked one step behind while playing: trust `emu.py --seq`/preview.
+- **Battles:** default FIGHT targets the same monster for everyone; once it dies the rest are "Ineffective".
+  A round takes 900-1400 frames; let `preview.py --timeline N:45` find message frames. After "Monsters
+  perished": `a,w60,a,w60` = EXP/GOLD, one more `a` = back on the map (walk needs `w120` first).
+- **Town walking:** `tools/tpath.py` (town map dump at $7000 + tile properties) gives shortest walks as tokens;
+  exits from shops leave the party on the door tile; people wander and can block (check the position after).
+- **State (2026-11-30 capture):** `start` set 40 shots (honest, to the Inn save, checkpoints `s_*`), `main` set
+  84 shots, three lenses written. Open: level-up message, Princess/ending scenes, deep dungeon floors (only
+  floor 1 by WARP), sailing (the ship at the Pravoka dock did not move with d-pad steps), Sea Shrine/Flying
+  Fortress backdrops.
 
 ## Identity
 | Field | Value |
@@ -126,6 +135,7 @@ Corneria town doors (verified, `@start,CORNERIA,LOC:SX:SY,up:16,w120`): weapon `
 white magic `LOC:00:3E`, black magic `LOC:3C:3E`, clinic `LOC:11:3E`, item `LOC:14:04`, inn `LOC:04:0C`.
 
 ## Shot plan
+**Done 2026-11-30:** every target below is in `shots/main` except: level up, Princess/King in main (King is in `start`), ship sailing, later dungeon floors (Sea Shrine, Flying Fortress, ToF past), airship landing in the desert. Battle shots: FIGHT (`battle_2hits`), MAGIC (`battle_wmagic_list`, `battle_cure`, `battle_fire`), DRINK, ITEM, RUN, victory (`battle_perished`, `battle_reward`).
 Routes for the verified ones are commented lines in `shots.txt`. Main set (~70):
 - boot/cutscene: `prologue` (blue text screen, `w1100`), `bridge_title` (bridge scene, logo + "And so, their journey begins").
 - title/menu: `title_screen` (the menu), `class_select`, `name_entry` (ryz typed), `party_done`.
@@ -148,6 +158,22 @@ Routes for the verified ones are commented lines in `shots.txt`. Main set (~70):
 Start set (~30, honest, `s_` checkpoints): prologue, title, New Game, class select, each name, party done,
 first control, walk into Corneria, King (castle), weapon/armor shops buying, equip, first fights outside town,
 victory, inn stay and save message (`s_inn_saved` already made with the Inn alone; buying and fights come before).
+
+## Start set route (honest, 2026-11-30)
+`@corneria` -> weapon shop (Rapier ryz, Wooden nunchucks cond, Iron hammer ebo, Small dagger cubi) -> armor shop
+(Wooden armor ryz, Cloth x3) -> `s_wmagic` -> CURE for ebo -> FIRE for cubi = `s_shopped` (85 G) -> equip all in
+WEAPON/ARMOR = `s_equipped` -> leave town south, castle: up the centre to the stairs at (0C,12), throne room
+2F, King = `s_king` -> out, forest edge south of town = `s_outside` -> 29 forest steps (left/right pairs) =
+`s_battle` (six Imps, "Chance to strike first") -> 2 rounds = `s_battle3` -> win (7 EXP, 30 G) -> walk back
+-> Inn (30 G) -> saved (`saves/02_corneria_equipped.sav`). Magic shops ask WHO first, then the spell.
+Castle: tile 44 (centre courtyard) = stairs up; the 'C0' tiles at the top and bottom edges leave the castle.
+The encounter counter $F5 advances only on encounter terrain (one per forest step, none on the grass ring).
+
+## Battle formations seen (FIGHT:FF)
+00 Imps x6, 01 Bones, 02 GrImp/Wolf/Imp, 03 Wolf x2; 7F Garland, 7E Pirates x9, 7D Astos, 7C Vampire, 7A Lich,
+79 Kary, 78 Kraken, 77 Tiamat, 7B Chaos. ENCOUNTER:up gives: Earth Cave Asps, Marsh Cave Zombie/Ghoul,
+Gurgu WzOgre/GrOgre/Hyena, ToF Ghoul, Mirage Chimeras, desert Tyro/Wyvern; Ice Cave needs ENCOUNTER:left
+(Cocktrice/Mummy); at sea `@mid_ship,poke:00F5=3C,left:16,w4*60` gives Sahags. Matoya's Cave has no encounters.
 
 ## Strategy and walkthrough notes
 - Cataloguing: use MIDPARTY + WARP + FIGHT for nearly everything; play honestly only for the `start` set.
@@ -225,6 +251,9 @@ See Read first. All 8 pass `tools/cachecheck.py final-fantasy` (2026-11-30).
 | ROM (own) | bank 0 $8000 tile properties, $AC00 entrance table; bank 15 $C500-$C590 encounter code | warps, FIGHT, canoe flag | 2026-11-30 |
 
 ## Open questions
+- Level up: `set:6107=...` (EXP 8 short of the next level) + a 12-EXP fight showed no level-up and the EXP
+  read back unchanged: the battle works on a copy; find where it is written back (not done).
+- Ship sailing: from `@mid_ship` d-pad steps (with waits) left the ship at the dock; find the exit direction.
 - Deeper dungeon floors: a teleport recipe (normal-map teleport table) not decoded; walk with NOENC for now.
 - Is Garland present before talking to the King? (source says yes; not checked)
 - Which story flags show the Princess back in the castle, the bridge built (bridge: $6008 verified), the orbs lit
