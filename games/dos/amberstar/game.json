@@ -3,7 +3,7 @@
   "title": "Amberstar",
   "platform": "dos",
   "region": "eu",
-  "model": "svga-7800",
+  "model": "vga-7800",
   "rom": "rom/amberstar.zip",
   "sha1": "3802edba832b1ad3b88def46f50ebb9c3eebe161",
   "crc32": "44519810",
@@ -30,6 +30,30 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "MAKECHAR": "w120,down*7,enter,w600,kp1,w30,kp1,w30,kp1,w30,kp1,w30,kp4,w30,type:ryz,delete*5,enter,w30,kp9,w120,space,w120",
+    "BOOT": "MAKECHAR,enter",
+    "TITLE": "BOOT,w1700",
+    "NEWGAME": "BOOT,w2500,esc,w600",
+    "PT": "mouse:-1500:-1000,w2,mouse:-1500:-1000,w2,mouse:-1500:-1000,w5,mouse:{0}:{1},w10",
+    "ACTIONS": "PT:1044:636,w20,mouse2,w30",
+    "CLICK": "PT:{0}:{1},w10,mouse1,w30",
+    "SAVE": "ACTIONS,kp3,w60,kp1,w60,mouse:-556:0,w20,mouse1,w300,kp9,w60",
+    "LOAD": "ACTIONS,kp3,w60,kp2,w60,mouse:-556:0,w20,mouse1,w900"
+  },
+  "ram": {
+    "x": {
+      "addr": "21934",
+      "size": 2
+    },
+    "y": {
+      "addr": "21936",
+      "size": 2
+    },
+    "map": {
+      "addr": "21938",
+      "size": 2,
+      "fmt": "hex"
+    }
+  }
 }
