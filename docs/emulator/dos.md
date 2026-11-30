@@ -127,6 +127,8 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
   ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
+- A menu that ignores Enter may want keypad Enter: put `kpenter` and `mouse1` in the first key batch on a new
+  screen (MechWarrior activates icons and menu lines only with `kpenter` or a click, 2026-11-30).
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of
