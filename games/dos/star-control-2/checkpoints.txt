@@ -26,3 +26,16 @@ encounter_zfp | Hyperspace warp to Alpha Tucanae (400.0 : 543.7): 'Encounter in 
 combat_probe | Combat: flagship Nomad (ryz) vs a Slylandro probe after ATTACK! at the Alpha Tucanae encounter | @encounter_zfp,K,down,w30,enter,w600,enter,w300
 starmap | Starmap from HyperSpace next to Sol (range circle, STARMAP menu) | @hyperspace,K,space,w40,enter,w200
 epsilon_gruis | HyperSpace warp into Epsilon Gruis (Spathi home system), outer system view | @hyperspace,HW:38576:101192,up:60,w400
+moon_report | Luna: lander at the Hierarchy moon base, REPORT FROM SURFACE (alien base discovered) | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,left:24,w5,up:20,w100
+moon_done | Luna orbit after the lander explored the moon base and returned (report read) | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,left:24,w5,up:20,w100,enter,w100,w300,enter,w300,enter,w300,enter,w400,enter,w600
+hayes_moon | Hayes after the moon base: 'We found the base, but it was abandoned' / 'attacked the moonbase' | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,left:24,w5,up:20,w100,enter,w100,w300,enter,w300,enter,w300,enter,w400,enter,w600,down,enter,w60,up,enter,w200,IP:20000:0,w200,IP:64788:1000,up:40,w100,IP:60391:65242,up:5,w500
+ilwrath_talk | Ilwrath Avenger hails the Nomad at Earth after Hayes' moon base talk (cloaking device, Ur-Quan drone) | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,left:24,w5,up:20,w100,enter,w100,w300,enter,w300,enter,w300,enter,w400,enter,w600,down,enter,w60,up,enter,w200,IP:20000:0,w200,IP:64788:1000,up:40,w100,IP:60391:65242,up:5,w500,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700
+ilwrath_combat | Combat: Nomad (ryz) against the Ilwrath Avenger at Earth, first frames | @ilwrath_talk,K,enter,w700,enter,w200,enter,w150
+urquan_encounter | HyperSpace warp into Alpha Tucanae, flew at the two Ur-Quan Dreadnoughts: 'Encounter at Alpha Tucanae Planet II' | @hyperspace,HW:63920:73192,up:60,w400,right:8,up:200,w600
+s_start | Start set: quiz answered honestly (Ptolemae), new game, captain ryz, flagship Nomad, Sol outer view | QUIZ,type:Ptolemae\n,w300,enter,w300,enter,w40,enter,w40,type:ryz\n,w40,down,enter,w40,type:Nomad\n,w40,space,w40,space,w40,space,w40,down,enter,w60
+s_mercury | Start set: Mercury orbit (system position shortcut to the inner planets) | @s_start,IP:0:0,w100,IP:393:112,w150,IP:0:0,up:10,w800
+s_lander | Start set: lander on Mercury after mineral scan and dispatch | @s_mercury,LAND
+s_back | Start set: lander back aboard after one trip on Mercury | @s_lander,K,up:30,w5,up:30,w5,w60,space,w600
+s_earth | Start set: Earth planet view after leaving Mercury | @s_back,K,w60,space,w60,up,w30,enter,w200,IP:20000:0,w200,IP:64788:1000,up:40,w100
+s_hayes | Start set: Commander Hayes hails (first reply menu) | @s_earth,IP:60391:65242,up:5,w2300
+s_talked | Start set: Earth view after the first talk with Hayes and the Ur-Quan drone | @s_hayes,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,w700,w700,w700

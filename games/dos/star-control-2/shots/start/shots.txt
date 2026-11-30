@@ -1,0 +1,36 @@
+# id | category | caption | route   (start set: title to the first save, play order)
+01_power_on | boot | DOSBox Pure start menu listing the game's programs | w120
+02_command_line | boot | DOS prompt: cd starcon2\starcon2, starcon2 /s:silent | w120,down*7,enter,w120,type:cd starcon2\\starcon2\n,w30,type:starcon2 /s:silent
+03_accolade | boot | Accolade presents | BOOT,w300
+04_title | title | Title logo: Star Control II | @title
+05_subtitle | title | Title with the subtitle THE UR-QUAN MASTERS | BOOT,w1200,!
+06_intro_battles | cutscene | Intro: "There were many great battles..." | BOOT,w1200,w200*5,!
+07_intro_urquan | cutscene | Intro: "Against the evil Ur-Quan and its Hierarchy of Battle Thralls." | BOOT,w1200,w200*8,!
+08_intro_city | cutscene | Intro: "A huge underground city..." | BOOT,w1200,w200*15,!
+09_quiz | extra | Star Map Trivia Quiz: name the orange dwarf at 215.6 : 044.0 | QUIZ
+10_quiz_answer | extra | The answer typed: Ptolemae (Delta Ptolemae) | QUIZ,type:Ptolemae
+11_menu | menu | Start New Game / Load Saved Game / Quit Game | QUIZ,type:Ptolemae\n,w300
+12_naming | menu | New game: Captain / Flagship naming, "Enter a name" | QUIZ,type:Ptolemae\n,w300,enter,w300
+13_captain_name | menu | Captain's name typed: ryz | QUIZ,type:Ptolemae\n,w300,enter,w300,enter,w40,enter,w40,type:ryz
+14_flagship_name | menu | Flagship's name typed: Nomad | QUIZ,type:Ptolemae\n,w300,enter,w300,enter,w40,enter,w40,type:ryz\n,w40,down,enter,w40,type:Nomad
+15_sol | gameplay | First control: the Nomad enters Sol at the edge of the outer system | @s_start
+16_flagship_menu | menu | Flagship menu: Starmap / Manifest / Game / Navigate | @s_start,K,space,w40
+17_starmap | map | Starmap: Sol and the range circle of 10 fuel | @s_start,K,space,w40,enter,w200
+18_sol_inner | gameplay | Sol, inner system: the planets around the Sun | @s_start,IP:0:0,w100
+19_mercury_orbit | gameplay | Mercury orbit: surface map and the orbit menu | @s_mercury
+20_scan_data | system | Scan: Mercury's orbit, atmosphere, temperature, gravity | @s_mercury,K,enter,w60
+21_scan_mineral | system | Mineral scan of Mercury: deposits on the map | @s_mercury,K,enter,w60,enter,w400
+22_lander_target | system | Dispatch: the landing cross on Mercury's map | @s_mercury,K,enter,w60,down,down,down,enter,w60
+23_lander | gameplay | The lander on Mercury's surface (lower right window) | @s_lander,K,up:30,w5,!
+24_lander_back | system | Back in orbit: the lander bay is empty, crew down to 42 | @s_back
+25_cargo | inventory | Manifest, cargo: the hold is empty after the lost lander | @s_earth,space,w40,down,enter,w40,enter,w60
+26_earth | gameplay | Earth under the red slave shield, Starbase and Moon in orbit | @s_earth
+27_hayes_hail | dialogue | Commander Hayes hails the Nomad: first reply menu | @s_hayes
+28_hayes_talk | dialogue | Hayes explains the Starbase's situation | @s_hayes,K,enter,w700,enter,w700,enter,w700
+29_hayes_reply | dialogue | Reply menu: leave to find the elements, or ask where they are | @s_hayes,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700
+30_urquan_drone | dialogue | Ur-Quan drone: "This drone now leaves to inform the Ur-Quan..." | @s_hayes,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,w700,!
+31_after_talk | gameplay | Earth view after the first talk | @s_talked
+32_game_menu | menu | Game menu: Save Game highlighted | @s_talked,K,space,w40,down,w30,down,w30,enter,w60
+33_slots | save | Save Game: ten empty slots | @s_talked,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200
+34_slot_name | save | Slot 01 named "After Hayes" | @s_talked,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200,enter,w60,settle,type:After Hayes
+35_saved | save | Saved: back at the flagship menu after writing slot 01 | @s_talked,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200,enter,w60,settle,type:After Hayes\n,w200,settle
