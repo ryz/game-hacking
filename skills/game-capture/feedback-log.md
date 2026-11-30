@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Sweet Home (Famicom)
+- Task: Sweet Home (NES) capture of `main` (94) and `start` (26), three lenses, playbook.
+- Worked: poking another member's room and position, then CHANGE to them, redraws the room cleanly (whole mansion in two survey previews, ~70 rooms); freezing the enemy id before the step gave every monster on one sheet; long `--timeline` previews found auto-advancing battle and death frames.
+- Friction: pokes before a menu opens are overwritten when it opens (~5 calls); off-grid positions silently freeze input; `undo` after several `do` steps jumped back further than expected; game over and the key's lock not reachable by pokes (boxed).
+- Proposed rule change: README RAM: party games with separated members: warp by poking another member's room/position and switching to them; poke while the game waits in a menu. A frozen enemy id must be `unfreeze`d before the enemy can die.
+- Corrected: none; coordinator reran verifies from an empty cache and looked at the main sheet. Not captured: game over, key on a locked door, honest first battle in start, item pickup/trade/level-up, endings.
+- Status: open (switch-warp, poke-in-menu); unfreeze note -> game playbook (already there).
+
 ### 2026-11-30 - Little Samson (NES)
 - Task: capture Little Samson (NES) `main` and `start` sets and write the three lenses.
 - Worked: a greedy honest search over token groups (run, jump heights, attack) scored by scroll and screen x played Kikira's opening stage at no look cost (30-frame look-ahead for lost lives; `tools/bot.py`); boss life byte `$9B` (find, `poke 01`, one hit) unlocked boss deaths, second forms and the password screen in one preview of six arenas.

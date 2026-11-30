@@ -59,3 +59,6 @@ Tool wishes are not listed here: `docs/backlog.md`.
   view with two `?` frames per spot (`w600 ?,w600,!`); one sheet surveys a level (Eye of the Beholder, 2026-11-29).
 - **Platformer start sets:** a greedy honest search over token groups scored by scroll position (own state file per
   run), previewed with `?` marks every few groups, plays a stage without looking (Little Samson, 2026-11-30: `games/nes/little-samson/tools/bot.py`).
+- **Party games with separated members:** poke another member's room and position while the game waits in a menu,
+  then switch to them: the game redraws the room itself (Sweet Home, 2026-11-30). Pokes made before a menu opens
+  can be written back when it opens.
