@@ -64,3 +64,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   can be written back when it opens.
 - **Menus that drop presses:** when a `play.py` screen disagrees with the keys sent, replay the keys with `emu.py --seq`
   before retrying; write menu keys as `key,w40` (Final Fantasy NES, 2026-11-30, ~45 calls).
+- **Real-time brawlers:** a bot that reads player and enemy positions from RAM and prints the tokens it pressed turns
+  fights into routes (River City Ransom, 2026-11-30: `tools/fightbot.py`); spend leftover budget on the action shots.

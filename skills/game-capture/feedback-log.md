@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - River City Ransom (NES)
+- Task: River City Ransom NES capture, main (75) and start (26), lenses, playbook.
+- Worked: reading the area-load code gave a two-poke warp to every area (~6 calls); a bot that steers by RAM and prints the tokens it pressed (`tools/fightbot.py`) made real-time fights reproducible routes and the honest start fight; decoding the dialogue table named every boss and place; shop doors surveyed in one preview.
+- Friction: long fight-route previews take 1-3 min per batch and parallel runs fight over the cache; bot frames numbered by step, routes cut by token (needed a splitter); `settle` at a checkpoint's end silently changes later real-time action.
+- Proposed rule change: README RAM: real-time brawlers: write a bot that reads positions from RAM and prints its tokens (route = checkpoint + tokens), frame labels count tokens; backlog `preview.py --cuts 10,20,30`.
+- Corrected: coordinator: action side thin (no techniques in motion, sticks only, 4 of ~15 bosses) with ~140 calls unused; sent back for round 2.
+- Status: bot lesson open (second real-time bot after Wolfenstein fightscan -> consider promoting at the next case); cuts wish -> backlog.
+
 ### 2026-11-30 - Final Fantasy (NES)
 - Task: capture main (84) and start (40) of Final Fantasy NES, three lenses.
 - Worked: one long route with `?` marks covered a whole shop or menu sequence per sheet; `--timeline N:45` over a battle round gave every message frame; a shortest-path helper over the town map in RAM + ROM tile properties (`tools/tpath.py`) made the honest start set walkable; forced FIGHT/ENCOUNTER lines right on the first sheet.
