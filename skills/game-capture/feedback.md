@@ -66,3 +66,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   before retrying; write menu keys as `key,w40` (Final Fantasy NES, 2026-11-30, ~45 calls).
 - **Real-time brawlers:** a bot that reads player and enemy positions from RAM and prints the tokens it pressed turns
   fights into routes (River City Ransom, 2026-11-30: `tools/fightbot.py`); spend leftover budget on the action shots.
+- **Bosses that never appear:** decode the area's spawn script and its condition table before more bot runs; a table that
+  looks like "skip if beaten" may be "needs these beaten": set all progress bits once (River City Ransom, 2026-11-30).

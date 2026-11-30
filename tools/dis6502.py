@@ -80,11 +80,13 @@ def main():
             raise SystemExit(__doc__)
         print("\n".join(live(args[0], route, int(args[1], 16), int(args[2]) if len(args) > 2 else 40)))
         return
-    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    argv = sys.argv[1:]
     kib = 16
-    if "--bank-kib" in sys.argv:
-        kib = int(sys.argv[sys.argv.index("--bank-kib") + 1])
-        args.remove(str(kib))
+    if "--bank-kib" in argv:
+        i = argv.index("--bank-kib")
+        kib = int(argv[i + 1])
+        argv = argv[:i] + argv[i + 2:]          # by position: `8 ... --bank-kib 8` keeps the bank
+    args = [a for a in argv if not a.startswith("--")]
     if len(args) < 3:
         raise SystemExit(__doc__)
     size = kib * 1024

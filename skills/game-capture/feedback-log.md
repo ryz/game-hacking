@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - River City Ransom (NES) round 2
+- Task: River City Ransom round 2: techniques, weapons, more bosses, Moose retake, wrong password (main 75 -> 94).
+- Worked: same route with the technique bit off and on, peeking the animation state at `?` marks, showed which techniques have their own animation in one preview; decoding the per-area spawn script showed which boss lives where; a time-only preview of the roof showed Simon was there all along (the bot walked the wrong way).
+- Friction: `dis6502.py SLUG 8 ADDR --bank-kib 8` dropped the bank (removed the first "8"); `IFS=:; set --` inside `xargs sh -c` broke a batch of bot runs; ~8 calls reaching lying objects past students.
+- Proposed rule change: fix dis6502 option parsing; feedback.md: bosses that never appear: decode the spawn script and condition table first, "skip if beaten" may be "needs these beaten", test with all progress bits set once.
+- Corrected: none; coordinator reran main from an empty cache (94/94) and looked at the sheet. Open: Javelin Man, Fatal Steps, chain and other weapons, six bosses.
+- Status: dis6502 -> fixed 2026-11-30 (by position); boss lesson open.
+
 ### 2026-11-30 - River City Ransom (NES)
 - Task: River City Ransom NES capture, main (75) and start (26), lenses, playbook.
 - Worked: reading the area-load code gave a two-poke warp to every area (~6 calls); a bot that steers by RAM and prints the tokens it pressed (`tools/fightbot.py`) made real-time fights reproducible routes and the honest start fight; decoding the dialogue table named every boss and place; shop doors surveyed in one preview.
