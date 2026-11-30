@@ -1,0 +1,30 @@
+{
+  "slug": "questron-2",
+  "title": "Questron II (DOS)",
+  "platform": "dos",
+  "region": "na",
+  "model": "ega",
+  "rom": "rom/questron-2.zip",
+  "sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+  "crc32": "4c78ef0c",
+  "size": 261440,
+  "header": {
+    "files": 69,
+    "programs": [
+      "questrn2/command.com",
+      "questrn2/start.exe"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "BOOT": "w120,down,enter,w300,3,w120,3,w120,enter"
+  },
+  "ram": {}
+}
