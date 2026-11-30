@@ -1,0 +1,85 @@
+# id | category | caption | route
+prologue | cutscene | Prologue: "The world is veiled in darkness..." | w1100
+title_screen | title | Title menu: Continue, New Game, Respond Rate 1, (C) 1987 Square | @title
+class_select | menu | Party creation: four class boxes, defaults Fighter, Thief, Bl.Belt, RedMage | @title,down,a,w60
+name_entry | menu | Name entry grid: capitals, digits, lowercase; ryz typed | @title,down,a,w60,a,w30,down*5,right*7,a,down,left*3,a,right,a
+party_done | menu | Party: ryz Fighter, cond Bl.Belt, ebo Wh.Mage, cubi Bl.Mage | @title,down,a,w60,PARTY
+first_control | gameplay | First control: overworld below Corneria Castle and town | @start
+env_corneria_town | gameplay | Corneria: Inn, stone paths, river and a townsperson | @corneria
+shop_weapon | shop | Corneria weapon shop: Welcome, Buy / Sell / Exit | @start,CORNERIA,LOC:04:04,up:16,w120
+shop_weapon_list | shop | Weapon list: Wooden staff 5, Small dagger 5, nunchucks, Rapier, Iron hammer 10 | @mid,CORNERIA,LOC:04:04,up:16,w120,a,w30
+shop_armor_list | shop | Armor list: Cloth 10, Wooden armor 50, Chain armor 80 | @mid,CORNERIA,LOC:3F:04,up:16,w120,a,w30
+shop_wmagic_list | shop | White magic shop, L1: CURE, HARM, FOG, RUSE, 100 G each | @mid,CORNERIA,LOC:00:3E,up:16,w120,a,w40
+shop_bmagic | shop | Black magic shop: "Who will learn the spell?" | @start,CORNERIA,LOC:3C:3E,up:16,w120
+shop_item_list | shop | Item shop: HEAL 60, PURE 75, TENT 75 | @mid,CORNERIA,LOC:14:04,up:16,w120,a,w30
+shop_clinic | shop | Clinic: "You do not need my help now." | @start,CORNERIA,LOC:11:3E,up:16,w120
+inn_welcome | shop | Inn: "Welcome.... Stay, to save your data." Yes / No | @corneria,LOC:04:0C,up:16,w120
+save_reset | save | Inn save: "Hold RESET while you turn POWER off!!" | @corneria,LOC:04:0C,up:16,w120,a,w120,a,w120,a,w120
+nothing_here | dialogue | Examining an empty square: "Nothing here." | @corneria,right:16*2,up:16,w30,a,w60
+party_order | system | Party order screen (Select): ryz, cond, ebo, cubi | @corneria,select,w60
+menu_main | inventory | Main menu at level 22: four orbs, 6845 G, HP and magic charges | @mid,start,w60
+menu_items | inventory | Items: Lute, Key, Canoe, Tent 3, Cabin 2, House 1, Heal 14, Pure 5, Soft 2 | @mid,start,w60,a,w60
+magic_ebo | inventory | ebo White Mage spells L1-L5: CURE ... LIFE, charges 9/7/6/5/4 | @mid,start,w60,down,a,w60,down,a,w60
+magic_cubi | inventory | cubi Black Mage spells L1-L5: FIRE ... WARP | @mid,start,w60,down,a,w60,right,down,a,w60
+equip_weapon | inventory | Weapon screen: E- marks the weapon in hand, four slots each | @mid,start,w60,down*2,a,w60
+equip_armor | inventory | Armor screen: body armor, shield, helmet, gauntlets equipped | @mid,start,w60,down*3,a,w60
+status_ryz | inventory | Status: ryz Fighter L22, 52317 EXP, STR 41, DAMAGE 46, HIT 68% | @mid,start,w60,down*4,a,w60,a,w60
+classup_menu | system | After the class change: Knight, Master, Wh.Wizard, Bl.Wizard sprites | @mid,CLASSUP,start,w60
+bridge_title | cutscene | Crossing the bridge: "And so, their journey begins...", title logo | @mid,OWLOC:91:92,up:16*2,w240
+env_pravoka | gameplay | Pravoka, the port town | @mid,WARP:CB:8F:up
+ship_pravoka | gameplay | The ship at the Pravoka dock, party aboard | @mid_ship
+env_elfland | gameplay | Elfland town | @mid,WARP:7F:D5:down
+env_elfcastle | gameplay | Elf Castle, inside the gate | @mid,WARP:80:D7:up,up:16*3,w60
+env_melmond | gameplay | Melmond, the rotting town | @mid,WARP:4A:97:down
+env_crescent | gameplay | Crescent Lake town | @mid,WARP:D4:D2:up
+canoe_river | gameplay | Canoe on the river by Crescent Lake | @mid_canoe
+env_onrac | gameplay | Onrac, by the sea | @mid,WARP:36:31:down
+env_gaia | gameplay | Gaia, in the far north | @mid,WARP:D6:16:up
+env_lefein | gameplay | Lefein | @mid,WARP:E4:5D:up
+env_ordeals | gameplay | Castle of Ordeals | @mid,WARP:7A:27:up,up:16*2,w60
+env_desert | gameplay | Overworld: the eastern desert | @mid,OWLOC:BD:41
+env_coast | gameplay | Overworld: grassland, coast and snowy mountains | @mid,OWLOC:59:DD
+env_volcano | gameplay | Overworld: Gurgu Volcano in its crater lake | @mid,OWLOC:B5:C7
+airship_landed | gameplay | Airship parked on the grass south of Corneria | @mid,AIRSHIP:9A:A5,OWLOC:92:9E
+airship_flying | gameplay | Flying the airship over Corneria | @mid_airship
+airship_desert | gameplay | Airship over the desert | @mid_airship,OWLOC:BD:41
+env_tof | gameplay | Temple of Fiends | @mid,WARP:79:74:right
+env_marshcave | gameplay | Marsh Cave B1 | @mid,WARP:5F:E6:up
+env_matoya | gameplay | Matoya's Cave | @mid,WARP:A1:6F:up,up:16*2,w60
+env_earthcave | gameplay | Earth Cave B1 | @mid,WARP:3A:B4:up
+env_sarda | gameplay | Sarda's Cave | @mid,WARP:17:B8:up,up:16*2,w60
+env_titan | gameplay | Titan's Tunnel | @mid,WARP:23:A8:up,up:16*2,w60
+env_gurgu | gameplay | Gurgu Volcano B1: lava floor | @mid,WARP:B5:C5:up
+env_icecave | gameplay | Ice Cave B1 | @mid,WARP:BE:B1:up,left:16*2,w60
+env_cardia | gameplay | Cardia islands cave | @mid,WARP:48:2B:up,w60
+env_bahamut | gameplay | Bahamut's cave | @mid,WARP:59:2B:down,w60
+env_mirage | gameplay | Mirage Tower 1F | @mid,poke:602C=01,WARP:BB:34:up
+puzzle_15 | minigame | The 15-puzzle aboard the ship | @mid_ship,PUZZLE
+battle_imps | battle | Random encounter near Corneria: Imps, command menu | @start,poke:00F5=3C,left:16*3,w4*60
+enc_earth | battle | Earth Cave: six Asps | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,!
+enc_marsh | battle | Marsh Cave: Zombies and Ghouls | @mid,WARP:5F:E6:up,ENCOUNTER:up,w420,!
+enc_gurgu | battle | Gurgu Volcano: WzOgre, GrOgre, Hyena | @mid,WARP:B5:C5:up,ENCOUNTER:up,w420,!
+enc_ice | battle | Ice Cave: Cocktrices and Mummies | @mid,WARP:BE:B1:up,ENCOUNTER:left,w420,!
+enc_desert | battle | Desert: Tyro and Wyvern | @mid,OWLOC:BD:41,ENCOUNTER:up,w420,!
+enc_sea | battle | At sea: a school of Sahags | @mid_ship,poke:00F5=3C,left:16,w4*60,w420,!
+enc_tof | battle | Temple of Fiends: a lone Ghoul | @mid,WARP:79:74:right,ENCOUNTER:up,w420,!
+enc_mirage | battle | Mirage Tower: Chimeras | @mid,poke:602C=01,WARP:BB:34:up,ENCOUNTER:up,w420,!
+battle_2hits | battle | cond hits an Asp twice: "2Hits!" 77 DMG, Terminated | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,a,w30,a,w30,a,w30,a,w30,down,w30,a,w40,a,w40,a,w40,down,w30,a,w40,a,w40,a,w40,w45*2,!
+battle_wmagic_list | battle | MAGIC in battle: ebo picks from CURE ... FEAR with charges | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,a,w30,a,w30,a,w30,a,w30,down,w30,a,w40
+battle_cure | battle | ebo casts CURE: ryz "HP up!" | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,a,w30,a,w30,a,w30,a,w30,down,w30,a,w40,a,w40,a,w40,down,w30,a,w40,a,w40,a,w40,w45*15,!
+battle_fire | battle | cubi casts FIRE: the screen flashes | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,a,w30,a,w30,a,w30,a,w30,down,w30,a,w40,a,w40,a,w40,down,w30,a,w40,a,w40,a,w40,w45*21,!
+battle_drink | battle | DRINK: Heal 14, Pure 5 | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,down,w30,down,w30,a,w40
+battle_item | battle | ITEM in battle: equipment that can be used | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,down,w30,down,w30,down,w30,a,w40
+battle_run | battle | RUN: ebo "Close call...." | @mid,WARP:3A:B4:up,ENCOUNTER:up,w420,right,w30,a,w40,right,w30,a,w40,right,w30,a,w40,right,w30,a,w40,w45,!
+battle_perished | battle | Victory: "Monsters perished" | @mid,set:6107=56150:3,OWLOC:90:9D,FIGHT:03:left,w420,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,w1100,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,w40*10
+battle_reward | battle | Reward: EXP up 12P, GOLD 12G | @mid,set:6107=56150:3,OWLOC:90:9D,FIGHT:03:left,w420,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,w1100,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,a,w30,w40*10,a,w60,a,w60
+boss_garland | boss | Garland in the Temple of Fiends | @mid,WARP:79:74:right,FIGHT:7F:up
+boss_pirates | boss | Pirates in the forest | @mid,OWLOC:90:9D,FIGHT:7E:left,w420,!
+boss_astos | boss | Astos | @mid,OWLOC:90:9D,FIGHT:7D:left,w420,!
+boss_vampire | boss | Vampire in the Earth Cave | @mid,WARP:3A:B4:up,FIGHT:7C:left,w420,!
+boss_lich | boss | Lich, fiend of earth, in the Earth Cave | @mid,WARP:3A:B4:up,FIGHT:7A:left
+boss_kary | boss | Kary, fiend of fire, in Gurgu Volcano | @mid,WARP:B5:C5:up,FIGHT:79:up,w420,!
+boss_kraken | boss | Kraken, fiend of water, at sea | @mid_ship,poke:00F5=3C,freeze:006A=78,left:16,w4*60,unfreeze,w420,!
+boss_tiamat | boss | Tiamat, fiend of wind, in the Mirage Tower | @mid,poke:602C=01,WARP:BB:34:up,FIGHT:77:up,w420,!
+boss_chaos | boss | Chaos in the Temple of Fiends | @mid,WARP:79:74:right,FIGHT:7B:up,w420,!
+party_perished | gameover | Game over against Chaos: "ryz party perished" | @start,OWLOC:8F:9E,FIGHT:7B:left,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,w2800
