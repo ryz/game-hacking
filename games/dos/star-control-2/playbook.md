@@ -36,9 +36,20 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   - A position poke right after a conversation can be ignored: leave the planet view and come back
     (`IP:20000:0,w200`, then the planet's IP) before poking again (`hayes_transfer` route).
   - Hayes does not take Radioactives in the *first* talk; he does on the second visit.
-- **State (2026-11-30, scout):** 26 checkpoints, 36 previewed plan lines in `shots.txt`, save `01_start`.
-  Open: the Moon base task (lander touched the energy signature, it vanished, Hayes still asks) and hence the
-  Starbase (Outfit/Shipyard), Fwiffo at Pluto, combat key set in the full game (arrows work).
+  - `K` (kp5) is **not** harmless everywhere: when the load did not drop it, it acts like Enter (report pages,
+    orbit menu -> DISPATCH). After a report the orbit menu keeps the DISPATCH highlight; after a plain lander
+    return it is the main orbit menu (SCAN highlighted): leave orbit with `K,w60,space,w60,up,w30,enter,w200`
+    (`s_earth`). Build long chains flat from one proven checkpoint rather than many short links (moon chain).
+- **Moon base (solved 2026-11-30):** land with the cross on the energy dot: `moon_report` =
+  `@moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,left:24,w5,up:20,w100`
+  -> REPORT FROM SURFACE (4 pages, Enter each), lander lifts off itself (`moon_done`), Hayes: "We found the base,
+  but it was abandoned" (`hayes_moon`) -> Ilwrath Avenger hails and attacks (`ilwrath_talk`, `ilwrath_combat`).
+  The Starbase opens only after that fight (source); it was **not won** here (see Strategy notes).
+- **Combat keys (full game) = Super Melee player 1:** `m`/`,` turn, `.` thrust, `/` fire (ion bolt from the nose),
+  `n` special. `freeze:2bf8c=28` (raw hex) keeps the Nomad alive in combat.
+- **State (2026-11-30, capture):** sets `main` (62) and `start` (35) published; 36 checkpoints; saves
+  `01_start`, `02_after_hayes`. Open: Ilwrath fight -> Starbase (Outfit/Shipyard), more aliens in talk
+  (Spathi, Zoq-Fot-Pik, Melnorme, Syreen, Arilou), bio-scan creatures on a surface, QuasiSpace.
 
 ## Identity
 | Field | Value |
@@ -91,7 +102,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 | Conversation | Up/Down, Enter | pick a reply | verified |
 | | Space | repeat the alien's last phrase | source (addendum) |
 | Combat (full game) | Up / `.` / `4` | thrust (all three moved the Nomad the same way against the probe) | verified (thrust) |
-| | fire / special | not confirmed: weapons showed ARM OFFLINE / DEF OFFLINE at game start | open |
+| | `/` fire, `n` special, `m` / `,` turn (Super Melee player-1 keys) | `/` fires the ion bolt from the nose (`ilwrath_combat` timeline); ARM / DEF OFFLINE is the cyborg status line, ARM turns ACTIVE while firing | verified (fire, turn) |
 | Super Melee | KEYS.EXE shows Player 1: Special `n`, Left `m`, Right `,`, Thrust `.`, Fire `/`; Player 2: `1`..`5` in the same order | verified (KEYS.EXE text screen) |
 | Save name | type, Enter | save slot description | verified |
 
@@ -115,13 +126,23 @@ Input timing: default press (hold 8, wait 40) works; the dropped-first-key rule 
   74.2:226.8, Epsilon Gruis 241.6:368.7 (Spathi), Alpha Tucanae 400.0:543.7 (Zoq-Fot-Pik, source),
   Betelgeuse 412.5:377.0, Arcturus 964.5:579.1.
 
+## Start set (2026-11-30)
+Played honestly from power-on: quiz answered with the right constellation (`type:Ptolemae` for the orange dwarf
+at 215.6 : 044.0, Delta Ptolemae), names typed, only the in-system flights are position shortcuts (`IP`). With
+this timing the Mercury lander did **not** come back (crew 50 -> 42, empty hold): kept as it happened. The set
+ends with the first save, slot 01 "After Hayes" (`saves/02_after_hayes.sav`). Lines: `shots/start/shots.txt`.
+
 ## Shot plan
 Lines with routes are in `shots.txt` (36, all previewed on one sheet 2026-11-30). Categories: boot 1, title 2,
 extra 1 (quiz), menu 5 (main, naming, game menu, melee x2), cutscene 4, gameplay 10 (Sol outer/inner, Earth,
 Earth orbit, Mercury orbit, lander, Luna, HyperSpace, Epsilon Gruis), system 3 (scan data, mineral scan,
 landing site), dialogue 4 (Hayes x2, Ur-Quan drone, Slylandro probe), inventory 1 (cargo), map 1 (starmap),
 battle 3 (encounter, fleet select, combat), save 2, minigame 1 (melee battle).
-Still to route (capture agent):
+**Capture 2026-11-30:** main 62 shots, start 35 (`shots/main`, `shots/start`), both verified from a clean cache.
+Done: moon base (energy/bio scan, landing site, report), Hayes after the base, Ilwrath hail/combat/destruction
+(game over), Ur-Quan encounter and talk, Manifest/Roster/Settings/Quit menus, Starmap zoom and target, Super
+Melee edit/ship list/settings/second battle frame, environment views of four more systems.
+Still to route (next agent):
 - [ ] Starbase menu, Outfit Starship (modules, fuel, landers), Shipyard (escorts, crew) - needs the Moon base
   task solved (or the game-state flag found).
 - [ ] More aliens: Spathi (Fwiffo at Pluto, source: appears in Sol; not seen at Pluto at game start), Zoq-Fot-Pik
@@ -141,9 +162,18 @@ Still to route (capture agent):
 - Hayes: first talk any answers -> leave -> come back with Radioactives: "We are ready to transfer
   radioactives" (enter); 23 more Enter presses (w700 each) run his story and the Moon base request
   (`hayes_transfer` -> `moon_orbit` route).
-- Moon base: energy scan shows one signature; landing at it (`moon_lander`) and driving up (`up:36`) makes it
-  disappear, but Hayes still says "Now we're ready to take care of the moon base". Next try: approach from
-  other directions, stay on it, look at the top window for a report, or read the conversation flag.
+- ~~Moon base: driving up from `moon_lander` reaches it~~ (scout): wrong, the scout's landing was a few pixels
+  west of the dot and `up:36` drove past. Solved 2026-11-30: route in Read first (`moon_report`). The lander
+  view of this DOS version is the small lower-right window; the base is a grey building with red stripes, a
+  red robot bulldozer drives nearby. Lander position 31002 = y (down +), 31004 = x; both are read-only copies.
+- Ilwrath fight (after `hayes_moon`): about 25 calls spent. Found: `/` fires, `m` turns, freezing 2bf8c keeps
+  the Nomad alive (2bf8c is the flagship's live combat crew), spraying `m:4,slash:4,w4` x300 under the freeze
+  did not kill the Ilwrath, which keeps its distance once hit. Not found: the Ilwrath's crew byte (`find` on
+  22 -> falling values gave only coordinates; element records near 32790 / 327e8, stride 0x58, hold facing and
+  positions). Next: search for its crew as a word, or the battery (16) next to it, after a known hit.
+- Encounters: in Alpha Tucanae two green Ur-Quan Dreadnoughts wait at planet II: `urquan_encounter` (fly
+  `right:8,up:200` from the system entry). Spathi at Epsilon Gruis orbit the planet; flying or warping next to
+  them did not trigger contact in 4 tries.
 - Encounters in HyperSpace happen during warps (Slylandro probe near Alpha Tucanae); ATTACK! -> Enter on the
   Nomad starts combat; CONVERSE gives the dialogue tree.
 
@@ -174,7 +204,7 @@ rewrites `DEFGRP.DAT` and `RANDGRP.DAT`.
 |---|---|---|---|
 | 2BF84 | 4 | Resource Units (RU) | poke 4321 -> cargo screen showed 4321 RU |
 | 2BF88 | 4 | fuel x100 (1000 = 10) | value 1000 at start; poke 3150 -> FUEL 31 |
-| 2BF8C | 2 | crew (50) | poke 47 -> CREW 47; drops by 12 while the lander is out |
+| 2BF8C | 2 | crew (50) | poke 47 -> CREW 47; drops by 12 while the lander is out; in combat the live flagship crew (freeze keeps the Nomad alive) |
 | 2BF8E | 2 | total element mass in the hold (Free = 500 - this) | 0 -> 13 after a lander trip |
 | 2BFA9 / 2BFB4 / 2BFBC | 11 / 8 / 16 | drive slots, turning-jet slots, module slots (0x14/0x15/0x16 = empty; 01 thruster, 02 jets, 03 crew pod, 04 storage, 05 fuel tank, 09 gun) | start values match the flagship picture (inferred) |
 | 2BFCC / 2BFD0 | 4 / 4 | HyperSpace position: x*160 / (9999 - y*10)*16 | diff while flying; poke = warp |
@@ -199,7 +229,7 @@ rewrites `DEFGRP.DAT` and `RANDGRP.DAT`.
   not "clean" them without a preview.
 
 ## Checkpoints
-See `checkpoints.txt` (26). Chains: `start` -> `earth` -> `hayes`; `start` -> `mercury_orbit` ->
+See `checkpoints.txt` (36; added 2026-11-30: `moon_report`, `moon_done`, `hayes_moon`, `ilwrath_talk`, `ilwrath_combat`, `urquan_encounter`, start-set chain `s_start` -> `s_mercury` -> `s_lander` -> `s_back` -> `s_earth` -> `s_hayes` -> `s_talked`). Chains: `start` -> `earth` -> `hayes`; `start` -> `mercury_orbit` ->
 `mercury_lander` -> `mercury_rad` -> `earth_rad` -> `hayes_rad` -> `earth_talked` -> `hayes_transfer` ->
 `moon_orbit` -> `moon_lander`; `start` -> `hyperspace` -> `encounter_zfp` -> `combat_probe`, `starmap`,
 `epsilon_gruis`; `start` -> `pluto`, `saved_start`; `melee_menu` -> `melee_teams` -> `melee_battle`.
