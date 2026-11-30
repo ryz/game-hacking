@@ -4,3 +4,52 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/nes/final-fantasy/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+#
+# Scout plan 2026-11-30: routes below were previewed (work/preview/nes/final-fantasy/*.png); uncomment into the
+# working set's shots.txt and check the frame. Checkpoints: title start corneria s_inn_saved mid mid_ship mid_airship mid_canoe.
+# prologue | cutscene | Prologue text: "The world is veiled in darkness..." | w1100
+# class_select | menu | Party creation: four class boxes | @title,down,a,w60
+# party_done | menu | Party: ryz Fighter, cond Bl.Belt, ebo Wh.Mage, cubi Bl.Mage | @title,down,a,w60,PARTY
+# first_control | gameplay | First control below Corneria | @start
+# env_corneria_town | gameplay | Corneria, south entrance | @corneria
+# shop_weapon | shop | Corneria weapon shop | @start,CORNERIA,LOC:04:04,up:16,w120
+# shop_armor | shop | Corneria armor shop | @start,CORNERIA,LOC:3F:04,up:16,w120
+# shop_wmagic | shop | Corneria white magic shop | @start,CORNERIA,LOC:00:3E,up:16,w120
+# shop_bmagic | shop | Corneria black magic shop | @start,CORNERIA,LOC:3C:3E,up:16,w120
+# shop_clinic | shop | Corneria clinic | @start,CORNERIA,LOC:11:3E,up:16,w120
+# shop_item | shop | Corneria item shop | @start,CORNERIA,LOC:14:04,up:16,w120
+# inn_welcome | shop | Inn: "Stay, to save your data." | @corneria,LOC:04:0C,up:16,w120
+# save_reset | save | Inn: "Hold RESET while you turn POWER off!!" | @corneria,LOC:04:0C,up:16,w120,a,w120,a,w120,a,w120
+# env_pravoka | gameplay | Pravoka | @mid,WARP:CB:8F:up
+# env_elfland | gameplay | Elfland | @mid,WARP:7F:D5:down
+# env_melmond | gameplay | Melmond | @mid,WARP:4A:97:down
+# env_crescent | gameplay | Crescent Lake | @mid,WARP:D4:D2:up
+# env_onrac | gameplay | Onrac | @mid,WARP:36:31:down
+# env_gaia | gameplay | Gaia | @mid,WARP:D6:16:up
+# env_lefein | gameplay | Lefein | @mid,WARP:E4:5D:up
+# env_tof | gameplay | Temple of Fiends | @mid,WARP:79:74:right
+# env_earthcave | gameplay | Earth Cave | @mid,WARP:3A:B4:up
+# env_gurgu | gameplay | Gurgu Volcano | @mid,WARP:B5:C5:up
+# env_icecave | gameplay | Ice Cave | @mid,WARP:BE:B1:up
+# env_marsh | gameplay | Marsh Cave | @mid,WARP:5F:E6:up
+# env_mirage | gameplay | Mirage Tower | @mid,poke:602C=01,WARP:BB:34:up
+# ship_pravoka | gameplay | Aboard the ship at Pravoka | @mid_ship
+# canoe_river | gameplay | Canoe on the river by Crescent Lake | @mid_canoe
+# airship_flying | gameplay | Airship over Corneria | @mid_airship
+# bridge_title | cutscene | Bridge scene: "And so, their journey begins..." | @mid,OWLOC:91:92,up:16*2,w240
+# puzzle_15 | minigame | 15-puzzle aboard the ship | @mid_ship,PUZZLE
+# battle_imps | battle | Random encounter: Imps in the forest | @start,poke:00F5=3C,left:16*3,w4*60
+# battle_strike_first | battle | "Chance to strike first" | (Earth Cave ENCOUNTER, see playbook NOENC test)
+# boss_garland | boss | Garland in the Temple of Fiends | @mid,WARP:79:74:right,FIGHT:7F:up
+# boss_lich | boss | Lich in the Earth Cave | @mid,WARP:3A:B4:up,FIGHT:7A:left
+# menu_main | inventory | Main menu, level-22 party | @mid,start,w60
+# menu_items | inventory | Items | @mid,start,w60,a,w60
+# magic_ebo | inventory | White magic list | @mid,start,w60,down,a,w60,down,a,w60
+# magic_cubi | inventory | Black magic list | @mid,start,w60,down,a,w60,right,down,a,w60
+# equip_weapon | inventory | Weapon screen | @mid,start,w60,down*2,a,w60
+# equip_armor | inventory | Armor screen | @mid,start,w60,down*3,a,w60
+# status_ryz | inventory | Status: ryz Fighter L22 | @mid,start,w60,down*4,a,w60,a,w60
+# party_order | system | Party order screen (Select) | @corneria,select,w60
+# classup_menu | system | Promoted classes: Knight, Master, Wh.Wizard, Bl.Wizard | @mid,CLASSUP,start,w60
+# nothing_here | dialogue | "Nothing here." | @corneria,right:16*2,up:16,w30,a,w60
+# party_perished | gameover | "ryz party perished" vs Chaos | @start,OWLOC:8F:9E,FIGHT:7B:left,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,a,w20,w2800

@@ -1,3 +1,11 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title menu: Continue / New Game / Respond Rate (prologue skipped with Start) | pow,TITLE,settle
+start | Overworld outside Corneria, party ryz Fighter, cond Black Belt, ebo White Mage, cubi Black Mage, 400 G | @title,NEWGAME,settle
+corneria | Corneria town, just inside the south entrance (walked from start) | @start,up:16*3,left:16*2,w120,settle
+s_inn_saved | Corneria: after staying at the Inn (30 G), game saved, standing outside the Inn door | @corneria,LOC:04:0C,up:16,w120,a,w120,a,w120,a,w120,a,w120,settle
+mid | Overworld outside Corneria, level-22 party (MIDPARTY): 6845 G, Lute/Key/Canoe, bridge built, ship at Pravoka | @start,MIDPARTY,OWLOC:92:9E,settle
+mid_ship | Aboard the ship at the Pravoka dock (MIDPARTY) | @mid,OWLOC:CB:93,up:16,w60,settle
+mid_airship | Airship airborne just south of Corneria (MIDPARTY, airship poked next to the party) | @mid,AIRSHIP:9A:A5,OWLOC:92:9E,right:16,w60,a,w120,settle
+mid_canoe | In the canoe on the river east of Crescent Lake (MIDPARTY + CANOE) | @mid,CANOE,OWLOC:D7:CF,right:16*2,w60,settle

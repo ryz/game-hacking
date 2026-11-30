@@ -1,8 +1,11 @@
 {
   "slug": "final-fantasy",
-  "title": "final-fantasy",
+  "title": "Final Fantasy",
   "platform": "nes",
   "region": "na",
+  "edition": "NES (USA)",
+  "work": "scouted 2026-11-30: boot and party macros, 8 checkpoints, warp/fight/party macros, RAM map, 1 save; not captured",
+  "open": "main and start sets, design lenses, deeper dungeon floors (teleport recipe), King/Princess scenes, ending",
   "model": "ntsc",
   "rom": "rom/final-fantasy.nes",
   "sha1": "e8f34d93576048528be4cb736f292edb431083e0",
@@ -28,6 +31,54 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "TITLE": "w200,start,w60,settle",
+    "N_RYZ": "down*5,right*7,a,down,left*3,a,right,a,up*4,right*4,a,a,w30",
+    "N_COND": "down*4,right*2,a,down,right*2,a,left,a,up,a,a,w30",
+    "N_EBO": "down*4,right*4,a,left*3,a,down,right*3,a,up*3,right*5,a,a,w30",
+    "N_CUBI": "down*4,right*2,a,down*2,left*2,a,up*2,right,a,right*7,a,a,w60",
+    "PARTY": "a,w30,N_RYZ,down,a,w30,N_COND,down*2,a,w30,N_EBO,down*2,a,w30,N_CUBI",
+    "NEWGAME": "down,a,w60,PARTY,a,w120,settle",
+    "WARP": "poke:0027={0}{1},start,w60,b,w90,{2}:16,w120",
+    "LOC": "poke:0029={0}{1},start,w60,b,w90",
+    "OWLOC": "poke:0027={0}{1},start,w60,b,w90",
+    "CORNERIA": "WARP:91:99:left",
+    "MID_RYZ": "poke:6107=5DCC00,poke:610A=A301C601,poke:6110=29170B2213,poke:6116=010F94110000869D9DA4,poke:6120=2E44221E,poke:6126=15",
+    "MID_COND": "poke:6147=A2C700,poke:614A=60018401,poke:6150=2515091F0D,poke:6156=70128900000000000000,poke:6160=1E3E161F,poke:6166=15",
+    "MID_EBO": "poke:6187=F0C500,poke:618A=F1000701,poke:6190=13101C1215,poke:6196=901492000000999A8C00,poke:61A0=16260D2E,poke:61A6=15",
+    "MID_CUBI": "poke:61C7=B4C800,poke:61CA=C500D300,poke:61D0=0B16230D11,poke:61D6=C20F900000008C9A0000,poke:61E0=0F230634,poke:61E6=15",
+    "MID_MAGIC": "poke:6380=01020300010203000102030001020000,poke:6390=01020000,poke:63A0=0907060503000000,poke:63A8=0908070504000000,poke:63C0=05060800050607000506070005060000,poke:63D0=05070000,poke:63E0=0807060503000000,poke:63E8=0908070504000000",
+    "MID_ITEMS": "set:601C=6845:3,poke:6021=01,poke:6025=01,poke:6031=01,poke:6036=030201,poke:6039=0E0502,poke:6000=01,poke:6008=01,poke:600C=00",
+    "MIDPARTY": "MID_RYZ,MID_COND,MID_EBO,MID_CUBI,MID_MAGIC,MID_ITEMS",
+    "FIGHT": "poke:00F5=3C,freeze:006A={0},{1}:16,w4*60,unfreeze",
+    "ENCOUNTER": "poke:00F5=3C,{0}:16,w4*60",
+    "CLASSUP": "poke:6100=06,poke:6140=08,poke:6180=0A,poke:61C0=0B",
+    "CANOE": "poke:6012=01,poke:6031=01",
+    "AIRSHIP": "poke:6004=01,poke:6005={0}{1}",
+    "PZ": "b+a:4,a:4",
+    "PUZZLE": "a:2,PZ*55,w60",
+    "NOENC": "freeze:00F5=7F"
+  },
+  "ram": {
+    "map": {
+      "addr": "0048",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "wx": {
+      "addr": "0027",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "wy": {
+      "addr": "0028",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "gold": {
+      "addr": "601C",
+      "size": 3,
+      "fmt": "le"
+    }
+  }
 }

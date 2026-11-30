@@ -1,4 +1,4 @@
-# final-fantasy - design reference
+# Final Fantasy (NES) - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,16 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+A turn-based fantasy role-playing game for one player: a party of four "Light Warriors", each given one of six
+classes and a four-letter name at the start (verified, `start` checkpoint), walks a top-down world of towns,
+castles and dungeons and fights random encounters in a side-view battle screen with a command menu (FIGHT,
+MAGIC, DRINK, ITEM, RUN) (verified). Progress is a chain of quests: rescue the princess from Garland, gain a
+ship, a canoe and an airship, relight four orbs by defeating four fiends (Lich, Kary, Kraken, Tiamat), then
+travel 2000 years into the past to defeat Chaos (source). Magic is bought spell by spell in shops and cast from
+per-level charges (verified: magic shops, MAGIC screen with charges per level); a class change halfway through
+promotes every class (source; promoted sprites verified by memory). Saving happens only at inns and with
+Tent/Cabin/House on the overworld (Inn verified, others source). Distinctive: free choice of party
+composition, vehicles that open the world in stages, a hidden 15-puzzle aboard the ship (verified).
 
 ## Documents
 | Document | Covers |
@@ -40,3 +48,4 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| playbook | ../playbook.md | sources of the scout run (Data Crystal RAM and world map pages, ROM tables) |
