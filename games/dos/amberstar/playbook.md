@@ -108,27 +108,28 @@ frames: `kp8,w20` per square is safe in routes.
   labyrinths in 3D, the automap (needs light).
 
 ## Shot plan
-Routes for the verified ones are in `shots.txt`. Categories after `docs/capture-guide.md`.
-- [ ] `boot_thalion` - boot: Thalion Fantasy logo (`@logo`)
-- [ ] `cutscene_painting` - cutscene: intro painting (`@painting`)
-- [ ] `title_screen` - title: AMBERSTAR stone (`@title`)
-- [ ] `menu_makechar` / `menu_makechar_ryz` - menu: character maker, default and after rolling/naming
-- [ ] `cutscene_story` - cutscene: story text at the grave (`@intro`)
-- [ ] `gameplay_graveyard` - first control (`@start`); `env_graveyard_path` (a step or two on)
+Captured 2026-11-30: `shots/main` (42) and `shots/start` (20); routes in `shots.txt` and the sets' `shots.txt`.
+Still open: the lines below without [x]. Categories after `docs/capture-guide.md`.
+- [x] `boot_thalion` - boot: Thalion Fantasy logo (`@logo`)
+- [x] `cutscene_painting` - cutscene: intro painting (`@painting`)
+- [x] `title_screen` - title: AMBERSTAR stone (`@title`)
+- [x] `menu_makechar` / `menu_makechar_ryz` - menu: character maker, default and after rolling/naming
+- [x] `cutscene_story` - cutscene: story text at the grave (`@intro`)
+- [x] `gameplay_graveyard` - first control (`@start`); `env_graveyard_path` (a step or two on)
 - [ ] `dialogue_mist` - graveyard event message ("becoming colder")
-- [ ] `env_twinlake_street`, `env_twinlake_gate`, `env_twinlake_door` - 3D town views (`@twinlake` + moves)
+- [x] `env_twinlake_street`, `env_twinlake_gate`, `env_twinlake_door` - 3D town views (`@twinlake` + moves)
 - [ ] `system_loading` - Loading screen (door step, `!` mid-load)
-- [ ] `gameplay_tavern` - Dancing Dragon interior (`@tavern`); talk to a guest (`dialogue_tavern`)
-- [ ] `shop_horse` - horse merchant (`@horse`); buy a horse if gold allows; `gameplay_horse` riding
+- [x] `gameplay_tavern` - Dancing Dragon interior (`@tavern`); talk to a guest (`dialogue_tavern`)
+- [x] `shop_horse` - horse merchant (`@horse`); buy a horse if gold allows; `gameplay_horse` riding
 - [ ] `dialogue_parents_house`, `dialogue_closed_shop` - message popups
-- [ ] `inventory_equipment` (`f1`), `inventory_stats` (second page, `f1` again or right click portrait)
-- [ ] `hud_panels` - action icon panel (`ACTIONS`), `map_automap` (`ACTIONS,kp1`)
-- [ ] `save_disc_options`, `save_prompt` - disc options and the save question
-- [ ] `system_camp`, `system_magic`, `system_formation`, `system_look`, `system_listen` - each action icon
-- [ ] battle: `battle_menu`, `battle_attack`, `battle_magic`, `battle_result` - first fight (not found yet)
-- [ ] `gameplay_wilderness` (2D overworld), `gameplay_dungeon` (3D labyrinth), `gameplay_boat` - later areas
+- [x] `inventory_equipment` (`f1`), `inventory_stats` (second page, `f1` again or right click portrait)
+- [x] `hud_panels` - action icon panel (`ACTIONS`), `map_automap` (`ACTIONS,kp1`)
+- [x] `save_disc_options`, `save_prompt` - disc options and the save question
+- [x] `system_camp`, `system_magic`, `system_formation`, `system_look`, `system_listen` - each action icon
+- [x] battle: `battle_menu`, `battle_attack`, `battle_magic`, `battle_result` - first fight (not found yet)
+- [x] `gameplay_wilderness` (2D overworld), `gameplay_dungeon` (3D labyrinth), `gameplay_boat` - later areas
 - [ ] party: a recruited member (tavern guests are the likely candidates), `menu_party_join`
-- [ ] `gameover` - party dead (LP 4 makes this easy in the first fight)
+- [x] `gameover` - party dead (LP 4 makes this easy in the first fight)
 
 ## Strategy and walkthrough notes
 - The hero starts with 4 LP, 76 gold, 4 rations, a key, a weapon and armour (verified, `f1`): fights are
@@ -159,7 +160,15 @@ None downloaded. Committed own exports: `saves/README.md`.
 | 21936 | 2 | y (grows to the south) | same |
 | 21938 | 2 | 3D: facing 0 N, 1 E, 2 S, 3 W (2D: other value, 1F32 in the graveyard) | preview --peek after turns |
 
-Gold, LP, map number: not found yet (gold 76 and LP 4 are good `find` targets at the start).
+| 1F974 | 0x1C | live copy of PARTYDAT.SAV: +0 ?, +1 day (15 at start), +2 hour, +3 minute, +4 x, +5 y (bytes), +0x1A map number | dumps at 4 checkpoints, verified by pokes (time, warp) |
+| 1F98E | 1 | map number (65 graveyard, 66 tomb, 67 Twinlake, 68 sewers, 71 tavern, 37 world piece with Twinlake); poked 2 frames after stepping into a door, the door's target loads on that map | verified (`WARP`) |
+| 1F976 / 1F977 | 1 each | hour / minute (start 16:05; each 2D step +5 minutes) | verified |
+| 4AD60 | 0x8F1 | ryz's character record, same layout as CHARDATA.VGA records (0x8F1 bytes each: hero, companions and monsters, names at +0xEF) | RAM |
+| 4AD64 | 1 | ATT (attack ability, %) | RAM (poke changes hits) |
+| 4ADE4 / 4ADE6 | 2 each | LP / max LP (+0x84, +0x86 in a record) | RAM |
+| 4ADEE | 2 | gold (+0x8E), rations at +0x90 | RAM |
+| 4ADF4 | 2 | weapon damage (+0x94; 3 at start), armour at +0x92 | RAM (poke changed damage) |
+| 64528, 64E19, 6570A, 65FFB | 0x8F1 | the four goblin records in the Old Villa fight; LP at +0x84 (25) | RAM: 25 -> 16 after a 9 LP hit |
 
 ## Emulation notes
 - Model `vga-7800`: VGA game from 1992; 7800 cycles (386DX-33) runs intro, maker and game at a sane speed;
@@ -174,7 +183,10 @@ Gold, LP, map number: not found yet (gold 76 and LP 4 are good `find` targets at
 
 ## Checkpoints
 `makechar`, `logo`, `painting`, `title`, `intro` (story text), `start` (graveyard), `twinlake` (arrival),
-`horse` (horse merchant), `tavern` (Dancing Dragon interior). `python3 tools/cachecheck.py dos/amberstar
+`horse` (horse merchant), `tavern` (Dancing Dragon interior), `mist`, `gy2` (graveyard east, below the
+tomb), `tomb`, `lyr25` / `lyr1c` (world map warps), `villa` (attack-or-flee prompt), `battle` (battle screen).
+Map walkers: `tools/walk.py` (3D, DFS) and `tools/bfs2d.py ROUTE [N]` (2D, breadth-first with savestates:
+reachable squares, exits, event popups; pictures in work/scout/amberstar/). `python3 tools/cachecheck.py dos/amberstar
 --flat leaves`: 11/11 reproduce (with two scratch checkpoints), 2026-11-30.
 
 ## Sources
@@ -187,7 +199,24 @@ Gold, LP, map number: not found yet (gold 76 and LP 4 are good `find` targets at
 | ZIP `read1st.txt`, `run.bat` | - | MAKECHAR purpose, launch | 2026-11-30 |
 | archive.org also lists the reference card (vgmuseum_miscgame_amberstar-refcard) | https://archive.org/details/vgmuseum_miscgame_amberstar-refcard | not read | - |
 
+## Map list (MAP_DATA.ALL, RAM number = entry + 1)
+Named (hex RAM number): 41 Graveyard of Twinlake, 42 Tomb of Sir Marillion, 43 City of Twinlake, 44 Sewers below
+Twinlake, 45 House of family, 46 House of Shandra, 47 Tavern The Dancing Dragon, 49 Old Tunnel, 4A Old Villa
+entrance, 4B/4C Old Villa cellar 1/2, 51 Tomb of Pharaoh - shrines, 54/55 Swampstation guardhouse/channels, 56
+Town of Crystal, 59 Secret tunnel, 5D Black Tower entrance, 60 Guild: Black Wizards, 6A Temple of Sansri left
+tower, 6F Realm of Manyeye, 72 Castle of Manyeye entrance, 76 Old Ranger guild, 7A Sprite caves, 8A Dragon Keep
+entrance, 8E Donner's mine, 95 Fortress of Godsbane cellar. 01-3F: world map pieces of Lyramion (25 has
+Twinlake's walls). Warped in at 11,13: many labyrinths are black there (no light).
+
 ## Open questions
+- **Won fight:** at `@battle` with `poke:4AD64=5A,poke:4ADF4=63` ryz hits a goblin for 42 and its LP reads 0,
+  but four goblins still show on the grid next round (round after `battle_round2`). Play two or three more
+  rounds (re-target each round: the pointer moves are in shots.txt `battle_target`) to see the victory screen.
+- **Map events:** exits and people are not in a plain table in conventional or extended memory (searched for
+  target map + x/y); the map files are packed (ICS/ARTS archive, entry: flag, 12-byte name, unpacked size,
+  packed size, offset). The 2D `bfs2d.py` approach (work/) maps squares and events by savestates instead.
+- Midnight in the graveyard and the tomb (hour poked to 23:58, waits): nothing appeared in a few waits.
+- Random outdoor encounters: none in 2 x 40 random steps on world map 28.
 - First fight: where is the first reachable monster (the white figure in the south-east of the graveyard,
   about x20 y19, did not move or attack)? Battle screen keys.
 - Recruiting: who joins in Twinlake (tavern guests?), and how the "ask to join" dialogue works.

@@ -13,40 +13,48 @@ each visual family. A complete table belongs in its own document (items.md, enem
 ## 1. Kinds of content
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
-| Environments | | | |
-| Opponents | | | |
-| Items | | | |
-| Equipment | | | |
-| Abilities / spells | | | |
-| Characters and people | | | |
+| Environments | 151 maps: 63 world map pieces of Lyramion, 88 towns, houses and labyrinths (RAM: map archive) | 14 | - |
+| Opponents | about 40 monster kinds share the character file with the companions (RAM: GIANT RAT, GOBLIN, SKELETON, MUMMY, DRAGON ...) | 1 | - |
+| Items | not counted | ryz's starting kit | - |
+| Characters and people | companions such as Sir Marillion, Gwendolyn, Shandra, Breth, Silk, Torg (RAM: character file) | hero, beggar | - |
 
 ## 2. Environments
-One row per distinct look or place type (tile or wall set, terrain, interior, special place), not per map.
-
 | Environment | Where | What sets it apart | Shots |
 |---|---|---|---|
+| Graveyard | Twinlake | top-down, trees and graves, winding paths | `gameplay_graveyard` |
+| Tomb | Sir Marillion's tomb | blue floor, red carpet, statues | `gameplay_tomb` |
+| Town in 3D | City of Twinlake | grey stone walls under clouds | `env_twinlake_street` |
+| Town in 3D | Town of Crystal | high stone walls | `env_town_crystal` |
+| Tavern | The Dancing Dragon | wooden floor, tables | `gameplay_tavern` |
+| Houses | House of family, House of Shandra | wooden or tiled floors | `env_house_family`, `env_house_shandra` |
+| Stone halls | Swampstation guardhouse, Guild of the Black Wizards | blue stone | `env_swampstation`, `env_guild_black_wizards` |
+| Wilderness | Lyramion | grassland, lake shore with Twinlake's walls, open sea | `env_lyramion_grass`, `env_lyramion_twinlake`, `env_lyramion_sea` |
+| Dark labyrinth | Sewers below Twinlake, Realm of Manyeye | nothing visible without light | `gameplay_dark_sewers`, `env_realm_manyeye` |
+| Green labyrinth | Old Villa | mossy walls (seen in battle) | `battle_screen` |
+| Open-air 3D | Dragon Keep entrance | walls under the sky, mossy floor | `env_dragon_keep` |
 
 ## 3. Opponents
-A spread over families, strengths and behaviours; bosses and named ones marked.
-
 | Opponent | Where met | Family / picture | What it does | Shots |
 |---|---|---|---|---|
+| Goblin (25 LP, RAM) | Old Villa entrance, groups of four | green humanoids with swords | close in on the grid, swing and miss or hit | `battle_screen`, `battle_hit` |
 
 ## 4. Items and equipment
-A spread over types and tiers; the special ones (quest items, cursed, charged) marked.
-
 | Item | Type | Got from | What it does | Shots |
 |---|---|---|---|---|
+| Key, weapon, armour | starting kit | character maker | weapon 3, armour 2 | `inventory_equipment` |
+| Horse | mount | Horse merchant of Twinlake | faster travel (source) | `shop_horse` |
 
 ## 5. Abilities and spells
 | Ability | Who | Cost | What it does | Shots |
 |---|---|---|---|---|
+| Spells | magic classes | SP | not reached: ryz is a warrior without spells | none: no caster in the party |
 
 ## 6. Characters and people
-Playable classes or characters, and the people of the world (shopkeepers, quest givers, rulers).
-
 | Who | Role | Where | Shots |
 |---|---|---|---|
+| ryz | the hero, made in the maker | everywhere | `menu_makechar_ryz`, `cutscene_story` |
+| Anxious old beggar | gives a clue about Sir Marillion's ghost | the Dancing Dragon | `dialogue_beggar` |
+| Horse merchant | sells horses | Twinlake | `shop_horse` |
 
 ## Open questions
-What exists but was not seen, and how it could be reached.
+- Companions joining, other monsters (rats in the sewers), shops' wares.
