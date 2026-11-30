@@ -7,30 +7,32 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 ## Read first
 - **Start:** `rom/sweet-home.nes` (Japanese original, no patch), model ntsc. `python3 tools/play.py --name sweet-home
   start sweet-home --route @start` (entrance hall, Kazuo in control, all five alive, default names).
-- **Text is Japanese** (hiragana only). Glosses for every menu below ("Menus"). The name keyboard has no Latin
-  letters, so "ryz" cannot be typed: the routes answer No to "change Kazuo's name?" and keep the default names.
-- **Macros:** `TITLE` (w120: static title), `NEWGAME` (Start, No to renaming, the whole self-running intro, ~5400
-  frames), `GLASS` (Kazuo steps aside, CHANGE to Asuka, she walks up and vacuums the glass shards), `HALL`
-  (Asuka walks through the north door into the main hall).
-- **Checkpoints:** `title`, `start`, `s_glass`, `s_hall` (main hall, arrival message on screen), `s_room1f`
-  (first room left of the hall, painting), `s_fresco1` (fresco close-up and its menu), `s_team` (Kazuo + Asuka
-  teamed up), `battle_doll` (forced encounter: cursed doll, Asuka alone). All pass `tools/cachecheck.py`.
-- **Menu input:** open the field menu with A, wait `w20`-`w40`, then `down:4,w20` per entry. The CHANGE
-  (こうたい) character list jumps two entries on its first press: from Kazuo, `up:4` picks Akiko, `down:4`
-  Taguchi, `down:4,w20,down:4` Asuka, three `down:4` Emi (verified via 6179).
-- **Messages type out and wait for A.** Pressing A while a box still types is lost: wait `w120`-`w150` before
-  the A that closes it. Walking into a trigger square stops the walk and opens a message, so `up:200` does not
-  mean "walked 200 frames": read x/y (6025/6027) after each walk.
-- **Forced battle:** in a room with encounters (main hall 00 and others, list in RAM map) `poke:617D=00,
-  poke:04A2+sel=00` (Asuka: 04A5) and take a step: the battle opens at once. The enemy is random (maggots in one
-  route, cursed doll in another): vary waits or find the enemy byte (624E, untested as a poke).
-- **Death:** poke the fighter's HP low (`poke:6197=03` for Asuka) and let the enemy hit: a death scene (the
-  victim dragged into a brick wall) then "あすか は しんでしまった!" (Asuka has died!) and the CHANGE list.
-  Verified once with the maggots (route in "Shortcuts").
-- **Traps:** HP and prayer points are stored one lower than shown (stored 149 = "150"). Poking 0050 (game
-  state) to 02/03 breaks the screen: no game-over shortcut found. GIVE UP erases the battery save.
-- **Open:** game-over screen (all five dead?), the route past the floor gap north of the hall, boss rooms
-  (Lady Mamiya), enemy id poke, Game Genie codes (code sites blocked from here).
+- **Text is Japanese** (kana only). Glosses for every screen: `design/interface.md` (the old Menus section lives
+  there now). The name keyboard has no Latin letters: routes keep the default names.
+- **Sets (2026-11-30):** `start` 26 shots (intro to the first save, honest), `main` 94 shots (menus, every tool
+  but the key at work, 22 rooms, all 24 enemies + Lady Mamiya in two forms, battle commands, death). Lenses written.
+- **ROOM WARP (the key shortcut):** from `@start` (Kazuo selected) `WA:RR:XX:YY` puts Akiko in room RR at x/y and
+  switches to her (the CHANGE redraws the room cleanly); `WT`, `WS`, `WE` do the same for Taguchi, Asuka, Emi; with
+  Akiko selected, `WK:RR:XX:YY` brings Kazuo (`@start,WA:20:C8:78,WK:20:B8:68`). Positions must be 8 mod 16
+  (`78`, `88` ...): an x like `70` freezes the controls (fine for a still picture). A spot that is not floor makes
+  the member scream "きゃー!! たすけてー!" - pick another spot. Pokes must come AFTER the field menu opened (the
+  macros do this): poked before, the menu writes the old values back.
+- **Forced battle with a chosen enemy:** `FIGHTS:EE` (Asuka, from `@s_hall,right:40,w120,settle,a,w30`, then
+  `right:100,w120,settle,w200,settle`) or `FIGHTA:EE` (Akiko after `WA`). EE = 624E enemy id 00-17, 1D/1E Lady
+  Mamiya (list in design/content.md). The freeze must be dropped (`unfreeze`) before the enemy can die.
+  Kill: `unfreeze,...,poke:6252=00,a` (enemy HP 6252, 8-bit, dies below 0) - works on maggots, NOT on the zombie.
+- **Macros:** `TITLE`, `NEWGAME`, `GLASS`, `HALL` (scout), `WA/WT/WS/WE/WK`, `FIGHTS/FIGHTA`, `PACE` (right/left).
+- **Checkpoints:** `title`, `start`, `s_glass`, `s_hall`, `s_room1f`, `s_fresco1`, `s_saved` (after the save in
+  room 1F, start-set end), `s_team`, `battle_doll`, `hall0`.
+- **Menu input:** open with A, wait `w40`; `down:4,w20` per entry. After a walk add `w30` before the next
+  direction or the press is lost. Doorway squares allow only up/down.
+- **Messages:** field messages type and wait for A (`w120`-`w150` before it); battle messages advance alone
+  (pick frames with `preview.py --timeline`).
+- **Death:** `poke:6197=03` (Asuka) then FIGHT against the zombie: hit flash, wall scene, "しんでしまった!", CHANGE list.
+- **Poison:** `poke:6180+char=01` -> "X は どくに おかされた!"; Akiko's first-aid kit cures it.
+- **Open:** game over (poking all HP/status dead did not trigger it), Emi's key on a real locked door (two
+  doors tried: "nothing happened"), honest first battle (the hall walk from s_hall never hit an encounter zone),
+  win screen against anything but maggots, item pickup, level-up, final area (room 19 is dark at warp spots).
 
 ## Identity
 | Field | Value |
@@ -72,16 +74,7 @@ Input timing: default press (hold 8, wait 40) works; menus need `w20` after open
 (`w40` right after a walk), single `down:4` presses. See "Read first" for the CHANGE list quirk.
 
 ## Menus (Japanese, gloss)
-- **Field menu (A):** こうたい CHANGE (pick the character to control) / どうぐ ITEMS / はなす TALK ("だれもいない" =
-  nobody here) / なかま TEAM UP (with an adjacent character: "あすか いっしょに いこう!") / しらべる LOOK
-  ("なにもないか..." = nothing) / セーブ SAVE ("でーたを せーぶします。よろしいですか? はい/いいえ", then
-  "げーむを つづけますか?" = continue playing?) / ぎぶあっぷ GIVE UP (あきらめない don't / あきらめる give up, then
-  two yes/no: "data will all be erased", "really?"; erases the save and returns to the title). All verified.
-- **Items (どうぐ):** window titled with the character, the tool, two item lines, a separator, the weapon line.
-  An item -> つかう USE / こうかん TRADE (hand it to a teammate, source for the meaning). Verified layout.
-- **Battle:** たたかう FIGHT / こころ PRAY (heart; gauge, costs prayer points, shown "15/15") / どうぐ TOOL / にげる
-  RUN / よぶ CALL (summon a member not in the battle; list of the others). Right column: HP of all five.
-- **Fresco close-up:** しらべる LOOK ("フレスコが ある..." = there is a fresco) / どうぐ TOOL / もどる BACK / こころ PRAY.
+Moved to `design/interface.md` (screen inventory with every menu, prompt and its gloss).
 
 ## Game structure
 - Five characters, ids 0-4 in RAM order (verified: tool slots and HP): Kazuo かずお (director, lighter
@@ -97,6 +90,7 @@ Input timing: default press (hold 8, wait 40) works; menus need `w20` after open
 - Dead characters stay dead; replacement items appear near their bodies (source). Five endings by survivors (source).
 
 ## Shot plan
+Done 2026-11-30 (main 94, start 26); remaining items are in "Read first" Open and game.json "open".
 Main set (~45). Reach: P = play from a checkpoint, F = forced battle poke, K = poke.
 - [ ] `title_screen` title - `@title` (have)
 - [ ] `intro_van`, `intro_narration`, `intro_door`, `intro_enter`, `intro_lady_mamiya`, `intro_trapped` cutscene - `@title,start,w200,right,w20,a,wN` frames +300, +600, +1200, +2100, +3900, +4500 (preview of 2026-11-30)
@@ -139,7 +133,10 @@ names (かずお, あきこ, たぐち, あすか, えみ), matching all English
 | Death of a member | in battle `poke:6197=03` (Asuka's HP), then FIGHT until the enemy hits | test 2026-11-30 | verified with the maggots |
 | Heal / stats | HP 6194-6198 (shown +1), max 6199-619D, PP 61C6-61CA (shown +1) | Data Crystal + verified | verified read; poke shown in battle |
 | Items | slots 625A/625F (item 1/2), 6264 (weapon) per character, codes in Data Crystal's table | Data Crystal | source |
-| Room warp | per-character room 61FD-6201, current 004B; no clean warp found yet | Data Crystal | not tried |
+| Room warp | macros WA/WT/WS/WE/WK: poke member room 61FD+c, x 046C+c, y 04BD+c with the menu open, then CHANGE to them | capture 2026-11-30 | verified (22 rooms) |
+| Enemy choice | `freeze:624E=EE` before the step (macros FIGHTS/FIGHTA); `unfreeze` once the battle runs | capture 2026-11-30 | verified (all 26 ids) |
+| Win a fight | `unfreeze`, `poke:6252=00` (enemy HP), FIGHT | capture 2026-11-30 | verified on maggots; zombie does not die |
+| Poison | `poke:6180+char=01` | Data Crystal + capture | verified |
 | Debug menu / level select | none found: TCRF page 403 from here | - | unavailable |
 | Game Genie | none found: GameFAQs and gamehacking.org 403 from here | - | unavailable |
 
@@ -157,7 +154,6 @@ Character order everywhere: 0 Kazuo, 1 Akiko, 2 Taguchi, 3 Asuka, 4 Emi.
 | 004B | 1 | room of the selected character (55 entrance, 00 main hall, 1F first left room; 70 during a fresco view, 93 in battle) | Data Crystal; verified |
 | 6179 | 1 | selected character 0-4 | Data Crystal; verified |
 | 6025 / 6027 | 1 / 1 | x / y of the controlled character in pixels (multiple of 16 when standing) | find; verified |
-| 046C-0470 / 0472-0476 | 5 / 5 | x / y of all five (standing positions) | dump; inferred |
 | 6194-6198 | 5 | current HP, shown +1; negative after death | Data Crystal; verified |
 | 6199-619D | 5 | max HP (149, 99, 119, 99, 99 at start) | verified |
 | 61C6-61CA | 5 | current prayer points, shown +1 (14 = "15") | verified (pray cost 2) |
@@ -167,7 +163,11 @@ Character order everywhere: 0 Kazuo, 1 Akiko, 2 Taguchi, 3 Asuka, 4 Emi.
 | 616F-6173 | 5 | partner id | verified (Kazuo -> 03) |
 | 617D | 1 | steps to the next encounter (30 at start); 617F = -1 while a step is counted | Data Crystal; code bank 13 $ABD2 |
 | 04A2-04A6 | 5 | encounter zone per character (index into the room's table; 0 = zone with encounters in the hall) | code; verified |
-| 624E / 6250, 6252 | 1 / 2 | enemy type / enemy HP | Data Crystal; read only |
+| 624E | 1 | enemy type 00-17, 1D/1E Lady Mamiya (freeze before the step picks it) | verified |
+| 6250 / 6252 | 1 / 1 | enemies alive (FF when won) / enemy HP (falls by the damage; below 0 = dead) | find; verified |
+| 046C-0470 / 04BD-04C1 | 5 / 5 | x / y of each member (written to the room on CHANGE) | dump; verified by warps |
+| 6180-6184 | 5 | status: 00 normal, 01 poison (others per Data Crystal) | verified 01 |
+| 6302-6309 | bits | barriers removed (6305 bit 80 = rope in room 20 burned) | Data Crystal; verified 6305 |
 | 61FD-6201 | 5 | room of each character | Data Crystal |
 Rooms without random encounters (table mode 0, bank 13 $BB64): 05 07 16-1D 1F 23-27 29 2A 2F 30 34-36 38-3C
 3E-41 48-4B 4E 55. Room names: Data Crystal "Room Number Value" table (e.g. 29 Lady Mamiya's bedroom, 2F
@@ -188,7 +188,8 @@ Ichirou's study, 45 generator room, 19 final area).
 | s_hall | main hall, Asuka just inside, arrival message "こんなに ひろいのか! まず ひだりの へやを しらべてみようかしら" (so big! let's check the room on the left first) on screen |
 | s_room1f | first room left of the hall (no encounters), painting on the north wall |
 | s_fresco1 | fresco close-up with its menu (Asuka) |
-| s_team | Kazuo and Asuka teamed up (message closed) |
+| s_team | Kazuo and Asuka teamed up (message closed); the field menu does not open from here (unclear why) |
+| s_saved | room 1F after SAVE and "continue? yes" (export 02_first_fresco) |
 | battle_doll | forced battle against a cursed doll (のろいの にんぎょう) in the main hall |
 
 ## Sources

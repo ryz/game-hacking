@@ -1,17 +1,95 @@
 # id | category | caption | route
-# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
-#             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/nes/sweet-home/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
 title_screen | title | Title screen: スウィートホーム, PRESS START | @title
-menu_name_prompt | menu | New game: change Kazuo's name? yes / no | @title,start,w200
-# intro frames: @title,start,w200,right,w20,a,wN with N = 300, 600, 1200, 2100, 3900, 4500 (preview 2026-11-30)
-env_entrance | gameplay | Entrance hall after the intro, rubble over the front door | @start
+menu_name_prompt | menu | New game: change Kazuo's name? (かずお ぷれいやーの なまえを かえますか?) | @title,start,w200
+intro_van | cutscene | Intro: the crew's van at the cursed Mamiya mansion (のろわれた やしき) | @title,start,w200,right,w20,a,w300
+intro_door | cutscene | Intro: the mansion's front door | @title,start,w200,right,w20,a,w1200
+intro_lady_mamiya | cutscene | Intro: Lady Mamiya (まみやふじん) appears: none of you leaves alive | @title,start,w200,right,w20,a,w3900
+intro_trapped | cutscene | Intro: Taguchi: "wh-what now?! we can't get out!!" | @title,start,w200,right,w20,a,w4000,w120*6,w20*2,!
+env_entrance | gameplay | Entrance hall after the intro: the five crew members, rubble at the door | @start
+hud_hp_list | hud | HP list of all five (B button) | @start,b,w60
+menu_pause | menu | Pause: ストップ! (Start) | @start,start,w60
 menu_field | menu | Field menu: change, items, talk, team up, look, save, give up | @start,a,w40
-hud_hp_list | hud | HP list of all five (B) | @start,b,w60
-system_vacuum_glass | system | Asuka cleared the glass shards in front of the north door | @s_glass
-system_team_up | system | Kazuo and Asuka form a team | @s_team
-fresco_closeup | system | First fresco close-up with its menu | @s_fresco1
-battle_doll | battle | Battle: a cursed doll appears | @battle_doll
-# more: menu_change, menu_items, menu_save, menu_giveup (work/scout/sweet-home/menu.txt), battle_menu, battle_pray_gauge, death scene (poke HP), bosses
+menu_change | menu | CHANGE (こうたい): pick the character to control | @start,a,w40,a,w60
+menu_items | inventory | Items (どうぐ): Kazuo carries the lighter (ライター) | @start,a,w40,down:4,w20,a,w60
+menu_item_use | inventory | Item submenu: use (つかう) / trade (こうかん) | @start,a,w40,down:4,w20,a,w60,a,w40
+menu_talk | dialogue | TALK (はなす) with nobody next to Kazuo: だれもいない | @start,a,w40,down:4,w20,down:4,w20,a,w120
+menu_look | dialogue | LOOK (しらべる): なにもないか... (nothing here) | @start,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120
+system_vacuum_used | system | Asuka vacuums the glass shards (そうじきを つかった) | @start,right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60,w20,a,w20,down:4,w30,a,w40,a,w40,a,w90
+system_team_up | system | Kazuo and Asuka form a team (なかま) | @s_team
+dialogue_hall_arrival | dialogue | Main hall: "so big! let's check the room on the left first" | @s_hall
+system_fresco_closeup | system | Fresco close-up with its menu: look, tool, back, pray | @s_fresco1
+dialogue_fresco_look | dialogue | Look at the fresco: "フレスコが ある..." (there is a fresco) | @s_fresco1,a,w150
+system_camera_tool | system | Fresco close-up, TOOL: Taguchi's camera (カメラ) | @start,WT:1F:78:48,up:16,w30,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120,right:4,w20,a,w60
+system_camera_photo | system | The photo shows hidden words: frescoes form riddles in sets of three | @start,WT:1F:78:48,up:16,w30,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120,right:4,w20,a,w60,a,w60,a,w150,a,w150
+system_lighter_used | system | Kazuo uses the lighter (ライターを つかった) on a rope barrier | @start,WA:20:C8:78,WK:20:B8:68,right:32,w30,a,w40,down:4,w20,a,w40,a,w40,a,w20
+system_rope_burning | system | The rope barrier burns away | @start,WA:20:C8:78,WK:20:B8:68,right:32,w30,a,w40,down:4,w20,a,w40,a,w40,a,w150,a,w20,!
+system_poisoned | system | Akiko is poisoned (どくに おかされた!) | @start,WA:1F:78:78,poke:6181=01,w60,settle
+system_medkit_used | system | Akiko uses the first-aid kit (くすりばこを つかった) | @start,WA:1F:78:78,poke:6181=01,w60,settle,a,w40,settle,a,w60,down:4,w30,a,w40,a,w40,a,w60
+system_medkit_cured | system | The poison is gone (どくが きえた!) | @start,WA:1F:78:78,poke:6181=01,w60,settle,a,w40,settle,a,w60,down:4,w30,a,w40,a,w40,a,w60,settle,a,w150
+system_key_nothing | system | Emi's key used where nothing is locked: しかし なにもおこらなかった | @start,WE:20:58:78,down:32,w60,settle,a,w60,down:4,w30,a,w40,a,w40,a,w150,a,w150
+dialogue_ice_voice | dialogue | Ice room: a voice: "here... hurry... hurry..." | @start,WA:49:78:78
+boss_mamiya_bedroom | boss | Lady Mamiya's bedroom: she appears and taunts the crew | @start,WA:29:70:78
+env_main_hall_stairs | gameplay | Main hall: the corridor to the north staircase, the floor gap on the left | @start,WA:00:D8:88
+env_fountain_room | gameplay | Fountain room: a statue fountain inside a stone border | @start,WA:06:78:78
+env_backyard | gameplay | Backyard: hedge and the mansion's outer wall | @start,WA:08:78:78
+env_veranda | gameplay | Veranda: a round stone balcony in the dark | @start,WA:04:78:78
+env_inner_sanctuary | gameplay | Inner sanctuary: pink stone floor and yellow walls | @start,WA:0A:78:78
+env_west_lake | gameplay | West lake: dirt paths along the dark water | @start,WA:10:78:78
+env_sand_trap_room | gameplay | Sand trap room: a whirlpool of sand around the centre | @start,WA:16:78:78
+env_photo_room | gameplay | Photo room: candles along the south wall, a fresco on the north wall | @start,WA:1A:78:78
+env_basement_fire_room | gameplay | Basement fire room: blue floor, a fresco on the north wall | @start,WA:1C:78:78
+env_water_room | gameplay | Water room: a pool behind a row of skulls | @start,WA:23:78:78
+env_gem_room_bridge | gameplay | Room with the gem: wooden bridges over a black void | @start,WA:28:78:78
+env_ichirou_study | gameplay | Ichirou's study: purple carpet, desk and a fresco | @start,WA:2F:78:78
+env_bedroom | gameplay | Bedroom before the lake: three beds and a fireplace | @start,WA:38:78:78
+env_skeleton_room | gameplay | Basement skeleton room: skeletons along the walls | @start,WA:48:78:78
+env_hallway_ring | gameplay | Hallway with the ring: a green corridor with lamps | @start,WA:2C:78:78
+env_fire_hallway | gameplay | Fire hallway: a long grey corridor | @start,WA:05:78:78
+env_coffin_room | gameplay | Coffin room: rows of barrels and a fresco | @start,WA:0C:70:78
+env_south_lake | gameplay | South lake: the mansion wall above the water | @start,WA:0E:70:78
+env_cart_room | gameplay | Cart room: a mine cart on rails | @start,WA:12:70:78
+env_dungeon | gameplay | Dungeon: a narrow green stone passage | @start,WA:15:70:78
+env_rubble_room | gameplay | Big room with rubble: a field of fallen stones | @start,WA:37:70:78
+env_fire_room_basement | gameplay | Basement fire room 3: a blue platform ringed by lava | @start,WA:40:78:78
+battle_wisp | battle | Battle: ひとだま (will-o'-wisp) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:00,right:100,w120,settle,w200,settle
+battle_doll | battle | Battle: のろいの にんぎょう (cursed doll) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:01,right:100,w120,settle,w200,settle
+battle_bats | battle | Battle: こうもり (bats) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:02,right:100,w120,settle,w200,settle
+battle_maggots | battle | Battle: うじむし (maggots) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:03,right:100,w120,settle,w200,settle
+battle_skull_snake | battle | Battle: ドクロへビ (skull snake) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:04,right:100,w120,settle,w200,settle
+battle_mud_man | battle | Battle: つちおとこ (mud man) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:05,right:100,w120,settle,w200,settle
+battle_half_man | battle | Battle: はんしんおとこ (half-body man) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:06,right:100,w120,settle,w200,settle
+battle_mirror | battle | Battle: かがみ (haunted mirror), on its own wall | @s_hall,right:40,w120,settle,a,w30,FIGHTS:07,right:100,w120,settle,w200,settle
+battle_wall_face | battle | Battle: かべがお (wall face), on its own wall | @s_hall,right:40,w120,settle,a,w30,FIGHTS:08,right:100,w120,settle,w200,settle
+battle_mad_dog | battle | Battle: きょうけん (mad dog) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:09,right:100,w120,settle,w200,settle
+battle_person | battle | Battle: ひと (a person) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0A,right:100,w120,settle,w200,settle
+battle_bronze_armor | battle | Battle: どうのよろい (bronze armour) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0B,right:100,w120,settle,w200,settle
+battle_hatchet_man | battle | Battle: ナタおとこ (hatchet man) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0C,right:100,w120,settle,w200,settle
+battle_zombie | battle | Battle: ゾンビ (zombie) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle
+battle_reaper | battle | Battle: しにがみ (reaper) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0E,right:100,w120,settle,w200,settle
+battle_upside_zombie | battle | Battle: さかさゾンビ (upside-down zombie) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0F,right:100,w120,settle,w200,settle
+battle_skeleton | battle | Battle: スケルトン (skeleton) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:10,right:100,w120,settle,w200,settle
+battle_turning_man | battle | Battle: ふりむきおとこ (man who turns round) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:11,right:100,w120,settle,w200,settle
+battle_spirit | battle | Battle: いきりょう (living spirit) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:12,right:100,w120,settle,w200,settle
+battle_skull_ghost | battle | Battle: ドクロゴースト (skull ghost) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:13,right:100,w120,settle,w200,settle
+battle_corpse | battle | Battle: ふらんしたい (rotting corpse) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:14,right:100,w120,settle,w200,settle
+battle_wolf | battle | Battle: おおかみ (wolf) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:15,right:100,w120,settle,w200,settle
+battle_silver_armor | battle | Battle: ぎんのよろい (silver armour) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:16,right:100,w120,settle,w200,settle
+battle_madman | battle | Battle: きょうじん (madman) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:17,right:100,w120,settle,w200,settle
+boss_lady_mamiya | boss | Battle: Lady Mamiya (まみやふじんだ!!) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:1D,right:100,w120,settle,w200,settle
+boss_lady_mamiya_transformed | boss | Lady Mamiya transforms; the children's grudges surround her | @s_hall,right:40,w120,settle,a,w30,FIGHTS:1E,right:100,w120,settle,w200,settle
+battle_menu | battle | Battle menu: fight, pray, tool, run, call; HP of all five | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle
+battle_fight | battle | FIGHT: Asuka attacks, 1 point of damage | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,a,w12*1,!
+battle_enemy_attack | battle | The zombie claws: Asuka takes 70 points of damage | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,a,w12*7,!
+battle_pray_gauge | battle | PRAY (こころ): prayer points 15/15 and the 0-4 gauge | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,right:4,w20,a,w60
+battle_pray_result | battle | Prayer stopped on the gauge: 1 point of damage | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,right:4,w20,a,w60,w30,a,w30
+battle_tool | battle | TOOL (どうぐ) in battle: Asuka's vacuum | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,down:4,w20,a,w60
+battle_call | battle | CALL (よぶ): summon one of the others | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,down:4,w20,down:4,w20,a,w60
+battle_run | battle | RUN (にげる): the zombie's eyes open wide, Asuka is cursed | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,down:4,w20,right:4,w20,a,w150
+battle_win | battle | Maggots defeated: 6 experience points | @s_hall,right:40,w120,settle,a,w30,FIGHTS:03,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,poke:6252=00,a,w24*5,!
+system_hit_flash | battle | A heavy blow: the screen flashes red | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,poke:6197=03,a,w30*1,!
+system_death_scene | system | Death: Asuka is pulled into a brick wall | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,poke:6197=03,a,w30*10,!
+system_death_message | system | "あすか は しんでしまった!" (Asuka has died!) | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,poke:6197=03,a,w30*13,!
+system_death_change | system | After a death: the CHANGE list to pick the next character | @s_hall,right:40,w120,settle,a,w30,FIGHTS:0D,right:100,w120,settle,w200,settle,unfreeze,a,w90,settle,poke:6197=03,a,w30*23,!
+menu_save | save | SAVE (セーブ): save the data? yes / no | @start,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120
+save_continue | save | After saving: continue playing? (げーむを つづけますか?) yes / no | @s_fresco1,down:4,w20,a,w60,settle,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120,a,w150
+menu_giveup | menu | GIVE UP (ぎぶあっぷ): don't give up / give up | @start,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120
