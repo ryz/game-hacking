@@ -67,6 +67,10 @@ preview before writing macros. Check that the padding key is a no-op on that scr
 `@cp,w60`): in Star Control II keypad 5 acts as Enter when the load does not swallow it. Prefer one long flat
 chain from a proven checkpoint to short links that load mid-menu or mid-report.
 
+**Game data in EMS/XMS** (Master of Orion, 2026-11-30): when `find` stays empty, the live data is outside
+conventional memory. Diff the save file the game writes (quick-save before and after one change) instead of RAM,
+and poke by editing the save and loading it through the game's own Continue (`games/dos/master-of-orion/tools/moosave.py`).
+
 ## Models
 `game.json` "model" is `MACHINE[-CYCLES]`: machine `svga` (default), `vga`, `ega`, `cga`, `tandy`, `pcjr` or
 `hercules`; cycles = emulated instructions per millisecond, fixed (default `7800`, about a 386DX-33; `315` =

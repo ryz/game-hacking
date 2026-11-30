@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `play.py export --only FILE[,FILE]`: keep only named files in a DOS save ZIP (games that write a save per turn) | 1 | Master of Orion DOS scout 2026-11-30 |
 | `preview.py --cuts 10,20,30`: one long route shown at N cut points instead of one line per prefix | 1 | River City Ransom NES capture 2026-11-30 |
 | `play.py checkpoint` (scratch) refuses a name already in the game's `checkpoints.txt` | 1 | Final Fantasy NES capture 2026-11-30 |
 | `preview.py --timeline` keeps `freeze:` values held (split its long wait into steps) | 1 | Little Samson NES capture 2026-11-30 |
