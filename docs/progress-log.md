@@ -2,6 +2,18 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
+- Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
+  `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route
+  `w120,down*6,enter,w600` (STARCON2.EXE, intro reached).
+- Scout: boot through Go to Command Line (`starcon2 /s:silent`), 26 checkpoints, `IP`/`HW` warp macros,
+  502-star table from RAM (`games/dos/star-control-2/tools/stars.py`), RAM map (RU, fuel, crew, elements).
+- Capture: `main` 62, `start` 35 (honest to the save after Hayes; quiz answered correctly), lenses, saves
+  01_start and 02_after_hayes. Coordinator cold verify from an empty cache: 62/62, 35/35, 41/41 checkpoints.
+- Starbase menus not reached: after the moon base an Ilwrath Avenger attacks at Earth and wins against the
+  starting Nomad; only Ur-Quan, Ilwrath, Slylandro and Hayes conversations so far. Open items in `game.json`.
+- `play.py shot` refuses unknown flags (wrote `--crop`/`--help` files into the repo root).
+- `docs/emulator/dos.md`: dropped first key after a state load; check the padding key is a no-op.
 ## 2026-11-30 - Darklands (DOS) registered, scouted and captured
 - Owner's upload: Darklands (MicroProse 1992), a 1996-dated re-release ZIP (version 483.07). Registered as
   `dos/darklands`, vaulted (boot route `w120,down,enter`: DARKLAND.EXE is the 2nd DOSBox Pure menu entry). The ZIP's

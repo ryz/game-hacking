@@ -1,0 +1,64 @@
+# id | category | caption | route
+# Main set plan = the published set's lines (2026-11-30 capture run). Start set lines: shots/start/shots.txt.
+boot_accolade | boot | Accolade presents | BOOT,w300
+title_screen | title | Title logo: Star Control II | @title
+title_subtitle | title | Title with the subtitle THE UR-QUAN MASTERS | BOOT,w1200,!
+cutscene_battles | cutscene | Intro: "There were many great battles..." over the starfield | BOOT,w1200,w200*5,!
+cutscene_urquan | cutscene | Intro: "Against the evil Ur-Quan and its Hierarchy of Battle Thralls." | BOOT,w1200,w200*8,!
+cutscene_city | cutscene | Intro: "A huge underground city..." on Vela II | BOOT,w1200,w200*15,!
+cutscene_precursors | cutscene | Intro: "Filled with the technological wonders of ... the Precursors" | BOOT,w1200,w200*16,!
+quiz_starmap | extra | Star Map Trivia Quiz (copy protection): name the star at the given coordinates | @quiz
+menu_main | menu | Start New Game / Load Saved Game / Quit Game | @menu
+naming_captain | menu | New game: Captain / Flagship naming menu, "Enter a name" | @menu,K,enter,w300
+env_sol_outer | gameplay | Sol, outer system: the flagship enters at the edge | @start
+menu_game | menu | Game menu: Save / Load / Settings / Quit / Exit | @start,K,space,w40,down,w30,down,w30,enter,w60
+manifest_menu | menu | Manifest menu: Cargo / Device / Roster | @start,K,space,w40,down,w30,enter,w60
+roster_menu | menu | Roster menu: Assign / Recall | @start,K,space,w40,down,w30,enter,w60,K,down,w30,down,w30,enter,w60
+settings_menu | options | Settings: Music / Sound / Combat / Reading / Names ("Music is ON") | @start,K,space,w40,down,w30,down,w30,enter,w60,K,down,w30,down,w30,enter,w60
+quit_menu | menu | Quit game: No, play! / Yes, quit! / New game | @start,K,space,w40,down,w30,down,w30,enter,w60,K,down,w30,down,w30,down,w30,enter,w60
+save_screen | save | Save Game: ten slots | @start,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200
+load_screen | save | Load Game with the slot "Sol start" | sav:01_start,MENU,K,down,w30,enter,w200
+env_sol_inner | gameplay | Sol, inner planets around the Sun | @start,IP:0:0,w100
+env_earth | gameplay | Earth under the red slave shield, Starbase and Moon in orbit | @earth
+hayes_hail | dialogue | "I am Starbase Commander Hayes of the slave planet Earth." | @hayes,!
+hayes_reply | dialogue | Reply menu: three answers to Hayes | @hayes,w1800
+urquan_drone | dialogue | Ur-Quan Kzer-Za (drone message): "You are trespassing within Ur-Quan space." | @hayes_rad,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700
+earth_orbit | gameplay | Earth orbit: slave shield and surface map | @earth_orbit
+mercury_orbit | gameplay | Mercury orbit: rotating planet, surface map, orbit menu | @mercury_orbit
+scan_data | system | Planet scan: Mercury's orbit, atmosphere, temperature, gravity | @mercury_orbit,K,enter,w60
+scan_mineral | system | Mineral scan of Mercury: deposits on the surface map | @mercury_orbit,K,enter,w60,enter,w400
+lander_target | system | Dispatch: choose the landing site on the map | @mercury_orbit,K,enter,w60,down,down,down,enter,w60
+lander_surface | gameplay | Lander on Mercury's surface (magnified view) | @mercury_lander,K,up:30,w5,!
+cargo | inventory | Manifest: cargo hold with 13 Base metals | @earth_rad,space,w40,down,enter,w40,enter,w60
+moon_orbit | gameplay | Luna orbit | @moon_orbit
+scan_energy_moon | system | Energy scan of Luna: a single energy signature | @moon_orbit,K,enter,w60,down,enter,w400
+scan_bio_moon | system | Biological scan of Luna: life-form readings on the map | @moon_orbit,K,enter,w60,down,down,enter,w400
+moon_landing_site | system | Dispatch on Luna: landing cross over the energy signature | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5
+moon_base_lander | gameplay | Luna: the lander beside the moon base building (lower right window) | @moon_orbit,K,enter,w60,down,enter,w400,enter,w60,down,down,enter,w60,right:108,w5,up:40,w5,enter,w500,w300,!
+moon_report | system | Report from surface: the lander crew explores the abandoned alien base | @moon_report,w300
+hayes_moon | dialogue | Hayes after the moon base: two answers about the abandoned base | @hayes_moon
+ilwrath_hail | dialogue | Ilwrath: "And Now, YOU DIE!" | @ilwrath_talk,w700
+ilwrath_flame | battle | Combat: the Ilwrath Avenger's flamethrower against the Nomad | @ilwrath_combat,w100,w120,!
+nomad_destroyed | gameover | The Nomad explodes with crew 0 under Ilwrath fire | @ilwrath_combat,w100,w120*3,!
+hyperspace | gameplay | HyperSpace just outside Sol | @hyperspace
+starmap | map | Starmap with the range circle around Sol | @starmap
+starmap_zoom | map | Starmap zoomed in around Sol, range circle | @starmap,K,insert,w60
+starmap_target | map | Starmap cursor on a star west of Sol: fuel needed 1.7 | @starmap,K,insert,w60,left:40,w30,enter,w60
+encounter | battle | Encounter in Deep Space: Converse / Attack! / Game | @encounter_zfp
+slylandro_talk | dialogue | Slylandro probe: "Submit or be destroyed!" | @encounter_zfp,K,enter,w600
+fleet_select | battle | Choose a ship for combat: the flagship Nomad | @encounter_zfp,K,down,w30,enter,w300
+combat_probe | battle | Combat: Nomad against a Slylandro probe | @combat_probe,!
+env_epsilon_gruis | gameplay | Epsilon Gruis system (Spathi home) | @epsilon_gruis
+env_alpha_tucanae | gameplay | Alpha Tucanae: two green Ur-Quan ships beside the second planet | @hyperspace,HW:63920:73192,up:60,w400,!
+urquan_encounter | battle | Encounter at Alpha Tucanae Planet II: two Ur-Quan Dreadnoughts | @urquan_encounter
+urquan_talk | dialogue | Ur-Quan Kzer-Za and its Talking Pet: "Or are you a rogue?" | @urquan_encounter,K,enter,w300
+urquan_reply | dialogue | Ur-Quan reply menu: surrender, ask, give up or leave | @urquan_encounter,K,enter,w1200
+env_alpha_centauri | gameplay | Alpha Centauri: a large system with many planets | @hyperspace,HW:24864:144296,up:60,w400,!
+env_delta_gorno | gameplay | Delta Gorno: a blue-white star with several planets | @hyperspace,HW:46448:155880,up:60,w400
+melee_menu | menu | Super Melee: empty teams | @melee_menu
+melee_teams | menu | Super Melee: two Balanced Battle fleets | @melee_teams
+melee_edit | menu | Super Melee team edit: ship list with point costs, Androsynth shown | @melee_teams,K,down,w20,down,w20,down,w20,enter,w60
+melee_ships | menu | Super Melee ship list, later entries: Orz Nemesis to Syreen Penetrator | @melee_teams,K,down,w20,down,w20,down,w20,enter,w60,down*20,w60
+melee_settings | options | Super Melee: Set players (human keyboard 1 and 2) | @melee_teams,K,down,w20,down,w20,down,w20,down,w20,enter,w60
+melee_battle | minigame | Super Melee: Spathi Eluder against Pkunk Fury | @melee_battle,w450,!
+melee_close | minigame | Super Melee: Spathi Eluder and Pkunk Fury at close range | @melee_battle,w450,w150*3,!

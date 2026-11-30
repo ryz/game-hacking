@@ -1,0 +1,77 @@
+{
+  "slug": "star-control-2",
+  "title": "Star Control II",
+  "platform": "dos",
+  "region": "na",
+  "edition": "DOS floppy version (files 1996-12-24, crack loaders STARCON2.COM/MELEE.COM), run as starcon2 /s:silent and melee /s:silent",
+  "work": "captured 2026-11-30: main 62 shots (menus, Sol, Mercury lander, moon base report, Ilwrath attack and game over, Ur-Quan and Slylandro encounters, HyperSpace, Starmap, Super Melee), start 35 (title to first save, honest), 3 lenses, 36 checkpoints, saves 01_start and 02_after_hayes",
+  "open": "Ilwrath fight after the moon base not won (Starbase: Outfit Starship, Shipyard, module and ship prices not seen); more aliens in conversation (Spathi, Zoq-Fot-Pik, Melnorme trade, Syreen, Arilou); lander life-forms and hazards on screen; QuasiSpace; Super Melee victory screen",
+  "model": "svga-7800",
+  "rom": "rom/star-control-2.zip",
+  "sha1": "3b4a580b77bac17a9daff314a1715bb4cf0d4c37",
+  "crc32": "dfa2643f",
+  "size": 4471207,
+  "header": {
+    "files": 59,
+    "programs": [
+      "StarCon2/CHOICE.EXE",
+      "StarCon2/run.bat",
+      "StarCon2/starcon2/KEYS.EXE",
+      "StarCon2/starcon2/MELEE.COM",
+      "StarCon2/starcon2/MELEE.EXE",
+      "StarCon2/starcon2/STARCON2.COM",
+      "StarCon2/starcon2/STARCON2.EXE"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "BOOT": "w120,down*7,enter,w120,type:cd starcon2\\\\starcon2\\n,w30,type:starcon2 /s:silent\\n",
+    "TITLE": "BOOT,w900",
+    "QUIZ": "BOOT,w600,space,w300",
+    "MENU": "QUIZ,enter,w300",
+    "NEWGAME": "MENU,enter,w300,enter,w40,enter,w40,type:ryz\\n,w40,down,enter,w40,type:Nomad\\n,w40,space,w40,space,w40,space,w40,down,enter,w60",
+    "IP": "set:2bfd8={0}:2,set:2bfda={1}:2,w3",
+    "K": "kp5,w10",
+    "LAND": "K,enter,w60,enter,w400,enter,w60,down,down,down,enter,w60,enter,w500",
+    "MBOOT": "w120,down*7,enter,w120,type:cd starcon2\\\\starcon2\\n,w30,type:melee /s:silent\\n",
+    "MMENU": "MBOOT,w900,space,w300,enter,w300",
+    "HW": "set:2bfcc={0}:4,set:2bfd0={1}:4,w5"
+  },
+  "ram": {
+    "ru": {
+      "addr": "2bf84",
+      "size": 4
+    },
+    "fuel100": {
+      "addr": "2bf88",
+      "size": 4
+    },
+    "crew": {
+      "addr": "2bf8c",
+      "size": 2
+    },
+    "ip_x": {
+      "addr": "2bfd8",
+      "size": 2
+    },
+    "ip_y": {
+      "addr": "2bfda",
+      "size": 2
+    },
+    "hs_x16": {
+      "addr": "2bfcc",
+      "size": 4
+    },
+    "hs_y16": {
+      "addr": "2bfd0",
+      "size": 4
+    }
+  }
+}

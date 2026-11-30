@@ -12,6 +12,13 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Star Control II (DOS)
+- Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
+- Worked: preview batches with `?` and `--timeline`; position bytes by diffing three RAM dumps -> `IP`/`HW` warp macros; star table found in RAM by searching Sol's coordinates; the crack loader's string list gave the star names.
+- Friction: DOS dropped-first-key-after-state-load trap (~6 calls); `play.py shot --crop`/`--help` wrote files named after the flags into the repo root; ships enter a planet only by moving into it (several rounds); GameFAQs/StrategyWiki/TCRF 403, archive.org manual OCR the only source.
+- Proposed rule change: docs/emulator/dos.md: after a cached state load some DOS games drop the first key, start continuation routes with a harmless key (`kp5,w10`); backlog: `play.py shot` rejects unknown flags.
+- Corrected: none (28/28 checkpoints reproduce, coordinator looked at the sheet).
+- Status: dropped-key note -> docs/emulator/dos.md (platform fact); `play.py shot` flag check built 2026-11-30.
 ### 2026-11-30 - Darklands (DOS)
 - Task: scout Darklands (DOS): boot, party macro, checkpoints, playbook, main and start shot plans.
 - Worked: one preview per question (6-12 variants per sheet) settled input questions fast: hotkeys vs Enter, hold length, hover-then-key, equipping. archive.org `/stream/.../_djvu.txt` gave the reference card and manual OCR when every other source was blocked. Searching RAM before and after the 8 pf toll found the money in one step.
