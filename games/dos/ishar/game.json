@@ -61,8 +61,13 @@
     "life1": {
       "addr": "14142",
       "size": 2
+    },
+    "section": {
+      "addr": "14F3A",
+      "size": 5,
+      "fmt": "hex"
     }
   },
-  "work": "scouted 2026-11-30: boot (START.EXE, English via keypad 1), 15 checkpoints to the first fight, shop, tavern and a party of two, WARP macro, RAM map, saves; not captured",
-  "open": "capture start and main sets; find more taverns/recruits, a temple, the other regions and a dungeon; units part of gold not found; mouse click on the disk icon does nothing (keypad 9 works)"
+  "work": "captured 2026-11-30: sets main (61) and start (30, played honestly to the first save), three lenses; 17 checkpoints, WARP/WARPF/HIDE macros, map sections decoded (CONT1-6.FIC, live map at 14F4A), 3 saves",
+  "open": "spell casting effect, pick lock result and signpost reading not seen; more opponents (enemy table EN1.FIC not decoded), temple, caves and the walled town not found; region-name rule after section changes; units part of gold"
 }

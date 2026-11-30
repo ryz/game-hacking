@@ -13,40 +13,55 @@ each visual family. A complete table belongs in its own document (items.md, enem
 ## 1. Kinds of content
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
-| Environments | | | |
-| Opponents | | | |
-| Items | | | |
-| Equipment | | | |
-| Abilities / spells | | | |
-| Characters and people | | | |
+| Environments | 6 map sections, 20 region names (ROM text) | meadow, coast, lake, forest edge, village, bridge, oak forests, magic gates | - |
+| Opponents | 20+ monster picture files (BARBARE, ORC, DRAGON, SKELET, ZOMBI, MINOTOR ...) | 2 (warriors, barbarian) | - |
+| Items | - | 6 shop wares | - |
+| Equipment | - | sword, dagger, leather armour, light helmet | - |
+| Abilities / spells | rune spells | Magic missile | - |
+| Characters and people | Aramir + recruits, merchants, tavern folk | 3 party members, merchant, tavern | - |
 
 ## 2. Environments
-One row per distinct look or place type (tile or wall set, terrain, interior, special place), not per map.
-
 | Environment | Where | What sets it apart | Shots |
 |---|---|---|---|
+| Meadow with trees and flowers | Fragonir, the start | open grass, single trees | `gameplay_first_view`, `env_angarahn_meadow` |
+| Rocky coast and lake | Fragonir | water edge | `env_fragonir_coast`, `env_fragonir_lake` |
+| Forest edge | south of Angarahn | blocking wall of trees | `env_angarahn_forest` |
+| Timber village | Angarahn, second village at x=23-27 | tall timber houses, doors | `env_angarahn_houses`, `env_angarahn_village_north`, `gameplay_house_door`, `env_village2_door` |
+| Bridge over the water | x=19-21 y=11 | planks, huts on stilts | `env_bridge`, `env_bridge_end` |
+| Red-trunked oaks | section 2 | different tree set | `env_red_oaks` |
+| Deep forest of giant oaks | section 2 | trunks fill the view | `env_deep_forest`, `system_gate_arrival` |
+| Special places | sections 1 and 3 | magic gates, signposts, a sword in the ground | `system_magic_gate`, `env_signpost`, `env_lake_sign`, `env_sword_meadow` |
+| Interiors | shop, tavern | painted pictures instead of the 3D view | `shop_offer`, `system_tavern` |
 
 ## 3. Opponents
-A spread over families, strengths and behaviours; bosses and named ones marked.
-
 | Opponent | Where met | Family / picture | What it does | Shots |
 |---|---|---|---|---|
+| Three warriors with maces | south of the first Angarahn house | human group | attack together; beaten by about 8 swings | `battle_warriors`, `battle_won` |
+| Barbarian | the bridge at y=11 | single human with a sword | holds the bridge; kills a lone level-1 Aramir | `battle_barbarian`, `battle_party_barbarian` |
+| Krogh | intro, game over | the sorcerer | the enemy of the story | `cutscene_krogh`, `gameover_krogh` |
 
 ## 4. Items and equipment
-A spread over types and tiers; the special ones (quest items, cursed, charged) marked.
-
 | Item | Type | Got from | What it does | Shots |
 |---|---|---|---|---|
+| Sword | weapon | Aramir's start | melee | `inventory_hands` |
+| Dagger | weapon | Angarahn shop, 900 | melee | `shop_bought` |
+| Leather armour (+2) | armour | Angarahn shop, 1800 | protection +2 | `shop_item_armour` |
+| Light helmet (+1), salamander oil, dried mistletoe, a 320 ware | armour, ingredients | Angarahn shop: 1200, 500, 300, 320 | names seen on the message line (verified); the oil and mistletoe are likely rune ingredients (inferred) | `shop_wares` |
 
 ## 5. Abilities and spells
 | Ability | Who | Cost | What it does | Shots |
 |---|---|---|---|---|
+| Magic missile | Unknown (Occult Monk) | not seen | attack spell (by name) | `system_monk_spell` |
+| Write runes | any caster | not seen | compose spells (manual) | `system_write_runes` |
 
 ## 6. Characters and people
-Playable classes or characters, and the people of the world (shopkeepers, quest givers, rulers).
-
 | Who | Role | Where | Shots |
 |---|---|---|---|
+| Aramir | hero, Warrior | start | `inventory_sheet`, `inventory_stats` |
+| Kyrian | Ranger, first recruit | Angarahn tavern | `system_recruit_list`, `system_recruit_card`, `gameplay_party_two` |
+| "Unknown" | hooded Occult Monk | second village tavern | `system_recruit_monk`, `hud_party_three` |
+| Merchant | sells wares | Angarahn shop | `shop_offer` |
 
 ## Open questions
-What exists but was not seen, and how it could be reached.
+Monsters of the other sections (the enemy table EN1.FIC is not decoded); temples, caves and the walled town
+(picture files TEMPLE, MCAVE, VILLE exist) were not found on the maps surveyed.

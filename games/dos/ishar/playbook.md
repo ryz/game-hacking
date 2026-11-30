@@ -13,7 +13,14 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   `CLICK:X:Y` / `RCLICK:X:Y` / `PT:X:Y` take **screen pixels** (320x200; PT moves 4 x X counts),
   `SAVE:name` (keypad 9, Save, OK to the 1000 PO fee, type name, Enter), `LOAD:name`,
   `STATS1` (Aramir's power/exp/gold panel), `WARP:XX:YY` (poke position, turn left+right to redraw: area name
-  and view follow), `PARK` (pointer to the top-right corner, off any text).
+  and view follow), `PARK` (pointer to the top-right corner, off any text), `HIDE` (pointer to 319,199: off
+  screen, use this at the end of every shot), `WARPF:XX:YY:0F` (also pokes the facing copy: unreliable).
+- **Facing after WARP varies** (13F7E is only a copy; the kp1 of WARP is sometimes dropped): always preview with
+  `--peek 13F7C:3` and add kp1/kp3 turns. Moves forward use the facing: 1 N (y-1), 2 E (x+1), 3 S, 4 W.
+- **The island = six 54x90 map sections** CONT1-6.FIC, live copy at 0x14F4A (name "CONTn.FIC" at 0x14F3A),
+  cell = x*90 + y; codes: 00 open, 01-25 scenery, E5/E6 forest, CC-CE water, EB-F6 houses (F0 shop door, ED
+  tavern), AF/B0 magic gates, AB signpost, A9 sword in the ground, DF-E2 giant oaks, 36-39 bridge. Walking east
+  off x=35 loads the next section at x=00 (open rows: `work`-style scan, e.g. `@start,WARP:31:22,kp8*8` = `c2`).
 - **Keys (verified):** keypad 8 forward, 2 back, 4/6 step left/right, 1/3 turn left/right 90 degrees, 7 tactics
   board, 9 disk menu (Ctrl is not needed). Arrow keys = keypad 8/2/4/6. F1 = ACTION menu of member 1, F2 = ATTACK
   of member 1, F3 = ACTION of member 2 (so F(2n-1)/F(2n) per member, source: manual F1-F10). Language menu
@@ -24,8 +31,12 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   (3) The second line of the disk menu is LOAD: a typo there gives "FILE NOT FOUND", not a save failure.
   (4) Houses: walking into a door enters it only for shops/taverns; ordinary houses stay shut (east house at
   x=12 y=3A). (5) Gold shown = thousands word x1000 + a units part not found yet; poke only the thousands.
-- **State:** scouted 2026-11-30; plans for `main` (37 lines) and `start` (21 lines) in `shots.txt`, all previewed.
-  Not captured. Open: more of the island (other regions, temple, dungeons), spells, kill/dismiss votes.
+- **State:** captured 2026-11-30: `main` 61 shots, `start` 30 shots (honest, to the first save), lenses done.
+  Checkpoints added: `party3` (three members, second village), `c2` (section 2). Open: spell effects, pick
+  lock, more opponents (EN1.FIC enemy table not decoded), temple/caves/walled town not located.
+- **Commands (verified):** Kill / Dismiss / First aid = ACTION line, then click the member's portrait (Kyrian
+  at 78,165). Buy = click a ware (names it), then click a portrait (pays at once). Eat/Sleep = tavern line then
+  OK (272,131). Cast spell = ACTION (30,192). Second tavern: `WARP:26:37` then face east, kp8.
 
 ## Identity
 | Field | Value |
@@ -101,15 +112,25 @@ Verified map so far (x right/east, y down/south; coordinates hex):
   **tavern** door east of x=11 y=38 (face east, step forward: `WARP:11:38,kp8` from anywhere facing E); a locked
   house door east of x=11 y=3A.
 - Tavern: Listen (rumour), Eat (meal 500 GP), Sleep (room 900 GP), Recruit (Kyrian, Ranger).
+- Second village x=23-27 y=32-37 (same look): tavern ED at 27:37 (enter from 26:37 facing E; recruit
+  "Unknown", Occult Monk, MAGIC MISSILE 1), shop F0 at 26:32.
+- Bridge y=11 x=19-21 (enter from 17:11 facing E): a barbarian guards it and kills Aramir alone; with
+  `freeze:14142=0C` 16 F2 swings win. The bridge ends at open water (21:11).
+- Magic gate AF at 11:43: walking in from 12:43 facing W lands at 14:0E among great oaks.
+- Section 3 (CONT3, reached by edge walks from `c2`: `WARP:32:00,kp8*4`): sword in the ground at 2A:05,
+  signpost by a lake at 31:4D, a red-veiled gate B0 at 04:34. Section 4 village codes (13:06 shop F0, 16:0A
+  tavern ED) drew as empty grass in the frames taken (facing or region graphics: unclear).
 - Shop: six wares, 320 / 900 / 1800 / 1200 / 500 / 300.
 
 ## Shot plan
 Lines with routes in `shots.txt` (main: active lines; start: `#start` lines), previewed on
 `work/preview/dos/ishar/main_plan.png`, `main_plan_2.png`, `start_plan.png`.
-- main (37): boot 1, cutscene 1, title 2, menu 3, gameplay 9 (4 `env_`), battle 2, gameover 1, system 11,
-  map 1, inventory 3, save 3, shop 2, dialogue 1. Still needed by the capture agent: a clean `hud` with a fuller
-  party, more opponents and regions, a temple, a dungeon, Cast spell, Kill/Dismiss votes, First aid, Pick lock,
-  Eat/Sleep results, buying an item.
+- main: captured 2026-11-30, 61 shots (published `shots/main/`): the scout's 37 plus HUD with three members,
+  monk recruit and two-voter vote, Kill, Dismiss vote, Cast spell lists, Eat and Sleep, ware names and a
+  purchase, the bridge barbarian (two shots), bridge, magic gate and arrival, signposts, second village,
+  section-2 oaks and deep forest, sword in a meadow. Not taken: First aid (no visible change), Pick lock (no
+  result), spell effect, temple, cave, other opponents.
+- start: captured 2026-11-30, 30 shots (published `shots/start/`).
 - start (21): logo -> intro -> title -> language -> first view -> map -> walk south -> house -> fight -> win ->
   village -> tavern -> rumour -> recruit -> card -> vote -> party -> disk menu -> fee -> name -> back in play.
   Played honestly (no pokes).
@@ -151,6 +172,10 @@ Physical addresses (same every boot with this ZIP and model). The block at 0x13F
 | 14136 + 2n | 2 | experience of member n (Aramir 350 after the first fight) | peek against the sheet |
 | 14142 + 2n | 2 | life of member n (12 full, 5 after the fight) | peek, poke not checked on screen |
 | 1415A + 2n | 2 | maximum life? (12, 12) | peek |
+| 14F3A | 10 | name of the loaded map section, "CONT1.FIC" .. "CONT6.FIC" | memory search |
+| 14F4A | 4860 | live map of the section, 54 x 90, cell = x*90 + y (codes in Read first) | matched CONT1.FIC, then CONT2 after an edge walk |
+| 12C80 | 4860 | a second copy of section 1's map (not updated on a section change) | memory search |
+| 13F80 | 1 | 01 at start; poking 02 changed nothing visible (not the section number) | poke test |
 | 1414E + 2n | 2 | gold of member n in thousands (shown x1000 plus a units part kept elsewhere: Kyrian 200) | poke verified for n=0 and n=1 |
 Gold, experience and life live in this conventional-memory block; a full search of extended memory (16 MB) for
 the gold value found nothing, so do not look in EMS.
@@ -164,7 +189,7 @@ the gold value found nothing, so do not look in EMS.
 
 ## Checkpoints
 `checkpoints.txt`, chain title -> language -> start -> wall -> fight -> fight_won -> tavern -> recruit_info ->
-vote -> tavern_party2 -> party2; fight_won -> shop -> shop_wares; start -> disk_menu; fight -> gameover.
+vote -> tavern_party2 -> party2 -> party3; start -> c2; fight_won -> shop -> shop_wares; start -> disk_menu; fight -> gameover.
 Verified with `python3 tools/cachecheck.py ishar --flat leaves` (sheet `work/cachecheck/dos/ishar/sheet.png`).
 
 ## Sources
@@ -178,6 +203,9 @@ Verified with `python3 tools/cachecheck.py ishar --flat leaves` (sheet `work/cac
 | ROM text | memory dump | region names, menu and save strings | 2026-11-30 |
 
 ## Open questions
+- Enemy table EN1.FIC (3640 bytes, big-endian word arrays) not decoded; where the temple (TEMPLE.IO), caves
+  (MCAVE.IO) and the walled town (VILLE.IO) are; the debug teleport in the script ("POSITION X :", "NUMERO DE
+  CONTREE ?", "EDITER TABLEAU ?" near memory 0x1DB23) and its key; codes 26-6E clustered in sections 3-4.
 - Where the units part of gold is kept (Kyrian shows 200 with 0 thousands).
 - Whether the DISK icon answers to some click at all; START2's setup screen (Delete did nothing).
 - F4-F10 for members 2-5 (source only); Cast spell, Kill, Dismiss, First aid, Pick lock untried in full.
