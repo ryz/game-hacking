@@ -1,0 +1,80 @@
+# id | category | caption | route
+# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
+#             minigame ending credits gameover save extra   (docs/capture-guide.md)
+# The plan for the main set (scout 2026-11-30: routes below previewed; the rest of the plan is in playbook.md
+# "Shot plan"). play.py snap writes captured shots to work/shots/nes/river-city-ransom/<set>/shots.txt.
+boot_technos | boot | Technos Japan Corp. presents | w100,!
+menu_mode | menu | Mode select: 1P PLAY / 2P PLAY, Alex and Ryan | MODESEL,settle
+options_speed_level | options | Message speed Slow/Normal/Fast and skill level Novice/Advanced | MODESEL,start,w120,settle
+cutscene_letter | cutscene | Slick's letter: the city captive and Ryan's girlfriend hostage | MODESEL,start,w120,start,w120,settle
+title_screen | title | Title screen: River City Ransom logo | @title
+start_crosstown | gameplay | Cross Town High, the Generic Dudes' turf: first control | @start
+hud_money | hud | Select shows the money ($20.00) instead of the health bar | @start,select,w60
+fight_generic_dudes | gameplay | Generic Dudes with sticks come for Alex at Cross Town High | @start,right:300,w30,!
+menu_pause | menu | Pause menu: Belongings, Password, Level, Status, Help | @start,PAUSE
+save_password | save | Password screen: Alex's and Ryan's passwords and the character grid | @start,PWSCREEN
+inventory_status | inventory | Status: Alex's ten values (late game) beside Ryan's | @pw_max,PAUSE,right*3,w20,a,w60
+inventory_belongings | inventory | Belongings: the six technique books (MShin password) | @pw_mshin,PAUSE,a,w60
+menu_help | menu | Help: what Belongings, Levels and Status do | @start,PAUSE,right*4,w20,a,w60
+mall_grotto | gameplay | Grotto Mall: shop doors, Frat Guys on the street | @pw_grotto
+shop_bakery_menu | shop | Metro Bakery: Donut .80, Muffin .90, Bagel .90, Honey Bun, Croissant | @pw_bakery
+shop_buy_confirm | shop | Metro Bakery: "Is this what you would like?" Yes/No | @pw_bakery,a,w60
+shop_bought | shop | Metro Bakery: Donut bought ($611.65), "Anything else?" | @pw_bakery,a,w60,a,w90
+gameover_ko | gameover | Area 05: Alex fell off the girder, "ALEX has lost all of his power." | @pw_grotto,RUN*5,w30,!
+env_crosstown | gameplay | Cross Town High: the school wall and gate | @pw_max,WARP:00,!
+env_sticksville | gameplay | Sticksville: trash pick-up and houses behind a wall | @pw_max,WARP:01,!
+env_sticksville_mailbox | gameplay | Sticksville: a street of trees, railings and a U.S. Mail box | @pw_max,WARP:03,!
+env_sherman_park | gameplay | Sherman Park: red earth, a bench and the toilet block | @pw_max,WARP:04,!
+env_girder | gameplay | Sticksville: MEN AT WORK, a girder over the building pit | @pw_max,WARP:05,!
+env_waterfront_mall | gameplay | Waterfront Mall: shop fronts under striped awnings | @pw_max,WARP:06,!
+dialogue_roxy | dialogue | Capitol Avenue Bridge: Roxy, "I heard she's in the far right room." | @pw_max,WARP:07,w600,!
+boss_benny_intro | boss | Benny: "Well look who's come to see us, Clyde." | @pw_max,WARP:08,w60,!
+env_downtown_trees | gameplay | Downtown: a road along a wall of trees | @pw_max,WARP:09,!
+env_brick_wall | gameplay | Downtown: brick wall and a hedge by the road | @pw_max,WARP:0A,!
+env_warehouse_inside | gameplay | W.S.L. Co. warehouse inside: crates on purple floors | @pw_max,WARP:0B,!
+env_warehouse | gameplay | W.S.L. Co. warehouse front | @pw_max,WARP:0C,!
+env_thruway | gameplay | Armstrong Thru-way: the tunnel road in the dark | @pw_max,WARP:0E,!
+env_thruway_exit | gameplay | Armstrong Thru-way: the tunnel mouth and the trees | @pw_max,WARP:0F,!
+env_field | gameplay | Downtown: an empty lot with concrete pipes | @pw_max,WARP:10,!
+env_flatirons_mall | gameplay | Flatirons Mall: the STEAK house and shop fronts | @pw_max,WARP:12,!
+env_construction | gameplay | Downtown: construction fence, MEN AT WORK | @pw_max,WARP:13,!
+env_factory_yard | gameplay | Vacant 3rd Wheel Factory: the yard outside | @pw_max,WARP:14,!
+env_factory_floors | gameplay | Factory inside: olive floors on several levels | @pw_max,WARP:15,!
+env_factory_ledge | gameplay | Factory inside: a ledge over a dark drop | @pw_max,WARP:16,!
+env_factory_back | gameplay | Factory: the back with vines on the wall | @pw_max,WARP:17,!
+env_oak_hill_mall | gameplay | Oak Hill Mall: green-striped awnings | @pw_max,WARP:18,!
+env_burb_village | gameplay | Burb Village: Health Club | @pw_max,WARP:1A,!
+env_rch_gym | gameplay | River City High: the gym with a basketball hoop | @pw_max,WARP:1D,!
+env_rch_hall | gameplay | River City High: a hallway with stairs | @pw_max,WARP:1E,!
+env_rch_hall_doors | gameplay | River City High: hallway doors on the top floor | @pw_max,WARP:20,!
+env_rooftop | gameplay | River City High: the rooftop and its fence | @pw_max,WARP:22,!
+shop_cafe | shop | Rise & Shine Cafe (Grotto Mall): drinks and breakfast | @pw_max,WARP:02,right:61,up:120,w300
+shop_sushi | shop | Sushi Bar (Grotto Mall): cheaper or expensive sushi, rolls | @pw_max,WARP:02,right:241,up:120,w300
+shop_books_waterfront | shop | Waterfront Books: Scandal Rag to Indian Lore, 4.50-28.75 | @pw_max,WARP:06,right:91,up:120,w300
+shop_chez_walles | shop | Chez Walle's: Salad Paris, Onion Soup, Cornish Hen, Veal | @pw_max,WARP:06,right:181,up:120,w300
+shop_books_flatirons | shop | Flatirons Books: Stone Hands, Dragon Feet, Fatal Steps | @pw_max,WARP:11,right:91,up:120,w300
+shop_books_oak_hill | shop | Oak Hill Book Store: Stone Hands, Dragon Feet, Grand Slam | @pw_max,WARP:18,right:91,up:120,w300
+shop_read_all | shop | Read All About IT: Stone Hands, Dragon Feet, Javelin Man | @pw_max,WARP:19,right:91,up:120,w300
+shop_chicken | shop | Hack's Chicken Shack: Chicken, Beverages, Fixin's | @pw_max,WARP:19,right:211,up:120,w300
+shop_sauna | shop | Pop's Health Club: Sauna 3.50 | @pw_max,WARP:1A,right:61,up:120,w300
+weapon_pickup | system | Alex picks up a dropped stick | @pw_max,right:200,down:6,left:2,b,up:6,up:6,left:8,up:6,left:8,left:2,b,right:2,b,w20,w20,w20,w20,w20,w20,down:6,down:5,down:3,down:2,right:8,right:5,right:2,right:2,a,w20,!
+weapon_throw | system | Alex throws the stick along the road | @pw_max,right:200,down:6,left:2,b,up:6,up:6,left:8,up:6,left:8,left:2,b,right:2,b,w20,w20,w20,w20,w20,w20,down:6,down:5,down:3,down:2,right:8,right:5,right:2,right:2,a,w20,a,w30,b,!
+boss_moose | boss | Girder: Moose blocks the way, "Hold it! Rocko says punks can't..." | @pw_max,WARP:05,up:6,up:6,right:2,b,right:2,b,up:6,right:2,b,up:6,up:6,right:8,right:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:2,b,right:2,b,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,!
+barf_message | dialogue | A beaten Sticksville tough's last word: Ralph: "BARF!" | @pw_max,WARP:05,up:6,up:6,right:2,b,right:2,b,up:6,right:2,b,up:6,up:6,right:8,right:2,b,right:30,right:30,right:30,right:30,!
+boss_benny_fight | boss | Below the bridge: Alex grabs Benny, his stick on the grass | @pw_max,WARP:08,w420,right:8,right:8,right:8,up:6,right:8,up:6,right:2,b,left:2,b,!
+boss_benny_down | boss | Benny knocked down at the foot of the stairs | @pw_max,WARP:08,w420,right:8,right:8,right:8,up:6,right:8,up:6,right:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:2,b,up:6,up:6,up:6,right:8,right:8,right:8,!
+boss_benny_beaten | boss | Benny: "I'm exhausted and all punched out." | @pw_max,WARP:08,w420,right:8,right:8,right:8,up:6,right:8,up:6,right:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:8,left:8,left:8,left:2,b,left:8,left:8,left:8,left:8,left:8,left:2,b,up:6,up:6,up:6,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,!
+boss_mojo_beaten | boss | Mojo beaten: "Look for THOR in the factory's back room." | @pw_max,WARP:10,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:8,right:2,b,right:2,b,right:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,left:8,left:8,left:8,left:8,left:8,left:8,left:8,left:2,b,left:2,b,left:2,b,up:6,up:6,up:6,up:6,left:2,b,left:2,b,left:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,left:2,b,left:8,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,right:30,right:30,left:8,left:8,left:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,!
+boss_turk | boss | Tunnel mouth: Turk, "I'm a Zombie too and you're a dead man!" | @pw_max,WARP:0f,freeze:04BF=5A,up:6,right:8,right:8,right:2,b,right:2,b,right:2,b,right:2,b,up:6,right:8,right:8,right:2,b,right:2,b,right:2,b,right:8,right:8,right:2,b,right:8,right:8,right:2,b,right:2,b,right:8,right:2,b,right:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:2,b,left:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,!
+boss_turk_fight | boss | Alex and Turk trade blows by the tunnel wall | @pw_max,WARP:0f,freeze:04BF=5A,up:6,right:8,right:8,right:2,b,right:2,b,right:2,b,right:2,b,up:6,right:8,right:8,right:2,b,right:2,b,right:2,b,right:8,right:8,right:2,b,right:8,right:8,right:2,b,right:2,b,right:8,right:2,b,right:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,left:2,b,left:2,b,left:2,b,left:2,b,left:2,b,left:8,left:2,b,left:2,b,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,right:30,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,up:6,left:8,left:8,left:8,left:2,b,left:2,b,left:2,b,left:2,b,right:2,b,right:2,b,!
+ending_cyndi | ending | Classroom: Cyndi, "What took so long?! I'm late for ..." | @pw_max,WARP:21,freeze:04BF=5A,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,!
+ending_ciao | ending | Cyndi leaves: "Thanks a million ALEX, Ciao!" | @pw_max,WARP:21,freeze:04BF=5A,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,down:6,!
+inventory_belongings_items | inventory | Belongings: a Donut and Comic Times carried | @pw_max,PAUSE,a,w60
+menu_belonging_use | menu | Belonging picked: USE / EXIT / THROW AWAY | @pw_max,PAUSE,a,w60,a,w60
+system_eat_donut | system | Using food from Belongings: "ALEX ate the Donut." | @pw_max,PAUSE,a,w60,a,w60,a,w150
+system_read_book | system | Reading Comic Times: "ALEX enjoyed the light reading." | @pw_max,PAUSE,a,w60,a,w60,a,w150,a,w150,a,w60,a,w150,a,w150
+system_book_effect | system | Comic Times read: "WEAPON 2 Up." | @pw_max,PAUSE,a,w60,a,w60,a,w150,a,w150,a,w60,a,w150,a,w150,a,w150
+shop_book_bought | shop | Flatirons Books: Stone Hands bought, $585.50 left, "Anything else?" | @pw_max,WARP:11,right:91,up:120,w300,a,w60,a,w240
+shop_sushi_menu | shop | Sushi Bar: Egg, Octopus, Squid, Conger Eel, Prawn | @pw_max,WARP:02,right:241,up:120,w300,a,w60,a,w240
+system_sauna | system | Pop's Health Club: "ALEX was very uptight and the sauna was so relaxing." | @pw_max,WARP:1A,right:61,up:120,w300,a,w60,a,w240
+extra_mshin_status | extra | Hidden password: Shin with every value 63, Stamina 127 | @pw_mshin,PAUSE,right*3,w20,a,w60

@@ -5,35 +5,40 @@ Status of each fact: **verified** (seen in the emulator, with the route) or **so
 checked). Never delete a fact that turned out wrong: strike it and say what is true.
 
 ## Read first
-- **Start:** `@start` (Alex at Cross Town High, first control, honest new game: stats 15, $20.00) or
-  `@pw_max` (same place, late-game Alex by password: stats 49-61, Stamina/Max Power 121/121, all six
-  techniques, $612.45, Donut + Comic Times, **no boss beaten**). NTSC, ROM `rom/river-city-ransom.nes`.
-- **There is no title before the menu:** power-on -> Technos logo -> "1P PLAY / 2P PLAY" (mode select) ->
-  Message speed / Skill level -> Slick's letter -> title logo -> game. `TITLE` stops on the logo, `NEWGAME`
-  starts play. The menus take Start (A does nothing on the mode select).
-- **Buttons:** A punch, B kick (verified), A+B jump, double-tap a direction to run, Start pause menu, Select
-  swaps the health bar for the money display.
-- **Passwords:** entered and shown in the pause menu (PASSWORD). `PWSCREEN` opens it, `PW_MAX` / `PW_MSHIN`
-  type a password (ERASE x2 first), `PWOK` leaves it and returns to play. New passwords:
-  `games/nes/river-city-ransom/tools/pw.py` (`encode` in Python, `tokens PASSWORD` for the typing route,
-  `shown` decodes the one on screen from RAM). The password keeps stats, money, belongings, techniques and boss
-  flags, **not the place**: a password game continues where it was typed.
-- **Macros:** `TITLE`, `NEWGAME`, `MODESEL` (mode select screen), `PAUSE`/`UNPAUSE`, `PWSCREEN`, `PW_MAX`,
-  `PW_MSHIN`, `PWOK`, `RUN` (run right ~3 s), `LEDGE` (jump right onto a raised exit: area 01 -> Grotto Mall).
-- **Checkpoints:** `title`, `start`, `pw_max`, `pw_mshin`, `pw_grotto` (Grotto Mall, area 02), `pw_bakery`
-  (inside Metro Bakery), `pw_sticks5` (Sticksville area 05, girder over the pit).
+- **Start:** `@pw_max` (late-game Alex by password: stats 49-61, Stamina/Max Power 121/121, all six
+  techniques, $612.45, Donut + Comic Times, no boss beaten) for everything but the `start` set; `@start` is the
+  honest new game. NTSC, ROM `rom/river-city-ransom.nes`.
+- **Warp anywhere: `WARP:NN`** (verified 2026-11-30, capture run): `poke:0046=NN,poke:0036=80,poke:0037=80,w240`
+  asks the game for its own area load. NN is an entrance record (bank 3 file offset 0x643D, 5 bytes each:
+  area, two pointers): records 00-22 = area NN entered from the west, 23-4A = other entrances (e.g. 28 = area
+  05 from the east, 2A = 07 again). Clean picture, gangs spawn normally. 1C is refused (lands in 1B).
+- **Fights: `tools/fightbot.py ROUTE [--advance right|left] [--until-flag] [--shots DIR]`** steers Alex by RAM
+  (P1 x 0083/008C, depth 009E; enemy slots 2-3; enemy Stamina 04C1/04C2) and prints the tokens it pressed: append
+  them to the route and the fight is reproducible. `--advance` walks on while nobody is near and stops at an
+  area change; `--shots` writes a frame every N steps and at boss-flag changes plus a sheet. For bosses add
+  `freeze:04BF=5A` (Stamina held at 90/121, the bar stays plausible). Step counts are not token counts: cut a
+  bot route by steps with a small splitter (`a`/`b` after `left:2`/`right:2` belongs to the same step).
+- **There is no title before the menu:** power-on -> Technos logo -> mode select -> speed/level -> Slick's
+  letter -> title -> game. `TITLE` stops on the logo, `NEWGAME` starts play.
+- **Buttons:** A punch, B kick, A+B jump, double-tap to run, Start pause, Select money. On a dropped weapon A or
+  B picks it up; then A swings, B throws (verified).
+- **Shops:** walk up into a door (`right:N,up:120,w300` after a WARP: door x in "Shops" below). A picks, A
+  buys (YES), one A per result page (`a,w150`), B leaves. Pause menu is two rows: BELONGINGS PASSWORD / LEVEL
+  STATUS HELP (`right*N` walks through them in that order).
+- **Checkpoints:** `title`, `start`, `pw_max`, `pw_mshin`, `pw_grotto`, `pw_bakery`, `pw_sticks5`; start set:
+  `s_fight1` (first gang beaten honestly, $20.50), `s_grotto` (Grotto Mall reached honestly), `s_cafe` (inside
+  Rise & Shine Cafe, $20.50).
 - **Traps that cost calls:**
-  - Pause menu entries are one row in order BELONGINGS, PASSWORD, LEVEL, STATUS, HELP: use `right*N`, down does
-    nothing. Wait 60 frames after Start before moving (presses while the menu slides in are lost).
-  - Shop/menu text types out; presses during typing are lost (`a,w60` per step, not `a,down`).
-  - Area exits can need a height: area 01's exit is a ledge at the top right (`LEDGE`); exits compare the
-    "height above ground" (RAM 00B9) and some need boss flags (RAM 0044/0045).
-  - Area 05 is a girder over a pit: walking off kills ("ALEX has lost all of his power.") and returns you to
-    Grotto Mall with less money. Good for the KO shot, bad for routes.
-  - Poking the area byte (0042) does not warp cleanly (broken or black screen); walk, or find a better warp.
-  - Enemies grab and block; with `pw_max` they fall in one or two hits. Routes through gang areas are not
-    stable to small timing changes: keep checkpoints per area.
-- **State:** scouted 2026-11-30; nothing captured. Open: route east of area 05, boss flag bits, best warp.
+  - Area 05: the "pillar" that stopped the scout is Moose's trigger plus students blocking; the fight bot walks
+    through. The girder area ends at x ~0x1F6; the way on is the WARP.
+  - `settle` at the end of a checkpoint changes what the gangs do next: a route copied from a preview must be
+    built on the same base (s_grotto is built from `@start`, not from `s_fight1`).
+  - Bosses appear by position, not on arrival (except Benny at 08). Rooftop (22): Alex stands still at the
+    door with all progress bits set; Simon not reached (two bot runs).
+  - Poking enemy Stamina to 0 freezes them instead of knocking them out.
+- **State:** captured 2026-11-30: `main` 75 shots, `start` 26 shots, lenses written. Open: bosses Rocko,
+  Blade, Thor, Ivan, Otis, Tex, Dragon Twins, Simon/Slick and the real ending; techniques in motion; weapons
+  other than sticks; wrong-password message.
 
 ## Identity
 | Field | Value |
@@ -96,37 +101,57 @@ Exits are records per area: some need a height (ledge) and some need boss flags 
 area 1C needs bit 4 of 0044, area 20 needs bits 6 and 7; code at bank 3 $8080). Being KO'd returns to the last
 mall (verified once: area 05 pit -> Grotto Mall).
 
+## Shops (verified, capture run)
+Door positions after `WARP:NN` (`right:X,up:120,w300`): 02 Grotto: Rise & Shine Cafe X=61, Metro Bakery 151,
+Sushi Bar 241. 06 Waterfront: Waterfront Books 91, Chez Walle's 181. 11 Flatirons: Flatirons Books 91 (Stone
+Hands, Dragon Feet, Fatal Steps). 18 Oak Hill: Oak Hill Book Store 91 (Stone Hands, Dragon Feet, Grand Slam).
+19: Read All About IT 91 (... Javelin Man 78.25), Hack's Chicken Shack 211. 1A Burb Village: Pop's Health Club
+61 (Sauna 3.50). From s_grotto the cafe is `left:40,up:120,w300`.
+
+## Bosses (verified where a route exists)
+Text table decoded from bank 2 (8 KiB bank, file offset 0x4000+; letters C0-D9 = A-Z, DA-F3 = a-z).
+| Boss | Area | Route / how | Flag set |
+|---|---|---|---|
+| Moose | 05 girder, right half | `rcr` bot `--advance right` from `@pw_max,WARP:05` (84 tokens to his line) | 0044 bit 3 |
+| Benny (+ Clyde) | 08 below the bridge | `@pw_max,WARP:08,w420` + fight bot `--until-flag` | 0044 bit 0 |
+| Mojo | 10 empty lot | bot from `@pw_max,WARP:10`, step 90 | 0044 bit 4 |
+| Turk | 0F tunnel mouth | bot from `@pw_max,WARP:0f,freeze:04BF=5A`, step 225 | 0044 bit 5 |
+| Cyndi scene | 21 classroom | bot from `@pw_max,WARP:21,freeze:04BF=5A`, steps 20-80 | 0044 bit 2 |
+Not met: Rocko, Blade (Sherman Park 04: nothing with flags 00 or 3F), Thor, Ivan, Otis, Tex, Randy & Andy,
+Simon. Spawn suppression: bank 9 $B717 (8 KiB bank 9 at A000) skips a boss type 09-18 whose bit is set
+(tables $B777 byte index, $B787 mask; types 17/18 use 0045 with $B795 and set it when they spawn).
+
 ## Shot plan
-Main set, about 45 shots. Routes for the first ones are in `shots.txt`; the rest need the route east.
-- [ ] `boot_technos` (boot) - Technos Japan Corp. presents: `w100,!`
-- [ ] `menu_mode` (menu) - 1P PLAY / 2P PLAY: `MODESEL`
-- [ ] `options_speed_level` (options) - Message speed / Skill level: `MODESEL,start,w120`
-- [ ] `cutscene_letter` (cutscene) - Slick's letter: `MODESEL,start,w120,start,w120`
-- [ ] `title_screen` (title) - `@title`
-- [ ] `start_crosstown` (gameplay) - first control with banner: `@start`
-- [ ] `hud_money` (hud) - Select: money display `@start,select,w60`
-- [ ] `env_crosstown`, `env_sticksville`, `env_grotto_mall`, `env_girder`, `env_bridge`, `env_downtown`,
+Main set, about 45 shots. Capture 2026-11-30: 75 shots published ([x] done, [~] partly: bosses Moose, Benny, Mojo, Turk and the Cyndi scene; sticks only; [ ] not done). Routes for the first ones are in `shots.txt`; the rest need the route east.
+- [x] `boot_technos` (boot) - Technos Japan Corp. presents: `w100,!`
+- [x] `menu_mode` (menu) - 1P PLAY / 2P PLAY: `MODESEL`
+- [x] `options_speed_level` (options) - Message speed / Skill level: `MODESEL,start,w120`
+- [x] `cutscene_letter` (cutscene) - Slick's letter: `MODESEL,start,w120,start,w120`
+- [x] `title_screen` (title) - `@title`
+- [x] `start_crosstown` (gameplay) - first control with banner: `@start`
+- [x] `hud_money` (hud) - Select: money display `@start,select,w60`
+- [x] `env_crosstown`, `env_sticksville`, `env_grotto_mall`, `env_girder`, `env_bridge`, `env_downtown`,
       `env_warehouse`, `env_tunnel`, `env_park`, `env_factory`, `env_burb`, `env_rch` (gameplay, plain views)
-- [ ] `fight_generic_dudes` (gameplay) - gang with sticks at Cross Town High (`@start,right:300,w30,!`)
-- [ ] `fight_punch`, `fight_kick`, `fight_jump_kick`, `fight_run` (gameplay) - verbs at work against a gang
-- [ ] `weapon_chain`, `weapon_stick`, `weapon_trash_can`, `weapon_rock`, `weapon_crate`, `weapon_tire`
+- [x] `fight_generic_dudes` (gameplay) - gang with sticks at Cross Town High (`@start,right:300,w30,!`)
+- [~] `fight_punch`, `fight_kick`, `fight_jump_kick`, `fight_run` (gameplay) - verbs at work against a gang
+- [~] `weapon_chain`, `weapon_stick`, `weapon_trash_can`, `weapon_rock`, `weapon_crate`, `weapon_tire`
       (system) - pick up / swing / throw (chain dropped by a gang member at area 01, see `run6` preview)
-- [ ] `coins_drop` (system) - beaten student turns into coins
-- [ ] `barf_message` (dialogue) - a gang member's last word ("BARF!"), `Ralph: "You Jerk!"` lines
+- [~] `coins_drop` (system) - beaten student turns into coins
+- [x] `barf_message` (dialogue) - a gang member's last word ("BARF!"), `Ralph: "You Jerk!"` lines
 - [ ] `technique_*` (system) - each of the six techniques in use (Stone Hands, Dragon Feet, Grand Slam, Acro
       Circus, Javelin Man, Fatal Steps) with `pw_max`
-- [ ] `mall_grotto` (gameplay) `@pw_grotto`; `shop_bakery_menu` (shop) `@pw_bakery`;
+- [x] `mall_grotto` (gameplay) `@pw_grotto`; `shop_bakery_menu` (shop) `@pw_bakery`;
       `shop_buy_confirm` (shop); `shop_eat` (system: the eating picture and stat rise); `shop_bookstore`,
       `shop_sushi`, `shop_other_malls` (one per shop type: food, books, sauna/clothes etc.)
-- [ ] `inventory_belongings` (inventory) `@pw_mshin,PAUSE,a,w60` (six books); `inventory_read_book` (system)
-- [ ] `inventory_status` (inventory) `@pw_max,PAUSE,right*3,w20,a,w60`
-- [ ] `options_level` (options) pause LEVEL; `menu_help` (menu) pause HELP; `menu_pause` (menu)
-- [ ] `save_password` (save) `@start,PWSCREEN`; `save_wrong_password` (save) - "Wrong password."
-- [ ] `extra_mshin` (extra) - hidden password accepted, name "Shin"
-- [ ] `boss_benny_clyde`, `boss_<each>` (boss) - 4-6 bosses with their opening line
-- [ ] `gameover_ko` (gameover) - "ALEX has lost all of his power." (`@pw_sticks5` + walk into the pit;
+- [x] `inventory_belongings` (inventory) `@pw_mshin,PAUSE,a,w60` (six books); `inventory_read_book` (system)
+- [x] `inventory_status` (inventory) `@pw_max,PAUSE,right*3,w20,a,w60`
+- [x] `options_level` (options) pause LEVEL; `menu_help` (menu) pause HELP; `menu_pause` (menu)
+- [~] `save_password` (save) `@start,PWSCREEN`; `save_wrong_password` (save) - "Wrong password."
+- [x] `extra_mshin` (extra) - hidden password accepted, name "Shin"
+- [~] `boss_benny_clyde`, `boss_<each>` (boss) - 4-6 bosses with their opening line
+- [x] `gameover_ko` (gameover) - "ALEX has lost all of his power." (`@pw_sticks5` + walk into the pit;
       the `r5` route `@pw_grotto,RUN*5,w30,!` shows it)
-- [ ] `ending_rescue`, `boss_slick` (ending/boss) - River City High rooftop
+- [~] `ending_rescue`, `boss_slick` (ending/boss) - River City High rooftop
 - [ ] `mode_2p` (gameplay) - 2P mode needs a second controller: not supported; skip or show the menu only
 
 Start set (`s_...` checkpoints, honest from `@start`): power-on, mode select, options, letter, title, Cross
@@ -210,8 +235,8 @@ fixed wait. Sprite flicker with many students on screen (choose frames with `--t
 
 ## Open questions
 - Which bit of 0044/0045 belongs to which boss (table at bank 9 $B787/$B795, exit masks bank 3 $A2FF).
-- The way east from area 05, and the entrances of Sherman Park (04) and Waterfront Mall (06).
-- A clean warp (the exit record pointer $2A/$2B is read at bank 2 $BC69; a `rom:` patch or the transition
+- ~~The way east from area 05 ...~~ Bypassed by `WARP` (every area enters cleanly); the walking connection 05 -> 06 is still not mapped.
+- ~~A clean warp~~ Found: `WARP:NN` (Read first).
   state 0036/0037 might do it).
 - 04DF bits 6-7 (more techniques? Mach Punch/Kick are said to come from Will Power/Agility, not books).
-- Weapon pick-up button and throwing: source only.
+- ~~Weapon pick-up button and throwing: source only.~~ Verified: A or B on the weapon picks it up, A swings, B throws (`weapon_pickup`, `weapon_throw`).
