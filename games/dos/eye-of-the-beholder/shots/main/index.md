@@ -1,6 +1,6 @@
 # Eye of the Beholder - shots: main
 
-Platform dos, region na, model svga-7800, ROM SHA-1 `7d3aa61f8b9551637c4c6a6525aa476ecf82abe8`. 85 shots. Contact sheet: [eye-of-the-beholder_dos_na_set_sheet.png](eye-of-the-beholder_dos_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform dos, region na, model svga-7800, ROM SHA-1 `7d3aa61f8b9551637c4c6a6525aa476ecf82abe8`. 90 shots. Contact sheet: [eye-of-the-beholder_dos_na_set_sheet.png](eye-of-the-beholder_dos_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -34,11 +34,16 @@ Platform dos, region na, model svga-7800, ROM SHA-1 `7d3aa61f8b9551637c4c6a6525a
 | env_l1_ladder | gameplay | Level 1: a dead end with a ladder on the wall | yes | [png](eye-of-the-beholder_dos_na_gameplay_env_l1_ladder.png) |
 | item_rock_taken | gameplay | "Rock taken.": the rock on the mouse pointer | yes | [png](eye-of-the-beholder_dos_na_gameplay_item_rock_taken.png) |
 | item_rock_thrown | gameplay | The rock thrown from the pointer down the corridor | no | [png](eye-of-the-beholder_dos_na_gameplay_item_rock_thrown.png) |
+| item_backpack_take | inventory | Iron rations taken from RYZ's backpack onto the pointer | yes | [png](eye-of-the-beholder_dos_na_inventory_item_backpack_take.png) |
+| item_on_pointer | gameplay | Back in the hallway with the iron rations on the pointer | yes | [png](eye-of-the-beholder_dos_na_gameplay_item_on_pointer.png) |
+| item_dropped | gameplay | The iron rations dropped on the hallway floor | yes | [png](eye-of-the-beholder_dos_na_gameplay_item_dropped.png) |
+| item_picked_up | gameplay | The rations picked up from the floor again | yes | [png](eye-of-the-beholder_dos_na_gameplay_item_picked_up.png) |
+| item_backpack_put | inventory | The rations put back into RYZ's backpack | yes | [png](eye-of-the-beholder_dos_na_inventory_item_backpack_put.png) |
 | gameplay_door_bones | gameplay | Level 1: a closed door, a skeleton on the floor | yes | [png](eye-of-the-beholder_dos_na_gameplay_gameplay_door_bones.png) |
 | gameplay_drain | gameplay | Level 1: a drain grate in the wall, bones on the floor | yes | [png](eye-of-the-beholder_dos_na_gameplay_gameplay_drain.png) |
 | gameplay_lever | gameplay | Level 1: the wall switch next to the door | yes | [png](eye-of-the-beholder_dos_na_gameplay_gameplay_lever.png) |
 | gameplay_door_open | gameplay | Level 1: the door open after the switch | yes | [png](eye-of-the-beholder_dos_na_gameplay_gameplay_door_open.png) |
-| inventory_ryz | inventory | RYZ's equipment screen: backpack, body slots, HP and food | yes | [png](eye-of-the-beholder_dos_na_inventory_inventory_ryz.png) |
+| inventory_ryz | inventory | RYZ's equipment screen in a sewer hallway: backpack, body slots, HP and food | yes | [png](eye-of-the-beholder_dos_na_inventory_inventory_ryz.png) |
 | inventory_ryz_info | inventory | RYZ's character info: fighter, abilities, 5000 EXP, level 3 | yes | [png](eye-of-the-beholder_dos_na_inventory_inventory_ryz_info.png) |
 | inventory_condi | inventory | CONDI's equipment screen | yes | [png](eye-of-the-beholder_dos_na_inventory_inventory_condi.png) |
 | inventory_ebo_info | inventory | EBO's character info: fighter/cleric | yes | [png](eye-of-the-beholder_dos_na_inventory_inventory_ebo_info.png) |

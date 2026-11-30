@@ -202,7 +202,10 @@ save; then the `start` set ends there.
 ## Capture recipes (2026-11-29)
 - Items: floor items are taken by clicking them in the view (`CLICK:45:114` takes the start rock after `kp9`;
   "Rock taken."); with an item on the pointer, a click into the upper view throws it (`CLICK:88:30`). `g` at the
-  start square did not take the rock in a route.
+  start square did not take the rock in a route. Drop: with an item on the pointer, click the floor at the
+  bottom edge of the view, left or right half (`CLICK:45:114`, `CLICK:130:114`); a click higher (y 95-106) keeps
+  it on the pointer. Click it there again to take it back. Backpack slot of RYZ's iron rations: `CLICK:205:44`
+  on the equipment screen (`i`). Empty hallway for inventory shots: `@saved,WARP:A702:01` (2026-11-30).
 - Buttons beside doors: click the button (`CLICK:135:37` at level 2 (4,20) facing E); the door rises in about
   30 frames (`preview.py --timeline 8:15`).
 - Level-up: `@kobold1,set:32307=7998:4,RCLICK:300:85,w20,CLICK:110:133,w120` ("RYZ has gained a level").

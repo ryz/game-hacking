@@ -28,12 +28,17 @@ env_l1_dark | gameplay | Level 1: a corridor ending in darkness | @saved,WARP:30
 env_l1_ladder | gameplay | Level 1: a dead end with a ladder on the wall | @saved,WARP:8100:02,PT:316:196
 item_rock_taken | gameplay | "Rock taken.": the rock on the mouse pointer | @saved,kp9,w20,CLICK:45:114,w20
 item_rock_thrown | gameplay | The rock thrown from the pointer down the corridor | @saved,kp9,w20,CLICK:45:114,w20,CLICK:88:30,w4,!
+item_backpack_take | inventory | Iron rations taken from RYZ's backpack onto the pointer | @saved,WARP:A702:01,i,w60,CLICK:205:44,w20,PT:240:60
+item_on_pointer | gameplay | Back in the hallway with the iron rations on the pointer | @saved,WARP:A702:01,i,w60,CLICK:205:44,w20,i,w60,PT:100:70
+item_dropped | gameplay | The iron rations dropped on the hallway floor | @saved,WARP:A702:01,i,w60,CLICK:205:44,w20,i,w60,CLICK:130:114,w40,PT:316:196
+item_picked_up | gameplay | The rations picked up from the floor again | @saved,WARP:A702:01,i,w60,CLICK:205:44,w20,i,w60,CLICK:130:114,w40,CLICK:130:114,w30
+item_backpack_put | inventory | The rations put back into RYZ's backpack | @saved,WARP:A702:01,i,w60,CLICK:205:44,w20,i,w60,CLICK:130:114,w40,CLICK:130:114,w30,i,w60,CLICK:205:44,w20,PT:316:196
 gameplay_door_bones | gameplay | Level 1: a closed door, a skeleton on the floor | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,PT:316:196
 gameplay_drain | gameplay | Level 1: a drain grate in the wall, bones on the floor | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,kp9,w20,PT:316:196
 gameplay_lever | gameplay | Level 1: the wall switch next to the door | @saved,kp9,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp7,w20,kp8,w20,kp4,w20,PT:316:196
 gameplay_door_open | gameplay | Level 1: the door open after the switch | @door1,PT:316:196
-inventory_ryz | inventory | RYZ's equipment screen: backpack, body slots, HP and food | @saved,i,w60
-inventory_ryz_info | inventory | RYZ's character info: fighter, abilities, 5000 EXP, level 3 | @saved,i,w60,p,w60
+inventory_ryz | inventory | RYZ's equipment screen in a sewer hallway: backpack, body slots, HP and food | @saved,WARP:A702:01,PT:316:196,i,w60
+inventory_ryz_info | inventory | RYZ's character info: fighter, abilities, 5000 EXP, level 3 | @saved,WARP:A702:01,PT:316:196,i,w60,p,w60
 inventory_condi | inventory | CONDI's equipment screen | @saved,f2,w10,i,w60
 inventory_ebo_info | inventory | EBO's character info: fighter/cleric | @saved,f3,w10,i,w60,p,w60
 inventory_cubi | inventory | CUBI's equipment screen, spell book in hand | @saved,f4,w10,i,w60

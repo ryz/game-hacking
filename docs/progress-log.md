@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Eye of the Beholder: inventory in a hallway, dropping and picking up items
+- Owner's request: `inventory_ryz` and `inventory_ryz_info` retaken in an empty sewer hallway (were in front of
+  the cave-in); five new shots: rations taken from the backpack, on the pointer, dropped, picked up, put back.
+  Drop/take hotspot: the bottom edge of the view (y 114), higher clicks keep the item on the pointer.
+  `main` 90, verified from an empty cache.
+
 ## 2026-11-29 - Eye of the Beholder (DOS 1.7) registered, vaulted, scouted and captured
 - Boot through START.EXE (VGA, no sound, mouse); EOB.EXE alone exits. First DOS game played with the mouse:
   2 counts per pixel, PT/CLICK/RCLICK macros (dos.md). EOBDATA.SAV in the release is the pre-made party.

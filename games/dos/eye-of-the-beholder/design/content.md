@@ -37,6 +37,7 @@ Check: `python3 tools/lenses.py dos/eye-of-the-beholder`.
 | Item | Type | Got from | What it does | Shots |
 |---|---|---|---|---|
 | Rock | missile | the floor at the start and elsewhere | thrown from the pointer **(verified)** | `item_rock_taken`, `item_rock_thrown` |
+| Iron rations | food | every character's backpack at the start | refill the FOOD bar; can be dropped and taken back **(verified for dropping)** | `item_backpack_take`, `item_dropped` |
 | Weapons, armour, spell book, holy symbol | starting equipment | character generation | in hand and on the body slots **(verified)** | `inventory_ryz`, `inventory_condi`, `inventory_cubi` |
 
 ## 5. Abilities and spells
