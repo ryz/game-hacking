@@ -4,3 +4,14 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/nes/sweet-home/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+title_screen | title | Title screen: スウィートホーム, PRESS START | @title
+menu_name_prompt | menu | New game: change Kazuo's name? yes / no | @title,start,w200
+# intro frames: @title,start,w200,right,w20,a,wN with N = 300, 600, 1200, 2100, 3900, 4500 (preview 2026-11-30)
+env_entrance | gameplay | Entrance hall after the intro, rubble over the front door | @start
+menu_field | menu | Field menu: change, items, talk, team up, look, save, give up | @start,a,w40
+hud_hp_list | hud | HP list of all five (B) | @start,b,w60
+system_vacuum_glass | system | Asuka cleared the glass shards in front of the north door | @s_glass
+system_team_up | system | Kazuo and Asuka form a team | @s_team
+fresco_closeup | system | First fresco close-up with its menu | @s_fresco1
+battle_doll | battle | Battle: a cursed doll appears | @battle_doll
+# more: menu_change, menu_items, menu_save, menu_giveup (work/scout/sweet-home/menu.txt), battle_menu, battle_pray_gauge, death scene (poke HP), bosses

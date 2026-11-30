@@ -1,6 +1,6 @@
 {
   "slug": "sweet-home",
-  "title": "sweet-home",
+  "title": "Sweet Home",
   "platform": "nes",
   "region": "jp",
   "model": "ntsc",
@@ -28,6 +28,61 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "TITLE": "w120",
+    "NEWGAME": "start,w200,right,w20,a,w5400",
+    "GLASS": "right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60,w20,a,w20,down:4,w30,a,w40,a,w40,a,w90,a,w60",
+    "HALL": "up:100,w120,a,w30,up:100,w200"
+  },
+  "ram": {
+    "state": {
+      "addr": "0050",
+      "size": 1
+    },
+    "room": {
+      "addr": "004B",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "sel": {
+      "addr": "6179",
+      "size": 1
+    },
+    "x": {
+      "addr": "6025",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "y": {
+      "addr": "6027",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "hpK": {
+      "addr": "6194",
+      "size": 1
+    },
+    "hpA": {
+      "addr": "6195",
+      "size": 1
+    },
+    "hpT": {
+      "addr": "6196",
+      "size": 1
+    },
+    "hpS": {
+      "addr": "6197",
+      "size": 1
+    },
+    "hpE": {
+      "addr": "6198",
+      "size": 1
+    },
+    "enc": {
+      "addr": "617D",
+      "size": 1
+    }
+  },
+  "work": "scouted 2026-11-30: boot, intro, 8 checkpoints, RAM map, menus glossed, forced battles; not captured",
+  "open": "game-over screen; critical path past the main hall; bosses incl. Lady Mamiya; enemy id poke; no Game Genie/TCRF (sites blocked)"
 }

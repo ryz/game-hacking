@@ -1,3 +1,11 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title screen PRESS START (static) | pow,TITLE,settle
+start | Entrance hall (room 55), first control as Kazuo after the intro, default names kept | @title,NEWGAME,settle
+s_glass | Entrance: Asuka has vacuumed the glass shards before the north door (Kazuo moved aside) | @start,GLASS,settle
+s_hall | Main hall (room 00), Asuka alone just inside the south door | @s_glass,HALL,settle
+s_room1f | Room 1F (first room left of the main hall), Asuka at the door, painting on the north wall | @s_hall,right:40,w120,settle,a,w30,right:40,w150,settle,left:80,w30,settle,up:60,w30,settle,w200,settle
+s_fresco1 | Fresco close-up in room 1F (Asuka examined the painting): menu Examine/Tool/Back/Heart | @s_room1f,up:150,w60,settle,up:4,w10,a,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120,settle
+battle_doll | Battle: cursed doll (のろいのにんぎょう) in the main hall, Asuka alone (forced: encounter counter 617D=0, zone 04A5=0) | @s_hall,right:40,w120,settle,a,w30,poke:617D=00,poke:04A5=00,right:100,w120,settle,w200,settle
+s_team | Entrance hall: Kazuo has walked down next to Asuka and formed a team of two with her (NAKAMA) | @start,down:32,w150,a,w30,down:40,w30,a,w40,down:4,w20,down:4,w20,down:4,w20,a,w90,a,w60,a,w90,settle

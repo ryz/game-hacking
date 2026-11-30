@@ -1,4 +1,4 @@
-# sweet-home - design reference
+# Sweet Home - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,20 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Sweet Home (Capcom, Famicom, 1989) is a top-down horror role-playing game set in the abandoned mansion of the
+painter Ichirou Mamiya (source: Wikipedia). Five film crew members (Kazuo, Akiko, Taguchi, Asuka, Emi) are
+trapped inside by the ghost of Lady Mamiya after the intro (verified, checkpoint `start`). Each carries one
+tool only they have: Kazuo the lighter, Akiko the first-aid kit, Taguchi the camera, Asuka the vacuum cleaner,
+Emi the key (verified: tool slots in RAM and the item list; Asuka's vacuum clears glass shards, `s_glass`).
+The player controls one character at a time, switches freely between them (field menu CHANGE) and forms teams
+of up to three (TEAM UP) (verified, `s_team`; the limit of three is source). Exploration is real-time on room
+maps; random encounters open a first-person battle screen with five commands: fight, pray (a gauge stopped
+with A, paid with prayer points), item, run, call (summon a member not in the party) (verified,
+`battle_maggots`). Each character carries their tool plus two items and one weapon (verified: item list layout).
+A character who dies stays dead (source) after a short death scene (verified, `death_asuka`). Frescoes on the
+walls open a close-up with their own menu (verified, `s_fresco1`). The game saves from the field menu at any
+time (verified); GIVE UP erases the save and returns to the title (verified). Five endings depend on how many
+survive the final fight with Lady Mamiya (source).
 
 ## Documents
 | Document | Covers |
@@ -38,5 +50,9 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
      enemies.md (+ table), economy.md (money, shops, prices), world.md (areas, map, secrets), modes.md. -->
 
 ## Sources
+| Source | Used for |
+|---|---|
+| [Wikipedia](https://en.wikipedia.org/wiki/Sweet_Home_(video_game)) | release, plot, endings, permadeath, replacement items |
+| [Data Crystal RAM map](https://datacrystal.tcrf.net/wiki/Sweet_Home/RAM_map) | item and room names |
 | Source | URL | Used for |
 |---|---|---|
