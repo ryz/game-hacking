@@ -3,4 +3,43 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/star-control-2/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Plan lines for the main set, all previewed by the scout 2026-11-30 (work/preview/dos/star-control-2/plan.png).
+# Not yet routed (see playbook Shot plan): Starbase menu, Outfit Starship, Shipyard, Hayes after the moon base, Spathi
+# (Fwiffo) and other aliens, lifeform/biological scan, planet hazards, melee ship roster, game over.
+boot_accolade | boot | Accolade presents | BOOT,w300
+title_screen | title | Title logo: Star Control II | @title
+quiz_starmap | extra | Star Map Trivia Quiz (copy protection): name the star at the given coordinates | @quiz
+menu_main | menu | Start New Game / Load Saved Game / Quit Game | @menu
+title_subtitle | title | Title with the subtitle THE UR-QUAN MASTERS | BOOT,w1200,!
+cutscene_battles | cutscene | Intro: "There were many great battles..." over the starfield | BOOT,w1200,w200*5,!
+cutscene_urquan | cutscene | Intro: "Against the evil Ur-Quan and its Hierarchy of Battle Thralls." | BOOT,w1200,w200*8,!
+cutscene_city | cutscene | Intro: "A huge underground city..." on Vela II | BOOT,w1200,w200*15,!
+cutscene_precursors | cutscene | Intro: "Filled with the technological wonders of ... the Precursors" | BOOT,w1200,w200*16,!
+naming_captain | menu | New game: Captain / Flagship naming menu, "Enter a name" | @menu,K,enter,w300
+env_sol_outer | gameplay | Sol, outer system: the flagship enters at the edge | @start
+env_sol_inner | gameplay | Sol, inner planets around the Sun | @start,IP:0:0,w100
+env_earth | gameplay | Earth under the red slave shield, Starbase and Moon in orbit | @earth
+hayes_hail | dialogue | "I am Starbase Commander Hayes of the slave planet Earth." | @hayes,!
+hayes_reply | dialogue | Reply menu: three answers to Hayes | @hayes,w1800
+urquan_drone | dialogue | Ur-Quan drone: "You are trespassing within Ur-Quan space." | @hayes_rad,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700
+earth_orbit | gameplay | Earth orbit: slave shield and surface map | @earth_orbit
+mercury_orbit | gameplay | Mercury orbit: rotating planet, surface map, orbit menu | @mercury_orbit
+scan_data | system | Planet scan: Mercury's orbit, atmosphere, temperature, gravity | @mercury_orbit,K,enter,w60
+scan_mineral | system | Mineral scan of Mercury: deposits on the surface map | @mercury_orbit,K,enter,w60,enter,w400
+lander_target | system | Dispatch: choose the landing site on the map | @mercury_orbit,K,enter,w60,down,down,down,enter,w60
+lander_surface | gameplay | Lander on Mercury's surface (magnified view) | @mercury_lander,K,up:30,w5,!
+cargo | inventory | Manifest: cargo hold with 13 Base metals | @earth_rad,space,w40,down,enter,w40,enter,w60
+moon_orbit | gameplay | Luna orbit | @moon_orbit
+hyperspace | gameplay | HyperSpace just outside Sol | @hyperspace
+starmap | map | Starmap with the range circle around Sol | @starmap
+encounter | battle | Encounter in Deep Space: Converse / Attack! / Game | @encounter_zfp
+slylandro_talk | dialogue | Slylandro probe: "Submit or be destroyed!" | @encounter_zfp,K,enter,w600
+fleet_select | battle | Choose a ship for combat: the flagship Nomad | @encounter_zfp,K,down,w30,enter,w300
+combat_probe | battle | Combat: Nomad against a Slylandro probe | @combat_probe,!
+env_epsilon_gruis | gameplay | Epsilon Gruis system (Spathi home) | @epsilon_gruis
+menu_game | menu | Game menu: Save / Load / Settings / Quit / Exit | @start,K,space,w40,down,w30,down,w30,enter,w60
+save_screen | save | Save Game: ten slots | @start,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200
+load_screen | save | Load Game with the slot "Sol start" | sav:01_start,MENU,K,down,w30,enter,w200
+melee_menu | menu | Super Melee: empty teams | @melee_menu
+melee_teams | menu | Super Melee: two Balanced Battle fleets | @melee_teams
+melee_battle | minigame | Super Melee: Spathi Eluder against Pkunk Fury | @melee_battle,w450,!

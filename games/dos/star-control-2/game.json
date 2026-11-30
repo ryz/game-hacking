@@ -3,6 +3,9 @@
   "title": "Star Control II",
   "platform": "dos",
   "region": "na",
+  "edition": "DOS floppy version (files 1996-12-24, crack loaders STARCON2.COM/MELEE.COM), run as starcon2 /s:silent and melee /s:silent",
+  "work": "scouted 2026-11-30: boot, 26 checkpoints (Sol, Hayes, Mercury lander, Moon, HyperSpace, Slylandro encounter and combat, Super Melee), system and HyperSpace warps, 502-star table, RAM map, save 01_start; not captured",
+  "open": "Moon base task not completed (so no Starbase/Outfit/Shipyard shots yet); Fwiffo not found at Pluto; full-game combat fire/special keys; story-flag block not located",
   "model": "svga-7800",
   "rom": "rom/star-control-2.zip",
   "sha1": "3b4a580b77bac17a9daff314a1715bb4cf0d4c37",
@@ -28,6 +31,47 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "BOOT": "w120,down*7,enter,w120,type:cd starcon2\\\\starcon2\\n,w30,type:starcon2 /s:silent\\n",
+    "TITLE": "BOOT,w900",
+    "QUIZ": "BOOT,w600,space,w300",
+    "MENU": "QUIZ,enter,w300",
+    "NEWGAME": "MENU,enter,w300,enter,w40,enter,w40,type:ryz\\n,w40,down,enter,w40,type:Nomad\\n,w40,space,w40,space,w40,space,w40,down,enter,w60",
+    "IP": "set:2bfd8={0}:2,set:2bfda={1}:2,w3",
+    "K": "kp5,w10",
+    "LAND": "K,enter,w60,enter,w400,enter,w60,down,down,down,enter,w60,enter,w500",
+    "MBOOT": "w120,down*7,enter,w120,type:cd starcon2\\\\starcon2\\n,w30,type:melee /s:silent\\n",
+    "MMENU": "MBOOT,w900,space,w300,enter,w300",
+    "HW": "set:2bfcc={0}:4,set:2bfd0={1}:4,w5"
+  },
+  "ram": {
+    "ru": {
+      "addr": "2bf84",
+      "size": 4
+    },
+    "fuel100": {
+      "addr": "2bf88",
+      "size": 4
+    },
+    "crew": {
+      "addr": "2bf8c",
+      "size": 2
+    },
+    "ip_x": {
+      "addr": "2bfd8",
+      "size": 2
+    },
+    "ip_y": {
+      "addr": "2bfda",
+      "size": 2
+    },
+    "hs_x16": {
+      "addr": "2bfcc",
+      "size": 4
+    },
+    "hs_y16": {
+      "addr": "2bfd0",
+      "size": 4
+    }
+  }
 }

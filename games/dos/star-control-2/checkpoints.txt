@@ -1,3 +1,28 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
-# title | Title screen, settled | TITLE,settle
+title | Title logo STAR CONTROL II after the Accolade logo (intro not yet started) | TITLE
+quiz | Star Map Trivia Quiz (copy protection; the STARCON2.COM crack accepts any answer) | QUIZ
+menu | Initial menu: Start New Game / Load Saved Game / Quit Game | MENU
+start | Sol, outer system view, captain ryz, flagship Nomad, NAVIGATE (first control) | NEWGAME
+earth | Sol: Earth planet view (red slave shield, Starbase and Moon in orbit) | @start,IP:0:0,w100,IP:64788:598,w150
+hayes | Starbase Commander Hayes hails the flagship (first conversation, first line) | @earth,IP:60391:65242,w500
+earth_orbit | Earth orbit: red slave shield, surface map, SCAN menu | @earth,IP:0:0,up:10,w800
+mercury_orbit | Mercury orbit: SCAN menu, lander bay | @start,IP:0:0,w100,IP:393:112,w150,IP:0:0,up:10,w800
+mercury_lander | Mercury: lander on the surface after mineral scan and dispatch (centre of the map) | @mercury_orbit,LAND
+mercury_rad | Mercury orbit scan menu after one lander trip: 13 units of Radioactives in the hold | @mercury_lander,K,up:30,w5,up:30,w5,w60,space,w600
+earth_rad | Back in Earth's planet view with the Radioactives (left Mercury orbit, warped) | @mercury_rad,K,down,enter,w60,up,enter,w200,IP:20000:0,w200,IP:64788:1000,up:40,w100
+hayes_rad | Hayes hails again, now with Radioactives in the hold (first reply menu) | @earth_rad,IP:60391:65242,up:5,w2300
+earth_talked | Earth planet view after the first talk with Hayes and the Ur-Quan drone's warning | @hayes_rad,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,w700
+hayes_transfer | Second talk with Hayes, 9 Radioactives poked into the hold: 'We are ready to transfer radioactives' | @earth_talked,set:2c00a=9:2,set:2bf8e=22:2,IP:20000:0,w200,IP:64788:1000,up:40,w100,IP:60391:65242,up:5,w500
+moon_orbit | Luna orbit after Hayes asked to neutralize the Hierarchy moon base | @hayes_transfer,K,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,enter,w700,w700,IP:20000:0,w200,IP:64788:1000,up:40,w100,IP:64213:7400,up:30,w1100
+moon_lander | Luna: lander set down next to the energy signature (moon base) | @moon_orbit,K,enter,w60,down,down,down,enter,w60,right:100,w5,up:40,w5,enter,w500
+melee_menu | Super Melee (MELEE.COM): empty teams, LOAD highlighted | MMENU
+melee_teams | Super Melee: Balanced Battle teams #1 and #2 loaded (186 points each), MELEE highlighted | @melee_menu,K,enter,w60,settle,enter,w60,settle,down,down,enter,w60,enter,w60,down,enter,w60,down*4,enter,w60,settle,enter,w60,down,w30,settle,up,w30,settle,enter,w60,down,w20,down,w20,down,w20,down,w20,down,w20,enter,w60,settle
+melee_battle | Super Melee battle, both sides Computer: Spathi Eluder (Thwil) vs Pkunk Fury (Hooter) | @melee_teams,down,w20,down,w20,down,w20,down,w20,enter,w60,settle,enter,w40,settle,down,w30,enter,w40,settle,K,down,w30,enter,w40,settle,space,w40,K,up,w20,up,w20,up,w20,up,w20,enter,w200,settle
+hyperspace | HyperSpace just outside Sol (175.1 : 145.0), heading up | @start,IP:0:30000,up:10,w300
+pluto | Sol: Pluto planet view | @start,IP:54439:2600,up:20,w300
+saved_start | Same moment as start, after saving to slot 01 'Sol start' (writes SAVEGAME.01) | @start,K,space,w40,down,w30,down,w30,enter,w60,K,enter,w200,enter,w60,settle,type:Sol start\n,w200,settle
+encounter_zfp | Hyperspace warp to Alpha Tucanae (400.0 : 543.7): 'Encounter in Deep Space' segue, CONVERSE / ATTACK! / GAME | @hyperspace,set:2bfcc=64000:4,set:2bfd0=73100:4,w5,up:60,w800
+combat_probe | Combat: flagship Nomad (ryz) vs a Slylandro probe after ATTACK! at the Alpha Tucanae encounter | @encounter_zfp,K,down,w30,enter,w600,enter,w300
+starmap | Starmap from HyperSpace next to Sol (range circle, STARMAP menu) | @hyperspace,K,space,w40,enter,w200
+epsilon_gruis | HyperSpace warp into Epsilon Gruis (Spathi home system), outer system view | @hyperspace,HW:38576:101192,up:60,w400
