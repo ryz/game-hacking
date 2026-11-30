@@ -2,6 +2,19 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - MechWarrior (DOS) registered, scouted and captured
+- Owner's upload: MechWarrior (Activision/Dynamix 1989), a 1996-dated repack ZIP (NA) with the NeverLock crack tool
+  (`NEV_UNIV.EXE`): no manual question. Registered as `dos/mechwarrior` (`ega-2750`), vaulted with the boot route
+  `w120,down*2,enter,w600` (MW.EXE, logo/story/title); saves 01_start and 02_oshika_june vaulted too.
+- Scout: launch via Go to Command Line `mw 1 S` (EGA, PC speaker), 14 checkpoints (cachecheck 17/17 same), town
+  icon/GO/SAVE/CASH macros, RAM map (save = RAM copy from 0B798), 21 routed shot lines.
+- Capture: `main` 61 (town, menus, shops, travel, lance of four, contracts, combat: enemy sighted, lock, fire, alpha
+  strike, kill via the armour poke `KILL` at 0x30113, victory and failure debriefings), `start` 33 (honest to the
+  RYZ save after a retreat), lenses, `tools/combatbot.py` (picture-driven aim). Coordinator cold verify from an
+  empty cache: 61/61, 33/33.
+- Open: an honest kill, battles on arctic/tropical planets, lancemates in battle, story scenes and the ending.
+- Docs: `docs/emulator/dos.md` keypad-Enter note; game-capture skill: enemy health by a memory diff around one
+  visible hit (promoted, second case); backlog: generic aim bot.
 ## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
 - Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
   `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route

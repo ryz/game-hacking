@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-11-29 (3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-11-30 (enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -101,6 +101,10 @@ edit anything outside the game's folder.
    - **Battles with interesting enemies**: not only the first group met. Several fights that differ in enemy
      picture, group size or behaviour (special attacks, status effects, spells cast at the party), and the
      strongest or strangest ones reachable.
+     Enemy health in real-time games: snapshot memory, land one hit you can see (a damage display changes, a
+     sprite flinches), keep only the words stable before it and lower after; search under the boot route the
+     shots use. Zeroing them gives the kill and the win screens (Spear of Destiny 2026-11-25, MechWarrior
+     2026-11-30).
    - **Different visual environments**: at least one shot of each distinct look the game has (each wall or tile
      set, town, cave, dungeon, outdoors by terrain, castle, special places), not several of the same look.
    - Each of these goes into `design/` too (what the command does, what the enemy did), per step 5.
