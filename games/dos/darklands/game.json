@@ -1,0 +1,38 @@
+{
+  "slug": "darklands",
+  "title": "Darklands",
+  "platform": "dos",
+  "region": "na",
+  "model": "svga-7800",
+  "rom": "rom/darklands.zip",
+  "sha1": "4e61b65e7c9935e282c3f5abfcd0bf144fb0326b",
+  "crc32": "7e43ec19",
+  "size": 12909991,
+  "header": {
+    "files": 670,
+    "programs": [
+      "darkland/BOOTDISK.EXE",
+      "darkland/DARKLAND.EXE",
+      "darkland/DARKPOP.COM",
+      "darkland/INSTALL.EXE",
+      "darkland/MGRAPHIC.EXE",
+      "darkland/MISC.EXE",
+      "darkland/MPSCOPY.EXE",
+      "darkland/PICS/PICSHOW.EXE",
+      "darkland/README.BAT",
+      "darkland/XTRACT.EXE",
+      "darkland/_INSTALL.EXE",
+      "darkland/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}
