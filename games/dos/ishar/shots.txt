@@ -3,4 +3,69 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/ishar/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Set main: plan by the game-scout 2026-11-30, every line previewed (work/preview/dos/ishar/main_plan.png, _2.png).
+# Pointer: most frames show the arrow where the last click was; park it before a shot where it covers text
+# (e.g. append PT:316:4 - top right corner over the area-name scroll - and preview again).
+boot_silmarils | boot | Silmarils logo with the three jewels | BOOT
+cutscene_krogh | cutscene | A hooded sorcerer with a staff before a gate of skulls | BOOT,space,w300,!
+title_fortress | title | The fortress of Ishar in the sky above a waterfall, before the title text | BOOT,space,w600,!
+title_screen | title | Title screen: Ishar - Legend of the Fortress | @title
+menu_language | menu | Language choice: English, Francais, Deutsch, Italiano | @language
+gameplay_first_view | gameplay | First control: Aramir alone in a meadow in Fragonir | @start
+env_fragonir_coast | gameplay | Fragonir: the rocky coast north of the start | @start,kp1,w20,kp8*10,w30
+env_fragonir_lake | gameplay | Fragonir: water to the east of the start | @start,kp8*30,w30
+env_angarahn_meadow | gameplay | Angarahn: a meadow with birch trees and flowers | @start,kp3,w20,kp8*25,w30
+env_angarahn_forest | gameplay | Angarahn: a forest edge blocks the way south | @start,kp3,w20,kp8*40,w30
+env_angarahn_houses | gameplay | Angarahn village: two timber houses either side of the path | @fight_won,kp8*2,w30
+env_angarahn_village_north | gameplay | Angarahn village: houses with red roofs to the north-west | @fight_won,kp8*4,w30,kp1,w60
+gameplay_house_door | gameplay | Angarahn: a closed house door with two ring handles | @fight_won,kp8*2,w30,kp6*2,w30,kp8*2,w60
+battle_warriors | battle | Three mace-wielding warriors attack; Aramir's portrait shows a hit | @fight
+battle_won | battle | The warriors beaten, one body on the ground; Aramir's life bar low | @fight_won
+gameover_krogh | gameover | Game over: Krogh's grinning face over his crystal ball | @gameover
+menu_action | menu | Aramir's ACTION menu: give, kill, dismiss, recruit, pick lock, orientation, first aid, map | @start,f1,w40
+menu_action_spell | menu | Kyrian's ACTION menu adds Cast spell | @party2,f3,w40
+system_orientation | system | Orientation: the facing and the region name | @start,f1,w40,CLICK:170:153,w100
+map_kendoria | map | Map of the island of Kendoria with the start marked | @start,f1,w40,CLICK:170:172,w100
+system_tactics | system | Tactics board: the party's places on the 5x5 grid | @party2,kp7,w60
+inventory_hands | inventory | Aramir's hands: a sword in the right hand | @start,CLICK:14:150,w60
+inventory_stats | inventory | Aramir's power, psychic and physical bars, experience and gold | @party2,STATS1
+inventory_sheet | inventory | Character sheet: Aramir, Warrior, level, experience, vitality, item grid and body | @party2,f1,w40,CLICK:30:143,w150
+save_disk_menu | save | Disk menu: save, load, play a new game, exit | @disk_menu
+save_fee | save | Saving costs a fee: 1000 PO | @disk_menu,CLICK:160:143,w100
+save_name | save | Enter saved game name: RYZ.SAV | @disk_menu,CLICK:160:143,w100,CLICK:265:157,w100,type:ryz,w20
+shop_offer | shop | Angarahn merchant: "Would you like to buy something?" | @shop
+shop_wares | shop | The merchant's six wares with prices from 300 to 1800 | @shop_wares
+system_tavern | system | Angarahn tavern: Listen, Eat, Sleep, Recruit | @tavern
+dialogue_tavern_rumour | dialogue | Listening in the tavern: Krogh, Lord Jarel and his surviving mates | @tavern,CLICK:30:131,w150
+system_tavern_meal | system | Tavern meal price: 500 GP | @tavern,CLICK:110:131,w150
+system_tavern_room | system | Tavern room price: 900 GP | @tavern,CLICK:200:131,w150
+system_recruit_list | system | Select character to recruit: Kyrian | @tavern,CLICK:280:131,w150
+system_recruit_card | system | Kyrian's card: Ranger, human, level 1, strength 16, constitution 19 | @recruit_info
+system_vote | system | Team vote: Aramir OK, member recruited | @vote
+gameplay_party_two | gameplay | Aramir and Kyrian outside the Angarahn tavern | @party2
+# Still to plan (capture agent): hud (clean party of 3-5), more battles/opponents, temple, other villages and regions,
+# dungeon/cave interiors, Cast spell, Kill (assassination vote), Dismiss vote, First aid, Pick lock, Eat/Sleep effects, buying.
+#
+# Set start (plan, previewed: work/preview/dos/ishar/start_plan.png). Played honestly, in play order, to the first save.
+# Copy these lines (without the leading '#start ') into work/shots/dos/ishar/start/shots.txt and shoot with --set start.
+#start 01_silmarils | boot | Silmarils logo; a key starts the intro | BOOT
+#start 02_krogh | cutscene | A hooded sorcerer before a gate of skulls | BOOT,space,w300,!
+#start 03_title | title | Title screen: Ishar - Legend of the Fortress | @title
+#start 04_language | menu | Language choice: keypad 1 for English | @language
+#start 05_first_view | gameplay | Aramir alone in a meadow in Fragonir, facing east | @start
+#start 06_map | map | The map of Kendoria from the ACTION menu: the start in the west | @start,f1,w40,CLICK:170:172,w100
+#start 07_south | gameplay | Walking south into Angarahn: birches and flowers | @start,kp3,w20,kp8*25,w30
+#start 08_house | gameplay | The wooden wall of a house at the edge of Angarahn | @wall
+#start 09_warriors | battle | Three warriors with maces attack from the south | @fight
+#start 10_won | battle | F2 swings Aramir's sword until all three fall | @fight_won
+#start 11_village | gameplay | Two timber houses on the path into the village | @fight_won,kp8*2,w30
+#start 12_tavern | system | The tavern: Listen, Eat, Sleep, Recruit | @tavern
+#start 13_rumour | dialogue | Listening: one of Lord Jarel's mates lives in the village | @tavern,CLICK:30:131,w150
+#start 14_recruit | system | Kyrian is the one character offered for hire | @tavern,CLICK:280:131,w150
+#start 15_card | system | Kyrian's card: Ranger, level 1 | @recruit_info
+#start 16_vote | system | Team vote: Aramir agrees, Kyrian recruited | @vote
+#start 17_party | gameplay | Aramir and Kyrian outside the tavern | @party2
+#start 18_disk | save | Keypad 9: the disk menu | @party2,kp9,w60
+#start 19_fee | save | Saving costs 1000 PO | @party2,kp9,w60,CLICK:160:143,w100
+#start 20_name | save | The save is named RYZ.SAV | @party2,kp9,w60,CLICK:160:143,w100,CLICK:265:157,w100,type:ryz,w20
+#start 21_saved | gameplay | Back in play after saving; Aramir's gold is down to 1000 | @party2,SAVE:ryz,STATS1

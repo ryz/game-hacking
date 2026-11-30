@@ -23,8 +23,14 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+A first-person party role-playing game set mostly outdoors on the island of Kendoria **(source: Wikipedia)**:
+the player moves square by square through meadows, forests and villages, seen as a painted 3D view, and fights
+in real time by pressing each member's ATTACK button **(verified: checkpoint `fight_won`)**. Aramir starts alone
+**(verified: `start`)** and hires up to four companions in taverns **(source: manual; verified for Kyrian:
+`vote`)**; every hire and dismissal goes to a vote of the party, decided by how the members like each other,
+and a member can even be murdered by another **(source: Wikipedia, manual)**. Money is personal to each member
+and pays for meals, rooms, shop goods and every save: saving costs 1000 gold **(verified: `save_fee`)**. The
+goal is to defeat the sorcerer Krogh in his fortress Ishar **(source: Wikipedia)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +46,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Ishar manual (OCR) | https://archive.org/stream/vgmuseum_miscgame_ishar-manual/ishar-manual_djvu.txt | interface, actions, stats, combat, spells |
+| Wikipedia | https://en.wikipedia.org/wiki/Ishar:_Legend_of_the_Fortress | plot, votes, save fee |
