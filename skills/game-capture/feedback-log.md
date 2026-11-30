@@ -10,6 +10,14 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-30 - MechWarrior (DOS)
+- Task: capture MechWarrior (DOS) main and start sets and the three lenses, with priority on an enemy mech in combat.
+- Worked: cycling contracts with Next in one preview found the contract with a visible enemy in 3 calls; a picture-only bot (find the green target box, turn, fire) turned the fight into routes; a memory diff around one observed hit found the enemy armour (0x30113), zeroed by macro KILL for the kill and victory debrief; two 12-line survey previews covered almost every menu.
+- Friction: town pointer not drawn on settled frames; one extra `down` on the mech status screen sold a mech (seen only in the wealth watch); combatbot first called a `png()` method the DOS backend lacks (`image().save()`).
+- Proposed rule change: docs/emulator/README.md RAM: enemy health by a diff around one visible hit, zero it for the kill. Backlog: a generic picture-driven aim bot in tools/.
+- Corrected: none. Coordinator cold verify from an empty cache (see progress log); kill is poked, not honest (stated in game.json "open").
+- Status: hit-diff lesson -> promoted 2026-11-30 into skill.md (second case after Spear of Destiny; its feedback.md line removed); pointer/extra-key lesson -> open in feedback.md; aim bot -> docs/backlog.md (Asked 1).
+
 ### 2026-11-30 - Darklands (DOS)
 - Task: capture, verify and publish Darklands (DOS) `start` and `main` and fill the three lenses.
 - Worked: `?` marks inside one preview route found the honest start chain in a few sheets; `--timeline 16:300` found the battle win frame and the game-over sequence in one look each; a RAM search for the party names found the character records (game over in one poke line); hover surveys (`PT:X:Y` at several heights) settled every menu.

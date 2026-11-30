@@ -1,0 +1,33 @@
+01_activision | boot | Activision presents | BOOT,w300
+02_story | cutscene | Story text: the age of war between the Star League and Steiner-Davion | STORY
+03_title | title | MechWarrior title over a battlemech, credits beneath | @title
+04_authorization | boot | Pilot ID: "Authorization confirmed! Glad to have you aboard." | TITLE,space,w120
+05_intro_text | cutscene | Intro: the Dark Wing crest; find it and the Chalice, five years remain | TITLE,space,w120,space,w120
+06_oshika | gameplay | First control: Oshika town screen, April 3024 | @start
+07_unit_status | inventory | Blazing Aces: commander G. Braver, age 18, wealth 1,036,000 | @unit
+08_crew | inventory | Crew card: G. Braver, gunnery and piloting poor, Jenner | @unit,kpenter,w120,settle
+09_news_net | menu | News Net: arrest warrant for Gideon Vandenburg after the Duke's funeral | @unit,down,w20,kpenter,w120,settle
+10_mech_complex | shop | Mech Complex: Review mechs, Extra ammo, Buy mechs | @mechbay
+11_jenner | inventory | Mech status: Jenner, functional, 35 tons, 118 kph | @mechbay,kpenter,w120,kpenter,w120
+12_mechs_for_sale | shop | Mechs for sale: Locust, Battlemaster, Shadow Hawk, Rifleman | @mechbay,down,w20,down,w20,kpenter,w120,settle
+13_bar | dialogue | Bar: Order drink, Recruit crew, Leave | @bar
+14_rumour | dialogue | Barman's rumour: pirates with a skull-and-wings marker | @bar,kpenter,w150,settle
+15_recruit | dialogue | T.D. Bente offers to pilot for the Blazing Aces | @bar,down,w20,kpenter,w150
+16_star_map | map | Travel: Inner Sphere map from Oshika | @starmap
+17_house_office | menu | House Kurita office: Request mission | @start,HOUSE,settle
+18_contract_defense | system | Contract: defence of a field com unit on Kessel, 120K | @contract1
+19_contract_relief | system | Next contract: temporary relief of forces on Kessel, 170K | @contract1,kpenter,w120,settle
+20_accepted | gameplay | Contract accepted: back on the Oshika town screen | @contract1,kpenter,w120,left,w20,kpenter,w120,settle
+21_dropship | cutscene | The DropShip lifts off | @contract1,kpenter,w120,left,w20,kpenter,w120,settle,kpenter,w120,settle
+22_briefing | map | Briefing: temporary relief of forces | @relief
+23_cockpit | hud | Kessel: the Jenner cockpit at the start of the battle | @relief,space,w120,!
+24_enemy_far | battle | A dark speck on the horizon: the enemy mech approaches | @relief,space,w3600,w300,!
+25_enemy_sighted | battle | Turned toward it: an enemy mech walks across the desert | @relief,space,w4500,right:30,w60,right:25,w120,!
+26_target_lock | battle | Target locked: green box, the enemy's damage diagram on the right screen | @lock,!
+27_alpha_strike | battle | Alpha strike: all four medium lasers fire | @lock,right:8,tab,!
+28_retreat | battle | Esc in the cockpit: "Do you want to retreat (Y/N)" | @lock,right:8,tab,w60,esc,w60,!
+29_debrief | gameover | Debriefing after the retreat: no salvage, no payment, Kurita's scorn | @lock,right:8,tab,w60,esc,w60,y,w900,settle
+30_back_home | gameplay | Back on Oshika, June 3024 | @s_home
+31_options | options | Options menu: Save game | @s_home,OPTIONS,settle
+32_name_entry | save | "Enter a name for this game": RYZ | @s_home,OPTIONS,kpenter,w180,type:ryz,w30
+33_saved | save | The game list: slot 1 holds RYZ | @s_home,SAVE:ryz,kpenter,w90,down,w20,kpenter,w120,settle

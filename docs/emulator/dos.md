@@ -132,6 +132,8 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
   ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
+- A menu that ignores Enter may want keypad Enter: put `kpenter` and `mouse1` in the first key batch on a new
+  screen (MechWarrior activates icons and menu lines only with `kpenter` or a click, 2026-11-30).
 
 Mouse scale can differ per axis inside one game: measure x and y separately (Amberstar battle grid: 4 counts
 per pixel across, 2 down; 2026-11-30).

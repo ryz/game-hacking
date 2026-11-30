@@ -1,0 +1,66 @@
+{
+  "slug": "mechwarrior",
+  "title": "MechWarrior",
+  "platform": "dos",
+  "region": "na",
+  "model": "ega-2750",
+  "rom": "rom/mechwarrior.zip",
+  "sha1": "a190547bfba4464f2e12268d6aef5fb42e980db2",
+  "crc32": "a5011a46",
+  "size": 1034158,
+  "header": {
+    "files": 132,
+    "programs": [
+      "mwarrior/MECHWAR/BTECH.EXE",
+      "mwarrior/MECHWAR/MRESET.COM",
+      "mwarrior/MECHWAR/MW.EXE",
+      "mwarrior/MECHWAR/MW_CPICS.EXE",
+      "mwarrior/MECHWAR/MW_EGA.EXE",
+      "mwarrior/MECHWAR/MW_MAIN.EXE",
+      "mwarrior/MECHWAR/MW_TANDY.EXE",
+      "mwarrior/MECHWAR/NEV_UNIV.EXE",
+      "mwarrior/MECHWAR/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "BOOT": "w120,down*9,enter,w120,type:cd mwarrior\\n,w20,type:cd mechwar\\n,w20,type:mw 1 S\\n",
+    "STORY": "BOOT,w600",
+    "TITLE": "BOOT,w1950",
+    "NEWGAME": "TITLE,space,w120,space,w120,space,w120",
+    "UNIT": "kpenter,w90",
+    "MECHBAY": "down,w20,kpenter,w90",
+    "HOUSE": "down,w20,down,w20,kpenter,w90",
+    "TRAVEL": "right,w20,kpenter,w120",
+    "BAR": "right,w20,down,w20,kpenter,w90",
+    "OPTIONS": "up,w20,kpenter,w90",
+    "GO": "TRAVEL,kpenter,w60,type:{0},w30,kpenter,w120,down,w30,kpenter,w600",
+    "SAVE": "OPTIONS,kpenter,w180,type:{0},w30,kpenter,w120,up,w20,kpenter,w60",
+    "CASH": "set:0b7e1={0}:4",
+    "KILL": "poke:30113=0000000000000000000000000000000000000000000000000000000000000000",
+    "MALLORY": "TRAVEL,kpenter,w60,type:mallory's world,w30,kpenter,w120,down,w30,kpenter,w600"
+  },
+  "ram": {
+    "wealth": {
+      "addr": "0B7E1",
+      "size": 4
+    },
+    "year": {
+      "addr": "0B7CD",
+      "size": 2
+    },
+    "month": {
+      "addr": "0B7CB",
+      "size": 1
+    }
+  },
+  "work": "captured 2026-11-30: main 61 shots (town, menus, shops, travel, lance of four, combat with enemy lock, alpha strike, overheating, kill, victory and failure debriefings), start 33 shots, three lenses, combat bot",
+  "open": "no honest kill (enemy destroyed by an armour poke); battles on arctic/tropical planets and lancemates in battle not shown; story scenes and ending not reached"
+}

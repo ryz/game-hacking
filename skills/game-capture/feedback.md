@@ -48,8 +48,6 @@ Tool wishes are not listed here: `docs/backlog.md`.
   instead of previewing whole routes (Bard's Tale III Apple II, 2026-11-21: `tools/safewalk.py`).
 - **A first-person view that stays black after entering** may be darkness, not a load hang: click once or
   light a torch/spell before waiting longer (Dragonflight, 2026-11-22).
-- **Boss hit points in real-time games:** snapshot memory, fire, keep the 2-byte words that keep falling; search under
-  the same boot route the shots use (actor order differs between `tedlevel` and a menu start) (Spear of Destiny, 2026-11-25).
 - **A boss whose health does not move after visible hits:** stop after two variants; find where the projectile
   stopped and what map lines are there (Doom E2M8: the firing spot was inside a solid column), not more ammunition
   (Doom, 2026-11-25).
@@ -72,5 +70,10 @@ Tool wishes are not listed here: `docs/backlog.md`.
   `games/nes/fire-emblem/tools/turn.py`), not by list jumps or counted presses (Fire Emblem NES, 2026-11-30, ~60 calls).
 - **Encounters that seem tied to time:** scan the step count first: some games roll per step, not per frame
   (Questron II DOS, 2026-11-30).
+<<<<<<< HEAD
 - **Places behind a map-number variable:** preview a warp into every map (map byte poked during a door load) before
   decoding exits or events: one sheet shows each place and any monster that walks up (Amberstar DOS, 2026-11-30: first fight found).
+=======
+- **Town or menu pointers not drawn on settled frames:** watch money/inventory RAM on every menu route; one extra
+  key after a message can act on the next line (MechWarrior DOS, 2026-11-30: an extra `down` sold a mech).
+>>>>>>> origin/master

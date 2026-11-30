@@ -20,6 +20,14 @@ Never delete entries.
 - Corrected: none (cachecheck --flat leaves 11/11 reproduce; coordinator looked at the sheet, every checkpoint on its screen). First fight and companions not reached.
 - Status: maker boot + Yes/No-on-Enter -> docs/emulator/dos.md (platform facts); map walker -> backlog (Asked 1); export temp-name rows -> backlog (Asked 1).
 
+### 2026-11-30 - MechWarrior (DOS)
+- Task: scout MechWarrior (DOS 1989): boot, controls, save, town, travel and contract screens, first combat.
+- Worked: preview batches of 6-8 keys per new screen found the keypad-Enter-only activation and all six icons in two calls; an exported save compared with RAM (wealth value) gave the save-to-RAM base and the RAM map at once; EXE strings identified launcher, combat program, save format and the NeverLock crack tool before play.
+- Friction: real-time 3D combat with no visible enemy cost ~40 calls (chasing, RAM scans, teleport pokes) without result; `play.py export` refuses after a silently failed in-game save (name with a space) without saying why; StrategyWiki/GameFAQs 403, sarna.net not reachable.
+- Proposed rule change: docs/emulator/dos.md: menus that ignore Enter, try `kpenter` and `mouse1` in the first key batch. Skill: real-time 3D combat, about 20 calls to find the enemy by hand, then write down the object-table leads and move on.
+- Corrected: dispatch called the hero "Braddock" (scout: G. Braver, fixed). cachecheck --flat leaves 17/17 same; coordinator looked at the sheet, all on their screens.
+- Status: kpenter note -> docs/emulator/dos.md (platform fact); 20-call combat limit -> open lesson in feedback.md.
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
 - Worked: preview batches with `?` and `--timeline`; position bytes by diffing three RAM dumps -> `IP`/`HW` warp macros; star table found in RAM by searching Sol's coordinates; the crack loader's string list gave the star names.
