@@ -173,6 +173,9 @@ ROM whenever it is faster than playing. Prefer, in this order, whatever reaches 
    map (opening and closing the menu): scroll poke + redraw + one step is a clean warp (Final Fantasy NES, 2026-11-30).
    Password games: find the entry buffer with `find`, then disassemble its reader: the check usually compares
    against a ROM table that gives every password at once (Little Samson, 2026-11-30; web lists were wrong).
+   Games that save only at fixed points: find the save-file layout and its checksum early; poking the level/chapter
+   into the save (fixing the sum) is a level select that keeps the party (Eye of the Beholder DOS 2026-11-29, Fire
+   Emblem NES 2026-11-30).
    Put the game's warp recipe into game.json as a macro with arguments (`"WARP": "poke:...={0},..."`, token
    `WARP:04:0A:08`) so every event or floor shot is one token; five capture runs hand-built a helper for this.
    After leaving a shop or building, start a new `do` before poking the position (the exit can overwrite it).

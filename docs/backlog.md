@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `preview.py`/`emu.py` warn on `X,wN*K` right after a button token ("repeats only the wait: a macro?") | 1 | Fire Emblem NES scout 2026-11-30 |
 | `preview.py` reads commented plan lines (`# id \| cat \| caption \| route`) from a set's `shots.txt` | 1 | Final Fantasy NES scout 2026-11-30 |
 | `--peek` with indexed addresses (`04A2+[6179]`: base plus the value of another byte) | 1 | Sweet Home scout 2026-11-30 |
 | `preview.py --crop`: show the crop box on an uncropped tile first (or give y relative to the picture, not the tile with its header): aiming a crop at a text line took two tries | 1 | Resident Evil PS1 scout 2026-11-28 |

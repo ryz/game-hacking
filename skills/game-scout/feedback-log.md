@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
+- Task: scout Fire Emblem (Famicom, Polinym translation): playbook, shot plan, checkpoints.
+- Worked: `preview.py` with `?` and `--timeline` found text-paging, battle and chapter-clear frames in one call each; map number poked into the save file plus its checksum = chapter load with the army; a map-number poke in a one-frame window after choosing the file = chapter select; units stored in the map squares made a clean warp.
+- Friction: wrote `a,w150*13` (repeats only the wait) into five plan lines despite the docs; a press right after a list's cursor jump is lost inside one route but not across play.py calls (~6 calls); `play.py start --route` writes no settle, two checkpoints stopped on the last talk page (cachecheck sheet caught it); hand-rolled peek parsing.
+- Proposed rule change: preview.py warns on `X,wN*K` after a button; skill: save-file layout + checksum early for fixed-point-save games.
+- Corrected: none (6/6 checkpoints reproduce, coordinator looked at the sheet).
+- Status: save-file lesson promoted 2026-11-30 into `docs/emulator/README.md` RAM point 3 (second case after Eye of the Beholder); warning wish -> backlog.
+
 ### 2026-11-30 - River City Ransom (NES)
 - Task: scout River City Ransom (NES): playbook, password research, RAM map, checkpoints, shot plan.
 - Worked: decoding the password fields from RAM and finding the key table and encoder in the ROM (`dis6502.py`) gave every saved address in ~6 calls (`tools/pw.py`, port of rcrpass.cc); batch previews with `--peek` for controls, menu order and book effects; `?` marks found a typing bug in one look.
