@@ -57,3 +57,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   fixed waits (Doom 1.1, 2026-11-25).
 - **Finding monsters in real-time games:** generate warp lines for candidate squares and preview them cropped to the
   view with two `?` frames per spot (`w600 ?,w600,!`); one sheet surveys a level (Eye of the Beholder, 2026-11-29).
+- **Platformer start sets:** a greedy honest search over token groups scored by scroll position (own state file per
+  run), previewed with `?` marks every few groups, plays a stage without looking (Little Samson, 2026-11-30: `games/nes/little-samson/tools/bot.py`).

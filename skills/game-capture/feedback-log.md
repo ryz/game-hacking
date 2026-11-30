@@ -100,6 +100,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Little Samson (NES)
+- Task: capture Little Samson (NES) `main` and `start` sets and write the three lenses.
+- Worked: a greedy honest search over token groups (run, jump heights, attack) scored by scroll and screen x played Kikira's opening stage at no look cost (30-frame look-ahead for lost lives; `tools/bot.py`); boss life byte `$9B` (find, `poke 01`, one hit) unlocked boss deaths, second forms and the password screen in one preview of six arenas.
+- Friction: parallel search runs shared one temp state file and corrupted each other; look-ahead missed a life lost after 30 frames; wall-climbing needed vertical scoring; `preview.py --timeline` uses one long `wN`, so `freeze:` (GOD) does not hold inside it (`?` after `w10*N` worked); `boss_dragon` shot in a blink frame.
+- Proposed rule change: skill step 6: platformer start sets by greedy honest search scored by scroll (per-run state files); backlog: `--timeline` that keeps freezes held.
+- Corrected: none so far; coordinator reran both verifies from an empty cache and looked at the main sheets (77 + 27 shots). Start set ends partway through Samson's stage; Gamm/K.O. stages, pick-ups, final boss and ending not captured.
+- Status: search lesson open (first platformer); timeline freeze -> backlog.
+
 ### 2026-11-29 - Populous (DOS)
 - Task: capture and publish `main` (41) and `start` (18) for Populous DOS, with the lens documents and game.json `work`/`open`.
 - Worked: Game Setup "PC vs PC" plus the game's speed key (alt+s held) gave castles, a won world, the next-world message and end tables in a few waits, no RAM hunting; previews of 6-13 lines per call settled each question in one look; the scout's checkpoints were all reliable. ~75 of 250 calls.
