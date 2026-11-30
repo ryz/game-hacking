@@ -51,7 +51,11 @@ a demo). The files may sit in a folder inside the ZIP
 is the model's cycle count, and its `[autoexec]` may do more than start the program. Might and Magic II needs
 `loadfix -4 mm2.exe` (started from the menu it prints "Not enough memory for 16 color version" and quits), so its
 `BOOT` goes through "Go to Command Line": `w120,down,down,enter,w120,type:cd MIGHIC-2\n,w30,type:loadfix -4 mm2.exe\n`
-(the folder has its DOS short name). The intake probe presses no key and cannot show such failures. GOG's
+(the folder has its DOS short name). The intake probe presses no key and cannot show such failures.
+A file the dump lacks can be made in `BOOT` the same way, but launch inputs are replayed onto the state's disk
+on every load, so they must not change existing files: `if not exist names copy nul names`, never `type nul >
+names` (the DOSBox shell applies `>` before IF and truncates the file; every cached state then failed with
+"the launch inputs changed the files on disk": Questron II, whose ZIP has no `NAMES` roster, 2026-11-30). GOG's
 `mount ... -t overlay` of `cloud_saves` is not reproduced: the game reads the files in its own folder.
 
 ## Models

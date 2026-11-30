@@ -5,83 +5,208 @@ Status of each fact: **verified** (seen in the emulator, with the route) or **so
 checked). Never delete a fact that turned out wrong: strike it and say what is true.
 
 ## Read first
-At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
-- **Start:** (the checkpoint or macro to begin from; model; what must be in `rom/`)
-- **Macros and checkpoints that matter:** (warp, party, fight setup; the chain to the late game)
-- **Traps that cost calls:** (lost keys, stale HUD, pokes that break something, slow loads)
-- **State:** (what is captured, what is open)
+- **Start:** `rom/questron-2.zip` (`vault.py pull questron-2`), model `ega` (7800 cycles: fine, see Emulation
+  notes). Begin from `@start` (ryz on the overworld, first control) or `@menu`.
+- **The dump has no roster file.** START.EXE reads `NAMES` (the character roster, 144 bytes) from its folder;
+  the ZIP lacks it and the game then hangs at "Make sure your Questron II character disk is in the drive"
+  (Create, Restart and View all hang). `BOOT` therefore goes through DOSBox Pure's "Go to Command Line" and
+  runs `if not exist names copy nul names` before `start`. Never use `type nul > names` there: the DOSBox
+  shell applies the redirection before IF, so a reload truncated the roster and every cached state failed
+  ("the launch inputs changed the files on disk").
+- **Macros:** `BOOT` (to the book title), `TITLE` = BOOT,w120, `MENU` = TITLE,space,w60 (main menu),
+  `CONTINUE` = MENU,r,w60,down,enter,w300 (with `sav:NAME`: the first roster entry, ryz, back on the map).
+- **Checkpoints:** `title`, `menu`, `create` (name prompt), `start` (first control south of Folman),
+  `folman` (inside the first town), `fight_boar` (a Slasher Boar attacks), `fight_won` (killed after 32
+  Fight rounds, 11 gold). `cachecheck.py questron-2 --flat leaves`: all reproduce (2026-11-30).
+- **Save:** End Game (`e`, then `y`) writes the character (`G0` + `NAMES`) and the game goes on;
+  `games/dos/questron-2/saves/01_start.sav` holds ryz at the start; loads with `sav:01_start,CONTINUE`.
+- **Keys:** first letter of each command (list on screen, left panel); arrows move; menus: arrows + Enter,
+  `y`/`n` or arrows at No/Yes prompts (cursor starts on No). `l` is Load Game outdoors but Loot in towns, `e`
+  End Game outdoors but Exit in towns.
+- **Traps:** an idle turn passes after about 480 frames ("Command: Pass"): never `settle`-wait long in
+  play, end in-play routes with a short fixed wait. Encounters come every few steps when walking; creatures
+  are drawn next to ryz only in some frames (preview the exact route). The start pocket is closed by
+  mountains (west, south: "You need rope and hooks") and the sea (east): Folman is the way on.
+- **Open:** Folman's map and shops, the Hall of Visions, monster HP in RAM, map decoding. Nothing captured.
 
 ## Identity
 | Field | Value |
 |---|---|
-| Title (EN / original) | |
-| Platform / model used | see `game.json` |
-| Release (region, year) | |
-| Developer / publisher | |
-| Genre | |
-| Players / save system | (battery save, password, none) |
+| Title (EN / original) | Questron II |
+| Platform / model used | DOS (IBM PC), see `game.json` (`ega`, 256K EGA/VGA option at the START.EXE prompt) |
+| Release (region, year) | US, January 1988 (Wikipedia); this dump: START.EXE "Questron II (C) 1988 S.S.I. Version 1.2" (verified, setup screen) |
+| Developer / publisher | Quest Software (John and Charles Dougherty, design), Westwood Associates (programming, art) / Strategic Simulations, Inc. (source: Wikipedia) |
+| Genre | single-character role-playing game: top-down overworld and towns, 3-D dungeons |
+| Players / save system | 1 player; up to 8 characters in a roster (`NAMES`), each saved to a file `G<n>` by End Game (verified) |
+
+The ZIP (dated 1996-12-24, `questrn2/`) holds both original disks in one folder plus `qt2.txt`, a typed-in
+copy of the history booklet and the command card ("Typed in by THE SOUTHERN STAR"), read for this playbook.
+`infomsgs.txt`, `newmsg.txt`, `winmsg.txt` and `c3`-`c5.txt` are packed game text, not readable as is.
 
 ## Boot sequence
-Power-on to the title and to first control. Put the result in `game.json` "macros" (e.g. `TITLE`, `NEWGAME`)
-and make `title` / `start` checkpoints from them.
-- Intake probe: `work/intake/dos/questron-2/sheet.png` (frame every 60 frames, no input).
-- Route to the title: `TITLE` = ...
-- Route to first gameplay: `NEWGAME` = ...
+- Intake probe: `work/intake/dos/questron-2/sheet.png` (DOSBox Pure start menu, no key pressed).
+- Start menu: `QUESTRN2\COMMAND.COM`, `QUESTRN2\START.EXE`, "Go to Command Line". `BOOT` picks the
+  command line (`w120,down,down,enter`), types `cd questrn2`, `if not exist names copy nul names`, `start`;
+  START.EXE asks the graphics adapter (`3` = 256K EGA/VGA; 1 CGA/MCGA or 64K EGA, 2 Tandy 1000) and the
+  disk drives (`3` = hard disk C:, "All files ... in the current directory"), then any key (verified, read as
+  text with `preview.py --text`). Then the book title in 320x200 16 colours (verified).
+- `TITLE` = `BOOT,w120`; title -> main menu: any key (`space,w60`) (verified).
+- Main menu (letters): **D**emo, **I**nstructions, **R**estart a character, **C**reate a character,
+  **P**urge a character, **V**iew a character (verified; Demo, Instructions, Purge, View not opened beyond
+  the first screen). Idle on the title starts credits and an attract demo (dispatch; not checked).
+- New game (`start` route): `c` -> "Do you want to make a new save game disk? >No Yes" -> `enter` (No; with
+  a hard disk there is no disk to make, Yes goes the same way) -> "What will you name this character?"
+  `type:ryz,w20,enter` -> "Is this OK? >No Yes" `right,enter` -> "Make sure your Questron II character disk is
+  in the drive and press any key" `space` -> intro pages (Mesron's voice in the void; "You are traveling to
+  the planet Landor ...") advanced with `space` -> overworld. No attributes are rolled: every new character
+  starts with Charisma, Strength, Agility, Stamina and Intelligence 15, H.P./Food/Gold 200, Dagger (armed),
+  Rawhide, Gold Key, Book of Magic, rank Plebe, Time 0 (verified, inventory pages).
+- A page "ryz, in Questron I with the aid of the great and kind wizard Mesron ..." was seen once (scratch
+  route of the old boot); the route that shows it in the current boot is not pinned (open).
 
 ## Controls
-| Context | Button | Action | Status |
+| Context | Key | Action | Status |
 |---|---|---|---|
-| Title | Start | | |
-| Field / gameplay | D-pad | | |
-| | A | | |
-| | B | | |
-| | Start | | |
-| | Select | | |
-| Menus | A / B | confirm / back | |
+| Overworld / town | arrows | move one square (North/South/East/West in the log); the map scrolls, ryz stays centred | verified |
+| | `a` Arm | menu "Arm with...": Nothing / weapons (armed one in red) | verified |
+| | `b` Board | board transport (also by walking onto it); "Command: Board" with nothing near | verified (nothing to board) |
+| | `c` Climb | dungeons only; outdoors "What?" | verified (outdoors) |
+| | `d` Dismount | leave transport | source |
+| | `e` End Game (outdoors) | "Are you sure? >No Yes"; Yes saves the character to disk, play goes on | verified |
+| | `e` Exit (towns) | leave the town without walking out: "Are you sure?" | verified (prompt) |
+| | `f` Fight | strike the adjacent creature with the armed weapon, one round per press; "Nothing to fight" | verified |
+| | `g` Game Speed | menu Fastest / Faster / Normal / Slower / Slowest (how long messages stay) | verified (menu) |
+| | `i` Inventory | three pages (Weapons, Armor, Items) with name, rank, time, attributes, magic; `space` pages, closes after the third | verified |
+| | `l` Load Game (outdoors) | "Are you sure?" (reload the saved character) | verified (prompt) |
+| | `l` Loot (towns) | "Stand near a person or counter" | verified (prompt) |
+| | `m` Magic | "Cast...": the spells bought (Nothing at the start) | verified |
+| | `o` On sound / Off sound | toggles sound; the entry's label changes | verified |
+| | `s` Speak | talk to a person or counter next to ryz; "Stand near a person or counter" | verified (prompt) |
+| | `u` Use Item | "Use...": Nothing / Gold Key / Book of Magic | verified (menu) |
+| | `w` Wear | "Wear...": Nothing / Rawhide | verified (menu) |
+| | `x` Xamine | name of the terrain under ryz ("Field"); in dungeons: search for traps | verified (outdoors) |
+| Prompts | `y` / `n`, or arrows + `enter` | No/Yes (cursor starts on No) | verified |
+| Menus | arrows + `enter`, `esc` back | | verified |
+| Dungeon | up = forward, left/right = turn, down = turn around | 3-D view | source (command card) |
 
-Input timing: (does the game drop presses shorter than N frames? need `wN` between menu presses? hold-to-run?)
+Input timing: the default press (hold 8, wait 40) works everywhere tried. After a key that opens a page,
+`w60` is enough. No mouse ("Questron II does not support a mouse interface", START.EXE).
 
 ## Game structure
-Modes, menu tree, areas/levels/worlds in order, what unlocks what. Enough to plan a capture route.
+(source: command card and booklet in `qt2.txt`, unless marked)
+- Story: after Questron, the wizard Mesron sends the hero back in time to Landor, where Mantor and six Mad
+  Sorcerers are making the Evil Book of Magic. Early step: find the **Hall of Visions** to talk to Mesron.
+- Two continents: **Landor** and **The Realm of the Sorcerers** (King Kelfar's realm, harder monsters).
+- Places: **towns** (rest, gamble, buy goods, rob stores, rumours), **cathedrals** (traps and rewards,
+  secrets needed), **castles** (government, important people and items), **tombs** (secret labyrinths),
+  **dungeons** (3-D first-person; deeper = harder; a scroll maps them). Overworld symbols are entered by
+  walking onto them: "Folman. Will you enter? >No Yes" (verified).
+- Character: H.P., Food (days; bought in towns; starve at 0; drops about one per step outdoors, verified),
+  Gold (plus a bank); rank (starts Plebe), Time (enemies grow stronger and politics change as it rises);
+  Charisma (prices), Strength (damage), Agility (hit and dodge), Stamina, Intelligence (spell reliability).
+  Advancement comes at plot points, not by experience (MobyGames user review, unverified).
+- Magic: four bought spells, paid per cast: Magic Missile, Fireball, Sonic Whine (all adjacent), Time Sap.
+- Combat: on the map, against creatures next to ryz; Fight per round: "Hit with Dagger for 7" / "Missed with
+  Dagger", then the creature's "Hits: N Damage: N"; walking away is a flee roll ("You escaped!" / "You don't
+  get away") (verified). Over 60 creature types; some should not be fought (Sovan Priest, Beggar, Gypsy Imp).
+- Map files (ZIP): `t0.map`/`t1.map` 8192 bytes each (probably the two continents; `t0.map` is loaded raw
+  at 15C90 on the overworld), `t2`-`t31.map` towns, castles and other places (Folman is `t4.map`, loaded at
+  the same address when entered; packed, header `1E 09 1E 09`, width 30?), `*.icn` tile sets (castle,
+  church, conclave, fortress, isle, tomb), `cardgame.cmp` (the gambling game), `q2win.cmp` + `winmsg.txt`
+  (the ending) (inferred from names and memory search).
 
 ## Shot plan
-What this game needs in the database (see `docs/capture-guide.md`): the systems and screens that make it
-distinctive. One line per planned shot id; the routes go into `shots.txt`.
-- [ ] `title_screen` - title
-- [ ] ...
+`shots.txt` holds the routes. Previewed 2026-11-30 (`work/preview/dos/questron-2/q2main.png`):
+- [x] `title_book`, `menu_main`, `menu_new_disk`, `system_name`, `cutscene_intro_1`, `cutscene_intro_2`
+- [x] `gameplay_start`, `hud_overworld`, `inventory_weapons`, `inventory_armor`, `inventory_items`
+- [x] `menu_arm`, `menu_wear`, `menu_cast`, `menu_use`, `options_speed`, `system_examine`
+- [x] `dialogue_enter_folman`, `env_folman_green`, `battle_boar`, `battle_hit`, `battle_won`, `save_end_game`, `menu_roster`
+- [ ] Folman: streets, people (Speak), each shop (food, weapons, armor, spells), a bank, gambling
+      (`cardgame.cmp`), Loot/robbery and the guards; `shop_*`, `dialogue_*`, `minigame_cards`
+- [ ] Hall of Visions (Mesron); a cathedral, a castle, a tomb, a 3-D dungeon (scroll map), the second
+      continent; a ship or other transport (Board/Dismount); `env_*` for each terrain (field, forest, swamp,
+      mountains with rope and hooks, coast)
+- [ ] more creatures: Vipod, Sovan Priest ("stands before you"), Mavin were met within 30 steps of the start
+      (pace west/east from `fight_boar`'s route); spells cast in a fight; a rank-up; death (`gameover`)
+- [ ] Demo / Instructions / View / Purge screens of the main menu; Load Game; the ending (`q2win.cmp`) only
+      with a shortcut
+Start set (outline as comments in `shots.txt`): book, menu, new disk, name, intro pages, first control,
+inventory, Folman, a purchase, the first fight and its reward, back to town, End Game save.
 
 ## Strategy and walkthrough notes
-How to progress quickly and safely: the critical path, dangerous spots, boss patterns, grinding needs, what to
-buy. Keep it to what an agent needs to reach the shot targets.
+- The first fight is slow with the Dagger: the Slasher Boar took 32 rounds (ryz 200 -> 173 H.P.) and paid
+  11 gold. Buy a better weapon in Folman first, or poke H.P. (realistic values).
+- Encounters on the grass south of Folman: pacing west/east from (72,49) met a Vipod, a Sovan Priest, a
+  Slasher Boar and a Mavin within 45 steps (verified, `preview` runs). The exact creature depends on the
+  route's timing: preview the line before shooting.
+- Food falls about one per step outdoors (200 -> 185 in about 40 steps): set it with a poke for long walks.
 
 ## Naming
-Main character: **ryz** (owner's rule); further party members condi, ebo, cubi, deddo, mnz. Name-entry controls
-and the token route that types the name: ...
+Main character: **ryz** (only one character per game). Name entry is free typing: `type:ryz,w20,enter`, then
+`right,enter` for Yes (verified).
 
 ## Shortcuts
-Cataloguing beats fair play: completed saves, passwords, GameShark (`gs:`) and Game Genie (`rom:` variant)
-codes, debug menus, level select, sound test, RAM pokes. Values that show on screen stay realistic.
 | What | How (tokens / prefix / code) | Source | Status |
 |---|---|---|---|
+| H.P. / Food / Gold | `set:28270=N:2`, `set:28272=N:2`, `set:28274=N:2`; the panel redraws after the next step | find + poke | verified |
+| Position | `1FE0E` x, `1FE16` y (16-bit); a poke alone does not redraw the map | find | verified (read only) |
+| Character file | `G0` (255 bytes) starts with the same bytes as memory 28270 (H.P., Food, Gold, rank?, five attributes): a save editor is possible | disk compare | verified (first 12 bytes) |
+| Cheats, codes, debug menu | none found | web search (Wikipedia, MobyGames); GameFAQs refused (403); no TCRF or Data Crystal page | - |
 
 ### Saves (rom/saves/questron-2/, never committed)
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
+| none | no downloadable saves found | - | - | - |
+Own save, committed: `games/dos/questron-2/saves/01_start.sav` (see its README), loaded with
+`sav:01_start,CONTINUE` (verified: roster shows "Load... / Nothing / ryz / empty x7", ryz back at the start).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
 | Address | Size | Meaning | How found |
 |---|---|---|---|
+| 28270 | 2 | H.P. | food search neighbour, poke 187 shown (verified) |
+| 28272 | 2 | Food | `find "new == old - 1"` after steps, poke 163 shown (verified) |
+| 28274 | 2 | Gold | poke 241 shown (verified); +11 after the boar (verified) |
+| 28276 | 1 | 3 at the start: rank (Plebe)? | inferred |
+| 28277-2827B | 5 x 1 | 15 each: Charisma, Strength, Agility, Stamina, Intelligence (order assumed) | inferred |
+| 1FE0E | 2 | x on the current map (start 72; Folman entry 2) | moves +-1 east/west (verified) |
+| 1FE16 | 2 | y on the current map (start 43; Folman entry 19) | moves +-1 south/north (verified) |
+| 15C90 | 8192 | current map grid (overworld `t0.map` raw; a town's map overwrites its start) | memory search for file bytes (inferred) |
 
 ## Emulation notes
-Model choice (GB: DMG/CGB/SGB; NES and SNES: ntsc/pal) and why, RNG behaviour, lag, screens that never settle (animations), anything that
-broke a route.
+- Model `ega` at 7800 cycles: the game is turn-based; messages and the idle "Pass" run on timers, which
+  look normal at this speed. No reason found to change the cycles; Game Speed (in game) only sets how long
+  messages stay (manual), left at Normal.
+- EGA colours are kept after a state load (cachecheck sheet, `goto`, preview: verified).
+- The first moves after closing the inventory once produced "You need rope and hooks" three times without
+  moving (seen once in a `play.py` session, not reproduced): look at the frame after the first move.
+- Text screens of START.EXE are 640x350 text mode (read with `preview.py --text`); the game itself is
+  320x200 graphics.
 
 ## Checkpoints
-Named states are in `checkpoints.txt` (built from routes, never committed as files). Describe the important ones
-here if their purpose is not obvious from the name.
+| Name | What |
+|---|---|
+| `title`, `menu` | book title; main menu |
+| `create` | name prompt of Create a character |
+| `start` | first control: ryz south of Folman (72,43), 200/200/200 |
+| `folman` | inside Folman at (2,19) |
+| `fight_boar` | from `start`: 6 south to (72,49), 20 x west/east: a Slasher Boar attacks, drawn west of ryz |
+| `fight_won` | 32 Fight rounds later: "Killed it! You find 11 gold pieces" |
 
 ## Sources
 | Source | URL | Used for | Accessed |
 |---|---|---|---|
+| History booklet and command card, typed in (`questrn2/qt2.txt` in the ZIP) | - | story, monsters, commands, attributes, magic, places | 2026-11-30 |
+| Wikipedia: Questron II | https://en.wikipedia.org/wiki/Questron_II | release, developers, platforms | 2026-11-30 |
+| MobyGames user review (search result only) | https://www.mobygames.com/game/11336/questron-ii/ | advancement at plot points (unverified) | 2026-11-30 |
+| GameFAQs Questron II | https://gamefaqs.gamespot.com/pc/564589-questron-ii/faqs | refused (403): unavailable | 2026-11-30 |
+| QuestBusters / hint books at mocagh.org (walkthrough by Randy Sluganski in a hint-book compilation) | https://mocagh.org/ | host not on the allowed list: for the owner | 2026-11-30 |
+| START.EXE strings (ROM text) | - | `NAMES` roster file, disk prompts, file list | 2026-11-30 |
 
 ## Open questions
+- Folman's layout: shops, Speak targets, exit; the town map files are packed (decode `t4.map` or search
+  memory for the unpacked grid).
+- Overworld map: `t0.map` width (autocorrelation suggests 90) does not match the start square's
+  surroundings at (72,43): coordinates or layout differ.
+- Monster H.P. and the encounter table in RAM (to shorten fights and choose creatures).
+- Where the Hall of Visions is; how to leave the start pocket other than Folman (rope and hooks?).
+- The intro page "ryz, in Questron I ..." route; Demo and credits screens.

@@ -23,8 +23,14 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+A single-character role-playing game seen from above: the hero (a newcomer to Landor, rank Plebe) walks a
+scrolling overworld, enters towns, cathedrals and castles by stepping onto their symbols, fights creatures
+next to him one round per command, and descends into tombs and 3-D first-person dungeons
+(source: command card). Commands are a fixed on-screen list chosen by first letter (verified). Every new
+character starts with the same attributes, 15 in each of five, and 200 H.P., Food and Gold (verified, scout
+2026-11-30); food runs down as he walks (verified). Goal: stop six Mad Sorcerers and Mantor from making the
+Evil Book of Magic, across two continents, Landor and the Realm of the Sorcerers (source: booklet). Saving:
+End Game writes the character to a roster of eight (verified).
 
 ## Documents
 | Document | Covers |
@@ -40,3 +46,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| History booklet and command card (typed in, `qt2.txt` in the game ZIP) | - | story, commands, attributes, magic, places |
+| Wikipedia | https://en.wikipedia.org/wiki/Questron_II | release facts |

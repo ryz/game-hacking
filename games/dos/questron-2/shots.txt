@@ -3,4 +3,48 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/dos/questron-2/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Set main: plan by the game-scout 2026-11-30; every line below was previewed once
+# (work/preview/dos/questron-2/q2main.png). Still to plan (capture run): Folman's shops, people, Speak,
+# Loot, gambling; the Hall of Visions; a cathedral, a castle, a tomb, a 3-D dungeon; Board (a ship/horse);
+# Magic after buying a spell; several more creatures (Vipod, Sovan Priest and Mavin meet near the start);
+# rank-up; death/game over; the Realm of Sorcerers; Load Game screen. See playbook "Shot plan".
+title_book | title | Title: the Questron II book cover, a candle burning beside it | @title
+menu_main | menu | Main menu: Demo, Instructions, Restart / Create / Purge / View a character | @menu
+menu_new_disk | menu | Start a New Character: "Do you want to make a new save game disk?" | @menu,c,w60
+system_name | system | Naming the hero: ryz, "Is this OK?" | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60
+cutscene_intro_1 | cutscene | Mesron's voice: the evil book was made by six twisted sorcerers | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60,right,enter,w60,space,w60
+cutscene_intro_2 | cutscene | "You are traveling to the planet Landor": ryz arrives weaker, younger | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60,right,enter,w60,space,w300,settle,space,w120
+gameplay_start | gameplay | First control on Landor: ryz on the grass south of Folman | @start
+inventory_weapons | inventory | Inventory, weapons: Dagger; rank Plebe, five attributes of 15 | @start,i,w60
+inventory_armor | inventory | Inventory, armor: Rawhide | @start,i,w60,space,w60
+inventory_items | inventory | Inventory, items: Gold Key, Book of Magic | @start,i,w60,space,w60,space,w60
+menu_arm | menu | Arm with...: Nothing / Dagger | @start,a,w60
+menu_wear | menu | Wear...: Nothing / Rawhide | @start,w,w60
+menu_cast | menu | Cast...: Nothing (no spells bought yet) | @start,m,w60
+menu_use | menu | Use...: Nothing / Gold Key / Book of Magic | @start,u,w60
+options_speed | options | Game Speed: Fastest to Slowest, Normal chosen | @start,g,w60
+system_examine | system | Xamine outdoors: "Field" | @start,x,w60
+dialogue_enter_folman | dialogue | On the town square: "Folman. Will you enter?" | @start,up,w60
+env_folman_green | gameplay | Inside Folman: the green at the town's west edge | @folman
+hud_overworld | hud | Overworld screen: commands, H.P./Food/Gold, map window, message lines | @start,down,w30,down,w30,down,w30,down,w30,down,w30,down,w30
+battle_boar | battle | A Slasher Boar attacks: "You don't get away" | @fight_boar
+battle_hit | battle | Fighting the boar with the Dagger | @fight_boar,f,w60,f,w60,f,w60,f,w60,f,w60
+battle_won | battle | "Killed it! You find 11 gold pieces" | @fight_won
+save_end_game | save | End Game: "Are you sure?" Yes saves ryz to disk | @start,e,w60,y,w300
+menu_roster | menu | Start a Character: the roster, ryz and seven empty slots | sav:01_start,MENU,r,w60
+#
+# Set start (ids NN_<step>, play order, honest play from power-on; its own list goes to shots/start/shots.txt
+# when captured). Routes from the checkpoints above; steps without a route are for the capture run.
+# 01_book | title | Title: the Questron II book cover | @title
+# 02_main_menu | menu | Main menu | @menu
+# 03_new_disk | menu | "Do you want to make a new save game disk?" | @menu,c,w60
+# 04_name | system | Naming the hero ryz | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60
+# 05_intro_void | cutscene | Mesron's voice in the black void | (cutscene_intro_1 route)
+# 06_intro_landor | cutscene | "You are traveling to the planet Landor" | (cutscene_intro_2 route)
+# 07_first_control | gameplay | ryz south of Folman | @start
+# 08_inventory | inventory | Dagger, rank Plebe, attributes 15 | @start,i,w60
+# 09_enter_folman | dialogue | "Folman. Will you enter?" | @start,up,w60
+# 10_folman | gameplay | Inside Folman | @folman
+# 11.. Folman: speak to a person, a shop (food, weapon, armor), arm/wear what was bought, Exit
+# .. first fight: battle_boar / battle_hit / battle_won routes (south of Folman), a step after it
+# .. back in Folman: rest/heal if the town offers it; End Game save (save_end_game route) as the last step

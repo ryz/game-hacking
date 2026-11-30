@@ -1,3 +1,9 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
-# title | Title screen, settled | TITLE,settle
+title | Title: the Questron II book cover | pow,TITLE,settle
+menu | Main menu: Demo / Instructions / Restart / Create / Purge / View a character | @title,space,w60,settle
+start | ryz created (no stats rolled), first control on the Landor overworld | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60,right,enter,w60,space,w300,settle,space,w120,settle,space,w120,settle
+folman | Inside Folman, the first town (entered from the start square) | @start,up,w60,y,w120,settle
+create | Create a character: the name prompt (after "new save game disk? No") | @menu,c,w60,enter,w60
+fight_boar | First fight: a Slasher Boar attacks ryz on the grass south of Folman (6 south, pace west/east) | @start,down,w30,down,w30,down,w30,down,w30,down,w30,down,w30,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20,left,w20,right,w20
+fight_won | The Slasher Boar killed after 32 Fight rounds: "Killed it! You find 11 gold pieces" | @fight_boar,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60,f,w60

@@ -1,6 +1,8 @@
 {
   "slug": "questron-2",
-  "title": "Questron II (DOS)",
+  "title": "Questron II",
+  "work": "scouted 2026-11-30: boot (empty NAMES roster made at the DOS prompt), 7 checkpoints to the first fight and its win, HP/food/gold/position RAM, start save; not captured",
+  "open": "Folman's layout and shops (town maps are packed), the Hall of Visions, encounter rules, monster HP in RAM, overworld map decoding (t0.map, 8192 bytes)",
   "platform": "dos",
   "region": "na",
   "model": "ega",
@@ -24,7 +26,31 @@
     "limit": 300
   },
   "macros": {
-    "BOOT": "w120,down,enter,w300,3,w120,3,w120,enter"
+    "BOOT": "w120,down,down,enter,w60,type:cd questrn2\\n,w30,type:if not exist names copy nul names\\n,w30,type:start\\n,w300,3,w120,3,w120,enter",
+    "TITLE": "BOOT,w120",
+    "MENU": "TITLE,space,w60",
+    "CONTINUE": "MENU,r,w60,down,enter,w300"
   },
-  "ram": {}
+  "ram": {
+    "hp": {
+      "addr": "28270",
+      "size": 2
+    },
+    "food": {
+      "addr": "28272",
+      "size": 2
+    },
+    "gold": {
+      "addr": "28274",
+      "size": 2
+    },
+    "x": {
+      "addr": "1fe0e",
+      "size": 2
+    },
+    "y": {
+      "addr": "1fe16",
+      "size": 2
+    }
+  }
 }
