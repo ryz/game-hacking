@@ -43,7 +43,9 @@
     "OPTIONS": "up,w20,kpenter,w90",
     "GO": "TRAVEL,kpenter,w60,type:{0},w30,kpenter,w120,down,w30,kpenter,w600",
     "SAVE": "OPTIONS,kpenter,w180,type:{0},w30,kpenter,w120,up,w20,kpenter,w60",
-    "CASH": "set:0b7e1={0}:4"
+    "CASH": "set:0b7e1={0}:4",
+    "KILL": "poke:30113=0000000000000000000000000000000000000000000000000000000000000000",
+    "MALLORY": "TRAVEL,kpenter,w60,type:mallory's world,w30,kpenter,w120,down,w30,kpenter,w600"
   },
   "ram": {
     "wealth": {
