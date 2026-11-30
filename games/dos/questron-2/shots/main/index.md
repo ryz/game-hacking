@@ -1,11 +1,14 @@
 # Questron II - shots: main
 
-Platform dos, region na, model ega, ROM SHA-1 `0ebe53550da4ddb384211bf23c1d5aef58a2e3d4`. 75 shots. Contact sheet: [questron-2_dos_na_set_sheet.png](questron-2_dos_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform dos, region na, model ega, ROM SHA-1 `0ebe53550da4ddb384211bf23c1d5aef58a2e3d4`. 80 shots. Contact sheet: [questron-2_dos_na_set_sheet.png](questron-2_dos_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
 | title_book | title | Title: the Questron II book cover, a candle burning beside it | yes | [png](questron-2_dos_na_title_title_book.png) |
 | menu_main | menu | Main menu: Demo, Instructions, Restart / Create / Purge / View a character | yes | [png](questron-2_dos_na_menu_menu_main.png) |
+| menu_instructions | menu | Instructions: keypad movement keys and first-letter commands | yes | [png](questron-2_dos_na_menu_menu_instructions.png) |
+| menu_demo | menu | Demo: the game plays itself in a town, "Press a key to end demo" | no | [png](questron-2_dos_na_menu_menu_demo.png) |
+| menu_view | menu | View a character: ryz, rank Plebe, five attributes of 15 | yes | [png](questron-2_dos_na_menu_menu_view.png) |
 | menu_new_disk | menu | Start a New Character: "Do you want to make a new save game disk?" | yes | [png](questron-2_dos_na_menu_menu_new_disk.png) |
 | system_name | system | Naming the hero: ryz, "Is this OK?" | yes | [png](questron-2_dos_na_system_system_name.png) |
 | cutscene_intro_1 | cutscene | Mesron's voice: the evil book was made by six twisted sorcerers | yes | [png](questron-2_dos_na_cutscene_cutscene_intro_1.png) |
@@ -46,6 +49,7 @@ Platform dos, region na, model ega, ROM SHA-1 `0ebe53550da4ddb384211bf23c1d5aef5
 | minigame_highlow_bet | minigame | High - Low: guess if the next card is above or below an 8 | yes | [png](questron-2_dos_na_minigame_minigame_highlow_bet.png) |
 | minigame_highlow_card | minigame | High - Low, bet 20: "Is this card higher than 8?" | yes | [png](questron-2_dos_na_minigame_minigame_highlow_card.png) |
 | system_exit_town | system | Exit in a town: "Are you sure?" | yes | [png](questron-2_dos_na_system_system_exit_town.png) |
+| system_manual_check | system | Re-entering Folman: a question from the manual, "Enter a number 1-5" | yes | [png](questron-2_dos_na_system_system_manual_check.png) |
 | menu_cast_missile | menu | Cast...: Magic Missile, outside Ontaga | yes | [png](questron-2_dos_na_menu_menu_cast_missile.png) |
 | battle_boar | battle | A Slasher Boar attacks: "You don't get away" | yes | [png](questron-2_dos_na_battle_battle_boar.png) |
 | battle_hit | battle | Fighting the boar with the Dagger | yes | [png](questron-2_dos_na_battle_battle_hit.png) |
@@ -78,6 +82,7 @@ Platform dos, region na, model ega, ROM SHA-1 `0ebe53550da4ddb384211bf23c1d5aef5
 | cutscene_hall_of_visions | cutscene | Mesron in the Hall of Visions: ryz appointed adventurer | yes | [png](questron-2_dos_na_cutscene_cutscene_hall_of_visions.png) |
 | inventory_adventurer | inventory | Rank Adventurer: Strength and Agility 20 after the Hall | yes | [png](questron-2_dos_na_inventory_inventory_adventurer.png) |
 | save_end_game | save | End Game: "Are you sure?" Yes saves ryz to disk | yes | [png](questron-2_dos_na_save_save_end_game.png) |
+| system_load_game | system | Load Game outdoors: "Are you sure?" | yes | [png](questron-2_dos_na_system_system_load_game.png) |
 | menu_roster | menu | Start a Character: the roster, ryz and seven empty slots | yes | [png](questron-2_dos_na_menu_menu_roster.png) |
 
 Routes (replay with `tools/shoot.py`) are in `index.json` and `shots.txt`.

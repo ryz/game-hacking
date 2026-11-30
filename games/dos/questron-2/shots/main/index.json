@@ -37,6 +37,45 @@
    "pixel_sha1": "77761abca458ab6fa2a808fb958fba60ee3e2580"
   },
   {
+   "id": "menu_instructions",
+   "category": "menu",
+   "caption": "Instructions: keypad movement keys and first-letter commands",
+   "route": "@menu,i,w120",
+   "settled": true,
+   "model": "ega",
+   "source": "shoot.py",
+   "file": "questron-2_dos_na_menu_menu_instructions.png",
+   "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+   "captured": "2026-11-30",
+   "pixel_sha1": "0f13e5fd458b685dbce4f7793254e470f4613d9b"
+  },
+  {
+   "id": "menu_demo",
+   "category": "menu",
+   "caption": "Demo: the game plays itself in a town, \"Press a key to end demo\"",
+   "route": "@menu,d,w400",
+   "settled": false,
+   "model": "ega",
+   "source": "shoot.py",
+   "file": "questron-2_dos_na_menu_menu_demo.png",
+   "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+   "captured": "2026-11-30",
+   "pixel_sha1": "2832999dacf8c4ee7fc21f0baf1f06e78c5a1d3f"
+  },
+  {
+   "id": "menu_view",
+   "category": "menu",
+   "caption": "View a character: ryz, rank Plebe, five attributes of 15",
+   "route": "sav:01_start,MENU,v,w60,down,enter,w120",
+   "settled": true,
+   "model": "ega",
+   "source": "shoot.py",
+   "file": "questron-2_dos_na_menu_menu_view.png",
+   "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+   "captured": "2026-11-30",
+   "pixel_sha1": "e2dcce26d4c6157ad9aaa9b2a92764ed02700cd5"
+  },
+  {
    "id": "menu_new_disk",
    "category": "menu",
    "caption": "Start a New Character: \"Do you want to make a new save game disk?\"",
@@ -557,6 +596,19 @@
    "pixel_sha1": "4edf2c6625b3fe43db02c8aa0190a1af19ea0f37"
   },
   {
+   "id": "system_manual_check",
+   "category": "system",
+   "caption": "Re-entering Folman: a question from the manual, \"Enter a number 1-5\"",
+   "route": "@s_folman,up,w20,right,w20,up,w20,up,w20,right,w20,up,w20,up,w20,right,w20,right,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,up,w20,up,w20,right,w20,right,w20,up,w20,right,w20,up,w20,right,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,up,w20,right,w20,s,w60,type:20,w20,enter,w60,space,w30,down,w20,right,w20,right,w20,down,w20,down,w20,down,w20,down,w20,left,w20,left,w20,s,w60,down,w30,enter,w60,down,w30,down,w30,enter,w60,w,w60,down,w30,down,w30,enter,w60,e,w60,y,w150,y,w300",
+   "settled": true,
+   "model": "ega",
+   "source": "shoot.py",
+   "file": "questron-2_dos_na_system_system_manual_check.png",
+   "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+   "captured": "2026-11-30",
+   "pixel_sha1": "d251f1d471bd4f69d42a5312074082f1744e0705"
+  },
+  {
    "id": "menu_cast_missile",
    "category": "menu",
    "caption": "Cast...: Magic Missile, outside Ontaga",
@@ -971,6 +1023,19 @@
    "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
    "captured": "2026-11-30",
    "pixel_sha1": "440a5aa3735270f49a639a31e5e666523a46e69a"
+  },
+  {
+   "id": "system_load_game",
+   "category": "system",
+   "caption": "Load Game outdoors: \"Are you sure?\"",
+   "route": "@start,l,w60",
+   "settled": true,
+   "model": "ega",
+   "source": "shoot.py",
+   "file": "questron-2_dos_na_system_system_load_game.png",
+   "rom_sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",
+   "captured": "2026-11-30",
+   "pixel_sha1": "27bc0ee9ec91df6673ee60430a895a1cade5887e"
   },
   {
    "id": "menu_roster",

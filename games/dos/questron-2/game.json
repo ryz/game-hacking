@@ -1,8 +1,8 @@
 {
   "slug": "questron-2",
   "title": "Questron II",
-  "work": "scouted 2026-11-30: boot (empty NAMES roster made at the DOS prompt), 7 checkpoints to the first fight and its win, HP/food/gold/position RAM, start save; not captured",
-  "open": "Folman's layout and shops (town maps are packed), the Hall of Visions, encounter rules, monster HP in RAM, overworld map decoding (t0.map, 8192 bytes)",
+  "work": "main 80 shots (towns, shops, gambling, Redstone Castle with the Hall of Visions and Hall of Maps, cathedrals, terrains, 4 creatures, magic, death), start 23 shots (honest to the first save), three lenses, saves 01-02",
+  "open": "the Realm of the Sorcerers (second continent, how to cross), tombs and 3-D dungeons, Board/Dismount transport, the Gold Key door in Redstone Castle, bank, rank-gated shop stock, encounter table and monster HP in RAM",
   "platform": "dos",
   "region": "na",
   "edition": "DOS v1.2 (SSI 1988, EGA; the dump lacks the empty NAMES roster, made at boot)",

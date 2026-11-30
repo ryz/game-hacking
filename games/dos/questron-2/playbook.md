@@ -5,29 +5,35 @@ Status of each fact: **verified** (seen in the emulator, with the route) or **so
 checked). Never delete a fact that turned out wrong: strike it and say what is true.
 
 ## Read first
-- **Start:** `rom/questron-2.zip` (`vault.py pull questron-2`), model `ega` (7800 cycles: fine, see Emulation
-  notes). Begin from `@start` (ryz on the overworld, first control) or `@menu`.
-- **The dump has no roster file.** START.EXE reads `NAMES` (the character roster, 144 bytes) from its folder;
-  the ZIP lacks it and the game then hangs at "Make sure your Questron II character disk is in the drive"
-  (Create, Restart and View all hang). `BOOT` therefore goes through DOSBox Pure's "Go to Command Line" and
-  runs `if not exist names copy nul names` before `start`. Never use `type nul > names` there: the DOSBox
-  shell applies the redirection before IF, so a reload truncated the roster and every cached state failed
-  ("the launch inputs changed the files on disk").
-- **Macros:** `BOOT` (to the book title), `TITLE` = BOOT,w120, `MENU` = TITLE,space,w60 (main menu),
-  `CONTINUE` = MENU,r,w60,down,enter,w300 (with `sav:NAME`: the first roster entry, ryz, back on the map).
-- **Checkpoints:** `title`, `menu`, `create` (name prompt), `start` (first control south of Folman),
-  `folman` (inside the first town), `fight_boar` (a Slasher Boar attacks), `fight_won` (killed after 32
-  Fight rounds, 11 gold). `cachecheck.py questron-2 --flat leaves`: all reproduce (2026-11-30).
-- **Save:** End Game (`e`, then `y`) writes the character (`G0` + `NAMES`) and the game goes on;
-  `games/dos/questron-2/saves/01_start.sav` holds ryz at the start; loads with `sav:01_start,CONTINUE`.
-- **Keys:** first letter of each command (list on screen, left panel); arrows move; menus: arrows + Enter,
-  `y`/`n` or arrows at No/Yes prompts (cursor starts on No). `l` is Load Game outdoors but Loot in towns, `e`
-  End Game outdoors but Exit in towns.
-- **Traps:** an idle turn passes after about 480 frames ("Command: Pass"): never `settle`-wait long in
-  play, end in-play routes with a short fixed wait. Encounters come every few steps when walking; creatures
-  are drawn next to ryz only in some frames (preview the exact route). The start pocket is closed by
-  mountains (west, south: "You need rope and hooks") and the sea (east): Folman is the way on.
-- **Open:** Folman's map and shops, the Hall of Visions, monster HP in RAM, map decoding. Nothing captured.
+- **Start:** `rom/questron-2.zip` (`vault.py pull questron-2`), model `ega`. Begin from `@start` (ryz on the
+  overworld, first control), `@folman`, `@ontaga` (the shop town) or `@menu`.
+- **The dump has no roster file.** `BOOT` runs `if not exist names copy nul names` at the DOS prompt before
+  `start` (never `type nul > names`: it truncates the roster on every reload).
+- **Macros:** `BOOT`, `TITLE`, `MENU`, `CONTINUE` (with `sav:NAME`), **`WARP:X:Y`** = poke x/y then open and
+  close the inventory, which redraws the map (a poke alone leaves a stale picture; a step after a poke only
+  scrolls the old one). Then step onto a place's symbol and `y,w200` to enter (works in towns too).
+- **Maps are plain files:** `tN.map` = 12-byte header (byte 0 = width) + one byte per square. Landor `t0.map`
+  90x90 (towns, cathedrals, castle: see Game structure), towns 30 or 40 wide, Redstone Castle 60x50. The
+  current map sits at 15C9C in RAM; people at 20040 (10-byte records x, y, kind, 0, ground, picture).
+  `games/dos/questron-2/tools/q2path.py MAP X0 Y0 X1 Y1 [--width 90]` prints a walk as route tokens
+  (towns default, `--width 90` Landor, `--pass` adds tiles: castle floors
+  `64,65,67,69,6a,6b,6e,70,72,73,74,76,8e,95,79,a0,a4,91,77,7a`). Extract the maps with
+  `unzip rom/questron-2.zip 'questrn2/t*.map' -d DIR`.
+- **Checkpoints:** `title`, `menu`, `create`, `start`, `folman`, `ontaga`, `fight_boar`, `fight_won`,
+  `s_folman` (start set: back in Folman after the first fight).
+- **Shops:** Speak from the square in front of the counter (routes in `shots.txt`). Folman: Country Grocer
+  (26,7), Leather and More (26,12). Ontaga (entry 28,16): Ham Hall (4,3), Silver Spider (6,18), Friendly Card
+  (26,8), Baying Wolf Inn (7,23), Might & Mace (27,26).
+- **Redstone Castle:** `WARP:17:75,up,w60,y,w200`, then `WARP:40:33,s,w120` = Hall of Visions (Mesron, rank
+  Adventurer, Strength/Agility +5); `WARP:7:20,s,w90` = Hall of Maps (1000 gold).
+- **Fights:** which creature comes follows the step count, not the place or waits (Sovan Priest at step 37,
+  Slasher Boar 44, Grub Snuffler 110 pacing right/left from `WARP:43:48`). Change the number of steps to
+  meet another creature. Death: "Mesron resurrects you", hero by a lake with 200/200/200.
+- **Traps:** an idle turn passes after ~480 frames; end in-play routes with fixed waits. Re-entering a town
+  can ask a manual question (answer for "Who wrote the letter on the Evil Book of Magic?": `1`, Morle).
+  After Exit the hero stands on the town symbol and the enter prompt shows: answer `n`.
+- **Open:** the second continent (Realm of the Sorcerers; Bay View and Santor are marked as ports in the place
+  table at 287C0), tombs, 3-D dungeons, transport, the Gold Key door, monster HP and the encounter table.
 
 ## Identity
 | Field | Value |
@@ -41,7 +47,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 
 The ZIP (dated 1996-12-24, `questrn2/`) holds both original disks in one folder plus `qt2.txt`, a typed-in
 copy of the history booklet and the command card ("Typed in by THE SOUTHERN STAR"), read for this playbook.
-`infomsgs.txt`, `newmsg.txt`, `winmsg.txt` and `c3`-`c5.txt` are packed game text, not readable as is.
+`infomsgs.txt`, `newmsg.txt`, `winmsg.txt` and `c3`-`c5.txt` are game text; `infomsgs.txt` (rumours) and `c4.txt` (Hall of Visions, Hall of Maps) are mostly readable with `strings` (verified 2026-11-30).
 
 ## Boot sequence
 - Intake probe: `work/intake/dos/questron-2/sheet.png` (DOSBox Pure start menu, no key pressed).
@@ -111,7 +117,7 @@ Input timing: the default press (hold 8, wait 40) works everywhere tried. After 
   get away") (verified). Over 60 creature types; some should not be fought (Sovan Priest, Beggar, Gypsy Imp).
 - Map files (ZIP): `t0.map`/`t1.map` 8192 bytes each (probably the two continents; `t0.map` is loaded raw
   at 15C90 on the overworld), `t2`-`t31.map` towns, castles and other places (Folman is `t4.map`, loaded at
-  the same address when entered; packed, header `1E 09 1E 09`, width 30?), `*.icn` tile sets (castle,
+  the same address when entered; not packed: 12-byte header, byte 0 = width (30), one byte per square; `t2`-`t31` follow START.EXE's place list: t2 Hidden Rock, t3 Bay View, t4 Folman, t5 Ontaga, t6 Crooked Pine, t7 Santor, t8 Long View, t9 Lyton, t10 Seacrest, t11 Octapoint, t12 Cramford, t13-t15 Sanctuary/Rivercrest/Great Plains Cathedral, t16 Redstone Castle, t17-t24 the second continent's towns, t25 Twilight Cathedral, t26-t27 dungeons, t28 fortress, t29-t30 tombs, t31 Conclave (verified for t4, t5, t16), `*.icn` tile sets (castle,
   church, conclave, fortress, isle, tomb), `cardgame.cmp` (the gambling game), `q2win.cmp` + `winmsg.txt`
   (the ending) (inferred from names and memory search).
 
@@ -121,14 +127,13 @@ Input timing: the default press (hold 8, wait 40) works everywhere tried. After 
 - [x] `gameplay_start`, `hud_overworld`, `inventory_weapons`, `inventory_armor`, `inventory_items`
 - [x] `menu_arm`, `menu_wear`, `menu_cast`, `menu_use`, `options_speed`, `system_examine`
 - [x] `dialogue_enter_folman`, `env_folman_green`, `battle_boar`, `battle_hit`, `battle_won`, `save_end_game`, `menu_roster`
-- [ ] Folman: streets, people (Speak), each shop (food, weapons, armor, spells), a bank, gambling
-      (`cardgame.cmp`), Loot/robbery and the guards; `shop_*`, `dialogue_*`, `minigame_cards`
-- [ ] Hall of Visions (Mesron); a cathedral, a castle, a tomb, a 3-D dungeon (scroll map), the second
+- [x] Folman and Ontaga shops, townsfolk, Loot, gambling, inn (captured 2026-11-30); [ ] a bank, a successful robbery and the guards
+- [x] Hall of Visions, Hall of Maps, three cathedrals, Redstone Castle, terrains; [ ] a tomb, a 3-D dungeon, the second
       continent; a ship or other transport (Board/Dismount); `env_*` for each terrain (field, forest, swamp,
       mountains with rope and hooks, coast)
-- [ ] more creatures: Vipod, Sovan Priest ("stands before you"), Mavin were met within 30 steps of the start
+- [x] Sovan Priest, Grub Snuffler, Ramdart, death; [ ] more creatures: Vipod, Sovan Priest ("stands before you"), Mavin were met within 30 steps of the start
       (pace west/east from `fight_boar`'s route); spells cast in a fight; a rank-up; death (`gameover`)
-- [ ] Demo / Instructions / View / Purge screens of the main menu; Load Game; the ending (`q2win.cmp`) only
+- [x] Demo / Instructions / View, Load Game; [ ] Purge screens of the main menu; Load Game; the ending (`q2win.cmp`) only
       with a shortcut
 Start set (outline as comments in `shots.txt`): book, menu, new disk, name, intro pages, first control,
 inventory, Folman, a purchase, the first fight and its reward, back to town, End Game save.
@@ -149,7 +154,9 @@ Main character: **ryz** (only one character per game). Name entry is free typing
 | What | How (tokens / prefix / code) | Source | Status |
 |---|---|---|---|
 | H.P. / Food / Gold | `set:28270=N:2`, `set:28272=N:2`, `set:28274=N:2`; the panel redraws after the next step | find + poke | verified |
-| Position | `1FE0E` x, `1FE16` y (16-bit); a poke alone does not redraw the map | find | verified (read only) |
+| Position | `WARP:X:Y` (poke `1FE0E`/`1FE16`, then inventory open/close redraws the map) | find | verified |
+| Current map | `282BE` = map number (0 Landor, 4 Folman, 5 Ontaga ...); poking it and Exit still returns to Landor | dump compare | verified |
+| Place table | `287C0`-`2888F`: records x, y, map, kind (2 place, 4 port?) of 16-bit words, Landor then the second continent | memory search | verified (read) |
 | Character file | `G0` (255 bytes) starts with the same bytes as memory 28270 (H.P., Food, Gold, rank?, five attributes): a save editor is possible | disk compare | verified (first 12 bytes) |
 | Cheats, codes, debug menu | none found | web search (Wikipedia, MobyGames); GameFAQs refused (403); no TCRF or Data Crystal page | - |
 
@@ -191,6 +198,8 @@ Own save, committed: `games/dos/questron-2/saves/01_start.sav` (see its README),
 | `folman` | inside Folman at (2,19) |
 | `fight_boar` | from `start`: 6 south to (72,49), 20 x west/east: a Slasher Boar attacks, drawn west of ryz |
 | `fight_won` | 32 Fight rounds later: "Killed it! You find 11 gold pieces" |
+| `ontaga` | inside Ontaga at (28,16), walked from `start` (16 steps) |
+| `s_folman` | start set: from `fight_won` 7 steps north into Folman |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -203,10 +212,9 @@ Own save, committed: `games/dos/questron-2/saves/01_start.sav` (see its README),
 | START.EXE strings (ROM text) | - | `NAMES` roster file, disk prompts, file list | 2026-11-30 |
 
 ## Open questions
-- Folman's layout: shops, Speak targets, exit; the town map files are packed (decode `t4.map` or search
-  memory for the unpacked grid).
-- Overworld map: `t0.map` width (autocorrelation suggests 90) does not match the start square's
-  surroundings at (72,43): coordinates or layout differ.
+- ~~Folman's layout~~: solved, see Read first (2026-11-30).
+- ~~Overworld map width~~: 90 wide after a 12-byte header (byte 0 of every map file is its width) (verified 2026-11-30).
+- ~~The start pocket is closed~~: forest is walkable; Ontaga is 16 steps south-west (verified 2026-11-30).
 - Monster H.P. and the encounter table in RAM (to shorten fights and choose creatures).
-- Where the Hall of Visions is; how to leave the start pocket other than Folman (rope and hooks?).
+- ~~Where the Hall of Visions is~~: Redstone Castle (40,33); the player's way in (Gold Key door?) is still open.
 - The intro page "ryz, in Questron I ..." route; Demo and credits screens.

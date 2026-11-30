@@ -2,9 +2,13 @@
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# Set main: captured 2026-11-30 (75 shots, published in shots/main/); this list equals work/shots/.../main/shots.txt.
+# Set main: captured 2026-11-30 (80 shots, published in shots/main/); this list equals work/shots/.../main/shots.txt.
+# Set start: its own list is shots/start/shots.txt (23 shots).
 title_book | title | Title: the Questron II book cover, a candle burning beside it | @title
 menu_main | menu | Main menu: Demo, Instructions, Restart / Create / Purge / View a character | @menu
+menu_instructions | menu | Instructions: keypad movement keys and first-letter commands | @menu,i,w120
+menu_demo | menu | Demo: the game plays itself in a town, "Press a key to end demo" | @menu,d,w400
+menu_view | menu | View a character: ryz, rank Plebe, five attributes of 15 | sav:01_start,MENU,v,w60,down,enter,w120
 menu_new_disk | menu | Start a New Character: "Do you want to make a new save game disk?" | @menu,c,w60
 system_name | system | Naming the hero: ryz, "Is this OK?" | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60
 cutscene_intro_1 | cutscene | Mesron's voice: the evil book was made by six twisted sorcerers | @menu,c,w60,enter,w60,type:ryz,w20,enter,w60,right,enter,w60,space,w60
@@ -45,6 +49,7 @@ minigame_blackjack_hand | minigame | Blackjack: two cards each, bet 20, "Do you 
 minigame_highlow_bet | minigame | High - Low: guess if the next card is above or below an 8 | @ontaga,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,up,w20,up,w20,left,w20,left,w20,left,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,up,w20,up,w20,left,w20,left,w20,up,w20,up,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,down,w20,down,w20,down,w20,down,w20,down,w20,right,w20,right,w20,right,w20,right,w20,right,w20,s,w60,down,w30,down,w30,enter,w60,y,w90
 minigame_highlow_card | minigame | High - Low, bet 20: "Is this card higher than 8?" | @ontaga,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,up,w20,up,w20,left,w20,left,w20,left,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,up,w20,up,w20,left,w20,left,w20,up,w20,up,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,down,w20,down,w20,down,w20,down,w20,down,w20,right,w20,right,w20,right,w20,right,w20,right,w20,s,w60,down,w30,down,w30,enter,w60,y,w90,type:20,w20,enter,w120
 system_exit_town | system | Exit in a town: "Are you sure?" | @ontaga,e,w60
+system_manual_check | system | Re-entering Folman: a question from the manual, "Enter a number 1-5" | @s_folman,up,w20,right,w20,up,w20,up,w20,right,w20,up,w20,up,w20,right,w20,right,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,up,w20,up,w20,right,w20,right,w20,up,w20,right,w20,up,w20,right,w20,up,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,right,w20,up,w20,right,w20,s,w60,type:20,w20,enter,w60,space,w30,down,w20,right,w20,right,w20,down,w20,down,w20,down,w20,down,w20,left,w20,left,w20,s,w60,down,w30,enter,w60,down,w30,down,w30,enter,w60,w,w60,down,w30,down,w30,enter,w60,e,w60,y,w150,y,w300
 menu_cast_missile | menu | Cast...: Magic Missile, outside Ontaga | @ontaga,set:28274=1873:2,left,w20,left,w20,down,w20,down,w20,down,w20,down,w20,down,w20,down,w20,down,w20,down,w20,left,w20,left,w20,down,w20,down,w20,left,w20,left,w20,left,w20,down,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,up,w20,up,w20,right,w20,right,w20,right,w20,right,w20,s,w60,down,w30,enter,w60,type:3,w20,enter,w90,space,w30,e,w60,y,w200,n,w60,m,w60
 battle_boar | battle | A Slasher Boar attacks: "You don't get away" | @fight_boar
 battle_hit | battle | Fighting the boar with the Dagger | @fight_boar,f,w60,f,w60,f,w60,f,w60,f,w60
@@ -77,4 +82,5 @@ env_hall_of_visions | gameplay | Redstone Castle: the Hall of Visions, a cyan ro
 cutscene_hall_of_visions | cutscene | Mesron in the Hall of Visions: ryz appointed adventurer | @start,WARP:17:75,up,w60,y,w200,WARP:40:33,s,w120
 inventory_adventurer | inventory | Rank Adventurer: Strength and Agility 20 after the Hall | @start,WARP:17:75,up,w60,y,w200,WARP:40:33,s,w120,space,w120,i,w60
 save_end_game | save | End Game: "Are you sure?" Yes saves ryz to disk | @start,e,w60,y,w300
+system_load_game | system | Load Game outdoors: "Are you sure?" | @start,l,w60
 menu_roster | menu | Start a Character: the roster, ryz and seven empty slots | sav:01_start,MENU,r,w60
