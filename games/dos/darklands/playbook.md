@@ -42,10 +42,18 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 - **Money RAM:** florins `3CC8B`, groschen `3CC8D`, pfennige `3CC8F` (16-bit each; poke verified on F6).
 - **Losing a battle is not game over:** beaten by the Flensburg guards, the party is stripped of gear and dumped
   in a forest (`guards_lost`). A real game over (DEATH.PAN) needs the whole party dead: not reached.
-- **State:** scouted 2026-11-30, nothing captured; `shots.txt` = 58 previewed main lines + the start plan as
-  comments. Open: game over, saint prayer (a click in the Saints scroll only highlights; prayer seems to be offered
-  inside events and camp), a brewed potion, guild/church interiors, a mine or castle battle, the copy-protection
-  trigger.
+- **State:** captured 2026-11-30: `start` 36 shots (honest New World start: equip, torch, gate, wild boars,
+  save `02_after_boars`, load check), `main` 71 shots, both verified and published; lenses clean. Start chain
+  checkpoints `s_street` -> `s_shop` -> `s_torch` -> `s_gate` -> `s_out` -> `s_boars` -> `s_boarfight` ->
+  `s_boars_won` -> `s_night` -> `s_end`.
+- **Click zones:** the gate page answers about 16 px below the drawn lines (`CLICK:150:80` = "simply walk out");
+  inn, market and event pages match the lines. Shops: clicking an offer does nothing, hover it and press `p:20`.
+- **Character records (RAM):** 0x80 apart from 3D89A (ryz name), 3D91A Gunther, 3D99A Hans, 3DA1A Ebhard; +0x38..+0x3E
+  current End Str Agl Per Int Chr DF, +0x3F.. maximum, +0x46 skills (19 bytes). Game over = all current Str 1
+  before the Flensburg guards fight (`gameover_*` routes); the game then quits to DOS (front-end screen: not a shot).
+- **Open:** potion brewing (Schleswig's pharmacists sell only Gold, Mandragora, Nikel and three bases; none of
+  Hans's four formulae can be completed: needs another city or an inventory poke, item records not found),
+  a successful prayer (St. Aidan stays at Success 0 for Ebhard), mines/castles, copy protection.
 
 ## Identity
 | Field | Value |
@@ -135,6 +143,18 @@ Routes in `shots.txt` (main) and as comments for `start`; summary:
 - open: game over (whole party down), saint prayer result, potion made, a dungeon/mine battle.
 
 ## Strategy and walkthrough notes
+- Start route used by the `start` set (verified): `s_equipped` (EQRYZ) -> main street `CLICK:150:81` -> market
+  `CLICK:150:90` + enter -> Goods Merchant `CLICK:150:80` -> torch `PT:100:88,w30,p:20` -> `l`, enter, main
+  street `CLICK:150:146` -> gate `CLICK:150:176` + enter -> walk out `CLICK:150:80` + 2 x enter -> map ->
+  `CLICK:300:150` = wild boars (a different event from the scout's pilgrims, because the timing differs) ->
+  attack `CLICK:160:141` -> battle `space,w300,w300*12` won (ryz and Hans knocked down, Edged Wpns 17 -> 18).
+- Saint prayer: on the boar page `CLICK:160:125` + enter opens St. Aidan (Ebhard): M/L change the favor spent,
+  P prays, D declines; Success stayed 0 (also with 30 x M and Relg poked), so the Pray line stays grey.
+- Church: main street `CLICK:150:107` + enter -> church menu; `CLICK:150:66` the Dom; enter -> Mass, priest
+  (`CLICK:150:84`), relic donation and sanctuary (grey).
+- Alchemy ingredients seen: Noxious Aroma = 4 Brimstone + Choleric, Sanguine, Melancholic base; Stone-tar = Gum,
+  Alum, Brimstone, Phlegmatic, Melancholic; Thunderbolt = Manganes, Orpiment, Aqua Regia, Choleric; Essence
+  o'Grace = Zinoblende, Camomile, Phlegmatic, Sanguine. In the herbalist, `b:20` switches the buyer (Gunther, Hans).
 - Early money is tiny (118 pf). The 8 pf toll at Flensburg is the first cost; the pilgrims escort gives virtue,
   not money. For shots with money, poke the purse (realistic: e.g. 37 fl 14 gr 10 pf).
 - ryz (new character) carries V:Cuirboulli, L:Leather and a Short Sword unequipped; equip before battles. The
@@ -168,7 +188,7 @@ added, verified), so condi/ebo/cubi were not made (each takes about 20 inputs; t
 ### Saves (rom/saves/darklands/, never committed)
 none fetched (GameFAQs refused automated access). The ZIP's own DKSAVE0-3 are downloaded saves of a late party
 (Albert, Orpix, Henri, Henny; 1403/10-11, Heidelberg and wilderness): seen in the load list only, not used.
-Own save: `saves/01_start.sav` (slot DKSAVE4, loads from The Story Continues: `sav:01_start,TITLE,settle,t,w300,settle,CLICK:240:91,w60,l,w600,settle`, verified).
+Own saves: `saves/02_after_boars.sav` (slot DKSAVE4, after the boar fight, end of the `start` set; loads with `sav:02_after_boars,TITLE,settle,t,w300,settle,CLICK:240:91,w60,l,w600,settle`, verified) and `saves/01_start.sav` (slot DKSAVE4, loads from The Story Continues: `sav:01_start,TITLE,settle,t,w300,settle,CLICK:240:91,w60,l,w600,settle`, verified).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
 | Address | Size | Meaning | How found |
@@ -176,6 +196,9 @@ Own save: `saves/01_start.sav` (slot DKSAVE4, loads from The Story Continues: `s
 | 3CC8B | 2 | party florins | 9 gr 10 pf -> 9 gr 2 pf after the Flensburg toll; poke verified on F6 |
 | 3CC8D | 2 | party groschen (12 pf) | same |
 | 3CC8F | 2 | party pfennige (20 gr = 1 fl) | same |
+| 3D89A + 0x80*n | 0x80 | character n (0 ryz, 1 Gunther, 2 Hans, 3 Ebhard): name, nickname +0x19 | name search |
+| record +0x38 | 7 | current End, Str, Agl, Per, Int, Chr, DF (+0x3F: maximum) | poke shown on F1 sheet |
+| record +0x46 | 19 | skills (order not fully mapped; +0x46 Edged Wpns) | dump |
 
 ## Emulation notes
 - svga-7800 runs the game at a normal speed; no sound device (NSOUND driver in DARKLAND.CFG). The `e:\` in
