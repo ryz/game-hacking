@@ -7,35 +7,81 @@ cutscene_attack2 | cutscene | Intro: a domed base on a purple, rocky world | BOO
 menu_main | menu | Main menu: Continue Game, Load Game, New Game, Quit To Dos; version 1.3 | @menu
 menu_newgame | menu | New Game: Galaxy Size Medium, Difficulty Simple, Opponents Three | @menu,SETUP
 menu_race | menu | Choose Race: ten races; Humans, expert traders and magnificent diplomats | @menu,SETUP,CLICK:195:157,w300
+menu_race_alkari | menu | Choose Race, pointer on the Alkari: superior pilots | @menu,SETUP,CLICK:195:157,w300,PT:22:86,w60
+menu_race_darlok | menu | Choose Race, pointer on the Darloks: supreme spies | @menu,SETUP,CLICK:195:157,w300,PT:22:133,w60
 menu_banner | menu | Choose Banner: six colours for the Human emperor | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150
 menu_name | menu | Your Name: ryz | @menu,SETUP,CLICK:195:157,w300,CLICK:30:24,w150,CLICK:26:24,w150,backspace*10,type:ryz,w20,PT:160:190,w10
 system_help_overlay | system | First-turn help: each star system divides production into five areas | @menu,NEWGAME
 hud_main | hud | Main screen, year 2300: galaxy view, Sol's colony panel, bottom buttons | @start
+system_colonize | system | Colony ship at Rhilus, 2302: terran, fertile; build a new colony? | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle
+cutscene_colony | cutscene | In the year 2302 the Humans form a new colony: the ship sets down | @start,f6,w400,settle,CLICK:160:104,w100,settle,CLICK:289:186,w100,settle,n,w200,settle,n,w200,settle,n,w200,settle,CLICK:289:169,w300,settle,w300
 env_galaxy_midgame | gameplay | Galaxy around Sol in 2415: Alkari Rhilus and Laan, Meklar Celtsi | @turn130
 env_galaxy_west | gameplay | Galaxy view scrolled west: nebulae, Meklar colonies Maalor and Celtsi | @turn130,CLICK:20:100,w100
 env_galaxy_south | gameplay | Galaxy view scrolled south: Alkari stars Nordia, Altair, Neptunus | @turn130,CLICK:110:175,w100
 env_grid | gameplay | Galaxy view with the parsec grid switched on (Alt-M) | @turn130,alt>m,w60
-options_game | options | Game menu: Save, Load, Quit; Sound Silent, FX Only, Music | @turn130,CLICK:19:188,w60
-map_galaxy | map | Galaxy Map, 2415: colony flags of Humans, Alkari, Klackons, Meklar | @turn130,CLICK:126:188,w60
-system_tech | system | Research screen: six fields, allocation sliders, Computers known list | @turn130,CLICK:238:188,w60
-system_design | system | New Ship Design: Gunboat, small hull, computer, shield, weapons, specials | @turn130,CLICK:57:188,w60
-inventory_fleet | inventory | Fleet screen: 2 scouts and a colony ship in orbit at Sol | @turn130,CLICK:93:188,w60
-system_planets | system | Planets screen: Sol alone, spending, income, reserve 40 BC | @turn130,CLICK:206:188,w60
-system_races | system | Races screen: Alkari and Meklar, relations, spies, security | @turn130,CLICK:159:188,w100
-system_status | system | Racial Stats 2415: fleet, technology, production, population, planets | @turn130,CLICK:159:188,w100,CLICK:181:186,w100
-dialogue_audience | dialogue | Audience: Sharpclaw of the Alkari greets the Emperor of the Humans | @audience_alkari
-dialogue_diplomacy | dialogue | Diplomacy: treaty, trade, threaten, tribute, exchange technology, good bye | @audience_alkari,CLICK:160:170,w150
-system_fleet_deploy | system | Fleet Deployment, 2415: scouts and colony ship to Rhilus, ETA 3 turns | @turn130,f6,w400,CLICK:162:108,w100
-battle_alert | battle | Space Combat notice: Humans attack Alkaris | @combat_alert
-battle_tactical | battle | Tactical combat at Rhilus: colony ship and scouts vs Alkari planet | @space_combat
-menu_race_alkari | menu | Choose Race, pointer on the Alkari: superior pilots | @menu,SETUP,CLICK:195:157,w300,PT:22:86,w60
-menu_race_darlok | menu | Choose Race, pointer on the Darloks: supreme spies | @menu,SETUP,CLICK:195:157,w300,PT:22:133,w60
-system_tech_construction | system | Research screen, Construction tab: reserve fuel tanks, waste reduction | @turn130,CLICK:238:188,w60,CLICK:80:4,w60
-system_races_report | system | Report on the Alkari: Sharpclaw, honorable technologist, known techs | @turn130,CLICK:159:188,w100,CLICK:222:186,w60,CLICK:28:30,w150
+env_galaxy_empire | gameplay | Galaxy view re-centred on the Human colonies Kakata and Ajax | sav:t130_council_win3,CONT,CLICK:60:40,w100
+system_planet_view | system | Sol close-up: terran environment, size 112, 200 factories, population 105 | @turn130,PT:275:45,w10,mouse1:20,w60
 system_colony_ships | system | SHIPS button: Sol's star dock now builds the Fighter design | @turn130,CLICK:269:159,w100
 system_transport | system | TRANS button: choose a destination for population transports from Sol | @turn130,CLICK:269:182,w100
+system_fleet_deploy | system | Fleet Deployment, 2415: scouts and colony ship to Rhilus, ETA 3 turns | @turn130,f6,w400,CLICK:162:108,w100
+options_game | options | Game menu: Save, Load, Quit; Sound Silent, FX Only, Music | @turn130,CLICK:19:188,w60
+save_dialog | save | Save Game: six slots | @turn130,CLICK:19:188,w60,CLICK:148:64,w100
+map_galaxy | map | Galaxy Map, 2415: colony flags of Humans, Alkari, Klackons, Meklar | @turn130,CLICK:126:188,w60
+map_galaxy_empire | map | Galaxy Map, 2415: Human flags across the north of the galaxy | sav:t130_council_win3,CONT,CLICK:126:188,w60
+system_tech | system | Research screen: six fields, allocation sliders, Computers known list | @turn130,CLICK:238:188,w60
+system_tech_construction | system | Research screen, Construction tab: reserve fuel tanks, waste reduction | @turn130,CLICK:238:188,w60,CLICK:80:4,w60
+system_tech_forcefields | system | Research, Force Fields: deflector shields, planetary shield | @turn130,CLICK:238:188,w60,CLICK:135:4,w60
+system_tech_planetology | system | Research, Planetology: soil enrichment, terraforming, eco restoration | @turn130,CLICK:238:188,w60,CLICK:29:20,w60
+system_tech_weapons | system | Research, Weapons: nuclear missile, lasers, gatling laser, mass driver | @turn130,CLICK:238:188,w60,CLICK:135:21,w60
+system_research_breakthrough | system | Human scientists achieve a Computer breakthrough: ECM Jammer Mark III | sav:t130_research2,CONT,n,w400
+system_research_choice | system | Choose the next Computer research: ECM Jammer, scanner, battle computers | sav:t130_research2,CONT,n,w400,w200,space,w200
+system_design | system | New Ship Design: Gunboat, small hull, computer, shield, weapons, specials | @turn130,CLICK:57:188,w60
 system_design_large | system | New Ship Design with a Large hull: Escort, 235 BC, 1200 space | @turn130,CLICK:57:188,w60,CLICK:30:178,w60
-battle_scan | battle | Combat SCAN on the Alkari planet Rhilus: population 97, industry 36 | @space_combat,CLICK:148:196,w100
-battle_fire | battle | Auto combat: the Alkari warship fires lasers at the colony ship | @space_combat,CLICK:108:196,w40*13,!
+system_design_ecm | system | Ship design: ECM list, none or Jammer II with cost, size, power, space | @turn130,CLICK:57:188,w60,CLICK:90:47,w100
+inventory_fleet | inventory | Fleet screen: 2 scouts and a colony ship in orbit at Sol | @turn130,CLICK:93:188,w60
+inventory_fleet_war | inventory | Fleet screen: 22 fighters and 14 destroyers at an unknown system | sav:t130_guardian,CONT,CLICK:93:188,w60
+system_planets | system | Planets screen: Sol alone, spending, income, reserve 40 BC | @turn130,CLICK:206:188,w60
+system_planets_empire | system | Planets screen of a 15-colony empire: population, factories, notes | sav:t130_council_win3,CONT,CLICK:206:188,w60
+system_races | system | Races screen: Alkari and Meklar, relations, spies, security | @turn130,CLICK:159:188,w100
+system_status | system | Racial Stats 2415: fleet, technology, production, population, planets | @turn130,CLICK:159:188,w100,CLICK:181:186,w100
+system_races_report | system | Report on the Alkari: Sharpclaw, honorable technologist, known techs | @turn130,CLICK:159:188,w100,CLICK:222:186,w60,CLICK:28:30,w150
+system_spies | system | Races screen: 25 spies placed with the Alkari, espionage mission | sav:t130_spies2,CONT,CLICK:159:188,w100
+dialogue_audience | dialogue | Audience: Sharpclaw of the Alkari greets the Emperor of the Humans | @audience_alkari
+dialogue_diplomacy | dialogue | Diplomacy: treaty, trade, threaten, tribute, exchange technology, good bye | @audience_alkari,CLICK:160:170,w150
+dialogue_treaty | dialogue | You propose a treaty: non-aggression pact, alliance, war, break alliance | @audience_alkari,CLICK:160:170,w150,CLICK:80:149,w150
+dialogue_trade | dialogue | You propose a trade agreement for 25 BC or 50 BC a year | @audience_alkari,CLICK:160:170,w150,CLICK:80:157,w150
+dialogue_meklar | dialogue | Audience: CB-715 of the Meklars greets the Emperor of the Humans | @turn130,CLICK:159:188,w100,settle,CLICK:262:186,w150,settle,CLICK:28:94,w300
 cutscene_gnn | cutscene | GNN, Galactic News Network, opens the year's news | @space_combat,CLICK:108:196,w700,!
 system_event_comet | system | GNN: the Klackon fleet destroyed a comet threatening Kholdan | @space_combat,CLICK:108:196,w700,w40*4,!
+system_event_donation | system | GNN: a wealthy merchant gives the Alkari cause 1100 BC | @turn130,n,w400,space,w200,n,w400
+cutscene_gnn_empire | cutscene | GNN: the Human empire now spans 15 star systems | sav:t130_council,CONT,n,w400
+extra_copy_protection | extra | Copy protection: identify this class of ship (manual pages 59-64) | sav:t130_spies2,CONT,n,w400,space,w200,n,w400
+battle_alert | battle | Space Combat notice: Humans attack Alkaris | @combat_alert
+battle_tactical | battle | Tactical combat at Rhilus: colony ship and scouts vs Alkari planet | @space_combat
+battle_scan | battle | Combat SCAN on the Alkari planet Rhilus: population 97, industry 36 | @space_combat,CLICK:148:196,w100
+battle_fire | battle | Auto combat: the Alkari warship fires lasers at the colony ship | @space_combat,CLICK:108:196,w40*13,!
+battle_guardian_alert | battle | Space Combat notice: Guardian attacks Humans at Orion | sav:t130_guardian,CONT,n,w400
+boss_guardian | boss | Orion: the Guardian faces 14 destroyers and 22 fighters | sav:t130_guardian,CONT,n,w400,CLICK:254:182,w300,CLICK:268:169,w300
+boss_guardian_ray | boss | The Guardian's death ray strikes the Human fleet | sav:t130_guardian,CONT,n,w400,CLICK:254:182,w300,CLICK:268:169,w300,CLICK:108:196,w200,!
+system_invasion_landing | system | 60 out of 60 Human transports penetrate Alkari defenses at Rhilus | sav:t130_invasion,CONT,n,w400,w200,!
+battle_ground_combat | battle | Ground combat on Rhilus: 50 Human troops against 72 Alkari troops | sav:t130_invasion,CONT,n,w400,w200,w300,w300,!
+battle_ground_defeat | battle | Alkaris successfully defend Rhilus: 0 Human troops left, 11 Alkari | sav:t130_invasion,CONT,n,w400,w200,w300,w300,w300,space,w200,w300,w300
+battle_ground_capture | battle | Humans capture Rhilus: 36 factories captured | sav:t130_invasion2,CONT,n,w400,w200,w300,w300,space,w200,w300,w300,w300,space,w200,space,w200,w300
+system_council_convene | system | The High Council convenes to elect an Emperor of the Galaxy | sav:t130_council,CONT,n,w400,space,w200,w300
+system_council_nominate | system | Council: emperors ryz of the Humans and Sharpclaw of the Alkaris nominated | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200
+system_council_votes | system | Council: 5 votes for Sharpclaw from the Alkaris | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200
+system_council_choice | system | Council: your choice (7 votes): Yourself, Sharpclaw, Abstain | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200
+system_council_no_majority | system | Council: neither leader has a two thirds majority | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:174,w200
+dialogue_klackon_threat | dialogue | Klackon audience: your race is pathetic and worthless | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:174,w200,w300,CLICK:160:100,w200,CLICK:160:100,w300
+system_council_alkari | system | Council chooses Sharpclaw of the Alkaris as High Master (16 of 19 votes) | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:181,w200
+system_council_accept | system | Do you accept the ruling? Yes / No | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:181,w200,w300,CLICK:160:100,w200
+ending_final_war | ending | Ruling refused: now you will feel the wrath of the New Republic | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:181,w200,w300,CLICK:160:100,w200,CLICK:161:181,w300
+ending_exile | ending | Exiled from the known galaxy, Emperor ryz sets forth to conquer new worlds | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:181,w200,w300,CLICK:160:100,w200,CLICK:161:171,w300,w300,w300,w300,!
+ending_exile_vow | ending | ...vowing to return and claim the title of Master of Orion | sav:t130_council,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:181,w200,w300,CLICK:160:100,w200,CLICK:161:171,w300,w300,w300,space,w300,w300,space,w300,!
+system_council_ryz | system | Council chooses ryz of the Humans as High Master (10 of 13 votes) | sav:t130_council_win3,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:171,w200
+ending_victory | ending | Victory: High Master ryz returns to Orion with an honor guard | sav:t130_council_win3,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:171,w200,w300,CLICK:160:100,w200,CLICK:160:100,w300,CLICK:161:171,w300,w300,w300,!
+ending_victory_imperium | ending | Victory: the Galactic Imperium has been reformed | sav:t130_council_win3,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:171,w200,w300,CLICK:160:100,w200,CLICK:160:100,w300,CLICK:161:171,w300,w300,w300,w300,space,w300,w300,!
+ending_victory_bridge | ending | Victory: the emperor on the bridge of his flagship above Orion | sav:t130_council_win3,CONT,n,w400,space,w200,w300,CLICK:160:100,w200,w300,CLICK:160:100,w200,space,w200,enter,w200,CLICK:160:100,w200,CLICK:160:100,w200,CLICK:161:171,w200,w300,CLICK:160:100,w200,CLICK:160:100,w300,CLICK:161:171,w300,w300,w300,w300,space,w300,w300,space,w300,w300
+gameover_genocide | gameover | GNN: the last Human colony destroyed, ryz slain, palace obliterated | sav:t130_defeat,CONT,n,w400
+gameover_funeral | gameover | Defeat: a procession passes the fallen Human palace | sav:t130_defeat,CONT,n,w400,space,w200,w300
+gameover_funeral2 | gameover | Defeat: warships fly over the procession | sav:t130_defeat,CONT,n,w400,space,w200,w300,w300,space,w200,!
