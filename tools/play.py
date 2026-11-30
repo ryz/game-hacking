@@ -465,6 +465,9 @@ class Session:
         if cmd == "shot":
             args = list(args)
             scale = opt(args, "--scale")
+            bad = [a for a in args if a.startswith("-")]
+            if bad:         # an unknown flag would become a file name in the repo root
+                return "error: unknown option %s (shot [PATH] [--scale N])" % " ".join(bad)
             return rel(self.shot(args[0] if args else None, scale))
         if cmd == "text":
             if not hasattr(e, "text"):
