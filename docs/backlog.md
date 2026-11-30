@@ -8,6 +8,8 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `preview.py` reads commented plan lines (`# id \| cat \| caption \| route`) from a set's `shots.txt` | 1 | Final Fantasy NES scout 2026-11-30 |
+| `--peek` with indexed addresses (`04A2+[6179]`: base plus the value of another byte) | 1 | Sweet Home scout 2026-11-30 |
 | `preview.py --crop`: show the crop box on an uncropped tile first (or give y relative to the picture, not the tile with its header): aiming a crop at a text line took two tries | 1 | Resident Evil PS1 scout 2026-11-28 |
 | Resident Evil 2/3 room collision decoder (PS1 RDT): walkable grid and path search to a point, like the 2D games' walk tools; walking an office by probing cost ~15 calls | 1 | Resident Evil 3 PS1 capture 2026-11-29 |
 | `preview.py`: a crop + scale montage of chosen `?` frames at native size (compare flash / no flash side by side); today agents build PIL montages by hand | 1 | Resident Evil PS1 capture round 2 2026-11-29 |

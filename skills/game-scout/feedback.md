@@ -37,3 +37,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   start; use fixed waits in `TITLE` and look at the checkpoint's frame (Resident Evil PS1, 2026-11-28).
 - **Item tables:** poke each id into a slot whose name line is on screen and preview all ids on one cropped
   sheet; names are reliable, icons may be cached (Resident Evil PS1, 2026-11-28).
+- **Random battles:** name a battle checkpoint only after the cachecheck sheet shows the enemy; the replay can
+  roll a different one than the play.py session (Sweet Home, 2026-11-30).

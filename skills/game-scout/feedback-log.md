@@ -12,6 +12,30 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Final Fantasy (NES)
+- Task: scout Final Fantasy (NES, USA): boot/party macros, checkpoints, RAM, shortcuts, shot plan.
+- Worked: decoding the ROM's entrance table plus "poke scroll, open/close menu" gave a one-token warp to every entrance in ~6 calls; formation byte from the encounter code (`STA $6A` search) + freeze gave every boss on demand; preview batches of 10-20 routes kept the run at ~95 calls.
+- Friction: preview.py cannot read commented plan lines from shots.txt (sed into a temp file); `unfreeze` drops every held value (FIGHT cancels NOENC); name grid needs a 4th character before A confirms.
+- Proposed rule change: README RAM point 3: entrance-table warps; tool wish `preview.py` reading commented `# id | cat | caption | route` lines.
+- Corrected: a stray PNG named `--help` appeared in the repo root (origin unknown, not committed; deleted). 8/8 checkpoints reproduce from empty cache (coordinator), sheet matches.
+- Status: warp lesson -> `docs/emulator/README.md` 2026-11-30; preview wish -> backlog.
+
+### 2026-11-30 - Little Samson (NES)
+- Task: scout Little Samson (NES): boot, checkpoints, passwords, RAM, shot plan.
+- Worked: preview batches with `--peek` across four stage-select variants found `$3F`, `$50`, `$90` in one diff; password buffer -> `LDA/STA $06F0,X` in the ROM -> full password table in ~4 calls; a 40-route warp sheet mapped every level.
+- Friction: most web sources blocked (403 / hosts not allowed); a Start press right after a stage loads is dropped silently (~5 calls, play.py settles hid it); a parallel scout raced the first push.
+- Proposed rule change: skill step 3: password games: find the entry buffer, disassemble its reader before trusting web lists.
+- Corrected: none (27/27 checkpoints reproduce, coordinator looked at the sheet).
+- Status: promoted 2026-11-30 into `docs/emulator/README.md` RAM point 3 (second case after Dragon Quest NES `tools/pw.py`).
+
+### 2026-11-30 - Sweet Home (Famicom)
+- Task: scout Sweet Home (Famicom, Japanese): playbook, macros, checkpoints, RAM map, shot plan.
+- Worked: `preview.py --peek` variant routes answered menu-cursor and encounter questions in one call each; ROM search for `STA/LDA $617D` led to the encounter routine and zone byte (forced battles); Data Crystal RAM map accurate.
+- Friction: cachecheck replay rolled a different random enemy (maggots -> cursed doll), so a checkpoint named after the enemy and a death route on it were wrong; most English sources blocked (GameFAQs/TCRF 403, archive.org downloads, rainwarrior.ca not allowed).
+- Proposed rule change: name battle checkpoints only after the cachecheck sheet shows the enemy; backlog: `--peek` with indexed addresses (`04A2+[6179]`).
+- Corrected: none (9/9 checkpoints reproduce, coordinator looked at the sheet).
+- Status: open (battle naming); peek wish -> backlog.
+
 ### 2026-11-29 - Populous (DOS)
 - Task: scout Populous (DOS): boot, pointer and manna RAM, checkpoints title/conquest/start/town/world5/desert/custom/paint, save 01_start, shot plan, playbook.
 - Worked: one preview batch per question (boot arguments, shield answers, landscapes, interventions, world names); dump/diff around a single mouse move found the pointer RAM at once, measuring counts against `--peek` gave an exact counts-to-pixels rule; real-time DOS with no sound device was deterministic, also after a state load with input.

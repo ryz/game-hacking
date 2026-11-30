@@ -169,6 +169,10 @@ ROM whenever it is faster than playing. Prefer, in this order, whatever reaches 
    paths by search (Wasteland C64: a scout lost about 20 calls to a dead end the grid showed at once). Decode the exit/warp table early: writing the game's own
    pending-transition variables warps more cleanly than position pokes (Dungeon Magic). Controls not obvious after a few tries: find the joypad
    read (`LDA $4016` on NES) with `tools/dis6502.py SLUG BANK ADDR` before guessing combinations.
+   Overworld warps: look for the game's entrance table (x, y, map triples) in the ROM and a screen that redraws the
+   map (opening and closing the menu): scroll poke + redraw + one step is a clean warp (Final Fantasy NES, 2026-11-30).
+   Password games: find the entry buffer with `find`, then disassemble its reader: the check usually compares
+   against a ROM table that gives every password at once (Little Samson, 2026-11-30; web lists were wrong).
    Put the game's warp recipe into game.json as a macro with arguments (`"WARP": "poke:...={0},..."`, token
    `WARP:04:0A:08`) so every event or floor shot is one token; five capture runs hand-built a helper for this.
    After leaving a shop or building, start a new `do` before poking the position (the exit can overwrite it).
