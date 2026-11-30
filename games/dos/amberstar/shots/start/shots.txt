@@ -1,0 +1,20 @@
+01_makechar | menu | MAKECHAR.EXE: the character maker with the default hero Thalion | @makechar
+02_dice | menu | The dice icon rolls new attributes, abilities, gold and rations | @makechar,kp1,w30
+03_hero_ryz | menu | Four rolls later the hero is named RYZ: STR 57, DEX 60, 4 rations | @makechar,kp1,w30,kp1,w30,kp1,w30,kp1,w30,kp4,w30,type:ryz,delete*5,enter,w30
+04_thalion | boot | AMBER.EXE starts with the Thalion Fantasy logo | @logo
+05_painting | cutscene | Intro painting: wizard, green dragon and a rider on a giant eagle | @painting
+06_title | title | The AMBERSTAR title stone, credits follow until a key is pressed | @title
+07_story | cutscene | Story: ryz at his parents' grave, a scarf his only keepsake | @intro
+08_graveyard | gameplay | First control: ryz in the Graveyard of Twinlake, top-down view | @start
+09_graveyard_east | gameplay | Walking east between the graves, the tomb roof in the corner | @mist
+10_tomb_outside | gameplay | The tomb at the graveyard's north-east corner | @gy2
+11_tomb | gameplay | Inside: the Tomb of Sir Marillion | @start,right,w10,right,w10,up,w10,up,w10,right,w10,right,w10,right,w10,down,w10,right,w10,right,w10,right,w10,down,w30,settle,right,w10,right,w10,down,w10,down,w10,settle,space,w30,right,w10,right,w10,down,w10,down,w10,settle,up,w10,right,w10,right,w10,up,w10,right,w10,up,w300
+12_twinlake | gameplay | Out through the southern gate: the City of Twinlake in 3D | @twinlake
+13_equipment | inventory | F1: ryz's equipment, 76 gold, 4 rations, LP 4 | @twinlake,f1,w60
+14_automap | map | The automap of Twinlake, only the arrival square known | @twinlake,ACTIONS,kp1,w120
+15_listen | system | The ear icon: "You hear nothing!" | @twinlake,ACTIONS,kp8,w60
+16_horse_merchant | shop | Horse merchant of Twinlake | @twinlake,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp4,w20,kp2,w20,kp4,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp4,w20,kp8,w20,kp8,w20,kp4,w20,kp4,w20,kp8,w20,kp8,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp6,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w20,kp8,w400
+17_tavern | gameplay | Tavern The Dancing Dragon | @tavern
+18_beggar | dialogue | An anxious old beggar warns of ghosts at Sir Marillion's grave | @tavern,down,w20,down,w20,down,w20,down,w20,right,w20,right,w20,settle,left,w20,left,w20,left,w20,up,w20,up,w20,up,w20,settle,ACTIONS,kp9,w100,settle,mouse:-124:-60,w20,mouse1,w150,settle
+19_disc_options | save | The disc icon: quit, music, save and load | @twinlake,ACTIONS,kp3,w60
+20_question | save | "Do you really want to save the game?" | @twinlake,ACTIONS,kp3,w60,kp1,w60
