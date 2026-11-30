@@ -18,7 +18,7 @@ Never delete entries.
 - Friction: ~10 calls reading click coordinates off sheets by eye (text-line estimates 8-16 px off) and keyboard navigation silently depending on the mouse hover. The copy-protection hunt dead-ended on an overlay EXE with no x86 tool in the repository. Real-time battles differ for `w3000` and `w1500,w1500`.
 - Proposed rule change: docs/emulator/README.md "Two loops": mouse-driven menus, find each line's Y with a hover preview before writing CLICK routes. Backlog: `tools/dis86.py`.
 - Corrected: none (cachecheck --flat leaves: 21/23 same, 2 memory-only with cold == hit; coordinator looked at the sheet, every checkpoint on its screen). Copy protection, game over, prayer, potion not reached.
-- Status: hover-Y lesson -> open (feedback.md); mouse-hover keyboard fact -> docs/emulator/dos.md; dis86 -> backlog (Asked 2).
+- Status: hover-Y lesson -> promoted 2026-11-30 into docs/emulator/dos.md (second case: Darklands capture); mouse-hover keyboard fact -> docs/emulator/dos.md; dis86 -> backlog (Asked 2).
 
 ### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
 - Task: scout Fire Emblem (Famicom, Polinym translation): playbook, shot plan, checkpoints.

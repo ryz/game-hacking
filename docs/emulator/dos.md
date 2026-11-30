@@ -112,6 +112,10 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   horizontally, 4 vertically (macros `HOME`/`AT`/`CLICK`).
 - Mouse-driven menus may tie the keyboard to the pointer: in Darklands up/down only move while the pointer hovers
   the list (parked elsewhere, the keys do nothing), and presses shorter than 20 frames are lost (2026-11-30).
+- Mouse menus: find each line's click zone with a hover survey (`PT:X:Y` at 5-10 heights on one preview sheet)
+  for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
+  8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
+  ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of

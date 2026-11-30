@@ -3,6 +3,7 @@
   "title": "Darklands",
   "platform": "dos",
   "region": "na",
+  "edition": "DOS version 483.07 (1993-02-26), DARKLAND.EXE, files dated 1996-12-24",
   "model": "svga-7800",
   "rom": "rom/darklands.zip",
   "sha1": "4e61b65e7c9935e282c3f5abfcd0bf144fb0326b",

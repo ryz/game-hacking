@@ -2,6 +2,19 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Darklands (DOS) registered, scouted and captured
+- Owner's upload: Darklands (MicroProse 1992), a 1996-dated re-release ZIP (version 483.07). Registered as
+  `dos/darklands`, vaulted (boot route `w120,down,enter`: DARKLAND.EXE is the 2nd DOSBox Pure menu entry). The ZIP's
+  four bundled saves (DKSAVE0-3) are downloaded saves: unused, never committed.
+- Scout: playbook, 23 checkpoints (cachecheck 21 same, 2 memory-only cold == hit), party and equip macros, money
+  RAM, save 01_start. Capture: start 36 (honest to the save after the first road battle, 02_after_boars), main 71
+  (incl. church, saint page, two battlefields, game over via a strength poke), lenses; coordinator cold verify of
+  both sets from an empty cache.
+- Tooling: DOS mouse-menu rules (pointer-tied keyboard, 20-frame holds, hover survey for click zones) in
+  `docs/emulator/dos.md`; `tools/dis86.py` asked a second time (due before the next DOS scout); cachecheck exit-code wish.
+- Open: potion brewing (ingredients not sold in Schleswig, item records not found), a successful prayer,
+  mines/castles, the copy-protection quiz (never triggered; trigger unknown).
+
 ## 2026-11-30 - Five NES games registered, scouted and captured
 - Owner's uploads: Final Fantasy (USA), Fire Emblem (Famicom) with the Polinym 2022 English retranslation, Little
   Samson (USA), River City Ransom (USA), Sweet Home (Famicom, untranslated). All vaulted (River City Ransom and Sweet

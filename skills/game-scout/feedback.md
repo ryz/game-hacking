@@ -41,5 +41,3 @@ Tool wishes are not listed here: `docs/backlog.md`.
   roll a different one than the play.py session (Sweet Home, 2026-11-30).
 - **Side-scrolling area games:** exits may be gated by height or flags; read the exit check in the code before
   trying positions by hand (River City Ransom, 2026-11-30: a ledge exit took three rounds).
-- **Mouse-driven menus:** find each line's Y with a hover preview (`PT:X:Y` for 5-10 heights on one sheet) before
-  writing CLICK routes; estimates from a picture were 8-16 px off (Darklands DOS, 2026-11-30).
