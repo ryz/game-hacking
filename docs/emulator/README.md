@@ -223,6 +223,13 @@ Most shortcuts come from a few addresses: lives, health, money, level/stage, pos
    (use it for coordinates, ids and flags that the playbook writes in hex; a decimal watch read as hex sent one
    capture run to the wrong map square), `"fmt": "bcd"`
    for packed-BCD values such as money, `"be"` / `"le"` for the byte order, default the CPU's: big-endian on the Mega Drive) and the playbook RAM map.
+- A value on screen that `find` cannot locate (split or packed numbers): save in the game, then search memory for
+  16-byte chunks of the save file; the match is the state block, and its offsets give the RAM map (MechWarrior,
+  Ishar; both DOS, 2026-11-30).
+- Map files: before writing a width into the playbook, read the header bytes and check one known position;
+  the storage may be column-major (cell = x*H + y; an autocorrelation peak over the file shows the stride), and
+  a game with several map files may stream them as sections joined edge to edge, so the position is local to
+  a section (Questron II: width in byte 0; Ishar: six 54x90 column-major sections; both DOS, 2026-11-30).
 - A position poke does not redraw the map: the old background stays until the screen scrolls. For a clean warp
   poke during a map transition (door, stairs, town entry), or leave and re-enter the map before the shot.
 - A story event that will not fire: decode the script text next to the event in the ROM, then test the nearby

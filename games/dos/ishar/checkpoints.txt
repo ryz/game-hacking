@@ -1,0 +1,21 @@
+# name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
+# Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
+# Chain: title -> language -> start -> wall -> fight -> fight_won -> tavern -> recruit_info -> vote -> tavern_party2 -> party2
+#        fight_won -> shop -> shop_wares; start -> disk_menu; fight -> gameover
+title | Title screen "Ishar - Legend of the Fortress", settled (no key after the logo) | TITLE,settle
+language | Language menu after the title: 1 English, 2 Francais, 3 Deutsch, 4 Italiano (keypad digits) | @title,space,w300
+start | Game start: Aramir alone in a meadow in Fragonir (x=0B y=1D facing E), English chosen | @language,kp1,w300,settle
+disk_menu | Disk menu (keypad 9): Save current game / Load previous saved game / Play a new game / Exit | @start,kp9,w60
+wall | Angarahn: south-east of the start, facing the wooden wall of a house (x=0D y=36 facing E) | @start,kp3,w20,kp8*25,w30,kp1,w20,kp8*2,w30,settle
+fight | Three mace-wielding warriors attack south of that house (Aramir alone, first hit taken) | @wall,kp6*3,w10
+gameover | Aramir left idle in the fight dies: Krogh with his crystal ball (game over picture) | @fight,w1500
+fight_won | After beating the three warriors with F2 (Aramir hurt, 400 experience), village roofs to the east | @fight,f2,w30,f2,w30,f2,w30,f2,w30,f2,w30,f2,w30,f2,w30,f2,w30,settle
+shop | Angarahn: inside the merchant's shop, 'Would you like to buy something?' | @fight_won,kp8*4,w30,kp1,w30,kp8*8,w30,settle
+shop_wares | Angarahn merchant: six wares with prices (300-1800 GP) | @shop,CLICK:272:131,w100,settle
+tavern | Angarahn tavern: Listen / Eat / Sleep / Recruit | @fight_won,kp8*4,w30,kp4,w30,kp8,w100,settle
+recruit_info | Tavern recruit: Kyrian's card (Ranger, human, level 1) | @tavern,CLICK:280:131,w150,CLICK:30:30,w150,settle
+vote | Team vote: Aramir OK, member recruited | @recruit_info,CLICK:127:133,w200,settle
+tavern_party2 | Tavern with Kyrian recruited (party of two) | @vote,CLICK:127:133,w200,settle,CLICK:300:131,w100,settle
+party2 | Outside the Angarahn tavern with Aramir and Kyrian | @tavern_party2,CLICK:285:110,w200,settle
+party3 | Second Angarahn village (x=26 y=37): the hooded Occult Monk "Unknown" recruited in its tavern, party of three outside | @party2,WARP:26:37,w30,kp3,w30,kp3,w30,kp8,w100,CLICK:280:131,w150,CLICK:30:30,w150,CLICK:127:133,w200,CLICK:127:133,w200,CLICK:300:131,w100,settle,CLICK:285:110,w200,settle
+c2 | Map section 2 (CONT2.FIC) reached by walking east over land at y=22 from section 1; red-trunked oaks, area name FRAGONIR (x=02 y=22) | @start,WARP:31:22,w30,kp8*8,w300,settle

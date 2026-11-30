@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Ishar: Legend of the Fortress (DOS)
+- Task: scout dos/ishar (Silmarils CD release): boot, language, save, first fight, tavern recruit, checkpoints, shot plans.
+- Worked: preview batches with `--peek` on the position bytes made walk-and-probe exploration cheap; diffing the game's own save file against a RAM dump found the party block (0x13F60) after `find` and an XMS search for the gold value failed; re-measuring the mouse scale (4 counts/pixel) and PT in pixels made later clicks one try each.
+- Friction: ~6 calls reading click Y off preview sheets (14-px labels), which also led to a false "save fails" diagnosis (LOAD clicked); gold is thousands + a separate units part, so `find "new == old - 1000"` found nothing.
+- Proposed rule change: backlog `preview.py --grid` (rulers); docs/emulator/README.md "RAM": search memory for chunks of the game's save file when `find` fails.
+- Corrected: none (cachecheck --flat leaves: 12/17 same, 5 memory-only with cold == hit; coordinator looked at the sheet, every checkpoint on its screen; 4 stale cache states deleted with --fix).
+- Status: `--grid` built 2026-11-30 (second ask), noted in docs/emulator/dos.md; save-file search -> promoted 2026-11-30 into docs/emulator/README.md "RAM" at merge (second case: MechWarrior scout compared its save with RAM).
+
 ### 2026-11-30 - Amberstar (DOS)
 - Task: scout Amberstar (DOS): boot through MAKECHAR, controls, checkpoints into Twinlake, save, shot plan.
 - Worked: preview batches for key tests (8 variants per look) found the keypad layout, the intro skip and the save prompt quickly; a depth-first walker over the x/y watch (`games/dos/amberstar/tools/walk.py`) found the graveyard exit and the Twinlake doors; comparing the files of two exports showed that Enter on the save prompt answers No.
