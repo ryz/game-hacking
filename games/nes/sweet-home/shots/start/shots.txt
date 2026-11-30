@@ -1,0 +1,26 @@
+01_title | title | Title screen: スウィートホーム, PRESS START | @title
+02_name_prompt | menu | Start: change Kazuo's name? (なまえを かえますか?) yes / no; No keeps the defaults | @title,start,w200
+03_van | cutscene | Intro: the crew's van at the cursed Mamiya mansion (のろわれた やしき) | @title,start,w200,right,w20,a,w300
+04_narration | cutscene | Intro: they came for the frescoes; nobody lives in the mansion any more | @title,start,w200,right,w20,a,w600
+05_door | cutscene | Intro: the mansion's front door | @title,start,w200,right,w20,a,w1200
+06_enter | cutscene | Intro, entrance hall: Asuka explains what a fresco is | @title,start,w200,right,w20,a,w2100
+07_lady_mamiya | cutscene | Intro: Lady Mamiya (まみやふじん) appears: none of you leaves alive | @title,start,w200,right,w20,a,w3900
+08_scream | cutscene | Intro: Emi: "kyaa! what was that!" | @title,start,w200,right,w20,a,w4000,w120*1,!
+09_trapped | dialogue | Intro: Taguchi: "wh-what now?! we can't get out!!" | @title,start,w200,right,w20,a,w4000,w120*6,w20*2,!
+10_kazuo_exit | dialogue | Intro: Kazuo: let's search the rooms for another exit | @title,start,w200,right,w20,a,w4000,w120*9,!
+11_first_control | gameplay | First control: Kazuo in the entrance hall, the crew around him | @start
+12_hp_list | hud | B button: HP (たいりょく) of all five | @start,b,w60
+13_field_menu | menu | A button: field menu (change, items, talk, team up, look, save, give up) | @start,a,w40
+14_change_list | menu | CHANGE (こうたい): Kazuo steps aside, Asuka is picked | @start,right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20
+15_asuka_glass | gameplay | Asuka walks up to the north door | @start,right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60
+16_vacuum_menu | inventory | Asuka's items: the vacuum cleaner (そうじき), use or trade | @start,right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60,w20,a,w20,down:4,w30,a,w40,a,w40
+17_vacuum_used | system | "そうじきを つかった。" Asuka vacuums the glass shards | @start,right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60,w20,a,w20,down:4,w30,a,w40,a,w40,a,w90
+18_glass_cleared | gameplay | The shards are gone; the north door is open | @s_glass
+19_hall_arrival | dialogue | Main hall: "so big! let's check the room on the left first" | @s_hall
+20_main_hall | gameplay | Main hall: Asuka inside the south door | @s_hall,right:40,w120,settle,a,w30,up:16,w30
+21_room_left | gameplay | First room on the left: a painting on the north wall | @s_room1f
+22_fresco | system | Fresco close-up: look, tool, back, pray (こころ) | @s_fresco1
+23_fresco_look | dialogue | Look: "フレスコが ある..." (there is a fresco) | @s_fresco1,a,w150
+24_back_in_room | gameplay | Back in the room after the close-up | @s_fresco1,down:4,w20,a,w60,settle
+25_save_prompt | save | SAVE: "save the data? yes / no" | @s_fresco1,down:4,w20,a,w60,settle,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120
+26_saved | save | After saving: continue playing? (げーむを つづけますか?) | @s_fresco1,down:4,w20,a,w60,settle,a,w40,down:4,w20,down:4,w20,down:4,w20,down:4,w20,down:4,w20,a,w120,a,w150

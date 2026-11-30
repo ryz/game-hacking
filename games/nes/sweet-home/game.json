@@ -32,7 +32,15 @@
     "TITLE": "w120",
     "NEWGAME": "start,w200,right,w20,a,w5400",
     "GLASS": "right:32,w30,a,w20,a,w30,down:4,w20,down:4,w20,a,w60,up:120,w60,a,w30,up:60,w20,a,w20,down:4,w30,a,w40,a,w40,a,w90,a,w60",
-    "HALL": "up:100,w120,a,w30,up:100,w200"
+    "HALL": "up:100,w120,a,w30,up:100,w200",
+    "WA": "a,w40,poke:61FE={0},poke:46D={1},poke:4BE={2},a,w40,up:4,w20,a,w200",
+    "WT": "a,w40,poke:61FF={0},poke:46E={1},poke:4BF={2},a,w40,down:4,w20,a,w200",
+    "WS": "a,w40,poke:6200={0},poke:46F={1},poke:4C0={2},a,w40,down:4,w20,down:4,w20,a,w200",
+    "WE": "a,w40,poke:6201={0},poke:470={1},poke:4C1={2},a,w40,down:4,w20,down:4,w20,down:4,w20,a,w200",
+    "WK": "a,w40,poke:61FD={0},poke:046C={1},poke:04BD={2},a,w40,up:4,w20,a,w200",
+    "FIGHTA": "poke:617D=00,poke:04A3=00,freeze:624E={0}",
+    "FIGHTS": "poke:617D=00,poke:04A5=00,freeze:624E={0}",
+    "PACE": "right:32,w10,left:32,w10"
   },
   "ram": {
     "state": {
