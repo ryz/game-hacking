@@ -1,0 +1,81 @@
+boot_nintendo | boot | Power-on: Nintendo | w270,!
+cutscene_attract_text | cutscene | Opening: AT FIRST. THERE ARE DARK DRAGON, FALCION SWORD AND | w960,!
+title_screen | title | Title screen: Falchion sword and FIRE EMBLEM logo | @title
+extra_attract_class | extra | Attract mode class card: Social Knight, stats and description | w1800,!
+menu_beginning | menu | Start menu on a blank cartridge: BEGINNING | @title,start,w60
+menu_file | menu | File select: File 1 / File 2, no map saved | @title,start,w60,a,w60
+cutscene_prologue_pan | cutscene | Chapter start: the map scrolls past the enemy camp | @title,start,w60,a,w60,a,w60,!
+dialogue_ch1_intro | dialogue | 1 Mars Embarks: Talis soldier tells Mars that Princess Sheeda has come | @title,start,w60,a,w60,a,w660
+dialogue_ch1_sheeda | dialogue | Sheeda asks Mars to protect her father | @title,start,w60,a,w60,a,w660,a,w150,a,w150,a,w150,a,w150
+env_ch1_start | gameplay | Chapter 1, Talis: the Aritian army at the start, player phase | @start
+inventory_unit_window | inventory | Unit window: Abel, Social knight, level 1, HP 18/18, Iron lance and Javelin | @start,a,w60
+inventory_unit_status | inventory | Abel's status: strength, skill, weapon level, speed, luck, defense, move | @start,a,w60,a,w60
+menu_map | menu | Map menu: List, Storage, Funds, Suspend, Switch, End turn | @start,select,w30
+inventory_list | inventory | List: the seven units of the Aritian army with level and HP | @start,select,w30,a,w60
+inventory_storage | inventory | Storage: 40 slots open | @start,select,w30,down,w20,a,w60
+system_funds | system | Funds: 2000G, map 1, turn 1 | @start,select,w30,down,w20,down,w20,a,w60
+inventory_item_list | inventory | Item list: NiteCrst (Knight crest), Iron lance, Javelin | @start,poke:6AE3=0A,poke:6AE4=1B,poke:6AE5=1B,poke:6AE6=21,poke:6AE8=09,poke:6AE9=0B,poke:6AEA=0A,poke:6AEB=0C,poke:6AEC=06,poke:6AED=08,poke:6AF4=50,poke:6AF5=0C,poke:6AF6=0F,poke:6AF8=01,poke:6AF9=1D,poke:6AFA=0E,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle
+system_item_use | system | Knight crest chosen: Use / Discard | @start,poke:6AE3=0A,poke:6AE4=1B,poke:6AE5=1B,poke:6AE6=21,poke:6AE8=09,poke:6AE9=0B,poke:6AEA=0A,poke:6AEB=0C,poke:6AEC=06,poke:6AED=08,poke:6AF4=50,poke:6AF5=0C,poke:6AF6=0F,poke:6AF8=01,poke:6AF9=1D,poke:6AFA=0E,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle,a,w60,settle
+system_discard | system | Abel discarded the Salamndr. | @start,poke:6AE2=11,poke:6AF4=25,poke:6AF5=00,poke:6AF8=11,poke:6AF9=00,poke:73C7=22,select,w30,a,w60,down,w20,down,w20,down,w20,a,w60,a,w60,settle,w30,left,w30,left,w30,down,w30,down,w30,a,w60,settle,a,w60,a,w60,a,w60,w40,w40*3,!
+system_promotion | system | Abel uses the Knight crest: lightning strikes at level 10 | @start,poke:6AE3=0A,poke:6AE4=1B,poke:6AE5=1B,poke:6AE6=21,poke:6AE8=09,poke:6AE9=0B,poke:6AEA=0A,poke:6AEB=0C,poke:6AEC=06,poke:6AED=08,poke:6AF4=50,poke:6AF5=0C,poke:6AF6=0F,poke:6AF8=01,poke:6AF9=1D,poke:6AFA=0E,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle,a,w60,settle,a,w100*2,!
+system_promotion_done | system | Abel's class changed to Paladin | @start,poke:6AE3=0A,poke:6AE4=1B,poke:6AE5=1B,poke:6AE6=21,poke:6AE8=09,poke:6AE9=0B,poke:6AEA=0A,poke:6AEB=0C,poke:6AEC=06,poke:6AED=08,poke:6AF4=50,poke:6AF5=0C,poke:6AF6=0F,poke:6AF8=01,poke:6AF9=1D,poke:6AFA=0E,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle,a,w60,settle,a,w100*10,!
+options_switch | options | Switch: sound, animation and timer settings | @start,select,w30,down*4,a,w60
+save_suspend | save | Suspend: Sheeda asks to hold RESET while turning the power off | @start,select,w30,down*3,a,w60
+gameplay_command_attack | gameplay | Abel moved next to the Garda thief: Attack, Item, Standby | @start,a,w60,left,w20,down,w20,down,w20,a,w60
+battle_weapon_select | battle | Weapon choice before the attack: Javelin | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60
+battle_terrain | battle | Battle screen: terrain window, town 0% against plain 5% | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*4,!
+battle_attack | battle | Abel's attack on the Garda thief | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*5,!
+battle_damage | battle | 11 damage dealt | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*7,!
+battle_exp | battle | 1 hit, Abel got 11 EXP | @start,a,w60,left,w20,down,w20,down,w20,a,w60,a,w60,a,w60,a,w40*10,!
+battle_follow_up | battle | Abel's follow-up: a second blow from the faster unit | @start,poke:6AE3=09,poke:6AE4=1A,poke:6AE5=1A,poke:6AE6=5F,poke:6AE8=09,poke:6AE9=0A,poke:6AEA=09,poke:6AEB=0B,poke:6AEC=05,poke:6AED=08,select,w30,a,w60,down,w20,down,w20,down,w20,a,w60,a,w60,settle,w30,left,w30,left,w30,down,w30,down,w30,a,w60,settle,a,w60,a,w60,a,w60,w400,w100*2,!
+system_levelup | system | Level up: weapon level, speed, luck and max HP each rose by 1 | @start,poke:6AE3=09,poke:6AE4=1A,poke:6AE5=1A,poke:6AE6=5F,poke:6AE8=09,poke:6AE9=0A,poke:6AEA=09,poke:6AEB=0B,poke:6AEC=05,poke:6AED=08,select,w30,a,w60,down,w20,down,w20,down,w20,a,w60,a,w60,settle,w30,left,w30,left,w30,down,w30,down,w30,a,w60,settle,a,w60,a,w60,a,w60,w1000,a,w300,a,w100*3,!
+battle_magic_fire | battle | Abel as a mage: Fire chanted! A fireball hits the thief | @start,poke:6AE2=12,poke:6AF4=2B,poke:6AF5=00,poke:6AF8=1C,poke:6AF9=00,poke:73C7=24,select,w30,a,w60,down,w20,down,w20,down,w20,a,w60,a,w60,settle,w30,left,w30,left,w30,down,w30,down,w30,a,w60,settle,a,w60,a,w60,a,w60,w40,w40*4,!
+battle_magic_damage | battle | Fire magic: 5 damage dealt to the Garda thief | @start,poke:6AE2=12,poke:6AF4=2B,poke:6AF5=00,poke:6AF8=1C,poke:6AF9=00,poke:73C7=24,select,w30,a,w60,down,w20,down,w20,down,w20,a,w60,a,w60,settle,w30,left,w30,left,w30,down,w30,down,w30,a,w60,settle,a,w60,a,w60,a,w60,w40,w40*5,!
+system_staff_command | system | Gordon as a cleric next to wounded Mars: Staff, Item, Standby | @start,poke:6B18=13,poke:6B2A=36,poke:6B2B=00,poke:6B2E=0F,poke:6B2F=00,poke:7348=26,poke:6A93=09,w30,b,w30,up,w20,up,w20,up,w20,up,w20,right,w20,a,w60,settle,w30,down,w30,down,w30,a,w60,settle
+battle_heal_chant | battle | Gordon: Live chanted! The staff glows over Mars | @start,poke:6B18=13,poke:6B2A=36,poke:6B2B=00,poke:6B2E=0F,poke:6B2F=00,poke:7348=26,poke:6A93=09,w30,b,w30,up,w20,up,w20,up,w20,up,w20,right,w20,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle,a,w60,settle,a,w80*2,!
+battle_heal_done | battle | Mars HP9 recovered. | @start,poke:6B18=13,poke:6B2A=36,poke:6B2B=00,poke:6B2E=0F,poke:6B2F=00,poke:7348=26,poke:6A93=09,w30,b,w30,up,w20,up,w20,up,w20,up,w20,right,w20,a,w60,settle,w30,down,w30,down,w30,a,w60,settle,a,w60,settle,a,w60,settle,a,w80*3,!
+boss_gazack | boss | Mars attacks Gazack, pirate leader of Garda | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:707B=03,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,left,w20,a,w80,!
+gameplay_enemy_phase | gameplay | Enemy phase: the Garda pirates around Talis castle take their turn | @s_t1,select,w60,down,w30,down,w30,down,w30,down,w30,down,w30,a,w60,w150*9,!
+system_castle_command | system | Mars on Talis castle: the CASTLE (seize) command | @ch1_castle
+cutscene_ch1_clear | cutscene | Talis castle freed: the King of Talis thanks Mars | @ch1_castle,a,w400,a,w150
+system_next_story | system | Chapter clear: NEXT STORY | @ch1_castle,a,w400,TALK*13
+save_prompt | save | Save your progress? Yes / No | @ch1_castle,a,w400,TALK*14
+save_done | save | Your data has been saved. Will you continue playing? | @ch1_castle,a,w400,TALK*15
+dialogue_ch2_oguma | dialogue | 2 Pirates of Garda: Oguma, a mercenary of Talis, joins with 3 men | @ch1_castle,a,w400,TALK*17
+system_talk_command | system | Sheeda next to Navarre: Attack, Talk, Item, Standby | sav:02_chapter2,LOADMAP:03:9C,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:7186=00,poke:7385=30,poke:6B42=07,poke:6B43=16,poke:74FE=30,poke:73A5=06,w30,b,w30,up,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle
+dialogue_talk_sheeda | dialogue | Sheeda: Swordfighter Navarre, why is a swordsman a bodyguard for thieves? | sav:02_chapter2,LOADMAP:03:9C,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:7186=00,poke:7385=30,poke:6B42=07,poke:6B43=16,poke:74FE=30,poke:73A5=06,w30,b,w30,up,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle,down,w30,a,w60,w300
+dialogue_talk_navarre | dialogue | Navarre: I have no business with women or children. Get out of here! | sav:02_chapter2,LOADMAP:03:9C,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:7186=00,poke:7385=30,poke:6B42=07,poke:6B43=16,poke:74FE=30,poke:73A5=06,w30,b,w30,up,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle,down,w30,a,w60,w300,TALK*1
+dialogue_recruit_navarre | dialogue | Navarre: I'll lend you my strength (he joins the army) | sav:02_chapter2,LOADMAP:03:9C,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:7186=00,poke:7385=30,poke:6B42=07,poke:6B43=16,poke:74FE=30,poke:73A5=06,w30,b,w30,up,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle,down,w30,a,w60,w300,TALK*7
+env_ch2_start | gameplay | Chapter 2, Garda: the army with Oguma's mercenaries | @ch2_start
+shop_armory | shop | Armory in Garda: Iron sword 320G to Hand axe 450G | @ch2_start,poke:6AA0=0A,poke:6AA1=09,poke:73F8=2A,poke:73E2=30,select,w30,a,w60,a,w60,a,w60,left,w20,left,w20,a,w60,down,w20,a,w180
+env_ch3 | gameplay | Chapter 3 Devil Mountain: Navarre and the thieves among the peaks | sav:02_chapter2,LOADMAP:03:9C,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+menu_load_file | menu | Start menu with a save: Beginning, Load file, Copy file, Erase file | sav:02_chapter2,w1500,start,w60
+menu_load_file1 | menu | Load file: File 1, map 2 | sav:02_chapter2,w1500,start,w60,down,w20,a,w60
+dialogue_ch4_intro | dialogue | 4 Battle in the Lea: the march to Orleans | sav:02_chapter2,LOADMAP:04:9D,TALK*5
+env_ch4_start | gameplay | Chapter 4, the lea: villages, a river and the army | @ch4_start
+system_arena_command | system | Mars on the arena building: Item, Arena, Standby | @ch4_start,poke:6AA0=05,poke:6AA1=0E,poke:7509=30,poke:735D=2A,w60,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,right,w30,right,w30,a,w60,settle
+minigame_arena_intro | minigame | This's the arena. You die, you lose. | @ch4_start,poke:6AA0=05,poke:6AA1=0E,poke:7509=30,poke:735D=2A,w60,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,right,w30,right,w30,a,w60,settle,down,w30,a,w60,settle
+minigame_arena_wager | minigame | The prize for winning's 1060G. That alright? Yes / No | @ch4_start,poke:6AA0=05,poke:6AA1=0E,poke:7509=30,poke:735D=2A,w60,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,right,w30,right,w30,a,w60,settle,down,w30,a,w60,settle,a,w150,settle,a,w150,settle
+minigame_arena_fight | minigame | Arena fight: Mars against a level 1 Fighter with an Iron axe | @ch4_start,poke:6AA0=05,poke:6AA1=0E,poke:7509=30,poke:735D=2A,w60,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,right,w30,right,w30,a,w60,settle,down,w30,a,w60,settle,a,w150,settle,a,w150,settle,a,w150,settle
+minigame_arena_counter | minigame | Arena: Enemy's counter | @ch4_start,poke:6AA0=05,poke:6AA1=0E,poke:7509=30,poke:735D=2A,w60,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,right,w30,right,w30,a,w60,settle,down,w30,a,w60,settle,a,w150,settle,a,w150,settle,a,w150,settle,a,w150,settle
+system_convoy_command | system | A shop building in chapter 4: Item, Convoy, Standby | @ch4_start,poke:6AA0=14,poke:6AA1=11,poke:7509=30,poke:7540=2A,w60,b,w30,down,w20,down,w20,down,w20,down,w20,down,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle
+system_convoy_open | system | Convoy keeper: This is the storage. | @ch4_start,poke:6AA0=14,poke:6AA1=11,poke:7509=30,poke:7540=2A,w60,b,w30,down,w20,down,w20,down,w20,down,w20,down,w20,left,w20,left,w20,left,w20,left,w20,left,w20,a,w60,settle,w30,up,w30,up,w30,a,w60,settle,down,w30,a,w60
+env_ch5 | gameplay | Chapter 5 Warriors of Orleans: rivers and three bridges | sav:02_chapter2,LOADMAP:05:9E,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch6 | gameplay | Chapter 6 Fire Emblem: inside the walls of Aritia castle | sav:02_chapter2,LOADMAP:06:9F,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+dialogue_ch8_intro | dialogue | 8 Port Town Warren: Caesar's mercenaries | sav:02_chapter2,LOADMAP:08:A1
+env_ch8_start | gameplay | Chapter 8, Port Town Warren: mountains around the walled town | @ch8_start
+env_ch10 | gameplay | Chapter 10 Princess Minerva: a walled fortress on the plain | sav:02_chapter2,LOADMAP:0A:A3,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch13 | gameplay | Chapter 13 Wooden Cavalry: a river between forests, two bridges | sav:02_chapter2,LOADMAP:0D:A6,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch15 | gameplay | Chapter 15 Land of Sorcery: desert sand and a river | sav:02_chapter2,LOADMAP:0F:A8,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch16 | gameplay | Chapter 16 Battle of Aritia: lakes and rivers around the army | sav:02_chapter2,LOADMAP:10:A9,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch23 | gameplay | Chapter 23 The Dark Pontifex: round towers of the temple | sav:02_chapter2,LOADMAP:17:B0,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+env_ch24 | gameplay | Chapter 24 Mamkute Kingdom: hills and forests before the shrine | sav:02_chapter2,LOADMAP:18:B1,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+dialogue_ch24_intro | dialogue | 24 Mamkute Kingdom: Durhua's kingdom of mysteries | @title,CHAPTER:18,w60
+dialogue_ch25_intro | dialogue | 25 The Chosen One: Gato greets Mars | @title,CHAPTER:19,w60
+env_ch25 | gameplay | Chapter 25 The Chosen One: the dragon king's castle | sav:02_chapter2,LOADMAP:19:B2,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60
+boss_medeus_human | boss | Mediuth, Earth dragon LV20 with the Earth stone, in human form, against Mars | sav:02_chapter2,LOADMAP:19:B2,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:6AA0=0F,poke:6AA1=10,poke:75BD=a0,poke:749F=2A,w30,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,a,w60,settle,w30,left,w30,left,w30,right,w30,a,w60,settle,a,w60,a,w60,a,w60,w60*1,!
+boss_medeus_transform | boss | Mediuth turns into the Earth dragon | sav:02_chapter2,LOADMAP:19:B2,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:6AA0=0F,poke:6AA1=10,poke:75BD=a0,poke:749F=2A,w30,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,a,w60,settle,w30,left,w30,left,w30,right,w30,a,w60,settle,a,w60,a,w60,a,w60,w60*4,!
+boss_medeus_attack | boss | Mars's attack on the Earth dragon: no damage dealt | sav:02_chapter2,LOADMAP:19:B2,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:6AA0=0F,poke:6AA1=10,poke:75BD=a0,poke:749F=2A,w30,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,a,w60,settle,w30,left,w30,left,w30,right,w30,a,w60,settle,a,w60,a,w60,a,w60,w60*8,!
+boss_medeus_breath | boss | Mediuth's counter: dragon fire, 23 damage dealt | sav:02_chapter2,LOADMAP:19:B2,TALK*14,b,w40,b,w40,b,w40,b,w40,b,w40,w60,poke:6AA0=0F,poke:6AA1=10,poke:75BD=a0,poke:749F=2A,w30,b,w30,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,up,w20,left,w20,left,w20,a,w60,settle,w30,left,w30,left,w30,right,w30,a,w60,settle,a,w60,a,w60,a,w60,w60*12,!
+gameover_mars_fell | gameover | Mars fell | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:6A93=01,poke:71C4=1E,poke:71C3=0F,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,up,w20,a,w600
+gameover_no_save | gameover | Game over without a save: you must start over from the beginning | @start,poke:6AA0=03,poke:6AA1=06,poke:7315=2A,poke:7388=30,poke:6A93=01,poke:71C4=1E,poke:71C3=0F,select,w30,a,w60,a,w60,a,w60,a,w60,a,w60,a,w60,settle,a,w30,!,settle,up,w20,a,w1000,a,w600
