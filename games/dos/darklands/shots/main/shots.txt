@@ -1,0 +1,71 @@
+boot_version | boot | Darklands(TM) - Version 483.07: the gray box before the logo | BOOT,w60,!
+boot_mps_labs | boot | MPS Labs - The MicroProse Design Group | BOOT,w60,w120*4,!
+boot_gargoyles | boot | Gargoyles flutter around the MPS Labs logo | BOOT,w60,w120*16,!
+cutscene_night_town | cutscene | Opening: a town at night under a blue sky | BOOT,w60,w120*23,!
+title_menu | title | Title: Quickstart / Create a New World / The Story Continues | @title
+menu_party_screen | menu | Create a New World: party options and the roster of four default characters | @title,c,w200,settle
+menu_chargen_name | menu | Create a Character: Michel Miller, name and gender | @chargen
+menu_chargen_family | menu | Select family background: Nobility to Rural Commoners | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle
+menu_chargen_attributes | menu | Age 15: use EPs to improve attributes | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle,CLICK:100:48,w100,settle
+menu_chargen_occupation | menu | Select an occupation: Recruit, Noble Heir, Courtier ... Bandit | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle,CLICK:100:48,w100,settle,CLICK:205:30,SKP,SKP,CLICK:100:47,w100,settle
+menu_chargen_skills | menu | ryz, age 20 after five years as a Recruit: spend EPs on skills | @title,RYZ
+menu_chargen_party | menu | ryz, Gunther, Hans and Ebhard in the party | @title,RYZ,b,w150,settle,PARTY
+cutscene_pact | cutscene | The party swears its pact by the fire of the Zieher inn, Schleswig | @s_pact
+dialogue_first_choice | dialogue | "After discussing these issues, you decide to..." | @s_inn
+gameplay_inn_options | gameplay | The Zieher common-room: inn options | @s_inn,CLICK:120:46,w200,settle,enter,w100
+gameplay_main_street | gameplay | Schleswig main street: where to go | @s_mainst
+env_schleswig_stadtplatz | gameplay | Schleswig: the Stadtplatz | @s_mainst,CLICK:150:50,w300,settle
+env_schleswig_schloss | gameplay | Schleswig: the gate of Schloss Gottorf | @s_mainst,CLICK:150:70,w300,settle
+env_schleswig_church | gameplay | Schleswig: the spires of the great church at sunset | @s_mainst,CLICK:150:107,w300,settle
+gameplay_church_menu | gameplay | Schleswig: the great churches - the Dom, Katherinekirche, St. Johannis Kloster | @s_mainst,CLICK:150:107,w300,settle,enter,w100,settle,PARK
+env_schleswig_dom | gameplay | Schleswig: gargoyles and stained glass of the famed Dom | @s_mainst,CLICK:150:107,w300,settle,enter,w100,settle,CLICK:150:66,w300,settle,PARK
+dialogue_dom | dialogue | In the Dom: attend Mass, talk to a priest, donate a relic, sanctuary | @s_mainst,CLICK:150:107,w300,settle,enter,w100,settle,CLICK:150:66,w300,settle,enter,w100,settle,PARK
+dialogue_dom_priest | dialogue | In the Dom a prelate speaks: "We honor many saints, but emphasize none"| @s_mainst,CLICK:150:107,w300,settle,enter,w100,settle,CLICK:150:66,w300,settle,enter,w100,settle,CLICK:150:84,w300,settle,PARK
+env_schleswig_alleys | gameplay | Schleswig: narrow streets of the craft guilds | @s_mainst,CLICK:150:116,w300,settle
+env_schleswig_wharves | gameplay | Schleswig: piers and wharves | @s_mainst,CLICK:150:141,w300,settle
+env_schleswig_side_street | gameplay | Schleswig: a side street | @s_mainst,CLICK:150:150,w300,settle
+env_schleswig_grove | gameplay | Schleswig: a quiet grove of trees | @s_mainst,CLICK:150:167,w300,settle,enter,w100
+gameplay_city_gate | gameplay | The heavily guarded main gate: ways to leave the city | @s_mainst,CLICK:150:176,w300,settle,enter,w100
+gameplay_market | gameplay | The Rathaus-markt: merchants, pharmacists, Fugger, Medici, Hansa | @s_markt
+shop_goods | shop | The Goods Merchant: torch, rope, lantern; ryz's pack below | @s_goods
+shop_foreign | shop | The Foreign Trader: hand axe, long sword, short sword, dagger | @s_markt,CLICK:150:90,w300,settle
+shop_herbalist | shop | The herbalist: alchemical ingredients by quality | @s_markt,CLICK:150:100,w300,settle
+dialogue_medici | dialogue | In the office of the Medici | @s_markt,CLICK:150:122,w300,settle,enter,w100
+dialogue_hansa | dialogue | The Hanseatic League hall | @s_markt,CLICK:150:133,w300,settle,enter,w100
+map_travel | map | The travel map just outside Schleswig at night | @s_map,PT:300:190,w20
+map_party_info | map | F6 Party information: fame, date, location, wealth, map of Germany | @s_map,f6,w200,settle
+system_menu_bar | system | F10 menu bar: Game menu (save, load, difficulty, sound, quit) | @s_map,f10,w100,settle
+system_menu_party | system | F10 menu bar, Party menu: Party Info, Change Marching Order | @s_map,f10,w100,settle,right:20,w60
+save_comment | save | Alt+S: Save Game Comment | @s_map,alt+s,w200,settle
+save_load_list | save | The Story Continues: saved games by place and date | sav:01_start,TITLE,settle,t,w300,settle
+system_camp | system | Camp: an activity for each member | @camp
+system_alchemy_book | system | Alchemy work: Gerard C's Noxious Aroma in Hans's formula book | @alchemy
+inventory_formulae | inventory | Hans Muller's sheet with his four formulae | @s_inn,f3,w200,settle,CLICK:228:170,w200,settle
+inventory_saints | inventory | Ebhard of Achdorf knows five saints | @s_inn,f4,w200,settle,CLICK:228:185,w200,settle
+inventory_sheet_knight | inventory | Ebhard of Achdorf: plate armour, military flail, attributes and skills | @s_inn,f4,w200,settle
+inventory_sheet_gunther | inventory | Gunther Langer's sheet: club, brigandine and cuirboulli, normal load | @s_inn,f2,w200,settle
+inventory_equipment | inventory | ryz's pack: cuirboulli, leather, short sword, none worn | @s_inn,f1,w200,settle,CLICK:205:150,w200,settle
+dialogue_pilgrims | dialogue | On the road: pilgrims to the shrine of Saint Mary | @pilgrims,enter,w100,settle
+dialogue_escort_virtue | dialogue | Escort done: Virtue changed from 52 to 58 | @pilgrims,enter,w100,settle,enter:20,w300,settle,down:20,w40,up:20,w40,enter:20,w300,settle,CLICK:150:172,w300,settle,enter,w300,settle,w600,settle,enter,w300,settle
+dialogue_spiders | dialogue | Giant spiders drop from the trees: hurl a potion, pray, fight or run | @spiders,enter,w100,settle
+battle_spiders_start | battle | Battle: the party (top right) and a giant spider in the forest, paused | @spiderfight
+battle_spiders_melee | battle | Battle: the spider attacks ryz | @spiderfight,space,w800,!
+battle_skill_up | battle | After the fight: Edged Wpns changed from 17 to 21 | @spiderfight,space,w3000,w1500,!
+battle_aftermath | battle | "The dead spiders ooze horrible fluids..." | @spiders_won
+dialogue_boars_saint | dialogue | Boars on the road: hovering "call on a saint" shows Ebhard's St. Aidan | @s_boars,PT:160:125,w30
+system_saint_prayer | system | Praying to St. Aidan: divine favor to spend, success chance 0 | @s_boars,CLICK:160:125,w600,settle,enter,w300,settle,m:20,w60,m:20,w60,m:20,w60,settle
+battle_boars_start | battle | Battle in a meadow: the party and a sounder of wild boars, paused | @s_boarfight
+battle_boars_melee | battle | The boars charge the party by the fence | @s_boarfight,space,w300,w300*2,!
+gameplay_flensburg_arrival | gameplay | Before the walled city of Flensburg | @flensburg
+gameplay_flensburg_toll | gameplay | The Flensburg gate: toll of 8 pfennige | @flensburg,CLICK:150:74,w300,settle,settle,enter,w600,settle,settle,enter,w100,settle
+env_flensburg_main_street | gameplay | Flensburg: the main street with its fountain | @flens_main
+inventory_ryz_armed | inventory | ryz after arming his pack: short sword, cuirboulli, leather | @s_inn,EQRYZ,enter:20,w200,settle
+system_formula_page | system | Formula page: al-Tamimi's Thunderbolt, mystical number 180, ingredients | @s_inn,f3,w200,settle,CLICK:228:170,w200,settle,CLICK:100:66,w200,settle
+system_alchemical_distraction | system | At the gate: "use an alchemical distraction" shows Hans's Noxious Aroma potion | @toll,PT:150:136,w30
+battle_guards_start | battle | Battle at the Flensburg gate: party below, town guards on the road | @guards
+battle_guards_melee | battle | The guards close in on the party | @guards,space,w1200,!
+battle_defeat_result | battle | BattleResults - defeat, over the beaten party | @guards,space,w1500,w1500,enter,w300,settle
+dialogue_defeat_forest | dialogue | "The victorious guards ... dump them in a neighboring forest." | @guards_lost
+battle_all_dead | battle | BattleResults - all dead: the party lies slain at the Flensburg gate | @toll,poke:3D8D2=01,poke:3D8D3=01,poke:3D952=01,poke:3D953=01,poke:3D9D2=01,poke:3D9D3=01,poke:3DA52=01,poke:3DA53=01,CLICK:150:158,w600,settle,enter,w300,settle,space,w300,w300*4,!
+gameover_death | gameover | "Death strikes swiftly": the reaper | @toll,poke:3D8D2=01,poke:3D8D3=01,poke:3D952=01,poke:3D953=01,poke:3D9D2=01,poke:3D9D3=01,poke:3DA52=01,poke:3DA53=01,CLICK:150:158,w600,settle,enter,w300,settle,space,w300,w300*7,!
+gameover_tomb | gameover | Game over: demons and an angel over the party's tomb | @toll,poke:3D8D2=01,poke:3D8D3=01,poke:3D952=01,poke:3D953=01,poke:3D9D2=01,poke:3D9D3=01,poke:3DA52=01,poke:3DA53=01,CLICK:150:158,w600,settle,enter,w300,settle,space,w300,w300*8,!

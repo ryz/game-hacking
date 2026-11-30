@@ -1,0 +1,36 @@
+01_version | boot | Darklands(TM) - Version 483.07: the gray box at power-on | BOOT,w60,!
+02_mps_labs | boot | MPS Labs - The MicroProse Design Group | BOOT,w60,w120*4,!
+03_title | title | Title: Quickstart / Create a New World / The Story Continues | @title
+04_party_screen | menu | Create a New World: party options and the roster of four default characters | @title,c,w200,settle
+05_chargen_name | menu | Create a Character: Michel Miller, name, gender and nickname | @chargen
+06_chargen_family | menu | ryz: select a family background, Nobility to Rural Commoners | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle
+07_chargen_attributes | menu | Age 15, noble childhood: EPs to improve attributes | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle,CLICK:100:48,w100,settle
+08_chargen_occupation | menu | Select an occupation: Recruit, Noble Heir, Courtier ... Bandit | @chargen,e,w100,type:ryz,w20,enter,w100,settle,c,w100,type:ryz,w20,enter,w100,settle,b,w200,settle,CLICK:100:48,w100,settle,CLICK:205:30,SKP,SKP,CLICK:100:47,w100,settle
+09_chargen_skills | menu | ryz, age 20 after five years as a Recruit: EPs for skills | @title,RYZ
+10_chargen_party | menu | ryz joins Gunther, Hans and Ebhard in the party | @title,RYZ,b,w150,settle,PARTY
+11_pact | cutscene | By the fire of the Zieher inn in Schleswig the four swear a pact | @s_pact
+12_story_goal | cutscene | "Now that we have a goal, how shall we achieve it?" Gunther wants training | @s_pact,PAGE,PARK
+13_story_hans | cutscene | Hans: listen to rumors and visit the Rathaus-markt | @s_pact,PAGE,PAGE,PARK
+14_story_ebhard | cutscene | Ebhard: sell valuables to buy armor and weapons for the countryside | @s_pact,PAGE,PAGE,PAGE,PARK
+15_first_choice | dialogue | "After discussing these issues, you decide to..." four ways on | @s_inn,PARK
+16_sheet_ryz | inventory | ryz's character sheet: no weapon, no armor | @s_inn,f1,w200,settle
+17_pack | inventory | ryz's equipment: cuirboulli, leather and a short sword in his pack | @s_inn,f1,w200,settle,CLICK:205:150,w200,settle
+18_armed | inventory | ryz has armed himself: short sword, cuirboulli and leather worn | @s_inn,EQRYZ
+19_main_street | gameplay | Looking down the main street of Schleswig | @s_equipped,CLICK:150:81,w300,settle,PARK
+20_street_menu | gameplay | Schleswig main street: Stadtplatz, Schloss, markt, churches, gates | @s_street,PARK
+21_market | gameplay | The Rathaus-markt: merchants, pharmacists, Fugger, Medici, Hansa | @s_street,CLICK:150:90,w300,settle,enter,w100,settle,PARK
+22_goods | shop | The Goods Merchant offers torch, rope, lantern; ryz has 118 pf | @s_shop
+23_torch | shop | ryz buys a torch for 21 pf: 97 pf left | @s_torch
+24_gate | gameplay | The guarded main gate of Schleswig: ways to leave the city | @s_gate,PARK
+25_map | map | Outside Schleswig: the travel map by day | @s_out,PT:300:190,w20
+26_boars | dialogue | On the road a sounder of wild boars bursts from the undergrowth | @s_out,CLICK:300:150,w600,settle
+27_boars_choice | dialogue | Dodge, call on a saint or attack at once | @s_boars,PT:160:141,w30
+28_attack | dialogue | "You stride forward, weapons ready" | @s_boars,CLICK:160:141,w600,settle,PARK
+29_battle | battle | Battle: the party (top right) and the boars in the grass, paused | @s_boarfight
+30_melee | battle | The boars charge; Gunther and Hans are hurt | @s_boarfight,space,w300,w300*2,!
+31_skill_up | battle | Boars dead: Edged Wpns changed from 17 to 18 | @s_boarfight,space,w300,w300*12,!
+32_aftermath | dialogue | "All the swine are dead or fled": tusks and pork | @s_boars_won,PARK
+33_party_info | map | F6 Party information: Matins, June 29, southeast of Schleswig, 97 pf | @s_night,f6,w200,settle
+34_save | save | Alt+S: Save Game Comment "Darklands" | @s_night,alt+s,w200,settle
+35_load_list | save | The Story Continues: the new save in the list of saved games | sav:02_after_boars,TITLE,settle,t,w300,settle
+36_loaded | map | Loaded: the party back on the night map southeast of Schleswig | sav:02_after_boars,TITLE,settle,t,w300,settle,CLICK:240:91,w60,l,w600,settle,PT:300:190,w20

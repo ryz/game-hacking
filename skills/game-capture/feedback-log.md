@@ -10,6 +10,14 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-11-30 - Darklands (DOS)
+- Task: capture, verify and publish Darklands (DOS) `start` and `main` and fill the three lenses.
+- Worked: `?` marks inside one preview route found the honest start chain in a few sheets; `--timeline 16:300` found the battle win frame and the game-over sequence in one look each; a RAM search for the party names found the character records (game over in one poke line); hover surveys (`PT:X:Y` at several heights) settled every menu.
+- Friction: previews and shots in parallel wait on each other's cache locks; `cachecheck.py` exits 1 when differences are only "cold == hit"; inventory records not found by diffing whole dumps across a city/map change (~17 calls).
+- Proposed rule change: docs/emulator/dos.md Keys: hover-survey every new kind of page before clicking (Darklands' gate page answers 16 px below its lines); backlog: cachecheck exit 0 when every difference is cold == hit.
+- Corrected: none (coordinator re-verified start 36 and main 71 from an empty cache and looked at both sheets). Potion, successful prayer, mines/castles, copy protection not captured (game.json "open").
+- Status: hover-survey -> promoted 2026-11-30 into docs/emulator/dos.md (second case after the Darklands scout); cachecheck exit code -> backlog.
+
 ### 2026-11-30 - Questron II (DOS)
 - Task: capture the Questron II DOS main and start sets and write the three lenses from a scouted playbook.
 - Worked: reading the map files directly (header byte 0 = width; Landor 90x90); a path helper (`tools/q2path.py`) plus `WARP:X:Y` (position poke, inventory open/close to redraw) made town and place surveys one preview each (18 places on one sheet); `strings` on the game's text files gave the Hall of Visions location and the rumours.
