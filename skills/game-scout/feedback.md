@@ -44,7 +44,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **DOS game stuck at a "put in the disk" prompt:** list the file names in the EXE's strings against the ZIP
   before trying keys; a missing data file (an empty roster) can be made in the boot macro at the DOS prompt with
   `if not exist F copy nul F`, never `type nul > F` (Questron II, 2026-11-30).
-- **Map files that look packed or whose width "does not match":** read the header bytes for the width before
-  writing that into the playbook (Questron II DOS, 2026-11-30: byte 0; the capture lost ~10 calls on it).
 - **A value on screen that `find` cannot locate** (split or packed numbers): save in the game, then search memory
   for 16-byte chunks of the save file to find the state block (Ishar DOS, 2026-11-30: gold is thousands + units).

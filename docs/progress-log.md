@@ -2,6 +2,19 @@
 
 Append-only, newest first.
 
+## 2026-11-30 - Ishar: Legend of the Fortress (DOS) registered, scouted and captured
+- Owner's upload: the CD-compilation folder `ISHAR1` (ZIP, region eu). START.EXE runs the game; START2.EXE is
+  the same game with the Silmarils setup built in (its setup key not found). Vaulted with the boot route
+  `w120,down,enter,w600` (Silmarils logo reached).
+- Scout: English via keypad 1, no copy protection in this release, saves `NAME.SAV` in the game folder (1000
+  gold each), 15 checkpoints, WARP macro, RAM map (position, gold in thousands), saves 01_start and
+  02_angarahn_party2.
+- Capture: `start` 30 (honest to the first save), `main` 61, lenses, save 03_party3; the island is six 54x90
+  column-major map sections (CONT1-6.FIC), live map at 0x14F4A. Coordinator cold verify: 30/30, 61/61.
+- New tool option `preview.py --grid N` (pixel rulers on sheet tiles; second ask). `docs/emulator/README.md`
+  "RAM": map-file width/sections lesson promoted (Questron II, Ishar).
+- Not reached: temple, caves, walled town, spell effects, pick lock, more opponents; gold units byte unknown.
+
 ## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
 - Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
   `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route

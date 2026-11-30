@@ -116,6 +116,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Ishar: Legend of the Fortress (DOS)
+- Task: capture Ishar (DOS) sets main and start, lenses, playbook.
+- Worked: finding the map file on disk (CONT*.FIC) and in memory, then printing it with codes, made the warp survey one preview per question and showed the island is joined edge to edge; `?` marks with `--peek` settled every route decision; a pointer-hiding macro (`HIDE`) fixed all text-covered frames at once.
+- Friction: first warp survey assumed island-wide coordinates (they are per section, ~4 calls); facing poke and WARP's turn pair gave different facings per square, turns added route by route; the map file is column-major, found only from an autocorrelation peak at 90.
+- Proposed rule change: docs/emulator/README.md "RAM": map row width by autocorrelation plus one known position; storage may be column-major; several map files may be sections with local positions.
+- Corrected: none (coordinator: cache deleted, `shoot.py --verify` start 30/30, main 61/61; both contact sheets match the captions). Not captured: first aid result, pick lock, spell effect, temple/cave/walled town, more opponents, gold units.
+- Status: promoted 2026-11-30 into docs/emulator/README.md "RAM" (second case of map-width trouble after the Questron II scout; its open lesson removed from game-scout/feedback.md).
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: publish main and start sets plus three lenses for Star Control II (DOS); unblock the Starbase.
 - Worked: preview batches with `--peek` and `--crop --scale 2` found the moon base in ~12 calls (landing cross lined up with the energy dot on the dispatch map); `--timeline` for combat and game-over frames; `lenses.py` clean first run.
