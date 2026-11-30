@@ -61,6 +61,6 @@
       "size": 1
     }
   },
-  "work": "scouted 2026-11-30: boot, 14 checkpoints (town icons, star map/jump, contract, briefing, cockpit, debrief), save export, RAM (wealth/date); not captured",
-  "open": "first-mission enemy never seen in the cockpit (no combat shot with an enemy yet); hiring/buying not completed; cockpit keys beyond fire/throttle/turn/jump/zoom/retreat unverified"
+  "work": "captured 2026-11-30: main 61 shots (town, menus, shops, travel, lance of four, combat with enemy lock, alpha strike, overheating, kill, victory and failure debriefings), start 33 shots, three lenses, combat bot",
+  "open": "no honest kill (enemy destroyed by an armour poke); battles on arctic/tropical planets and lancemates in battle not shown; story scenes and ending not reached"
 }

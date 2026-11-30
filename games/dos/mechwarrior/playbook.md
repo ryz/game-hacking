@@ -13,8 +13,9 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   protection remover) and the pilot-ID screen just says "AUTHORIZATION CONFIRMED! GLAD TO HAVE YOU ABOARD."
   (verified). The manual question and its answers are in `MW_MAIN.EXE` (strings "CODE CHECK", "WHISKEY DELTA TANGO" ...).
 - **Checkpoints:** `title`, `start` (Oshika, April 3024), `unit`, `mechbay`, `contract1`, `bar`, `options`,
-  `starmap`, `starmap_luthien`, `luthien`, `briefing1`, `mission1` (cockpit, real-time), `debrief_fail`.
-  All 14 pass `cachecheck` ("same"), including the real-time cockpit and the debrief chain.
+  `starmap`, `starmap_luthien`, `luthien`, `briefing1`, `mission1` (cockpit, real-time), `debrief_fail`; capture
+  added `relief`, `lock`, `s_home` (back on Oshika after retreating), `mechs4`, `lance_crew`, `tharkad_lance`,
+  `tharkad_ready`. Scout extras `town0`, `cockpit1`, `ck2`, `ck3` kept (unused by shots).
 - **Town screen = 6 icons, a snapping hand pointer.** Arrow keys move the pointer from icon to icon (up from the
   top-left wraps to bottom-right); **keypad Enter (`kpenter`) or `mouse1` activates. Main Enter does NOT.**
   Icons: top-left "A" = unit status; mid-left mech = Mech Complex; bottom-left house crest = House office
@@ -27,10 +28,20 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   Text typed right after `kpenter` without ~180 frames is lost. After any menu the pointer stays where it was,
   so the icon macros only work on a fresh screen. The start planet is **random by the frame of the keypress**
   (Mallory's World with one timing, Oshika with `NEWGAME`): never change the waits in `NEWGAME`.
-- **Combat (open):** the first contract's enemy was never seen in the cockpit: waiting, chasing the compass marker
-  and poking the object records (RAM map) all failed; doing nothing loses the mission after ~4,800 frames
-  (`debrief_fail`). That is the main job of the capture run (ideas under Open questions).
-- **State:** scouted, nothing captured. Save `saves/01_start.sav` (RYZ.GAM) exported and loaded back.
+- **Combat (solved 2026-11-30 capture):** take the *second* Oshika contract (Next: Temporary relief of forces,
+  1 medium mech): checkpoint `relief` = its briefing. In the cockpit the enemy shows on the horizon after about
+  3,600 frames and walks right; `lock` turns onto it and presses `enter` (green target box + enemy diagram).
+  `KILL` (= zero the enemy's armour words at 0x30113) makes it fall at once; `@lock,KILL,w600,settle` is the
+  victory debriefing. `games/dos/mechwarrior/tools/combatbot.py ROUTE` keeps the box centred and fires by the
+  picture (prints the tokens). The first contract (defence, 1 light) never shows its enemy.
+- **Lance:** `mechs4` (Rifleman, Shadow Hawk, Locust bought after `CASH:13104860`, T.D. Bente hired), `lance_crew`
+  (crew card, four pilots assigned, Tharkad), `tharkad_lance` (town), `tharkad_ready` (Shadow Hawk repaired; pointer
+  on the Mech Complex icon, so `down,w20,kpenter` opens the Steiner office). Winfield battle: green terrain.
+- **Pointer trap again:** after leaving a menu the pointer stays on its icon and is not drawn on settled frames;
+  every route after a menu names its moves (see the `tharkad_*` routes). On the mech status screen the first
+  `down` after "All systems are now functional" only closes the message (one extra `down` sold a mech once).
+- **State:** captured 2026-11-30: `main` 61 shots, `start` 33 shots (title to the first save after the first
+  battle), both verified and published. Saves `01_start`, `02_oshika_june`.
 
 ## Identity
 | Field | Value |
@@ -69,14 +80,14 @@ starts straight away too); `MW_MAIN.EXE` = strategy/RPG part (loads `MW_EGA.EXE`
 | Name / planet fields | type letters, `kpenter` | save name; planet name on the star map | verified |
 | Star map | after `kpenter` on the name field type a planet; then `down,kpenter` = TRAVEL | jump | verified |
 | Cockpit | `up` / `down` (also keypad 8/2) | throttle up/down (bar bottom right) | up verified |
-| Cockpit | `left` / `right` | turn (about 0.75 degree per frame held; keeps turning a moment) | verified |
+| Cockpit | `left` / `right` | turn (about 0.37 degree per frame held, measured with the bot; keeps turning a moment) | verified |
 | Cockpit | `space` | fire the selected weapon (SRM4 ammo 8 -> 7) | verified |
 | Cockpit | `tab` | fire all weapons (heat bar rises red) | verified |
 | Cockpit | `1`-`5` | select weapon line | `2` verified |
 | Cockpit | `j` | jump jets | verified (view rises) |
 | Cockpit | `z` | zoom (ZOOM X1 label on the HUD) | seen; zoom step not confirmed |
 | Cockpit | `r` | radar range | source (no visible change seen) |
-| Cockpit | `enter` | select target | source (blog, StrategyWiki snippet); nothing seen |
+| Cockpit | `enter` | lock the nearest enemy: green box, its diagram on the right screen | verified (`battle_target_lock`) |
 | Cockpit | `esc` then `y` | "DO YOU WANT TO RETREAT (Y/N)": leave the battle = failed mission | verified |
 
 Input timing: default press (8/40) works in menus. Text typed less than ~120-180 frames after the prompt opens is lost.
@@ -135,6 +146,8 @@ No name entry for the commander (G. Braver). Save names: up to 8 letters, no spa
 |---|---|---|---|
 | Money | `CASH:2487350` (= `set:0b7e1=N:4`) | RAM search | verified |
 | Jump anywhere | `GO:planetname` | play | verified (Luthien, Tharkad) |
+| Mallory's World | `MALLORY` (types the apostrophe name) | play | verified |
+| Win a battle | `KILL` in the cockpit (enemy armour to 0) | RAM diff | verified (relief mission) |
 | Copy protection | already removed in this repack | play | verified |
 | Saved game edit | RYZ.GAM = RAM 0x0B798.. (wealth +0x49, year +0x35, month +0x33, age +0x47, name +0x3B) | save vs RAM | verified for wealth/year |
 
@@ -156,6 +169,7 @@ No downloadable saves found (GameFAQs refused).
 | 30458 (+0x4A x6) | 16 | combat: player object copies, x and z as 32-bit, then 300 (height?) | moving scan in `work/scout/mechwarrior/objscan.py` |
 | 30614 (+0x4A x6) | 16 | combat: another moving object (x, z, 4899, ...); pokes stick, it then heads for the player, but nothing was drawn | RAM scan; meaning open |
 | 307D0 | 16 | combat: static object at the player's start (height 525) | dump |
+| 30113 | 2 x 16 | combat: the enemy's armour/structure per location, 16-bit little-endian words at odd addresses (relief mission: 16,16,16,5,19,20,18,18,27,3,3,4,4,6,5,5,9); all 0 = the mech falls and the battle is won (macro `KILL`) | RAM diff around a hit (`work/bot/diff.py`), poke verified (`battle_enemy_down`) |
 
 ## Emulation notes
 - `ega-2750` kept: the town and menus answer at once, combat turns at about 0.75 degree per frame; nothing looks
@@ -175,9 +189,9 @@ See `checkpoints.txt`. `mission1` and `debrief_fail` are real-time: shots there 
 | Web search snippets (StrategyWiki controls page, a blog) | strategywiki.org/wiki/MechWarrior/Controls | cockpit keys J/space/tab/enter/esc | 2026-11-30 (StrategyWiki 403, GameFAQs 403, sarna.net and blogspot not reachable) |
 
 ## Open questions
-- Seeing the enemy: try the contract's other missions (NEXT on the contract page; some may be attacks), go to the
-  com unit the briefing map shows (cyan = player? red/white dots), follow the radar red dot instead of the compass
-  marker, or decode BTECH's object table (the 0x30614 records may be the target, not the enemy).
-- Mission success screens, salvage, payment; lancemate orders.
+- ~~Seeing the enemy~~: solved with the relief contract (Read first). Still open: the enemy of the defence contract.
+- Lancemate orders; whether lancemates appear in the Winfield battle (not looked for).
+- An honest kill without `KILL`: the bot hits (diagram turns yellow) but the enemy walks away; throttle and range
+  management would be needed.
 - `r`, `enter` and `z` steps in the cockpit; heat/damage display on the right panel.
 - Is the start planet's random pick also random in wealth (seen 1,036,000 and 1,094,000)?
