@@ -1,3 +1,10 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title screen (River City Ransom logo), after mode select, Normal/Novice and Slick's letter | pow,TITLE,settle
+start | First control: Alex at Cross Town High, area banner, $20.00 | @title,NEWGAME,settle
+pw_max | Late-game Alex by password: stats 49-61, stamina/max power 121, all 6 techniques, $612.45, Donut + Comic Times; no bosses beaten; Cross Town High | @start,PWSCREEN,PW_MAX,PWOK,settle
+pw_mshin | Hidden password MShin/Technos/Japan: name Shin, all stats 63/127, $999.99, six technique books, all techniques; Cross Town High | @start,PWSCREEN,PW_MSHIN,PWOK,settle
+pw_grotto | pw_max Alex arrived at Grotto Mall (area 02), Frat Guys around | @pw_max,RUN*4,LEDGE,w60,settle
+pw_bakery | pw_max Alex inside Metro Bakery (Grotto Mall), price list ready, "What can I get you today?" | @pw_grotto,up:120,w300,settle
+pw_sticks5 | pw_max Alex arrived in Sticksville area 05 (MEN AT WORK, pit ahead), area banner | @pw_grotto,RUN*4,w30,!

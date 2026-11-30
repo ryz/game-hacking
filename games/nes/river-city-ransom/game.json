@@ -1,6 +1,9 @@
 {
   "slug": "river-city-ransom",
-  "title": "river-city-ransom",
+  "title": "River City Ransom",
+  "edition": "NES (USA)",
+  "work": "scouted 2026-11-30: boot, 7 checkpoints, password codec (tools/pw.py), MShin + late-game passwords, RAM map; not captured",
+  "open": "route east of area 05 and to the bosses; boss flag bits (0044/0045); main and start sets not captured",
   "platform": "nes",
   "region": "na",
   "model": "ntsc",
@@ -28,6 +31,41 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "MODESEL": "w180",
+    "TITLE": "w180,start,w120,start,w120,start,w120",
+    "NEWGAME": "start,w120",
+    "PAUSE": "start,w60",
+    "UNPAUSE": "w60,start,w60",
+    "PWSCREEN": "start,w60,right,w20,a,w60",
+    "PW_MAX": "down,down,down,right,right,right,right,right,right,right,right,right,right,a,a,w30,down,left,left,left,left,a,right,right,a,up,up,a,down,down,left,left,left,left,a,up,right,right,a,up,up,left,left,left,left,left,left,a,up,right,right,a,down,right,right,a,down,a,left,left,left,left,a,down,down,right,right,right,right,right,right,right,right,right,a,left,left,left,left,left,a,up,left,a,right,right,a,down,down,a,right,right,right,a,left,left,left,left,left,left,left,a,up,up,right,right,right,right,right,a,up,up,left,a,down,down,down,down,left,left,left,a,up,up,up,right,right,right,a,down,right,right,a,down,right,right,a,up,up,left,left,a,down,left,left,left,left,a,right,right,a,down,down,right,right,a,up,right,right,a,left,left,left,left,left,left,left,left,a,up,right,right,right,right,right,right,right,right,a,left,left,a,up,up,right,right,a,left,left,left,left,left,left,a,down,down,down,down,right,right,right,right,right,right,right,a",
+    "PW_MSHIN": "down,down,down,right,right,right,right,right,right,right,right,right,right,a,a,w30,up,left,left,left,left,left,left,a,down,right,right,a,up,up,left,a,right,right,a,down,a,up,right,right,right,a,a,a,a,a,a,down,down,left,left,a,up,up,up,right,a,left,left,left,left,a,down,a,down,right,right,a,right,right,a,down,left,left,a,up,up,right,right,right,a,a,a,a,left,left,a,up,left,left,left,left,left,left,left,a,down,down,down,a,up,up,up,a,down,down,right,right,right,right,right,right,a,down,down,down,right,right,right,a",
+    "PWOK": "w60,start,w60,start,w120,start,w60",
+    "RUN": "right:4,w4,right:200",
+    "LEDGE": "left:40,up:60,b+a+right:30,right:120"
+  },
+  "ram": {
+    "area": {
+      "addr": "0042",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "0083",
+      "size": 1
+    },
+    "sect": {
+      "addr": "008C",
+      "size": 1
+    },
+    "y": {
+      "addr": "009E",
+      "size": 1
+    },
+    "money": {
+      "addr": "04C7",
+      "size": 3,
+      "fmt": "hex"
+    }
+  }
 }

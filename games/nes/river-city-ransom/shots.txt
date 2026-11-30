@@ -1,6 +1,23 @@
 # id | category | caption | route
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/nes/river-city-ransom/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# The plan for the main set (scout 2026-11-30: routes below previewed; the rest of the plan is in playbook.md
+# "Shot plan"). play.py snap writes captured shots to work/shots/nes/river-city-ransom/<set>/shots.txt.
+boot_technos | boot | Technos Japan Corp. presents | w100,!
+menu_mode | menu | Mode select: 1P PLAY / 2P PLAY, Alex and Ryan | MODESEL,settle
+options_speed_level | options | Message speed Slow/Normal/Fast and skill level Novice/Advanced | MODESEL,start,w120,settle
+cutscene_letter | cutscene | Slick's letter: the city captive and Ryan's girlfriend hostage | MODESEL,start,w120,start,w120,settle
+title_screen | title | Title screen: River City Ransom logo | @title
+start_crosstown | gameplay | Cross Town High, the Generic Dudes' turf: first control | @start
+hud_money | hud | Select shows the money ($20.00) instead of the health bar | @start,select,w60
+fight_generic_dudes | gameplay | Generic Dudes with sticks come for Alex at Cross Town High | @start,right:300,w30,!
+menu_pause | menu | Pause menu: Belongings, Password, Level, Status, Help | @start,PAUSE
+save_password | save | Password screen: Alex's and Ryan's passwords and the character grid | @start,PWSCREEN
+inventory_status | inventory | Status: Alex's ten values (late game) beside Ryan's | @pw_max,PAUSE,right*3,w20,a,w60
+inventory_belongings | inventory | Belongings: the six technique books (MShin password) | @pw_mshin,PAUSE,a,w60
+menu_help | menu | Help: what Belongings, Levels and Status do | @start,PAUSE,right*4,w20,a,w60
+mall_grotto | gameplay | Grotto Mall: shop doors, Frat Guys on the street | @pw_grotto
+shop_bakery_menu | shop | Metro Bakery: Donut .80, Muffin .90, Bagel .90, Honey Bun, Croissant | @pw_bakery
+shop_buy_confirm | shop | Metro Bakery: "Is this what you would like?" Yes/No | @pw_bakery,a,w60
+shop_bought | shop | Metro Bakery: Donut bought ($611.65), "Anything else?" | @pw_bakery,a,w60,a,w90
+gameover_ko | gameover | Area 05: Alex fell off the girder, "ALEX has lost all of his power." | @pw_grotto,RUN*5,w30,!
