@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-11-30 - Questron II (DOS)
+- Task: scout Questron II (DOS): boot, checkpoints up to a first fight, RAM, shot plan, playbook.
+- Worked: reading START.EXE's strings found the missing `NAMES` roster in one step after preview batches showed every key failing at the "character disk" prompt; a hand-made file confirmed it. Preview batches with `--peek` found the encounter timing and the kill round; comparing cached states' files proved End Game saves.
+- Friction: `play.py shot` took unknown options as file names (PNGs named `--crop` and `-h` in the repo root, deleted); `type nul > names` truncated the roster on every state load ("launch inputs changed the files on disk"), a debug script found it; `cut` hid most of a checkpoint route.
+- Proposed rule change: README "Hangs and dead ends": a DOS game stuck at a "put in the disk" prompt: list the file names in the EXE's strings against the ZIP before trying keys. Tool wish: `play.py shot` refuses unknown options.
+- Corrected: none (14/14 checkpoints reproduce from an empty cache, coordinator looked at the sheet).
+- Status: disk-prompt lesson -> open; `play.py shot` wish built 2026-11-30 (second case after the Final Fantasy `--help` PNG): unknown options are refused.
+
 ### 2026-11-30 - Fire Emblem (Famicom, Polinym translation)
 - Task: scout Fire Emblem (Famicom, Polinym translation): playbook, shot plan, checkpoints.
 - Worked: `preview.py` with `?` and `--timeline` found text-paging, battle and chapter-clear frames in one call each; map number poked into the save file plus its checksum = chapter load with the army; a map-number poke in a one-frame window after choosing the file = chapter select; units stored in the map squares made a clean warp.

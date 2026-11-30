@@ -5,6 +5,7 @@
   "open": "Folman's layout and shops (town maps are packed), the Hall of Visions, encounter rules, monster HP in RAM, overworld map decoding (t0.map, 8192 bytes)",
   "platform": "dos",
   "region": "na",
+  "edition": "DOS v1.2 (SSI 1988, EGA; the dump lacks the empty NAMES roster, made at boot)",
   "model": "ega",
   "rom": "rom/questron-2.zip",
   "sha1": "0ebe53550da4ddb384211bf23c1d5aef58a2e3d4",

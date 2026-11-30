@@ -41,3 +41,6 @@ Tool wishes are not listed here: `docs/backlog.md`.
   roll a different one than the play.py session (Sweet Home, 2026-11-30).
 - **Side-scrolling area games:** exits may be gated by height or flags; read the exit check in the code before
   trying positions by hand (River City Ransom, 2026-11-30: a ledge exit took three rounds).
+- **DOS game stuck at a "put in the disk" prompt:** list the file names in the EXE's strings against the ZIP
+  before trying keys; a missing data file (an empty roster) can be made in the boot macro at the DOS prompt with
+  `if not exist F copy nul F`, never `type nul > F` (Questron II, 2026-11-30).
