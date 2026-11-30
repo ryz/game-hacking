@@ -1,0 +1,42 @@
+boot_thalion | boot | Thalion Fantasy logo | @logo
+cutscene_painting | cutscene | Intro painting: wizard, green dragon, rider on a giant eagle | @painting
+title_screen | title | AMBERSTAR title stone with the first credit | @title
+menu_makechar | menu | Character maker: default hero Thalion, attributes and abilities | @makechar
+menu_makechar_ryz | menu | Character maker after four dice rolls, hero named RYZ | @makechar,kp1,w30,kp1,w30,kp1,w30,kp1,w30,kp4,w30,type:ryz,delete*5,enter,w30
+cutscene_story | cutscene | Story text: ryz at his mother's grave in the Graveyard of Twinlake | @intro
+gameplay_graveyard | gameplay | Graveyard of Twinlake, first control (top-down view) | @start
+env_twinlake_street | gameplay | City of Twinlake: street at the graveyard gate (first-person view) | @twinlake
+inventory_equipment | inventory | ryz's equipment and backpack page: key, LP 4, 76 gold | @twinlake,f1,w60
+hud_actions | hud | Action icons: look, listen, speak, magic, camp, horse, map, formation, disc | @twinlake,ACTIONS
+map_automap | map | Automap of Twinlake after arrival, with its legend | @twinlake,ACTIONS,kp1,w120
+save_disc_options | save | Disc options: quit, exit, music, save, load | @twinlake,ACTIONS,kp3,w60
+save_prompt | save | "Do you really want to save the game?" | @twinlake,ACTIONS,kp3,w60,kp1,w60
+shop_horse | shop | Horse merchant of Twinlake | @horse
+gameplay_tavern | gameplay | Tavern The Dancing Dragon (top-down interior) | @tavern
+system_listen | system | Listen icon in the city | @twinlake,ACTIONS,kp8,w60
+system_speak | system | Speak icon in the city | @twinlake,ACTIONS,kp9,w60
+system_formation | system | Formation screen | @twinlake,ACTIONS,kp2,w60
+gameplay_tomb | gameplay | Tomb of Sir Marillion | @start,right,w10,right,w10,up,w10,up,w10,right,w10,right,w10,right,w10,down,w10,right,w10,right,w10,right,w10,down,w30,settle,right,w10,right,w10,down,w10,down,w10,settle,space,w30,right,w10,right,w10,down,w10,down,w10,settle,up,w10,right,w10,right,w10,up,w10,right,w10,up,w300
+battle_prompt | battle | Old Villa entrance in the dark: goblins arrive, "Do you want to attack or flee?" | @villa
+battle_screen | battle | Battle screen: four goblins in front, the tactical grid and the battle icons | @battle
+battle_attack_whom | battle | Attack chosen: "RYZ: Attack whom?", the goblin above ryz is marked | @battle,kp1,w60
+battle_target | battle | Target picked: the sword pointer over the goblin next to ryz | @battle,kp1,w60,PT:860:688,mouse1,w60,mouse:-252:-232,w20,mouse:-100:64,w20,mouse1,w60
+battle_goblin_missed | battle | The round runs: "Goblin missed!" | @battle,kp1,w60,PT:860:688,mouse1,w60,mouse:-252:-232,w20,mouse:-100:64,w20,mouse1,w60,kp9,w100
+battle_goblin_moves | battle | "Goblin changes location." - the goblins close up in the grid | @battle,kp1,w60,PT:860:688,mouse1,w60,mouse:-252:-232,w20,mouse:-100:64,w20,mouse1,w60,kp9,w100,mouse1,w100
+battle_hit | battle | "RYZ hits with a damage of: 9 LP" | @battle,poke:4AD64=5A,poke:4ADF4=1E,kp1,w60,PT:860:688,mouse1,w60,mouse:-252:-232,w20,mouse:-100:64,w20,mouse1,w60,kp9,w100,mouse1,w100,mouse1,w100,mouse1,w100,mouse1,w100
+battle_round2 | battle | Next round: actions kept from the last round, OK to go on | @battle,poke:4AD64=5A,poke:4ADF4=1E,kp1,w60,PT:860:688,mouse1,w60,mouse:-252:-232,w20,mouse:-100:64,w20,mouse1,w60,kp9,w100,mouse1,w100,mouse1,w100,mouse1,w100,mouse1,w100,mouse1,w100
+env_lyramion_twinlake | gameplay | Lyramion: Twinlake's walls on the lake shore, the road north along the coast | @lyr25
+gameover | gameover | ryz drowned: "Warmth surrounds your body..." and the skull portrait | @lyr25,w20,right,w20,down,w20,left,w20,left,w20,up,w20,left,w20,up,w20,left,w20,right,w20,right,w20,up,w20,right,w20,left,w20,left,w20,up,w20,up,w20,down,w20,up,w20,up,w20,left,w20
+env_lyramion_grass | gameplay | Lyramion: open grassland, a wandering figure nearby | @lyr1c
+env_lyramion_sea | gameplay | Lyramion: the sea meets a wooded shore | @gy2,WARP:14
+system_camp | system | Camp outside the towns (tent icon) | @lyr1c,ACTIONS,kp6,w100
+system_look_outdoors | system | Eye icon on the world map: the pointer becomes an eye to pick a square | @lyr1c,ACTIONS,kp7,w100
+gameplay_dark_sewers | gameplay | Sewers below Twinlake: no light, the 3D view stays black | @gy2,WARP:44
+env_house_family | gameplay | House of family (ryz's parents' house), top-down interior | @gy2,WARP:45
+env_house_shandra | gameplay | House of Shandra, top-down interior with bed and table | @gy2,WARP:46
+env_swampstation | gameplay | Swampstation: guardhouse, blue stone corridors | @gy2,WARP:54
+env_town_crystal | gameplay | Town of Crystal: 3D street under a blue sky | @gy2,WARP:56
+env_guild_black_wizards | gameplay | Guild of the Black Wizards: blue hall, top-down | @gy2,WARP:60
+env_realm_manyeye | gameplay | Realm of Manyeye: darkness, one figure visible | @gy2,WARP:6F
+env_dragon_keep | gameplay | Dragon Keep entrance: 3D walls under the sky, mossy floor | @gy2,WARP:8A
+dialogue_beggar | dialogue | Dancing Dragon: an old beggar warns of ghosts in the graveyard at midnight | @tavern,down,w20,down,w20,down,w20,down,w20,right,w20,right,w20,settle,left,w20,left,w20,left,w20,up,w20,up,w20,up,w20,settle,ACTIONS,kp9,w100,settle,mouse:-124:-60,w20,mouse1,w150,settle
