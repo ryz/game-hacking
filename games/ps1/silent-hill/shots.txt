@@ -4,3 +4,36 @@
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/ps1/silent-hill/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
 # title_screen | title | Title screen | @title
+#
+# Plan from the scout (2026-12-01). Routes previewed by the scout where marked (p); the rest are starting points.
+# --- main ---
+# boot_konami | boot | KONAMI logo | w1500,!                                   (p: intake sheet)
+# boot_warning | boot | "There are violent and disturbing images in this game." | w1150,!   (p)
+# cutscene_intro_film | cutscene | Opening film: Harry and Dahlia in the graveyard | w3000,!  (p: boot timeline +1200)
+# title_screen | title | Title screen, "START" / OPTION | @title                 (p)
+# menu_difficulty | menu | Difficulty: EASY / NORMAL / HARD | @title,start,w60,!  (p)
+# options_main | options | OPTIONS: brightness, controller config, screen position, vibration, auto load, sound, BGM and SE volume | @title,OPTIONS,!   (p)
+# options_extra | options | EXTRA OPTIONS: weapon control, blood color, view control, retreat turn, walk/run control, auto aiming | @title,OPTIONS,EXTRA,!   (p)
+# cutscene_jeep | cutscene | Harry wakes in the crashed Jeep | @title,start,w60,start,w900,!   (p)
+# env_bachman_fog | gameplay | Bachman Road in the fog, snow falling | @start                 (p)
+# system_no_map | system | "I don't have the map for this place." | @start,triangle,w60,!   (p)
+# cutscene_cheryl | cutscene | Film: Cheryl in the fog by a fence | @start,square+up:200,w1060,!   (p)
+# env_garage_lot | gameplay | Garage lot behind the shops, dumpsters | @alley_entry              (p)
+# gameplay_alley_blood | gameplay | Second alley beyond the iron gate, blood on the ground | @alley_gate   (p)
+# gameplay_lighter | gameplay | The alley turns dark: Harry with the lighter | @alley_lighter   (p: frame dark, check)
+# cutscene_corpse | cutscene | Corpse on the barbed-wire fence, "What's going on here!?" | @alley_corpse   (p)
+# cutscene_cafe_wake | cutscene | Harry wakes in Cafe 5to2 | @alley_corpse,w1500,!   (p: film frame)
+# dialogue_cybil | dialogue | Cybil: "Have you got a gun?" | @cafe_wake,TALK*60,!   (p: cafe3 ?10, check)
+# env_cafe | gameplay | Cafe 5to2 interior, booths by the window | @cafe   (p)
+# system_take_item | system | "There is a Flashlight. Take it?" Yes / No | @cafe,<A route>,cross,w60,cross,w60,cross,w60,!   (p, route in checkpoint cafe_counter)
+# inventory_handgun | inventory | Status screen: handgun received from Cybil | @cafe,select,w90,!   (p)
+# inventory_status_orange | inventory | Status portrait in orange (wounded) | @cafe,poke:800BA0BC=00800300,w10,select,w90,!   (p, at start)
+# map_town | map | Map of Old Silent Hill | @cafe,poke:800BCB98=0200,w10,triangle,w90,!   (p, at start)
+# options_ingame | options | Options from the status screen | @cafe,select,w90,(cursor to Option),cross   (open)
+# battle_air_screamer | battle | First Air Screamer in the cafe | open (after the items: radio static, window breaks)
+# gameover | gameover | Harry dies (health poked low in a fight) | open
+# save_notebook | save | Save point | open
+# --- start (played in order) ---
+# 01_sony 02_warning 03_konami 04_kcet 05_film 06_title 07_difficulty 08_jeep 09_first_control 10_footsteps
+# 11_cheryl 12_garage_lot 13_gate 14_darker 15_lighter 16_corpse 17_cafe_wake 18_cybil 19_gun 20_cafe
+# 21_drink 22_flashlight 23_knife ... first save

@@ -25,6 +25,50 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "TITLE": "w2400,start,w300",
+    "NEWGAME": "start,w60,start,w3400",
+    "NEWGAME_EASY": "start,w60,up,w30,start,w3400",
+    "NEWGAME_HARD": "start,w60,down,w30,start,w3400",
+    "POS": "poke:800BA024={0},poke:800BA02C={1}",
+    "FACE": "poke:800BA032={0},poke:800BA036={0},w2",
+    "OPTIONS": "down,w30,start,w120",
+    "EXTRA": "l1+l2+r1+r2:10,w120",
+    "TALK": "cross,w90",
+    "CONTINUE": "start,w1200"
+  },
+  "ram": {
+    "hp": {
+      "addr": "800BA0BC",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "800BA024",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "z": {
+      "addr": "800BA02C",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "angle": {
+      "addr": "800BA032",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "room": {
+      "addr": "800BCAD9",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "events": {
+      "addr": "800BCB9C",
+      "size": 4,
+      "fmt": "hex"
+    }
+  },
+  "work": "scouted 2026-12-01: boot, 17 checkpoints power-on to the first save (cafe), RAM map, explorer tool, save 01_first_save; not captured",
+  "open": "Air Screamer fight and the radio (cafe exit not found: the door did not answer cross in the explorer runs); combat, game over, flashlight in use; town after the cafe; Controller Config screen not read; web sources mostly blocked (TCRF, GameFAQs, StrategyWiki 403)"
 }

@@ -23,8 +23,16 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Silent Hill is a survival horror game seen from a third-person camera that follows Harry Mason through a
+real-time 3D town hidden in fog and, later, darkness **(verified: opening to the cafe)**. The player walks and
+runs with tank controls, examines and picks up objects with one button, and reads Harry's state only on a
+separate status screen: there is no on-screen health display **(verified: status screen at three health levels)**.
+A pocket radio warns of nearby creatures with static, the flashlight lights a short distance, and town maps are
+collected and marked as the player goes **(source: Wikipedia; map verified through a cheat)**. The story runs
+from the car crash at the edge of town through a scripted nightmare in a back alley (Harry dies and wakes in a
+cafe) into the search for his daughter Cheryl across Old Silent Hill, a school, a church, a hospital and more
+**(verified to the cafe; rest source)**. Three difficulties (EASY, NORMAL, HARD) **(verified: menu)**; saving at
+fixed points to the memory card **(source)**; several endings **(source)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +48,4 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| Wikipedia | https://en.wikipedia.org/wiki/Silent_Hill_(video_game) | release, premise, radio/flashlight/maps |
