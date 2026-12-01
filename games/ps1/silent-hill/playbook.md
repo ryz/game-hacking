@@ -6,38 +6,33 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 
 ## Read first
 At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
-- **Start:** `python3 tools/play.py start silent-hill --route @cafe` (Cafe 5to2, first control after Cybil leaves,
-  NORMAL, handgun with 15 rounds). Needs `rom/silent-hill.chd` and `rom/bios/scph5501.bin`. ~400 frames/s; the
-  chain power-on -> `cafe` is about 30 000 frames (one `goto` builds it in ~2 min). `--jobs 2`, one run at a time.
-- **Checkpoint chain (played, honest except that headings are poked with `FACE`):** `title` -> `start` (Bachman
-  Rd) -> `chase` (after the Cheryl film) -> `alley_entry` (garage lot) -> `alley_gate` (through the iron gate) ->
-  `alley_dark` (door at the west end: darkness) -> `alley_lighter` (lighter lit) -> `alley_corpse` (corpse on
-  the fence; the scripted death follows by itself) -> `cafe_wake` (Cybil dialogue) -> `cafe_gun` (handgun handed
-  over) -> `cafe` (control) -> `cafe_counter` (Health drink + Flashlight) -> `cafe_map` (Residential area map)
-  -> `cafe_saved` (first save, notebook on the counter). Branch `cafe_knife` (second Health drink + Kitchen knife
-  at the window table, from `cafe_counter`). `continue` = CONTINUE from the committed save `01_first_save`.
-- **Steering:** tank controls are slow to aim by hand; poke the heading: `FACE:0008` = angle 0x0800 (south),
-  `FACE:0004` east (+x), `FACE:000c` west, `FACE:0000` north (+z). Value is the angle little-endian (0-0FFF).
-  Then `up:N` (walk) or `square+up:N` (run). Position watch `x`/`z` (Q19.12, 4096 per unit).
-- **Explorer:** `python3 games/ps1/silent-hill/tools/explore.py CHECKPOINT [MAXNODES] [CELL] [RUNFRAMES] [--act]`
-  maps the reachable floor (ASCII), lists where the event flags change and (with `--act`) where cross picks
-  something up; every cell has a replayable route in `work/scout/silent-hill/<out>/cells.txt`. 5-15 min per run.
-- **Doors and gates open with cross** while facing them (the alley gate, the alley door): walking in does nothing.
-- **Item pickup:** cross (shows "There is a X. Take it?" with Yes/No, cursor on Yes), cross again = take.
-  Dialogue pages: `TALK` = `cross,w90` (typewriter text; `mash` is slower).
-- **Cheats (verified):** health `poke:800BA0BC=00400600` (100.0 = 0x64000, Q19.12; hold `freeze:` for fights);
-  all maps `poke:800BCB98=ffff` (Triangle shows the town map). Map markings: `poke:800BCC08=ffff`.
-- **Traps:** title, field and menus never settle (snow, noise filter): end routes with `!` or fixed waits.
-  The title has no attract demo within 300 frames but the opening film loops if you wait at the logos.
-  Teleporting by poking x/z works but the camera can end up inside walls: prefer walking routes.
-  The garage alley looks like a dead end: the way on is the iron gate in its SE corner (cross).
-- **Save point:** the open notebook on the cafe counter: cross (text "Someday, someone may experience these
-  bizarre events..."), cross (save screen SLOT1/SLOT2, "Create new file"), cross (saved "Cafe"); triangle or
-  circle leaves (start = confirm: asks to overwrite). Saved file: `saves/01_first_save.sav` (loads: title shows
-  LOAD / "CONTINUE" / START / OPTION, cursor on CONTINUE; `CONTINUE` = `start,w1200`). With a card the
-  `OPTIONS` macro (down from START) lands on START: use `down*2` there.
-- **State (2026-12-01, scout):** no shots taken; cachecheck 18/18. Open: how to leave the cafe (the Air Screamer
-  and radio scene; the door did not answer cross in the explorer runs), first fight, game over, the town.
+- **Start:** `python3 tools/play.py start silent-hill --name silent-hill --route @cafe_knife` (cafe, all items) or
+  `@town_street` (Old Silent Hill streets, control). Needs `rom/silent-hill.chd`, `rom/bios/scph5501.bin`. ~400
+  frames/s; the whole chain from power-on builds in ~5 min. `--jobs 2`, one PS1 run at a time.
+- **Sets (2026-12-01):** `start` 35 shots (power-on to the first save, honest), `main` 48 shots; both verified.
+- **Checkpoint chain (honest: real turns and walks, no pokes, up to `cafe_radio`):** `title` -> `start` ->
+  `chase` -> `alley_entry` -> `alley_gate` -> `alley_dark` -> `alley_lighter` -> `alley_corpse` -> `cafe_wake` ->
+  `cafe_gun` -> `cafe` -> `cafe_counter` (drink, flashlight) -> `cafe_map` -> `cafe_saved` (first save) ->
+  `cafe_knife` (drink, knife) -> `cafe_door` (radio scene starts) -> `cafe_fight` -> `cafe_armed` (handgun
+  equipped) -> `cafe_killed` (8 hits) -> `cafe_radio` -> `town_cafe` (door reached by a position poke, see
+  traps) -> `town` -> `town_street`. `continue` = CONTINUE from `saves/01_first_save.sav`.
+- **Steering helpers:** `games/ps1/silent-hill/tools/nav.py ROUTE "go X Z; face ANG; t TOKENS"` plays a plan with
+  real turns and walks and prints the tokens (x/z in game units; heading hex, 0 north +z, 400 east, left lowers
+  it; ~30-34 units per frame of turning). `tools/steer.py CP` converts a checkpoint that pokes the heading.
+  Walking (`up`) is slow (~0.008 units a frame); run (`square+up`) for anything over half a unit.
+- **Weapons must be equipped:** select, right (Handgun), cross, cross (Equip), select. Then `r2>cross:20` fires
+  (R2 held aims at the creature), `r2:30` between shots. Air Screamer health at 800BA210 (NPC 0, Q19.12).
+- **Story gates (decompilation, verified):** the cafe door starts the Air Screamer scene only when knife AND map
+  are taken; the first cross at the door often does nothing: `up:12,w10,cross,w90` again. The radio is taken
+  facing north (heading 0) at x 2.38, z 273.4 after the kill; the door then leads to Old Silent Hill.
+- **Cheats (verified):** health `poke:800BA0BC=00400600` (100.0 = 0x64000); 0 = instant death (game over at
+  +510 frames, TIPS +750, title after). All maps `poke:800BCB98=ffff`; map markings `poke:800BCC08=ffff`.
+- **Traps:** title, field and menus never settle: end routes with `!`. After a message or menu the first turn
+  presses are ignored (nav.py waits). The Air Screamer's body blocks the window aisle after the fight: the route
+  to the door pokes `POS:66160000:00d81000` (x 1.4, z 269.5). Entering the town plays a map-marking scene
+  (~600 frames) before control (`town_street`). Item screen and maps are 320x480.
+- **Open:** dogs and other creatures, the school, the flashlight in the dark, knife attack, the Status tab
+  (health colours), Controller Config; town warps through the save block (mapIdx 800BCAD8) not tried.
 
 ## Identity
 | Field | Value |
@@ -76,7 +71,7 @@ Default controller config (Controller Config screen not yet read; table from sou
 | Field | square (hold) + direction | run | verified |
 | Field | L1 / R1 (hold) | sidestep left / right | verified |
 | Field | L2 (hold) | search view: camera behind Harry | verified |
-| Field | R2 (hold) | ready the weapon; cross attacks while held | source |
+| Field | R2 (hold) | ready the weapon (one must be equipped from the item ring); cross fires while held | verified (`r2>cross:20`) |
 | Field | cross | examine / take / open doors and gates; advance text | verified |
 | Field | circle | flashlight on/off (once found) | source (no effect before the flashlight) |
 | Field | triangle | map ("I don't have the map for this place." without one) | verified |
@@ -103,6 +98,8 @@ Input timing: default press (hold 8, wait 40) works in menus. Text is typed: one
   Balkan Church, Gas Station, Bridge Control Room; "to Central Silent Hill" east.
 
 ## Shot plan
+Done 2026-12-01: everything below except the items marked open (see `shots/main/index.md`, `shots/start/index.md`).
+Open: `system_flashlight`, `system_health_states` (pokes did not change the ring picture), `battle_knife`, dogs.
 Main set targets (ids, category, how to reach). Routes go into `shots.txt` (plan lines are there as comments).
 - [ ] `boot_konami`, `boot_kcet` - boot - power-on `w1500` / `w1800`
 - [ ] `boot_warning` - boot - content warning ~`w1150`
@@ -172,6 +169,10 @@ No names to enter.
 | 800BCB9C | 4+ | event flags (bits set one by one along the opening: 0x2 start ... 0x01F7FFFE at the corpse) | RAM, `explore.py` |
 | 800BCC08 | 2+ | map markings | code + verified |
 | 800BCC74 | 4 | health copy kept in the save block | RAM |
+| 800B9FC0 | | g_SysWork (decompilation): player record at +0x4C (800BA00C), NPC records from +0x1A0 (800BA160), 0x128 bytes each | decomp, health offset verified |
+| 800BA210 | 4 | NPC 0 health, Q19.12 (Air Screamer 477.9 = 0x1DE444; handgun hit ~105) | decomp + RAM (falls with hits) |
+| 800BCA34 + | | savegame block (decompilation `s_Savegame`): +0xA4 mapIdx, +0xA5 room, +0xAA equipped weapon (A0 handgun), +0x164 maps, +0x168 event flags (flag n = bit n%32 of word n/32) | decomp, equipped byte verified |
+| 800BCBA0 | 4 | event flags 32-63: 35 knife, 36 flashlight, 37 radio, 38 map, 43 knife+map, 45/50/52 Air Screamer scene, 48 Air Screamer died, 51 its death scene played | decomp, each seen set in play |
 
 ## Emulation notes
 - 320x240 in the field and films; the status/inventory screen and the map are drawn in a narrower mode (the
@@ -180,7 +181,7 @@ No names to enter.
 - The opening chain is deterministic; all checkpoints are fixed waits and poked headings, no luck involved yet.
 
 ## Checkpoints
-See `checkpoints.txt` (17, all checked with `cachecheck.py --flat leaves`, sheet looked at). Headings are poked
+See `checkpoints.txt` (26, all checked with `cachecheck.py --flat leaves` 2026-12-01). Since 2026-12-01 headings are turned, not poked; only `town_cafe` pokes a position
 (`FACE`, the poke tokens in the explorer routes): steering only, nothing skipped. Scratch checkpoints made while
 scouting (not committed): `alley_end`, `alley_sw`.
 
@@ -195,6 +196,7 @@ scouting (not committed): `alley_end`, `alley_sw`.
 | shdecompilations/silent-hill-decomp (GitHub) | https://github.com/shdecompilations/silent-hill-decomp | would give every RAM structure; not attached to this session | 2026-12-01 |
 
 ## Open questions
+- (2026-12-01, capture) Leaving the cafe: solved (knife + map, door, fight, radio, door). Still open below.
 - Leaving the cafe: the radio, the Air Screamer through the window (first fight). `explore.py cafe_saved` found
   no event and no door; try cross at the doors by hand (the two glass doors by the window, `cafe` frame).
 - Weapon controls (R2 + cross) and the flashlight toggle are source only.

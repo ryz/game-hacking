@@ -67,8 +67,13 @@
       "addr": "800BCB9C",
       "size": 4,
       "fmt": "hex"
+    },
+    "npc0_hp": {
+      "addr": "800BA210",
+      "size": 4,
+      "fmt": "hex"
     }
   },
-  "work": "scouted 2026-12-01: boot, 17 checkpoints power-on to the first save (cafe), RAM map, explorer tool, save 01_first_save; not captured",
-  "open": "Air Screamer fight and the radio (cafe exit not found: the door did not answer cross in the explorer runs); combat, game over, flashlight in use; town after the cafe; Controller Config screen not read; web sources mostly blocked (TCRF, GameFAQs, StrategyWiki 403)"
+  "work": "captured 2026-12-01: sets start (35, power-on to the first save) and main (48: boot, menus, options, opening, cafe, first fight, game over, town), lenses, 26 checkpoints",
+  "open": "dogs and later creatures, Midwich school and beyond (warp via the save block not tried); flashlight in the dark, knife attack, health colours on the Status tab, Controller Config; the cafe-to-town checkpoint pokes Harry to the door (body blocks the aisle)"
 }
