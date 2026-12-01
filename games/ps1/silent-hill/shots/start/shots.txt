@@ -1,0 +1,36 @@
+# id | category | caption | route
+01_sony | boot | Sony Computer Entertainment logo | w300,!
+02_warning | boot | "There are violent and disturbing images in this game." | w1150,!
+03_konami | boot | KONAMI logo | w1500,!
+04_kcet | boot | KCET logo (Konami Computer Entertainment Tokyo) | w1800,!
+05_film_couple | cutscene | Opening film: Harry holding a woman with a baby in his arms | w3000,!
+06_film_dahlia | cutscene | Opening film: Dahlia Gillespie in the church | w4200,!
+07_film_headlights | cutscene | Opening film: headlights on a foggy road | w5400,!
+08_title | title | Title screen: "START" / OPTION | @title
+09_difficulty | menu | New game: difficulty EASY / "NORMAL" / HARD | @title,start,w60,!
+10_jeep | cutscene | Harry wakes in the crashed Jeep; Cheryl is gone | @title,start,w60,start,w900,!
+11_street_walk | cutscene | Harry walks into the empty, foggy town | @title,start,w60,start,w2200,!
+12_first_control | gameplay | First control: Bachman Rd in fog and falling snow | @start
+13_cheryl_fence | cutscene | Film: a small figure by a fence in the white fog | @start,square+up:200,w900,!
+14_cheryl | cutscene | Film: Cheryl walks away into the fog | @start,square+up:200,w1060,!
+15_cheryl_runs | cutscene | Cheryl's silhouette disappears down the street | @start,square+up:200,w1700,!
+16_chase | gameplay | Harry follows Cheryl along the foggy street | @chase
+17_garage_lot | gameplay | The garage lot behind the shops where Cheryl vanished | @alley_entry
+18_gate | gameplay | Beyond the iron gate: a narrow alley, blood on the ground | @alley_gate,w60,!
+19_darker | gameplay | Through the door: the alley is suddenly dark | @alley_dark,w150,!
+20_lighter | gameplay | Darkness: Harry lights his lighter | @alley_lighter
+21_corpse | cutscene | Dead end: a flayed corpse on the barbed-wire fence | @alley_corpse
+22_cybil_film | cutscene | Film: Cybil Bennett watches Harry come round | @alley_corpse,w2000,!
+23_cafe_wake | dialogue | Cafe 5to2: Cybil asks "How do you feel?" | @alley_corpse,w2800,!
+24_tell_me | dialogue | Cybil: "You from around here? Why don't you tell me what happened?" | @cafe_wake,TALK*5,!
+25_everybody | dialogue | Harry: "Where is everybody?" | @cafe_wake,TALK*25,!
+26_officer | dialogue | Cybil: "I'm a police officer from Brahms, the next town over." | @cafe_wake,TALK*40,!
+27_little_girl | dialogue | Harry: "I need to find her now! Cheryl's my little girl." | @cafe_wake,TALK*55,!
+28_gun | dialogue | Cybil hands Harry her handgun: "Yeah. Thanks." | @cafe_gun
+29_cafe | gameplay | First control in the cafe after Cybil has left | @cafe
+30_drink | system | Counter: "There is a Health drink. Take it?" Yes / No | @cafe,left:18,w4,left:4,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,square+up:20,w10,w20,square+up:20,w10,w20,left:16,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,square+up:20,w10,w20,cross,w60,!
+31_flashlight | system | Counter: "There is a Flashlight. Take it?" Yes / No | @cafe,left:18,w4,left:4,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,square+up:20,w10,w20,square+up:20,w10,w20,left:16,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,square+up:20,w10,w20,cross,w60,cross,w60,w30,cross,w60,!
+32_map | map | "There is a Residential area map. Take it?" over the map itself | @cafe_counter,left:44,w4,left:6,w4,square+up:20,w10,w20,right:46,w4,right:6,w4,right:2,w4,square+up:20,w10,w20,right:15,w4,right:2,w4,square+up:20,w10,w20,cross,w60,settle,left:5,w10,cross,w60,settle,left:4,w10,up:8,w10,cross,w60,!
+33_notebook | save | Save point: the notebook on the counter | @cafe_map,right:30,w10,settle,right:2,w10,up:55,w10,left:14,w10,settle,cross,w60,!
+34_slot | save | Save screen: SLOT1 FILE 1 "Create new file", no card in SLOT2 | @cafe_map,right:30,w10,settle,right:2,w10,up:55,w10,left:14,w10,settle,cross,w60,settle,cross,w90,!
+35_saved | save | Saved: FILE 1 "Cafe", Data 1, Time 0:02:53, Save 1 | @cafe_map,right:30,w10,settle,right:2,w10,up:55,w10,left:14,w10,settle,cross,w60,settle,cross,w60,settle,cross,w180,!
