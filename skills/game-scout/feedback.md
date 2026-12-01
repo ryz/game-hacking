@@ -9,8 +9,6 @@ confirms, or that the owner states as a rule, is promoted into `skill.md` (or th
 removed here. Every run's full feedback, newest first: `feedback-log.md` (history, not required reading).
 Tool wishes are not listed here: `docs/backlog.md`.
 
-- **First-person games with position bytes:** map a level with a depth-first walker (poke, step, read the
-  position back) before exploring by hand (Dungeon Master, 2026-11-20).
 - **Chains that depend on a random world state** (wind, moons, a moving whirlpool): poke it to a fixed value
   in the macro and look at each checkpoint's frame (`tools/cachecheck.py` sheet) before building on it
   (Ultima III, 2026-11-19).

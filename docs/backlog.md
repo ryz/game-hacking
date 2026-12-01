@@ -8,9 +8,10 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `preview.py --timeline` can hold a button across its frames (running in 3D games) | 1 | Silent Hill PS1 scout 2026-12-01 |
 | `play.py find`/`dump`/`diff` over DOS extended memory (100000-400000) for DOS/4GW games | 1 | ShadowCaster scout 2026-12-01 (wrote `games/dos/shadowcaster/tools/scanram.py` etc.) |
 | `play.py export` on DOS leaves out files byte-identical to files in the game ZIP (copies made by BOOT) | 1 | ShadowCaster scout 2026-12-01 |
-| Shared map walker in `tools/` (position watch + panel-picture popup check; DFS over reachable squares, door/popup pictures) for tile-based DOS/Amiga RPGs; model: `games/dos/amberstar/tools/walk.py` | 1 | Amberstar DOS scout 2026-11-30 |
+| Shared map walker in `tools/` (position watch + panel-picture popup check; DFS over reachable squares, door/popup pictures) for tile-based DOS/Amiga RPGs and 3D games with heading + position bytes; models: `games/dos/amberstar/tools/walk.py`, `games/ps1/silent-hill/tools/explore.py` (BFS, story-bit and save-data diffs) | 2 | Amberstar DOS scout 2026-11-30, Silent Hill PS1 scout 2026-12-01: build before the next scout dispatch |
 | `play.py export` leaves no rows for its temporary names in `saves/README.md` | 1 | Amberstar DOS scout 2026-11-30 |
 | Generic picture-driven aim bot in `tools/` (find a coloured box/marker in a screen region, steer toward it, fire), from `games/dos/mechwarrior/tools/combatbot.py` | 1 | MechWarrior DOS capture 2026-11-30; similar per-game bots: River City Ransom `fightbot.py`, Little Samson `bot.py` |
 | `play.py export --only FILE[,FILE]`: keep only named files in a DOS save ZIP (games that write a save per turn) | 1 | Master of Orion DOS scout 2026-11-30 |

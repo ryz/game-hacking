@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-01 - Silent Hill (PS1)
+- Task: scout ps1/silent-hill (NA, SLUS-00707): boot macros, controls, RAM map, checkpoints to the first save, explorer tool, save export, shot plan.
+- Worked: heading poke (`FACE`) plus a breadth-first explorer that watches the story bits and with `--act` presses cross and diffs the save data: found the gate, the dark-alley trigger, the cafe items and the notebook without a walkthrough; `preview.py` `?` marks with `--peek` made each probe one call; GameShark addresses from search snippets led to Harry's record.
+- Friction: ~40 calls hand-searching the garage lot before learning gates open only with cross; most walkthrough and wiki sites blocked (403/DNS); explorer runs slow (3-25 min) and its first version had two bugs; `preview.py --timeline` cannot hold a button across frames.
+- Proposed rule change: ps1.md: run a breadth-first explorer before searching by hand, doors need the action button; attach fan decompilations to scout sessions.
+- Corrected: none (coordinator: cachecheck --flat leaves 18/18 from an empty cache, sheet looked at, every checkpoint on its screen). Combat, game over and leaving the cafe not reached. Headings in the start chain are poked (steering only).
+- Status: walker lesson promoted 2026-12-01 into skill.md step 3 (second case after Dungeon Master); decompilation lesson promoted into skill.md step 2 (coordinator cloned silent-hill-decomp, public repos need no attach); `--timeline` hold wish logged.
+
 ### 2026-12-01 - ShadowCaster (DOS, CD)
 - Task: scout ShadowCaster CD (DOS, DOS/4GW) for the main and start sets: boot, controls, checkpoints, save/load, shot plan.
 - Worked: preview sheets with many variants found the 20-frame press rule, the in-play pointer macro and the click offsets in a few calls; scripted RAM scans (value per route, then values changing over repeated steps) found Life, Power and form flags; archive.org `stream/` OCR gave manual, reference card and cluebook.

@@ -3,7 +3,7 @@ skill: game-scout
 project: all games (shared tools at the repo root)
 summary: Research a newly registered game (controls, structure, strategy, shortcuts) into its playbook and verify the basics in the emulator.
 access: write (games/<platform>/<slug>/ except shots/, work/scout/<slug>/)
-updated: 2026-11-20 (shared preview.py and cachecheck.py; native pictures; Read first block; budget in calls)
+updated: 2026-12-01 (explorer before hand search, fan decompilations)
 ---
 
 # Game scout - research a game before anyone plays it
@@ -34,6 +34,8 @@ do not capture the database set (that is `game-capture`), but you do create the 
    - **The Cutting Room Floor** (tcrf.net): debug menus, level selects, sound tests, unused content, regional
      differences. Often the fastest way to reach late content.
    - **Data Crystal** (datacrystal.tcrf.net): RAM maps, ROM maps.
+   - **Fan decompilations** on GitHub (search `<title> decomp`): public repositories clone without attaching
+     (`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 URL ../<name>`); headers give RAM layouts, item ids, warp variables.
    - GameShark / Game Genie code lists (GameFAQs "Cheats", gamehacking.org). NES: no GameShark (use `freeze:`), Game Genie rules in `docs/emulator/nes.md`. GB GameShark `01VVAAAA` = write VV
      to address AAAA, low byte first: use as `gs:` tokens; Game Genie codes go into a `rom:` variant.
    - **Saves:** GameFAQs game pages often have a "Saves" section (100% / late-game battery saves). Fetch the
@@ -71,6 +73,9 @@ do not capture the database set (that is `game-capture`), but you do create the 
      its chain and loaded from the cache must agree in frame, memory and save data (`--after "TOKENS"` to save
      in the game first and compare what reaches the disk; `--flat leaves` for long chains). Look at its sheet:
      a checkpoint that reproduces can still stand on the wrong screen.
+   - The way on is unclear and position bytes are known: run a walker (poke heading or step, read the position
+     back; press the action button per cell and diff the save data) before searching by hand (Dungeon Master,
+     Silent Hill `tools/explore.py`). In 3D games doors and gates often need the action button, not a walk-in.
    - Record tables (party members, items): check the spacing on the second and the last record on screen, not
      only the first; a helper that decodes a table (`maps.py`) is checked against two squares seen in play.
      Capture runs lost rounds to a scout's 0x7F spacing, a 12-byte header that was 14, a swapped growth group.
