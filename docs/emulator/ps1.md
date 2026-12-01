@@ -74,7 +74,15 @@ another region's console (an import) is not set up.
 ## Screenshots
 The native frame of the game's video mode, the overscan cropped the same way every frame (`crop_overscan`
 static): 320x240 in the common mode, 256x240, 368x240, 512x240, 640x240; 640x480 in interlaced high resolution
-(both fields woven); PAL games up to 288 lines. No aspect correction: the pixels as the console makes them.
+(both fields rasterized as one picture: deinterlacer `off`); PAL games up to 288 lines. No aspect correction: the pixels as the console makes them, except one case:
+320x480 (and 256x480, 368x480: interlaced high resolution at low width) has pixels twice as wide as high and
+looks squeezed 1:1. Set `game.json` "aspect" to `coldouble` (each column twice: 640x480, lossless; the two fields
+really differ, so halving the lines would lose detail) or `native`; the tools warn and `shoot.py --publish`
+refuses until it is set. Silent Hill draws its title, menus, inventory and map this way (`coldouble`, 2026-12-01).
+Deinterlacer (2026-12-01): the core's `weave` lost field lines 117-119 in Silent Hill's 480-line screens (three
+black lines in every frame at mid-screen; `bob` and `off` draw them). `off` rasterizes both fields into one
+480-line picture; it changes only the picture: power-on to Silent Hill's first save (about 30 000 frames, many of
+them 480-line) gave the same RAM and frame as `weave`. Published 480-line shots made before 2026-12-01 were woven.
 Enlarged copies only on demand (`tools/x3.py`).
 
 Resident Evil (2026-11-28): 640x480 only for the BIOS logos; everything the game draws, FMV included, is 320x240

@@ -482,10 +482,9 @@ def start_ids_repeating_category(shots, pub):
 
 
 def flattened(path):
-    """True for a picture with non-square pixels (width >= 3 x height: DOS 640x200)."""
+    """True for a picture with non-square pixels (DOS 640x200 flat, PlayStation 320x480 tall)."""
     from PIL import Image
-    w, h = Image.open(path).size
-    return w >= platforms.FLAT * h
+    return platforms.nonsquare(*Image.open(path).size) is not None
 
 
 def main():
@@ -609,7 +608,7 @@ def main():
             flat = [s["id"] for s in idx["shots"] if s.get("file") and flattened(os.path.join(d, s["file"]))]
             if flat:
                 print("not published: %d flattened frame(s) (non-square pixels, e.g. %s): ask the owner, then set "
-                      "game.json \"aspect\" to \"rowdouble\" or \"native\" (docs/capture-guide.md)" % (len(flat), flat[0]))
+                      "game.json \"aspect\" to \"rowdouble\" (flat), \"coldouble\" (tall) or \"native\" (docs/capture-guide.md)" % (len(flat), flat[0]))
                 return 5
         os.makedirs(pub, exist_ok=True)
         for s in idx["shots"]:

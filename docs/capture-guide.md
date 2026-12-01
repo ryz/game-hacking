@@ -89,8 +89,10 @@ Every image and GIF says what it shows without its folder, so a file keeps its c
   region, number, area and step. `tools/shoot.py` refuses an unnumbered id in this set.
 - An id that starts with its category repeats it (`..._battle_battle_slime`): accepted in other sets, ids are not
   shortened. Not in `start`: there the step follows the area (`01_sony`, not `01_boot_sony`); `shoot.py` warns.
-- Flattened frames (non-square pixels, e.g. DOS 640x200): the owner decides per game, `game.json` "aspect"
-  `rowdouble` or `native` (owner's rule 2026-11-21); `shoot.py --publish` refuses until it is set.
+- Non-square pixels: the owner decides per game, `game.json` "aspect" (owner's rule 2026-11-21). Flattened frames
+  (width >= 3 x height, DOS 640x200): `rowdouble` (each row twice) or `native`. Tall frames (higher than wide,
+  PlayStation 320x480 interlaced): `coldouble` (each column twice, 640x480; Silent Hill, owner 2026-12-01) or
+  `native`. Other frames of the game are left alone. `shoot.py --publish` refuses until it is set.
 - Sets hold native pictures only (owner's rule 2026-11-20). An enlarged copy is made on demand with
   `python3 tools/x3.py FOLDER|FILE` (same name in `3x/`, ignored by git).
 - Files about the whole set use the area `set`: `<game>_<platform>_<region>_set_sheet[.<set>].png`, in a

@@ -22,7 +22,17 @@ Backend interface (what the tools rely on):
 import os, re, sys, zlib
 
 FLAT = 3          # a frame this many times wider than high has non-square pixels (DOS 640x200)
-ASPECTS = ("rowdouble", "native")
+ASPECTS = ("rowdouble", "coldouble", "native")
+
+
+def nonsquare(w, h):
+    """'flat' for a frame whose pixels are too wide to show 1:1 (width >= 3 x height: DOS 640x200), 'tall' for one
+    whose pixels are too narrow (higher than wide: PlayStation 320x480 interlaced), None otherwise."""
+    if w >= FLAT * h:
+        return "flat"
+    if h > w:
+        return "tall"
+    return None
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 
@@ -243,16 +253,21 @@ class Libretro(Backend):
     def shaped(self):
         """The frame every tool writes: image() with the game's aspect rule (game.json "aspect", owner's rule
         2026-11-21, decided per game). A flattened frame (width >= 3 x height, e.g. DOS 640x200, shown 4:3 on
-        a real monitor) is row-doubled with "rowdouble" (lossless, 640x400), kept with "native"; with no
-        decision a warning asks for one (shoot.py --publish refuses)."""
+        a real monitor) is row-doubled with "rowdouble" (lossless, 640x400); a tall frame (higher than wide,
+        e.g. PlayStation 320x480 interlaced) is column-doubled with "coldouble" (lossless, 640x480; owner's
+        decision 2026-12-01, Silent Hill); "native" keeps both; with no decision a warning asks for one
+        (shoot.py --publish refuses). Other frames are never touched."""
         im = self.image()
-        if im.width >= FLAT * im.height:
-            if self.aspect == "rowdouble":
-                return im.resize((im.width, im.height * 2), 0)      # 0 = Image.NEAREST: each row twice
-            if self.aspect is None and not getattr(self, "_aspect_warned", False):
-                self._aspect_warned = True
-                sys.stderr.write("warning: %dx%d frame is flattened (non-square pixels): ask the owner, then set "
-                                 "game.json \"aspect\" to \"rowdouble\" or \"native\"\n" % im.size)
+        kind = nonsquare(im.width, im.height)
+        if kind == "flat" and self.aspect == "rowdouble":
+            return im.resize((im.width, im.height * 2), 0)      # 0 = Image.NEAREST: each row twice
+        if kind == "tall" and self.aspect == "coldouble":
+            return im.resize((im.width * 2, im.height), 0)      # each column twice
+        if kind and self.aspect is None and not getattr(self, "_aspect_warned", False):
+            self._aspect_warned = True
+            sys.stderr.write("warning: %dx%d frame has non-square pixels (%s): ask the owner, then set game.json "
+                             "\"aspect\" to \"%s\" or \"native\"\n"
+                             % (im.width, im.height, kind, "rowdouble" if kind == "flat" else "coldouble"))
         return im
 
     def screen(self):
@@ -2611,7 +2626,7 @@ class Ps1(Libretro):
                    "beetle_psx_shared_memory_cards": "disabled", "beetle_psx_crop_overscan": "static",
                    "beetle_psx_image_crop": "disabled", "beetle_psx_display_osd": "disabled",
                    "beetle_psx_aspect_ratio": "uncorrected", "beetle_psx_internal_resolution": "1x(native)",
-                   "beetle_psx_dither_mode": "1x(native)", "beetle_psx_deinterlacer": "weave",
+                   "beetle_psx_dither_mode": "1x(native)", "beetle_psx_deinterlacer": "off",
                    "beetle_psx_frame_duping": "disabled", "beetle_psx_analog_toggle": "disabled",
                    "beetle_psx_widescreen_hack": "disabled", "beetle_psx_pgxp_mode": "disabled",
                    "beetle_psx_gte_overclock": "disabled", "beetle_psx_display_internal_fps": "disabled",

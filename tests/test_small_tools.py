@@ -149,6 +149,37 @@ def test_aspect_rule_rowdoubles_flattened_frames(tmp_path, capsys):
     assert shoot.flattened(str(p))
     Image.new("RGB", (640, 400)).save(p)
     assert not shoot.flattened(str(p))
+    Image.new("RGB", (320, 480)).save(p)
+    assert shoot.flattened(str(p))
+
+
+def test_aspect_rule_coldoubles_tall_frames(capsys):
+    """PlayStation 320x480 (interlaced, pixels twice as wide as high): "coldouble" doubles each column to 640x480;
+    320x240 and 640x480 frames of the same game are left alone; no decision warns."""
+    import platforms
+    from PIL import Image
+
+    class Fake(platforms.Libretro):
+        def __init__(self, size):
+            self.size = size
+
+        def image(self):
+            im = Image.new("RGB", self.size)
+            im.putpixel((1, 0), (255, 0, 0))
+            return im
+
+    e = Fake((320, 480))
+    e.aspect = "coldouble"
+    im = e.shaped()
+    assert im.size == (640, 480)
+    assert im.getpixel((2, 0)) == im.getpixel((3, 0)) == (255, 0, 0) and im.getpixel((1, 0)) == (0, 0, 0)
+    for size in ((320, 240), (640, 480), (640, 200)):
+        f = Fake(size)
+        f.aspect = "coldouble"
+        assert f.shaped().size == size
+    e.aspect = None
+    assert e.shaped().size == (320, 480)
+    assert "coldouble" in capsys.readouterr().err
 
 
 def test_hirestext_learn_and_read():

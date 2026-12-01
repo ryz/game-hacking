@@ -2,6 +2,19 @@
 
 Append-only, newest first.
 
+## 2026-12-01 - PlayStation 480-line pictures: column doubling and the deinterlacer
+- Owner: Silent Hill's title, menus, inventory and map looked stretched vertically and had black lines. Both were tool
+  faults. (1) Those screens are 320x480 (interlaced, pixels twice as wide as high) and were saved 1:1. New `game.json`
+  "aspect" value `coldouble` (each column twice, 640x480, lossless) for tall frames, beside `rowdouble`;
+  `platforms.nonsquare()`, `shoot.py --publish` refuses undecided tall frames too. Silent Hill: `coldouble` (owner).
+  (2) The core's `weave` deinterlacer dropped field lines 117-119 (three black lines at mid-screen in every 480-line
+  frame); the PS1 backend now uses `off` (both fields rasterized as one picture). Power-on to the first save gave the
+  same RAM and frame under both, so only 480-line pictures change.
+- Silent Hill sets republished from an empty cache (start 35, main 48); no black lines, 20 shots now 640x480.
+- Not done: Resident Evil / Resident Evil 3 published sets were made with `weave` (their only 480-line frames are the
+  BIOS logos, which showed no gap); not re-verified. Amberstar and Ultima II (DOS) publish 320x400 frames that are
+  tall too (rows doubled by the emulator): the next `--publish` asks for an "aspect" decision.
+
 ## 2026-12-01 - Silent Hill (PS1) registered, scouted and captured
 - Owner's upload: `Silent_Hill_-PS1-_-U.chd` (NA, SLUS-00707, 306 MB). The share link's `www.dropbox.com` host is
   refused by the proxy; the same path on `dl.dropboxusercontent.com` downloads. Registered as `ps1/silent-hill`,
