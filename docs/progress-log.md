@@ -2,6 +2,18 @@
 
 Append-only, newest first.
 
+## 2026-12-01 - ShadowCaster CD (DOS) registered, scouted and captured
+- Owner's upload: the GOG ShadowCaster package (Raven/ORIGIN, CD version 1994) with its CD image (bin/cue). A first
+  upload held only the HD folder and could not run (CD_CASTR.DAT and SHADOW.LIB are on the disc). DOSBox Pure
+  mounts a CUE inside the game ZIP as D: by itself. Registered as `dos/shadowcaster`, vaulted with saves 01/02.
+- BOOT copies SHADOW2.LIB and HD_CASTR.DAT to C:\SHADOWCD (the path SHADOW.CFG names; GOG put them under
+  C:\SHADCAST\SHADOWCD), guarded by `if not exist`; `if not exist DIR\nul` does not work in this shell.
+- Scout: controls, 11 checkpoints, RAM (Life, Power, forms owned), INTRO macro through ADPLAY. Capture: `main` 54,
+  `start` 23, lenses; part two of Garden Ruins via `raven restart` (the game quits to its batch file at a part
+  change). Coordinator cold verify from an empty cache: 54/54, 23/23, cachecheck 11/11 (scout).
+- `docs/emulator/dos.md`: hold presses 20+ frames when a press does nothing (promoted, second case); batch-file
+  handover. Backlog: extended-memory `find`, `export` without BOOT copies.
+
 ## 2026-11-30 - Star Control II (DOS) registered, scouted and captured
 - Owner's upload: the 1996 floppy re-release folder (ZIP, NA). It contains crack loaders (`STARCON2.COM`,
   `MELEE.COM`) that accept any quiz answer; `STARCON2.EXE` is uncracked. Vaulted with the boot route
