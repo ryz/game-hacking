@@ -47,7 +47,7 @@
    "file": "silent-hill_ps1_na_03_boot_konami.start.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "ccbb5dae78e8335ec50980d6563596cdcd384a8c"
+   "pixel_sha1": "c6736d71b6fc8f434a09e403411f3e86d482e84d"
   },
   {
    "id": "04_kcet",
@@ -60,7 +60,7 @@
    "file": "silent-hill_ps1_na_04_boot_kcet.start.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "e3b40cdc3827a5fd734ab7d845991383980ae301"
+   "pixel_sha1": "04ad30162700c6ea069c9123a29104238cf9bb0c"
   },
   {
    "id": "05_film_couple",
@@ -112,7 +112,7 @@
    "file": "silent-hill_ps1_na_08_title_title.start.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "67f7df5b63567e47b4f78e714ae9e882d72f4e84"
+   "pixel_sha1": "b6879d8c2f3197b1f58dad8c095a47b4791c3989"
   },
   {
    "id": "09_difficulty",
@@ -125,7 +125,7 @@
    "file": "silent-hill_ps1_na_09_menu_difficulty.start.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "524d28a19cbcdb16ebc03db47d91dad5609d266e"
+   "pixel_sha1": "3ad2930895b4e26c50f2305e089aa8dcf6c670b5"
   },
   {
    "id": "10_jeep",
@@ -424,7 +424,7 @@
    "file": "silent-hill_ps1_na_32_map_map.start.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "cc65e23307302d3bd46573ffbd7ea7f13742ebac"
+   "pixel_sha1": "f8cf672c2920249eb179e171f8b302932a8ccd4b"
   },
   {
    "id": "33_notebook",

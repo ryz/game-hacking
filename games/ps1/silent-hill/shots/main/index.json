@@ -34,7 +34,7 @@
    "file": "silent-hill_ps1_na_boot_boot_konami.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "ccbb5dae78e8335ec50980d6563596cdcd384a8c"
+   "pixel_sha1": "c6736d71b6fc8f434a09e403411f3e86d482e84d"
   },
   {
    "id": "boot_kcet",
@@ -47,7 +47,7 @@
    "file": "silent-hill_ps1_na_boot_boot_kcet.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "e3b40cdc3827a5fd734ab7d845991383980ae301"
+   "pixel_sha1": "04ad30162700c6ea069c9123a29104238cf9bb0c"
   },
   {
    "id": "cutscene_intro_graveyard",
@@ -99,7 +99,7 @@
    "file": "silent-hill_ps1_na_title_title_screen.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "67f7df5b63567e47b4f78e714ae9e882d72f4e84"
+   "pixel_sha1": "b6879d8c2f3197b1f58dad8c095a47b4791c3989"
   },
   {
    "id": "menu_difficulty",
@@ -112,7 +112,7 @@
    "file": "silent-hill_ps1_na_menu_menu_difficulty.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "524d28a19cbcdb16ebc03db47d91dad5609d266e"
+   "pixel_sha1": "3ad2930895b4e26c50f2305e089aa8dcf6c670b5"
   },
   {
    "id": "menu_title_continue",
@@ -125,7 +125,7 @@
    "file": "silent-hill_ps1_na_menu_menu_title_continue.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "c3f72a368601ad795b102e4309c74be9977364b8"
+   "pixel_sha1": "45fb98f93664cbc05f82c9f376f09b94b0fe429d"
   },
   {
    "id": "options_main",
@@ -359,7 +359,7 @@
    "file": "silent-hill_ps1_na_inventory_inventory_drink.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "1f155df704e603a47007798f1d0e89525bb48831"
+   "pixel_sha1": "eae49cb5c8a4d2b6e8f7dff7004c76e1927f3937"
   },
   {
    "id": "inventory_handgun",
@@ -372,7 +372,7 @@
    "file": "silent-hill_ps1_na_inventory_inventory_handgun.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "9147f3494330b140ef618de5b06830ad7e4ff3b1"
+   "pixel_sha1": "4ab108c98a1d8f5f2ca62ce19079ada08dcb4418"
   },
   {
    "id": "inventory_knife",
@@ -385,7 +385,7 @@
    "file": "silent-hill_ps1_na_inventory_inventory_knife.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "a8bb8713f3282f994cc052ce3653ad2b103b63fa"
+   "pixel_sha1": "cf07d6263d8ddb53dd69d035020d4c0095eabeea"
   },
   {
    "id": "inventory_flashlight",
@@ -398,7 +398,7 @@
    "file": "silent-hill_ps1_na_inventory_inventory_flashlight.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "b7517bbc0b1591a921a3857aabd729873cec3a63"
+   "pixel_sha1": "27e139fcfa2819a518117a76b53150aa9c13a9c1"
   },
   {
    "id": "inventory_equip",
@@ -411,7 +411,7 @@
    "file": "silent-hill_ps1_na_inventory_inventory_equip.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "e5e845539f06ec622b0df76ff9492b1c06a6459e"
+   "pixel_sha1": "f738dfeef9c325c7be1f4110ad64af1665037166"
   },
   {
    "id": "inventory_exit",
@@ -424,20 +424,20 @@
    "file": "silent-hill_ps1_na_inventory_inventory_exit.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "1c69310204334a10121aa28a0250e765e45401af"
+   "pixel_sha1": "a618d3ccd2ecde203c4087618a54a04c1c213c0e"
   },
   {
    "id": "map_cafe",
    "category": "map",
    "caption": "Residential area map of Old Silent Hill, the cafe marked",
    "route": "@cafe_knife,triangle,w90,!",
-   "settled": false,
+   "settled": true,
    "model": "ntsc-u",
    "source": "shoot.py",
    "file": "silent-hill_ps1_na_map_map_cafe.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "3134cd9e7ae4a16f7df139a14978b7494323a60d"
+   "pixel_sha1": "cd8cb278aa2c5987290da40da463b0580aad0290"
   },
   {
    "id": "gameplay_search_view",
@@ -567,7 +567,7 @@
    "file": "silent-hill_ps1_na_map_map_marking.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "126782a2a7666c46d03485e87d6a05e4de14d7e5"
+   "pixel_sha1": "92ed30bf11bf6060411fd90fd56fd6aa0833100f"
   },
   {
    "id": "map_marks",
@@ -580,7 +580,7 @@
    "file": "silent-hill_ps1_na_map_map_marks.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-01",
-   "pixel_sha1": "52a5aec7f09b7a30c4a2a1d7dc0b1dc8b38008a0"
+   "pixel_sha1": "78d9c6ab88b489ae53770bbade0d8d6bf44c9d4f"
   },
   {
    "id": "env_town_cafe",

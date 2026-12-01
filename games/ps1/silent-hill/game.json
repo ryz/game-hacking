@@ -4,6 +4,7 @@
   "platform": "ps1",
   "region": "na",
   "model": "ntsc-u",
+  "aspect": "coldouble",
   "rom": "rom/silent-hill.chd",
   "sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
   "crc32": "cc0de90c",

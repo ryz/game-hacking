@@ -36,7 +36,7 @@ Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf3
 | inventory_flashlight | inventory | Item ring: Flashlight, Off, "One touch on/off switch." | no | [png](silent-hill_ps1_na_inventory_inventory_flashlight.png) |
 | inventory_equip | inventory | Command menu on the handgun: Equip / Reload | no | [png](silent-hill_ps1_na_inventory_inventory_equip.png) |
 | inventory_exit | inventory | Item ring with the cursor on Exit (bottom row: Option, Exit, Map) | no | [png](silent-hill_ps1_na_inventory_inventory_exit.png) |
-| map_cafe | map | Residential area map of Old Silent Hill, the cafe marked | no | [png](silent-hill_ps1_na_map_map_cafe.png) |
+| map_cafe | map | Residential area map of Old Silent Hill, the cafe marked | yes | [png](silent-hill_ps1_na_map_map_cafe.png) |
 | gameplay_search_view | gameplay | L2 search view: the camera turns to look ahead of Harry | no | [png](silent-hill_ps1_na_gameplay_gameplay_search_view.png) |
 | cutscene_radio | cutscene | The radio on the table hisses: "Huh? Radio? What's going on with that radio?" | no | [png](silent-hill_ps1_na_cutscene_cutscene_radio.png) |
 | cutscene_window_crash | cutscene | The creature has crashed in: Harry gets up, the radio on the floor | no | [png](silent-hill_ps1_na_cutscene_cutscene_window_crash.png) |
