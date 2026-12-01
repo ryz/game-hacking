@@ -23,8 +23,20 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+ShadowCaster is a real-time first-person action role-playing game on a modified Wolfenstein 3D engine (id
+Software engine licensed to Raven) **(source)**. The player is Kirt, last of a shape-shifting people, who gains
+six metaforms by touching obelisks: Maorin (six-limbed cat warrior), Caun (small healer and spell-caster), Opsis
+(floating eye, ranged spells), Kahpa (frog-man, breathes under water), Ssair (flying fire dragon) and Grost (stone
+giant) **(source; all seven seen in play: checkpoint `allforms`)**. Each form has its own Life and score, attacks
+and up to six abilities; Power is shared, spent to morph, to stay morphed and on most abilities, and only the human
+form regains it naturally **(source)**. The core loop: explore levels in real time with mouse (or keyboard)
+movement, fight with hands, kicks, claws and form abilities, pick items up into eight inventory boxes, use them by
+putting them into a hand, and pick the form that suits the next obstacle (water, lava, darkness, walls) **(source)**.
+Levels: 24 in the floppy release (Garden Ruins, Flooded Palace, Misty Ruins, Dark Temple, a hub "Temple of the Dark
+God" revisited five times, Castle, Mines, Spider Den, water caverns, Lava Tunnels, Maze of Madness, River of Blood,
+Veste's Lair), two more in the CD version **(source)**. Saving: four save slots with a thumbnail and an eight-line
+comment, from the Option Screen at any time **(verified: checkpoint `saved`)**; five difficulty levels, Wimp to
+Hero, which scale the score **(source; the five names verified on the difficulty screen)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +52,7 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| ShadowCaster Player's Guide (manual scan text) | https://archive.org/details/manual_Shadowcaster | story, interface, controls, forms |
+| ShadowCaster Reference Card | https://archive.org/details/shadow-caster-reference | keys, form abilities |
+| ShadowCaster Cluebook (ORIGIN, Melissa Mead) | https://archive.org/details/Shadowcaster_Cluebook | level list and numbers, monster stats, hints |
+| Wikipedia: ShadowCaster | https://en.wikipedia.org/wiki/ShadowCaster | release dates, engine, CD additions |

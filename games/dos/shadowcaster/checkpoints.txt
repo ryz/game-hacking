@@ -6,3 +6,6 @@ start | New game: Kirt in the Garden Ruins corridor, first control, a Boleth far
 boleth | Garden Ruins corridor: the first Boleth killed with punches (score 200), hand deselected | @start,f3,w250,PTG:110:40,HITF*10,f3,w30
 obelisk | Garden Ruins courtyard: obelisk touched, Maorin icon in the ability panel, facing SW | @boleth,PTG:110:90,f2,w30,f2,w30,left:20,w10,PTG:265:79,mouse1:10,w30,left:60,up:90,w5,left:6,up:60,w5,PTG:110:80,mouse2:24,w60,down:30,w5,down:30,left:120,w5,f2,w30,PTG:265:79,mouse1:10,w30,PTG:110:90,right:60,up:12,w5,PTG:110:70,mouse2:24,w90,up:10,PTG:110:90,space:24,w90
 maorin | Kirt morphed into the Maorin (icon clicked), courtyard | @obelisk,PTG:238:176,mouse1:20,w300
+allforms | Courtyard, Kirt again with all six metaforms granted by poke (220BA5-220BAA = 1) and the panel refreshed by morphing back | @maorin,FORMS:010101010101,MORPH:238:176
+door | Garden Ruins: through the east courtyard door (opened by right-click after the obelisk), Kirt in the corridor beyond | @obelisk,PTG:110:90,right:120,up:80,w5,space:24,w90,up:60,w5
+saved | Option Screen right after saving the Maorin courtyard game in slot 1 (comment 'ryz garden ruins maorin'): "Game was saved." | @maorin,SAVE:35:38:ryz garden ruins maorin

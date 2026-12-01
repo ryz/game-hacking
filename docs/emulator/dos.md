@@ -128,6 +128,12 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
   ignore clicks on offers (hover, then the hotkey) (scout and capture, 2026-11-30).
 
+DOS/4GW (32-bit protected mode) games keep their data in extended memory (ShadowCaster: player record near
+`220000`); `play.py find` searches only conventional memory, so search with a script over `emu.peek` of
+`100000-400000` (ShadowCaster scout, 2026-12-01, `games/dos/shadowcaster/tools/scanram.py`; Doom and Quake found theirs the same way).
+In ShadowCaster mouse buttons and Space need presses of 20+ frames in play, and pointer moves need ~8-frame gaps
+(`PT` with 2-frame gaps loses half the movement there; its Option Screen takes the default press).
+
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of
 lines; None in a graphics mode). Use it instead of looking at a screenshot for DOS prompts, installers,
