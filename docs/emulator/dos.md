@@ -123,6 +123,10 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   horizontally, 4 vertically (macros `HOME`/`AT`/`CLICK`).
 - Mouse-driven menus may tie the keyboard to the pointer: in Darklands up/down only move while the pointer hovers
   the list (parked elsewhere, the keys do nothing), and presses shorter than 20 frames are lost (2026-11-30).
+- **A press that does nothing: preview it held 8, 20 and 30 frames before trying other inputs.** Darklands
+  (2026-11-30) and ShadowCaster in play (2026-12-01: `mouse2:24`, `space:24`; the default 8-frame press works only
+  on its option screen) drop presses shorter than about 20 frames. ShadowCaster also loses pointer moves sent
+  2 frames apart in play: use 8-frame gaps (its `PTG`).
 - Mouse menus: find each line's click zone with a hover survey (`PT:X:Y` at 5-10 heights on one preview sheet)
   for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops

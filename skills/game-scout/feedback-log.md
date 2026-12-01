@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-01 - ShadowCaster (DOS, CD)
+- Task: scout ShadowCaster CD (DOS, DOS/4GW) for the main and start sets: boot, controls, checkpoints, save/load, shot plan.
+- Worked: preview sheets with many variants found the 20-frame press rule, the in-play pointer macro and the click offsets in a few calls; scripted RAM scans (value per route, then values changing over repeated steps) found Life, Power and form flags; archive.org `stream/` OCR gave manual, reference card and cluebook.
+- Friction: ~25 calls on the first fight (8-frame presses dropped in play; a 2-frame-gap pointer macro moved half as far); `play.py find` cannot reach extended memory (DOS/4GW), three ad-hoc scan scripts written; `play.py export` packed the data files BOOT copies into the .sav (stripped by hand); `?` marks in preview seemed to change a real-time game (unconfirmed).
+- Proposed rule change: backlog: `find`/`dump` over extended memory on DOS; backlog: `export` leaves out files byte-identical to the game ZIP; dos.md: in a mouse game where a press does nothing, preview it held 8/20/30 frames first (second case after Darklands).
+- Corrected: none (coordinator: cachecheck 11/11 same from an empty cache, sheet looked at; save ZIP holds only GAME.SAV/RUINSA.SAV). No boss, game over or later level reached.
+- Status: press-length lesson promoted 2026-12-01 into docs/emulator/dos.md (second case); two tool wishes -> backlog.
+
 ### 2026-11-30 - Star Control II (DOS)
 - Task: scout Star Control II (DOS): boot, controls, warps, checkpoints from game start to Super Melee, shot plan.
 - Worked: preview batches with `?` and `--timeline`; position bytes by diffing three RAM dumps -> `IP`/`HW` warp macros; star table found in RAM by searching Sol's coordinates; the crack loader's string list gave the star names.
