@@ -1,0 +1,26 @@
+# id | category | caption | route
+# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
+#             minigame ending credits gameover save extra   (docs/capture-guide.md)
+01_origin | boot | ORIGIN logo of the CD intro | INTRO,w200,!
+02_raven | boot | Raven Software logo | INTRO,w1000,!
+03_credits | cutscene | Intro credits: producer Warren Spector, 3D engine John Carmack | INTRO,w1200,!
+04_title | title | ShadowCaster CD title: copyright 1993, 1994, Raven Software | INTRO,w1600,!
+05_grandfather | cutscene | Intro: Grandfather has come to tell Kirt of his heritage | INTRO,w2000,!
+06_gargoyles | cutscene | Intro: Veste's minions are preparing to destroy Kirt | INTRO,w3200,!
+07_destiny | cutscene | Intro: "Fulfill your destiny as Shadowcaster." | INTRO,w5400,!
+08_demo | gameplay | The game itself starts with an attract demo in the first corridor | BOOT,w700,!
+09_options | menu | Option Screen after the demo: NEW, QUIT, LOAD | @title
+10_new_confirm | menu | NEW: "Are you sure?" | @title,CLICK:113:15,w60
+11_first_control | gameplay | Garden Ruins: Kirt's first view, a Jumping Boleth far down the corridor | @start,!
+12_boleth_comes | battle | The Jumping Boleth comes down the corridor | @start,w200,w40*5,!
+13_hand_selected | battle | F3 selects the left hand: its box gets a white border | @start,f3,w250,PTG:110:40,!
+14_punch | battle | Kirt punches the Jumping Boleth | @start,f3,w250,PTG:110:40,HITF*6,mouse1+space:12,!
+15_boleth_dead | battle | The Boleth is dead: score 200 | @boleth,!
+16_automap | map | First look at the automap: the corridor walked so far | @boleth,PTG:110:90,f2,w30,!
+17_courtyard | gameplay | North of the corridor's end: the courtyard opens | @boleth,PTG:110:90,left:60,w10,!
+18_obelisk | system | The green obelisk with its red cap in the courtyard | @boleth,PTG:110:90,left:60,up:90,w5,left:8,up:35,w5,!
+19_obelisk_touched | system | Obelisk touched: a Maorin icon appears in the form panel | @obelisk,!
+20_maorin | system | Kirt has become a Maorin: new portrait and claw icons | @maorin,!
+21_option_screen | save | F1 in play: the Option Screen with RETURN and SAVE lit | @maorin,f1,w30,!
+22_comment | save | Slot 1 chosen: "Please type in a comment" | @maorin,f1,w30,CLICK:113:121,w30,CLICK:35:38,w30
+23_saved | save | "Game was saved." with the comment in slot 1 | @saved

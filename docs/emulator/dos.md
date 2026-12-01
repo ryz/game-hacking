@@ -60,6 +60,11 @@ names` (the DOSBox shell applies `>` before IF and truncates the file; every cac
 "the launch inputs changed the files on disk": Questron II, whose ZIP has no `NAMES` roster, 2026-11-30). GOG's
 `mount ... -t overlay` of `cloud_saves` is not reproduced: the game reads the files in its own folder.
 
+**A game that drops to the DOS prompt mid-play may be handing over to its batch file** (ShadowCaster CD,
+2026-12-01: a level-part exit quits RAVEN.EXE, and SHADOW.BAT then runs a cutscene player and `RAVEN restart`).
+Read the game's `.BAT` files when BOOT bypasses them and type the next command in the route; cached states
+across the program change reproduced ("same" in cachecheck).
+
 **Dropped first key after a state load** (Star Control II, 2026-11-30): on some screens the first key after
 loading a cached checkpoint is lost, while the same keys in one unbroken run arrive. Start continuation routes
 with a harmless key (`kp5,w10`, the game's macro `K`) and compare `@cp,key` with the unbroken route in one
@@ -133,6 +138,10 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
   horizontally, 4 vertically (macros `HOME`/`AT`/`CLICK`).
 - Mouse-driven menus may tie the keyboard to the pointer: in Darklands up/down only move while the pointer hovers
   the list (parked elsewhere, the keys do nothing), and presses shorter than 20 frames are lost (2026-11-30).
+- **A press that does nothing: preview it held 8, 20 and 30 frames before trying other inputs.** Darklands
+  (2026-11-30) and ShadowCaster in play (2026-12-01: `mouse2:24`, `space:24`; the default 8-frame press works only
+  on its option screen) drop presses shorter than about 20 frames. ShadowCaster also loses pointer moves sent
+  2 frames apart in play: use 8-frame gaps (its `PTG`).
 - Mouse menus: find each line's click zone with a hover survey (`PT:X:Y` at 5-10 heights on one preview sheet)
   for every new kind of page before writing CLICK routes; never estimate Y from a picture. Darklands: estimates were
   8-16 px off, the city gate page answers about 16 px below its drawn lines while other pages match, and shops
@@ -144,6 +153,12 @@ kpdivide kpperiod kpenter`. Chords as on consoles: `shift+a`, `alt>f4`.
 
 Mouse scale can differ per axis inside one game: measure x and y separately (Amberstar battle grid: 4 counts
 per pixel across, 2 down; 2026-11-30).
+
+DOS/4GW (32-bit protected mode) games keep their data in extended memory (ShadowCaster: player record near
+`220000`); `play.py find` searches only conventional memory, so search with a script over `emu.peek` of
+`100000-400000` (ShadowCaster scout, 2026-12-01, `games/dos/shadowcaster/tools/scanram.py`; Doom and Quake found theirs the same way).
+In ShadowCaster mouse buttons and Space need presses of 20+ frames in play, and pointer moves need ~8-frame gaps
+(`PT` with 2-frame gaps loses half the movement there; its Option Screen takes the default press).
 
 ## Reading the screen as text
 In a text mode `python3 tools/play.py text` prints the screen as text (in scripts: `emu.text()`, a list of

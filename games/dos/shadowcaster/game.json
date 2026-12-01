@@ -1,0 +1,76 @@
+{
+  "slug": "shadowcaster",
+  "title": "ShadowCaster",
+  "platform": "dos",
+  "region": "na",
+  "model": "svga-7800",
+  "rom": "rom/shadowcaster.zip",
+  "sha1": "642f76c107d98279a498773733058eb890d81fe9",
+  "crc32": "7849d66e",
+  "size": 79891115,
+  "header": {
+    "files": 34,
+    "programs": [
+      "shadcast/SHADOWCD/ADPLAY.EXE",
+      "shadcast/SHADOWCD/CHECKHI.EXE",
+      "shadcast/SHADOWCD/DOS4GW.EXE",
+      "shadcast/SHADOWCD/RAVEN.EXE",
+      "shadcast/SHADOWCD/SETUP.EXE",
+      "shadcast/SHADOWCD/SHADOW.BAT",
+      "shadcast/SHADOWCD/TESTVOC.EXE",
+      "shadcast/SHADOWCD/TESTXMI.EXE",
+      "shadcast/SHADOWCD/run.bat"
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {
+    "BOOT": "w120,end,enter,w120,type:md c:\\shadowcd\\n,w20,type:if not exist c:\\shadowcd\\shadow2.lib copy c:\\shadcast\\shadowcd\\shadow2.lib c:\\shadowcd\\n,w60,type:if not exist c:\\shadowcd\\hd_castr.dat copy c:\\shadcast\\shadowcd\\hd_castr.dat c:\\shadowcd\\n,w60,type:cd shadcast\\shadowcd\\n,w30,type:dos4gw raven\\n",
+    "PT": "mouse:-3000:-3000,w2,mouse:{0}:{1},w2,mouse:{0}:{1},w4",
+    "CLICK": "PT:{0}:{1},mouse1",
+    "RCLICK": "PT:{0}:{1},mouse2",
+    "TITLE": "BOOT,w1500",
+    "NEWGAME": "CLICK:113:15,w60,CLICK:139:105,w120",
+    "PTG": "mouse:-3000:-3000,w8,mouse:{0}:{1},w8,mouse:{0}:{1},w8",
+    "HIT": "mouse2:24,w6",
+    "HITS": "space:24,w6",
+    "HITF": "mouse1+space:24,mouse1:6",
+    "LOAD": "CLICK:{0}:{1},w30,CLICK:113:93,w30,CLICK:139:105,w300",
+    "RETURN": "CLICK:113:71,w60",
+    "SAVE": "f1,w30,CLICK:113:121,w30,CLICK:{0}:{1},w30,type:{2},w20,esc,w120,CLICK:139:105,w200",
+    "INTRO": "w120,end,enter,w120,type:md c:\\shadowcd\\n,w20,type:if not exist c:\\shadowcd\\shadow2.lib copy c:\\shadcast\\shadowcd\\shadow2.lib c:\\shadowcd\\n,w60,type:if not exist c:\\shadowcd\\hd_castr.dat copy c:\\shadcast\\shadowcd\\hd_castr.dat c:\\shadowcd\\n,w60,type:cd shadcast\\shadowcd\\n,w30,type:dos4gw adplay\\n",
+    "FORMS": "poke:220BA5={0},w10,PTG:297:143,mouse1:20,w60,mouse1:20,w60",
+    "MORPH": "PTG:{0}:{1},mouse1:20,w300"
+  },
+  "ram": {
+    "health": {
+      "addr": "220983",
+      "size": 4,
+      "note": "Kirt (human) current Life, int32; other forms scale by percentage"
+    },
+    "power": {
+      "addr": "220BF3",
+      "size": 4,
+      "note": "current Power, shared by all forms"
+    },
+    "power_max": {
+      "addr": "220BF7",
+      "size": 4,
+      "note": "maximum Power"
+    },
+    "forms": {
+      "addr": "220BA4",
+      "size": 7,
+      "fmt": "hex",
+      "note": "owned flags: Kirt, Maorin, Caun, Opsis, Kahpa, Ssair, Grost (1 = owned)"
+    }
+  },
+  "work": "captured 2026-12-01: main 54 shots, start 23 shots (intro to the first save), three lenses; 10 checkpoints to Garden Ruins part two; 2 saves",
+  "open": "Garden Ruins part two beyond its arrival (Super Boleth, chest, wands, teleporter to Flooded Palace), later levels and bosses; potion drinking; position/level RAM and a level warp"
+}

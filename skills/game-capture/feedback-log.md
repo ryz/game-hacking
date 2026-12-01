@@ -124,6 +124,13 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-01 - ShadowCaster (DOS, CD)
+- Task: capture the main and start sets of ShadowCaster CD (DOS) plus the three lens documents.
+- Worked: preview batches with `?` marks surveyed all 12 form abilities on one sheet with `--peek` of Power; `play.py sample "left:30,w10" 8` gave a panorama per call (found exit pad, vial, Floros); reading the game's `.BAT` files explained the "crash" at the exit pad and gave part two of Garden Ruins (`dos4gw raven restart`).
+- Friction: position scans comparing walking against walking found timers (220704); copies at 220D52/54 do nothing when poked; ~15 calls on potion drinking and steering by eye.
+- Proposed rule change: docs/emulator/README.md RAM: position searches include a wait-only control step and are confirmed by a poke that changes the picture; a game that quits mid-play: read its batch files (done in dos.md by the agent).
+- Corrected: none (coordinator: main 54/54 and start 23/23 verify from an empty cache, contact sheets looked at; save ZIPs hold only the game's save files). Not reached: Flooded Palace, Super Boleth, potion use, "You Have Died!" text.
+- Status: position-search lesson -> skills/game-capture/feedback.md (open); batch-file note already in docs/emulator/dos.md.
 ### 2026-11-30 - Ishar: Legend of the Fortress (DOS)
 - Task: capture Ishar (DOS) sets main and start, lenses, playbook.
 - Worked: finding the map file on disk (CONT*.FIC) and in memory, then printing it with codes, made the warp survey one preview per question and showed the island is joined edge to edge; `?` marks with `--peek` settled every route decision; a pointer-hiding macro (`HIDE`) fixed all text-covered frames at once.

@@ -1,0 +1,57 @@
+# id | category | caption | route
+# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
+#             minigame ending credits gameover save extra   (docs/capture-guide.md)
+boot_origin | boot | ORIGIN logo of the CD intro (ADPLAY) | INTRO,w200,!
+boot_raven | boot | Raven Software logo | INTRO,w1000,!
+title_screen | title | ShadowCaster CD title: copyright 1993, 1994, Raven Software | INTRO,w1600,!
+cutscene_credits | cutscene | Intro credits: producer Warren Spector, 3D engine John Carmack | INTRO,w1200,!
+cutscene_grandfather | cutscene | Intro: Grandfather has come to tell Kirt of his heritage | INTRO,w2000,!
+cutscene_gargoyle | cutscene | Intro: Veste's minions are preparing to destroy Kirt | INTRO,w3200,!
+menu_options | menu | Option Screen: NEW, QUIT, RETURN, LOAD, SAVE, sound, music, difficulty | @title
+menu_new_confirm | menu | New game: "Are you sure?" | @title,CLICK:113:15,w60
+options_difficulty | options | Difficulty: Wimp, Weakling, Mortal, Champion, Hero | @title,PTG:113:183,mouse1:20,w60
+gameplay_first_control | gameplay | Garden Ruins: Kirt's first view, a Jumping Boleth far down the corridor | @start,!
+battle_boleth_leap | battle | The Jumping Boleth leaps at Kirt down the corridor | @start,w200,w40*7,!
+battle_boleth_punch | battle | Kirt punches the Jumping Boleth | @start,f3,w250,PTG:110:40,HITF*6,mouse1+space:12,!
+hud_power | hud | Text bar: "Remaining power" after a click on the Power bar | @boleth,PTG:40:6,mouse1:20,w10,!
+env_garden_corridor | gameplay | Garden Ruins: ivy-covered corridor | @boleth,PTG:110:90,left:60,w10,!
+env_garden_courtyard | gameplay | Garden Ruins: the courtyard and its walls | @door,down:1,PTG:110:90,left:120,w10,!
+env_courtyard_east | gameplay | Garden Ruins courtyard looking east: the wooden door, a red vial on the floor | @obelisk,PTG:300:120,down:20,w20,left:30,w10,left:30,w10,left:30,w10,!
+item_potion_named | inventory | A red vial on the floor; a right-click names it: "Health Potion" | @obelisk,PTG:300:120,down:20,w20,left:30,w10,left:30,w10,left:30,w10,left:30,w10,up:40,w20,down:10,w20,PTG:300:120,PTG:185:138,mouse2:24,w30,!
+item_potion_taken | inventory | Walked over: the Health Potion now sits in the side panel | @obelisk,PTG:300:120,down:20,w20,left:30,w10,left:30,w10,left:30,w10,left:30,w10,up:40,w20,down:10,w20,PTG:300:120,PTG:185:138,mouse2:24,w30,mouse1:20,w30,PTG:300:120,up:12,w20,!
+system_obelisk | system | The green obelisk with its red cap in the courtyard | @boleth,PTG:110:90,left:60,up:90,w5,left:8,up:35,w5,!
+system_maorin_morph | system | Kirt has become a Maorin: new portrait and claw icons | @maorin,!
+system_cat_sight | system | Maorin Cat Sight: the view turns red | @maorin,f6,w10,PTG:110:90,space:24,w60,!
+hud_life | hud | Text bar: "Remaining health: 32 of 35 points" (Maorin) | @maorin,CLICK:180:6,w10,!
+system_mega_mode | system | Mega Mode (Tab): the view fills the left of the screen | @maorin,tab,w60,!
+inventory_overview | inventory | Inventory Overview: every form's hands and inventory | @maorin,PTG:297:143,mouse1:20,w60,!
+battle_maorin_leap | battle | The Maorin jumps at the Jumping Boleth | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:238:176,f5,w10,PTG:110:60,space:24,w10,w20,!
+system_forms_caun | system | Caun form: portrait and its six spell icons | @allforms,MORPH:270:176,!
+system_forms_opsis | system | Opsis form: the floating eye and its spells | @allforms,MORPH:302:176,!
+system_opsis_fire | system | Opsis hurls fire missiles at the Jumping Boleth | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:302:176,f5,w10,PTG:110:60,space:24,!
+system_opsis_cold | system | Opsis throws a cold blast at the Boleth | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:302:176,f6,w10,PTG:110:60,space:24,!
+system_forms_kahpa | system | Kahpa form: frog warrior | @allforms,MORPH:238:192,!
+system_kahpa_shock | system | Kahpa's electric shock crackles from both hands | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:238:192,f5,w10,PTG:110:60,space:24,w10,!
+system_forms_ssair | system | Ssair form: the dragon breathes fire | @allforms,MORPH:270:192,f6,w10,PTG:110:70,space:24,w20,!
+system_ssair_tail | system | Ssair lashes its tail at the Boleth | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:270:192,f5,w10,PTG:110:60,space:24,!
+battle_ssair_fire | battle | Ssair's fire breath bursts on the Boleth | @start,set:220BF7=100:4,set:220BF3=83:4,FORMS:010101010101,MORPH:270:192,f6,w10,PTG:110:60,space:24,w10,!
+system_forms_grost | system | Grost form: the stone giant | @allforms,MORPH:302:192,!
+gameplay_door | gameplay | Garden Ruins: the wooden door east of the courtyard | @obelisk,PTG:110:90,right:120,up:80,w5,!
+gameplay_door_open | gameplay | Beyond the courtyard door: a corridor with carved wall ornaments | @door,!
+map_automap | map | Automap of Garden Ruins (Level 1) with the overview map | @door,f2,w30
+env_teleporter_pad | gameplay | Behind the courtyard door: a black sparkling floor in an alcove | @door,freeze:220983=17,PTG:300:120,w10,left:60,w10,right:120,w10,f2,w30,PTG:265:79,mouse1:10,w30,PTG:300:120,left:60,w5,up:30,w20,left:30,w10,left:30,w10,!
+cutscene_ruins | cutscene | Between parts: "In the ruins of an ancient city," | @door,freeze:220983=17,PTG:300:120,w10,left:60,w10,right:120,w10,f2,w30,PTG:265:79,mouse1:10,w30,PTG:300:120,left:60,w5,up:30,w20,left:30,w10,up:30,w120,right:60,w10,up:20,w100,left:30,w10,left:30,w10,left:30,w10,left:30,w10,up:40,w150,up:80,w260,unfreeze,type:dos4gw adplay read\n,w300,!
+cutscene_zardaz | cutscene | "...is the evil Zardaz": the statue on its throne | @door,freeze:220983=17,PTG:300:120,w10,left:60,w10,right:120,w10,f2,w30,PTG:265:79,mouse1:10,w30,PTG:300:120,left:60,w5,up:30,w20,left:30,w10,up:30,w120,right:60,w10,up:20,w100,left:30,w10,left:30,w10,left:30,w10,left:30,w10,up:40,w150,up:80,w260,unfreeze,type:dos4gw adplay read\n,w300,w300,w300,w300,w300,w300,!
+cutscene_maorin | cutscene | Form card: "Accept the Maorin, a great warrior who can see hidden things." | @door,freeze:220983=17,PTG:300:120,w10,left:60,w10,right:120,w10,f2,w30,PTG:265:79,mouse1:10,w30,PTG:300:120,left:60,w5,up:30,w20,left:30,w10,up:30,w120,right:60,w10,up:20,w100,left:30,w10,left:30,w10,left:30,w10,left:30,w10,up:40,w150,up:80,w260,unfreeze,type:dos4gw adplay read\n,w300,w300,w300,w300,w300,w300,w300,w300,!
+gameplay_ruins2_arrival | gameplay | Garden Ruins beyond the courtyard: Kirt arrives facing south | @ruins2,PTG:300:120,w10,!
+env_garden_open | gameplay | Garden Ruins: open ground with trees inside the carved walls | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,left:30,w10,left:30,w10,left:30,w10,left:30,w10,!
+env_garden_trees | gameplay | Garden Ruins: a lone tree in the open garden | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,left:30,w10,left:30,w10,left:30,w10,left:30,w10,left:30,w10,!
+env_garden_dead_tree | gameplay | Garden Ruins: a gnarled red-brown tree | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,right:30,w10,up:40,w30,left:12,w10,up:25,w60,left:20,w10,up:30,w40,!
+env_garden_flowers | gameplay | Garden Ruins: red flowers among the ivy-covered walls | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,right:30,w10,up:40,w30,left:12,w10,up:25,w60,left:20,w10,up:30,w40,f3,w10,PTG:110:70,HITF*4,f3,w10,PTG:300:120,up:40,w20,right:30,w10,up:30,w40,!
+battle_floro_punch | battle | Kirt punches at a Floro, a red-flowered plant creature | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,right:30,w10,up:40,w30,left:12,w10,up:25,w60,left:20,w10,up:30,w40,f3,w10,PTG:110:70,HITF*4,f3,w10,PTG:300:120,up:40,w20,right:30,w10,up:30,w40,right:15,w10,up:40,w60,up:30,w30,f3,w10,PTG:150:100,HITF*3,!
+battle_floro_close | battle | A Floro right beside Kirt in the garden | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,right:30,w10,up:40,w30,left:12,w10,up:25,w60,left:20,w10,up:30,w40,f3,w10,PTG:110:70,HITF*4,f3,w10,PTG:300:120,up:40,w20,right:30,w10,up:30,w40,right:15,w10,up:40,w60,up:50,w30,f3,w10,PTG:120:100,HITF*3,HITF*3,w60,!
+map_automap_explored | map | Automap after exploring the courtyard and the garden beyond | @ruins2,freeze:220983=17,PTG:300:120,up:40,w20,left:30,w10,left:30,w10,up:60,w20,up:80,w20,right:30,w10,up:40,w30,left:12,w10,up:25,w60,left:20,w10,up:30,w40,f3,w10,PTG:110:70,HITF*4,f3,w10,PTG:300:120,up:40,w20,right:30,w10,up:30,w40,f2,w30,!
+save_comment | save | Save: "Please type in a comment" | @maorin,f1,w30,CLICK:113:121,w30,CLICK:35:38,w30
+save_saved | save | Option Screen: game saved in slot 1 with its comment | @saved
+gameover_dying | gameover | Life gone: Kirt's portrait turns to a skull and the view darkens | @start,set:220983=1:4,w200,w40*9,!
+gameover_options | gameover | After death: the Option Screen, RETURN greyed out | @start,set:220983=1:4,w200,w40*11,!

@@ -9,6 +9,8 @@ confirms, or that the owner states as a rule, is promoted into `skill.md` (or th
 removed here. Every run's full feedback, newest first: `feedback-log.md` (history, not required reading).
 Tool wishes are not listed here: `docs/backlog.md`.
 
+- **Position searches:** add a wait-only control step (the value stays while waiting) and trust an address only
+  after a poke changes the picture; walking-vs-walking scans find timers and copies (ShadowCaster DOS, 2026-12-01).
 - **Simulation and strategy games:** look for the game's own computer-plays-both-sides or demo mode and its
   speed key before playing a world by hand: developed and won states in a few waits (Populous DOS, 2026-11-29).
 - **A poked value that "does nothing":** try it above 32767 / 127 (signed vs unsigned) and read the options

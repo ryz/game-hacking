@@ -8,6 +8,8 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `play.py find`/`dump`/`diff` over DOS extended memory (100000-400000) for DOS/4GW games | 1 | ShadowCaster scout 2026-12-01 (wrote `games/dos/shadowcaster/tools/scanram.py` etc.) |
+| `play.py export` on DOS leaves out files byte-identical to files in the game ZIP (copies made by BOOT) | 1 | ShadowCaster scout 2026-12-01 |
 | Shared map walker in `tools/` (position watch + panel-picture popup check; DFS over reachable squares, door/popup pictures) for tile-based DOS/Amiga RPGs; model: `games/dos/amberstar/tools/walk.py` | 1 | Amberstar DOS scout 2026-11-30 |
 | `play.py export` leaves no rows for its temporary names in `saves/README.md` | 1 | Amberstar DOS scout 2026-11-30 |
 | Generic picture-driven aim bot in `tools/` (find a coloured box/marker in a screen region, steer toward it, fire), from `games/dos/mechwarrior/tools/combatbot.py` | 1 | MechWarrior DOS capture 2026-11-30; similar per-game bots: River City Ransom `fightbot.py`, Little Samson `bot.py` |
