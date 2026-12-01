@@ -71,6 +71,6 @@
       "note": "owned flags: Kirt, Maorin, Caun, Opsis, Kahpa, Ssair, Grost (1 = owned)"
     }
   },
-  "work": "scouted 2026-12-01: boot, intro, new game, 7 checkpoints to the Garden Ruins door, save/load, all six forms by poke, RAM map; not captured",
-  "open": "capture main and start sets; levels beyond Garden Ruins, a boss and game over not reached; no level warp or position/level RAM yet"
+  "work": "captured 2026-12-01: main 54 shots, start 23 shots (intro to the first save), three lenses; 10 checkpoints to Garden Ruins part two; 2 saves",
+  "open": "Garden Ruins part two beyond its arrival (Super Boleth, chest, wands, teleporter to Flooded Palace), later levels and bosses; potion drinking; position/level RAM and a level warp"
 }

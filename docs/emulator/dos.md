@@ -58,6 +58,11 @@ names` (the DOSBox shell applies `>` before IF and truncates the file; every cac
 "the launch inputs changed the files on disk": Questron II, whose ZIP has no `NAMES` roster, 2026-11-30). GOG's
 `mount ... -t overlay` of `cloud_saves` is not reproduced: the game reads the files in its own folder.
 
+**A game that drops to the DOS prompt mid-play may be handing over to its batch file** (ShadowCaster CD,
+2026-12-01: a level-part exit quits RAVEN.EXE, and SHADOW.BAT then runs a cutscene player and `RAVEN restart`).
+Read the game's `.BAT` files when BOOT bypasses them and type the next command in the route; cached states
+across the program change reproduced ("same" in cachecheck).
+
 **Dropped first key after a state load** (Star Control II, 2026-11-30): on some screens the first key after
 loading a cached checkpoint is lost, while the same keys in one unbroken run arrive. Start continuation routes
 with a harmless key (`kp5,w10`, the game's macro `K`) and compare `@cp,key` with the unbroken route in one

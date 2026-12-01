@@ -10,8 +10,13 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   load, so no sound workaround is needed. `@title` = Option Screen (main menu), `@start` = first control.
 - **Chain:** `title` -> `start` -> `boleth` (first monster dead) -> `obelisk` (Maorin granted) -> `maorin`
   (morphed) -> `saved` (slot 1 written); `allforms` (all six metaforms by poke, Kirt again, panel refreshed);
-  `door` (through the courtyard's east door into the rest of Garden Ruins). `INTRO` macro plays the CD intro
+  `door` (through the courtyard's east door into a 2-tile alcove); `ruins2` (Garden Ruins part two, after the
+  alcove's exit pad and `dos4gw raven restart`); `saved2` (slot 2 written there). `INTRO` macro plays the CD intro
   (ADPLAY) instead of the game: logos, credits, title `INTRO,w1600`, the Grandfather cutscene.
+- **Part changes quit the program** (verified 2026-12-01): the black sparkling floor north of the `door` tile
+  shows the Raven logo and drops to the DOS prompt; SHADOW.BAT would run `ADPLAY read` (cutscene + next form's
+  card: `type:dos4gw adplay read\n`, frames every 300) and then `RAVEN restart`. Routes type
+  `type:dos4gw raven restart\n,w600` themselves (see checkpoint `ruins2`). Level warps may work the same way.
 - **Mouse:** `PT:X:Y` (menus) / `PTG:X:Y` (in play: slower, use it everywhere in the game) put the pointer at
   pixel X,Y (1 count per pixel). **Presses shorter than ~20 frames are lost in play**: `mouse2:24`, `space:24`,
   `mouse1:20`. The default 8-frame press works only on the Option Screen (`CLICK`).
@@ -31,8 +36,14 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   RAVEN.EXE is the difficulty screen, not a level select. A boot with a save on the disk (`sav:`) skips the attract
   demo: `BOOT,w300` is already the Option Screen. The pointer stays where the last click put it: park it
   (`PTG:300:120`, outside the view) before env shots.
-- **State:** scouted 2026-12-01 to the Garden Ruins door; nothing captured. Open: levels beyond the first,
-  bosses, game over screen, position/level RAM, a level warp.
+- **Turning accelerates:** `left:30,w10` is a steady 45 degrees (8 = full circle); `left:60` / `left:120` are
+  not 90 / 180. Look around with `play.py sample "left:30,w10" 8` (one call, eight views).
+- **Abilities:** F5/F6 + `space:24`; Power for shots: `set:220BF7=100:4,set:220BF3=83:4`. Against the first
+  Boleth: `@start,<power>,FORMS:010101010101,MORPH:X:Y,f5,w10,PTG:110:60,space:24,!`.
+- **Game over:** `@start,set:220983=1:4,w200,w40*9,!` (skull), `...w40*11,!` (Option Screen).
+- **State:** captured 2026-12-01: `main` 54 shots, `start` 23 shots, lenses written. Open: Garden Ruins part two
+  beyond the arrival (Super Boleth, chest, wands, teleporter E), later levels, bosses, potion drinking,
+  position/level RAM.
 
 ## Identity
 | Field | Value |
@@ -101,10 +112,22 @@ gaps) loses half the movement there.
 - Forms are granted at obelisks: Maorin in the Garden Ruins courtyard (verified); the others later (cluebook
   walkthrough per level, not read in full).
 - Teleporters: black sparkling floors (source). Garden Ruins has the teleporter to Flooded Palace (map key E).
-- Death: Life 0 -> Option Screen, the game cannot be resumed (source; "You Have Died!" string in RAVEN.EXE).
+- Death: Life 0 -> portrait turns to a skull, view darkens (~+360 frames after `@start,set:220983=1:4,w200`), Option
+  Screen with RETURN greyed ~80 frames later (verified: `gameover_dying`, `gameover_options`); no "You Have Died!"
+  text in the text bar on this path (checked every 5 frames).
+- Garden Ruins is split in the CD version: the courtyard part ends on the black sparkling floor in the alcove
+  behind the courtyard door (one tile north of the `door` checkpoint's tile). The game quits; `ADPLAY read` plays
+  "In the ruins of an ancient city, ... is the evil Zardaz" and the Maorin card; `RAVEN restart` continues in
+  part two, an open garden with trees, Floros and pillars, still "LEVEL 1" on the automap (verified). The save
+  slots keep the carry-over in `S5/` (GAME.SAV, RUINSA.SAV). Map files named in RAVEN.EXE: ruinsa, ruinadrn,
+  ruinawat, ruinsb, ruinbwat, ruinbtem, temple, tempwatr, castle, castwatr, castwine, castthrn, castmoon,
+  undrmine, underspi, wateraci, watercan, waterdra, waterobe, lavamud, lavamine, vestetst, vestebld, vest2tst,
+  vestemaz, vestefin.
 
 ## Shot plan
-Routes in `shots.txt` (29 lines previewed 2026-12-01 on `work/preview/dos/shadowcaster/mainplan.png`), plus TODO:
+Captured 2026-12-01 (`shots/main/`, 54; `shots/start/`, 23): everything below except the TODO line's open items
+(done: Floro fight, potion named and taken, game over, abilities of Opsis/Kahpa/Ssair/Maorin, part-change
+cutscenes, part two environments, explored automap). The scout's plan, for the record:
 - boot: `boot_origin`, `boot_raven`; title: `title_screen`; cutscene: `cutscene_credits`, `cutscene_grandfather`,
   `cutscene_gargoyle`
 - menu/options: `menu_options`, `menu_new_confirm`, `options_difficulty`
@@ -133,6 +156,16 @@ Routes in `shots.txt` (29 lines previewed 2026-12-01 on `work/preview/dos/shadow
 - Safe pokes: `freeze:220983=19` keeps Kirt's Life at 25 (hex value) and did not break anything in the Boleth
   fight; forms poke as above. Values shown on screen must stay realistic (Life 23 of 25, not 999).
 
+- Capture run 2026-12-01: the vial in the courtyard's north-east corner: `@obelisk,PTG:300:120,down:20,w20`, four
+  `left:30,w10`, `up:40,w20,down:10,w20`, right-click it (`PTG:185:138,mouse2:24`) -> "HEALTH POTION" in the text
+  bar; `mouse1:20,w30,PTG:300:120,up:12,w20` -> it sits in the side panel. Drinking failed: carried onto the
+  portrait (`PTG:268:30`) neither right- nor left-click consumed it; put into a hand + Space did nothing (Life
+  23/25). Open.
+- Floros (part two): stand still, hit for 1 Life when Kirt is beside them; route in `shots.txt`
+  (`battle_floro_*`, from `@ruins2`). The pointer-walk (mouse1 held) turns hard toward the pointer: prefer keys.
+- Morph costs from 83 Power: Maorin/Caun/Opsis 1, Kahpa 2, Ssair 4, Grost 6; abilities: Cat Sight 2, Caun F6 6,
+  Opsis fire 6 / cold 3, Kahpa shock 3 / F6 6, Ssair fire 6, Grost F5 25; jumps and tail 0 (RAM).
+
 ## Naming
 The game has no character naming (Kirt is fixed). Save comments are free text: use `ryz ...` (done in slot 1).
 
@@ -149,7 +182,7 @@ The game has no character naming (Kirt is fixed). Save comments are free text: u
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
 | none | no downloadable saves found (GameFAQs refuses automated access) | | | |
-Own export: `saves/01_start.sav` (slot 1, Maorin in the courtyard; loads, verified).
+Own export: `saves/01_start.sav` (slot 1, Maorin in the courtyard; loads, verified). `saves/02_garden_part2.sav` (slot 2, Garden Ruins part two arrival; made 2026-12-01, `@saved2`).
 
 ## RAM map (for `game.json` "ram" watches and pokes)
 Physical addresses with `svga-7800` and `BOOT` (DOS/4GW: in extended memory; `play.py find` does not search
@@ -159,7 +192,8 @@ there, `games/dos/shadowcaster/tools/scanram.py` (value per route), `trackram.py
 | 220983 | 4 | Kirt's current Life (25 at start) | 25 -> 22 after a hit, poke 19 shown on the life bar click (verified) |
 | 220BF3 / 220BF7 | 4 / 4 | Power current / maximum, shared by all forms | max poke shown on the power bar click (verified) |
 | 220BA4..220BAA | 1 each | forms owned: Kirt, Maorin, Caun, Opsis, Kahpa, Ssair, Grost | 0 -> 1 at the obelisk; pokes give the forms (verified) |
-| 220704 | 2 | a coordinate in 1/256 tile (falls while walking south-west) | track while walking (RAM, axis not settled) |
+| ~~220704~~ | 2 | ~~a coordinate~~: a timer (2206F4 rises and 220704 falls by the same amount whatever the direction, while waiting too) | capture run 2026-12-01 |
+| 220D52 / 220D54 | 2 / 2 | copies of x / y (64 units per tile?): x rises walking east, y falls walking north; pokes change nothing on screen and are overwritten by the next step | `work/sc/posscan2.py`-style scan (walk vs wait); the real position was not found in 1-4 MB |
 | 2209xx-220Bxx | | per-form stat records (Life/Power/score/abilities), not decoded | peek |
 
 ## Emulation notes
@@ -180,6 +214,8 @@ there, `games/dos/shadowcaster/tools/scanram.py` (value per route), `trackram.py
 | allforms | Kirt with all six forms poked and the panel refreshed |
 | door | through the east door of the courtyard |
 | saved | Option Screen after saving slot 1 (`SAVE` macro) |
+| ruins2 | Garden Ruins part two: exit pad, game quits, `dos4gw raven restart` typed (cutscene skipped) |
+| saved2 | Option Screen after saving `ruins2` in slot 2 (`SAVE:35:88:...`: slot 2 click verified) |
 The `obelisk` route still holds the scout's wandering (automap open/close, a look around): it reproduces; a
 shorter one (`left:60,up:90,w5,left:8,up:35` shows the obelisk) did not touch it reliably.
 
@@ -197,8 +233,11 @@ archive.org file downloads are blocked (per-file hosts); the `stream/` pages giv
 
 ## Open questions
 - Position and facing bytes, level number: not settled (220704 moves with walking). A level warp would help most.
-- Save slots 2-4 click positions (only slot 1 tried).
-- Game over: "You Have Died!" screen not captured (death by waiting at w2400 was not reached).
+- Save slots 3-4 click positions (slot 1 35:38 and slot 2 35:88 verified).
+- Game over captured (Boleth kill with Life poked to 1); the "You Have Died!" string never showed.
+- Real position/facing: not found (see RAM map); a level warp may be possible by preparing the part-change files
+  (`S5/`, `apdf`) and typing `dos4gw raven restart`: untried.
+- Drinking a potion; Caun's and others' third to sixth abilities (how to select them).
 - Enter = left click? (card; not proven).
 - Which obelisk grants which form after the Maorin (cluebook walkthrough not read beyond level 1).
 - Size gems: click position not found.
