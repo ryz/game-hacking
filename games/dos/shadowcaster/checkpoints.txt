@@ -1,3 +1,8 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Main menu (Option Screen) after the attract demo: NEW / QUIT / LOAD | TITLE
+start | New game: Kirt in the Garden Ruins corridor, first control, a Boleth far ahead | @title,NEWGAME
+boleth | Garden Ruins corridor: the first Boleth killed with punches (score 200), hand deselected | @start,f3,w250,PTG:110:40,HITF*10,f3,w30
+obelisk | Garden Ruins courtyard: obelisk touched, Maorin icon in the ability panel, facing SW | @boleth,PTG:110:90,f2,w30,f2,w30,left:20,w10,PTG:265:79,mouse1:10,w30,left:60,up:90,w5,left:6,up:60,w5,PTG:110:80,mouse2:24,w60,down:30,w5,down:30,left:120,w5,f2,w30,PTG:265:79,mouse1:10,w30,PTG:110:90,right:60,up:12,w5,PTG:110:70,mouse2:24,w90,up:10,PTG:110:90,space:24,w90
+maorin | Kirt morphed into the Maorin (icon clicked), courtyard | @obelisk,PTG:238:176,mouse1:20,w300
