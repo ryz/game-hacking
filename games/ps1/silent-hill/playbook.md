@@ -181,7 +181,7 @@ No names to enter.
 - The opening chain is deterministic; all checkpoints are fixed waits and poked headings, no luck involved yet.
 
 ## Checkpoints
-See `checkpoints.txt` (26, all checked with `cachecheck.py --flat leaves` 2026-12-01). Since 2026-12-01 headings are turned, not poked; only `town_cafe` pokes a position
+See `checkpoints.txt` (24, all checked with `cachecheck.py --flat leaves` 2026-12-01). Since 2026-12-01 headings are turned, not poked; only `town_cafe` pokes a position
 (`FACE`, the poke tokens in the explorer routes): steering only, nothing skipped. Scratch checkpoints made while
 scouting (not committed): `alley_end`, `alley_sw`.
 
