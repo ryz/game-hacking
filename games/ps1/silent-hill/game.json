@@ -1,0 +1,30 @@
+{
+  "slug": "silent-hill",
+  "title": "Silent Hill",
+  "platform": "ps1",
+  "region": "na",
+  "model": "ntsc-u",
+  "rom": "rom/silent-hill.chd",
+  "sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+  "crc32": "cc0de90c",
+  "size": 306554022,
+  "header": {
+    "tracks": 1,
+    "volume": "",
+    "boot": "SLUS_007.07",
+    "serial": "SLUS-00707",
+    "ram_kib": 128,
+    "header_title": "SLUS-00707",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}
