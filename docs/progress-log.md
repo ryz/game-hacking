@@ -2,6 +2,21 @@
 
 Append-only, newest first.
 
+## 2026-12-01 - Silent Hill (PS1) registered, scouted and captured
+- Owner's upload: `Silent_Hill_-PS1-_-U.chd` (NA, SLUS-00707, 306 MB). The share link's `www.dropbox.com` host is
+  refused by the proxy; the same path on `dl.dropboxusercontent.com` downloads. Registered as `ps1/silent-hill`,
+  vaulted as a link (over 100 MB); boot check: Sony, PlayStation, content warning, Konami, KCET.
+- Scout: controls, RAM map (health, x/y/z, heading, inventory, map/room, story bits), 18 checkpoints to the first
+  save in Cafe 5to2, `tools/explore.py` (BFS over an area, story-bit and save-data diffs), save 01_first_save.
+- The public fan decompilation (`shdecompilations/silent-hill-decomp`) was cloned outside the repo (public
+  repositories clone without attaching); the capture used it for the cafe exit (door needs knife and map), NPC
+  records and the save block. Not copied into this repo.
+- Capture: `start` 35 (power-on to the first save, heading pokes replaced by real turns: `tools/steer.py`,
+  `tools/nav.py`), `main` 48 (first fight with the Air Screamer, game over, town), lenses. Coordinator cold verify
+  from an empty cache: 35/35, 48/48, scout cachecheck 18/18; both sheets looked at.
+- Skills: game-scout (walker before hand search, fan decompilations) and game-capture (closed-loop tank steering,
+  collision data) promoted; backlog: shared walker/nav helper Asked 3, `--timeline` button hold.
+
 ## 2026-12-01 - ShadowCaster CD (DOS) registered, scouted and captured
 - Owner's upload: the GOG ShadowCaster package (Raven/ORIGIN, CD version 1994) with its CD image (bin/cue). A first
   upload held only the HD folder and could not run (CD_CASTR.DAT and SHADOW.LIB are on the disc). DOSBox Pure

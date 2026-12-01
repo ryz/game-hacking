@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-11-30 (enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-12-01 (3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -54,7 +54,9 @@ edit anything outside the game's folder.
    the cell before each rare wall survey a level's fixtures in one preview, Alien vs Predator Jaguar
    2026-11-28; room files on the disc, `chdman extractcd`: one rewritten door record warps cleanly to any room,
    Resident Evil PS1 2026-11-29). Steering by eye with tank controls costs dozens of calls: turn position and
-   angle into turn and walk tokens with a helper.
+   angle into turn and walk tokens with a closed-loop helper (read the heading, turn, read again; run, not walk;
+   turn presses are lost while a message closes), and read the room's collision data before walking among
+   furniture (Silent Hill PS1 2026-12-01: `tools/nav.py`, `tools/steer.py`; ~40 calls lost in the cafe).
    **A port of the game is already captured** (another platform's set): convert its routes with a script
    (position format, warp macro, waits) and preview them in bulk before exploring (Might and Magic I and II
    Apple II, 2026-11-20).

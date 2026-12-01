@@ -124,6 +124,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-01 - Silent Hill (PS1)
+- Task: capture ps1/silent-hill sets `start` and `main`, lenses, playbook; start chain played honestly.
+- Worked: the fan decompilation (`shdecompilations/silent-hill-decomp`, cloned outside the repo) found the cafe exit in a few calls (the map's event table: door needs knife and map; item-take code gave the order) and the creature's health address with no search; closed-loop turns (read angle, press, re-read) converted the alley checkpoints to real turns with identical end positions.
+- Friction: ~40 calls walking in the cafe (booths, chairs, the creature's body block straight paths; nav.py stalled on plain walking at ~0.008 units/frame); turn presses ignored while a message closes; preview vs shoot once gave different frames on a dialogue route (`@cafe_wake,TALK*10,!`), later verify passed; room collision data never read.
+- Proposed rule change: ps1.md / skill 3D note: closed-loop helper for tank controls, collision data before walking among furniture; backlog: shared nav.py-style helper from the position and heading watches in game.json.
+- Corrected: none so far (coordinator re-verifies both sets from an empty cache). `town_cafe` reaches the town door by a position poke (main only, in "open"); health-colour portrait, flashlight in the dark, knife attack, Controller Config, dogs and the school not captured.
+- Status: 3D steering lesson promoted 2026-12-01 into skill.md step 3 (extends the Resident Evil 3D note: second case); nav helper -> merged into the shared walker row in docs/backlog.md (Asked 3).
+
 ### 2026-12-01 - ShadowCaster (DOS, CD)
 - Task: capture the main and start sets of ShadowCaster CD (DOS) plus the three lens documents.
 - Worked: preview batches with `?` marks surveyed all 12 form abilities on one sheet with `--peek` of Power; `play.py sample "left:30,w10" 8` gave a panorama per call (found exit pad, vial, Floros); reading the game's `.BAT` files explained the "crash" at the exit pad and gave part two of Garden Ruins (`dos4gw raven restart`).
