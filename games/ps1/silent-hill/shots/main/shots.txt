@@ -1,0 +1,49 @@
+# id | category | caption | route
+boot_warning | boot | "There are violent and disturbing images in this game." | w1150,!
+boot_konami | boot | KONAMI logo | w1500,!
+boot_kcet | boot | KCET logo (Konami Computer Entertainment Tokyo) | w1800,!
+cutscene_intro_graveyard | cutscene | Opening film: a woman among dead trees in a graveyard | w2700,!
+cutscene_intro_harry | cutscene | Opening film: Harry sitting alone in a room | w3600,!
+cutscene_intro_girl | cutscene | Opening film: a young woman in the dark | w4800,!
+title_screen | title | Title screen: "START" / OPTION | @title
+menu_difficulty | menu | Difficulty: EASY / "NORMAL" / HARD | @title,start,w60,!
+menu_title_continue | menu | Title with a save on the card: LOAD / "CONTINUE" / START / OPTION | sav:01_first_save,TITLE,!
+options_main | options | OPTIONS: brightness, controller, screen, vibration, auto load, sound, volumes | @title,OPTIONS,!
+options_extra | options | EXTRA OPTIONS: weapon control, blood color, view, retreat turn, walk/run, aiming | @title,OPTIONS,EXTRA,!
+cutscene_jeep | cutscene | Harry wakes in the crashed Jeep | @title,start,w60,start,w900,!
+env_bachman_fog | gameplay | Bachman Rd in fog and falling snow | @start
+system_no_map | system | Triangle without a map: "I don't have the map for this place." | @start,triangle,w60,!
+cutscene_cheryl | cutscene | Film: Cheryl walks away into the fog | @start,square+up:200,w1060,!
+env_garage_lot | gameplay | Garage lot behind the shops, dumpsters in the fog | @alley_entry
+gameplay_alley_blood | gameplay | Narrow alley beyond the iron gate, blood on the ground | @alley_gate,w60,!
+env_dark_alley | gameplay | The alley in darkness after the door | @alley_dark,w150,!
+gameplay_lighter | gameplay | Harry's lighter: the only light in the dark alley | @alley_lighter
+cutscene_corpse | cutscene | A flayed corpse on the barbed-wire fence at the dead end | @alley_corpse
+cutscene_cybil_film | cutscene | Film: Cybil Bennett in Cafe 5to2 | @alley_corpse,w2000,!
+dialogue_cybil | dialogue | Cybil: "But, from what I can tell, something bizarre is going on." | @cafe_wake,TALK*30,!
+dialogue_cybil_gun | dialogue | Harry takes Cybil's handgun: "Yeah. Thanks." | @cafe_gun
+env_cafe | gameplay | Cafe 5to2: booths by the window, Harry alone | @cafe
+system_take_item | system | "There is a Health drink. Take it?" Yes / No on the counter | @cafe,left:18,w4,left:4,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,right:1,w4,w10,right:1,w4,left:1,w4,w10,square+up:20,w10,w20,square+up:20,w10,w20,left:16,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,right:1,w4,w10,right:1,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:1,w4,w10,right:1,w4,w10,square+up:20,w10,w20,cross,w60,!
+system_take_knife | system | Window table: kitchen knife pickup prompt | @cafe_saved,w30,left:56,w4,left:7,w4,square+up:12,w6,square+up:12,w6,square+up:12,w6,right:7,w4,square+up:12,w6,square+up:12,w6,square+up:12,w6,square+up:12,w6,square+up:12,w6,square+up:12,w6,right:2,w4,square+up:12,w6,square+up:12,w6,square+up:12,w6,square+up:12,w6,square+up:12,w6,up:16,w6,right:5,w4,up:16,w6,up:16,w6,up:16,w6,right:21,w4,right:5,w4,square+up:12,w6,square+up:12,w6,square+up:12,w6,left:5,w4,up:16,w6,up:16,w6,up:16,w6,up:16,w6,up:16,w6,right:3,w4,up:16,w6,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,up:16,w6,up:16,w6,up:16,w6,up:16,w6,up:15,w6,up:15,w6,right:4,w4,up:7,w6,up:7,w6,up:6,w6,up:6,w6,up:5,w6,up:5,w6,right:3,w4,up:4,w6,up:4,w6,up:4,w6,up:4,w6,up:4,w6,right:4,w4,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,w10,right:2,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:2,w4,w10,right:2,w4,left:1,w4,w10,left:1,w4,w10,left:1,w4,right:2,w4,w10,right:2,w4,left:1,w4,w10,left:1,w4,w10,cross,w60,cross,w60,w30,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,right:10,w4,w10,cross,w60,cross,w60,w30,!
+inventory_drink | inventory | Item ring: Health drink(s), Stock 2, Use | @cafe_knife,select,w90,!
+inventory_handgun | inventory | Item ring: Handgun, Stock 15, "Handgun received from Cybil." | @cafe_knife,select,w90,right,w40,!
+inventory_knife | inventory | Item ring: Kitchen knife, "Hard to use, but better than nothing." | @cafe_knife,select,w90,right,w40,right,w40,!
+inventory_flashlight | inventory | Item ring: Flashlight, Off, "One touch on/off switch." | @cafe_knife,select,w90,right,w40,right,w40,right,w40,!
+inventory_equip | inventory | Command menu on the handgun: Equip / Reload | @cafe_knife,select,w90,right,w40,cross,w40,!
+inventory_exit | inventory | Item ring with the cursor on Exit (bottom row: Option, Exit, Map) | @cafe_knife,select,w90,down,w40,!
+map_cafe | map | Residential area map of Old Silent Hill, the cafe marked | @cafe_knife,triangle,w90,!
+gameplay_search_view | gameplay | L2 search view: the camera turns to look ahead of Harry | @cafe_knife,l2:60,!
+cutscene_radio | cutscene | The radio on the table hisses: "Huh? Radio? What's going on with that radio?" | @cafe_door,w400,!
+cutscene_window_crash | cutscene | The creature has crashed in: Harry gets up, the radio on the floor | @cafe_door,w850,!
+battle_air_screamer | battle | First fight: the Air Screamer circles above Harry in the cafe | @cafe_armed,r2:30,r2>cross:20,r2:30,r2>cross:20,r2:30,r2>cross:20,r2:30,r2>cross:20,r2:30,r2>cross:20,r2:30,r2>cross:20,!
+battle_shot_down | battle | The Air Screamer shot down: "This is not a dream!" | @cafe_killed
+system_take_radio | system | "There is a Pocket radio. Take it?" after the fight | @cafe_killed,cross,w200,right:47,w4,right:7,w4,square+up:6,w6,square+up:6,w6,square+up:6,w6,left:30,w4,left:4,w4,square+up:6,w6,square+up:6,w6,square+up:6,w6,right:54,w4,right:16,w4,up:9,w6,right:21,w4,up:29,w6,up:11,w6,right:4,w4,square+up:6,w6,square+up:6,w6,right:3,w4,up:13,w6,left:59,w4,left:7,w4,up:21,w6,left:37,w4,left:2,w4,w10,left:2,w4,w10,left:2,w4,right:1,w4,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,right:1,w4,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,w10,left:2,w4,right:1,w4,left:2,w4,w10,cross,w120,!
+gameover_screen | gameover | GAME OVER | @cafe_armed,poke:800BA0BC=00000000,w510,!
+gameover_tips | gameover | TIPS after a game over: light off means poor aim | @cafe_armed,poke:800BA0BC=00000000,w750,!
+cutscene_town_cafe | cutscene | Outside Cafe 5to2: "Where could Cheryl have gone?" | @town_cafe
+map_marking | map | Harry marks the map: red arrow "Cheryl" near Finney St | @town,left:30,w4,square+up:240,w20,!
+map_marks | map | Town map with red marks (map-marking flags poked) | @town,poke:800BCC08=ffff,triangle,w90,!
+env_town_cafe | gameplay | Bachman Rd: the front of Cafe 5to2 in the fog | @town_street,w10,!
+env_town_shops | gameplay | Old Silent Hill: shuttered shops behind a lamppost | @town_street,square+up:200,square+up:200,square+up:200,!
+env_town_trees | gameplay | Harry runs along a sidewalk lined with trees | @town_street,right:30,w4,square+up:200,square+up:200,!
+env_town_road | gameplay | Middle of an empty road, lane markings vanish in the fog | @town_street,left:30,w4,square+up:200,square+up:200,square+up:200,!
