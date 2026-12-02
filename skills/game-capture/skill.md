@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-12-02 (warps through Continue; 2026-12-01: 3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-12-02 (entrance-table survey promoted; warps through Continue; 2026-12-01: 3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -49,7 +49,10 @@ edit anything outside the game's folder.
    **Survey first** when a level or town map is in RAM: write one plan line per event square (stepped onto from an
    open neighbour, or a warp) and preview them as one `--crop` sheet: every fight, message and door of the area
    in one look, captions straight off the sheet (Might and Magic I DOS 2026-11-18; Wasteland C64 2026-11-22:
-   four towns in four calls).
+   four towns in four calls). Games with a door/entrance table or a map-number variable: list the entrances with
+   names (ROM table or decompilation) and preview a warp into every one, a frame inside and one after walking out,
+   before planning interior or area shots (Amberstar DOS 2026-11-30; A Link to the Past SNES 2026-12-02: shops,
+   minigames, Ganon's room and a game over in two calls).
    **3D games: map data before walking.** Find the level data first (the wall grid in RAM: position pokes into
    the cell before each rare wall survey a level's fixtures in one preview, Alien vs Predator Jaguar
    2026-11-28; room files on the disc, `chdman extractcd`: one rewritten door record warps cleanly to any room,

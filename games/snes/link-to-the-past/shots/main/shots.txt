@@ -1,0 +1,82 @@
+boot_nintendo | boot | Nintendo Presents | w120,!
+cutscene_triforce | cutscene | The Triforce over the copyright line | w720,!
+title_screen | title | Title screen: Master Sword, Zelda logo, Hyrule Castle by the lake | @title,!
+cutscene_legend | cutscene | Attract story: Long ago, in the beautiful kingdom of Hyrule | @title,w800,!
+menu_player_select | menu | Player Select: three files, Copy Player, Erase Player | @filesel
+menu_register_name | menu | Register Your Name keyboard, name ryz typed | @s_name,down,right*13,b,down,left*3,b,right,b
+cutscene_zelda_telepathy | cutscene | Night at Link's house: Zelda's telepathic call for help | @s_named,a,w120,mash:a:600,w60
+env_rain_house | gameplay | Rainy night outside Link's house | @s_rain
+env_rain_castle_moat | gameplay | Rain at the moat south of Hyrule Castle | @s_castle_south
+dialogue_uncle | dialogue | The wounded uncle in the secret passage | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,up:28,left:120,w10
+gameplay_castle_soldier | gameplay | Hyrule Castle main hall, a green soldier on guard | @castle_hall
+dialogue_priest | dialogue | Sanctuary: the priest greets Princess Zelda | @sanctuary_priest
+env_lw_house_day | gameplay | Light World by day: Link's house and yard | @mid_out
+gameplay_sword_slash | gameplay | Sword slash | @mid_out,b:4,w6,!
+gameplay_spin_charge | system | Holding B charges the spin attack | @mid_out,b:80,!
+gameplay_pegasus_dash | system | Dashing with the Pegasus Boots (hold A) | @mid_out,down:20,a:40,!
+menu_items | inventory | Item menu: items, crystals, Do abilities, equipment | @mid_out,start,w60
+menu_item_select | inventory | Item menu with the Bug-Catching Net selected | @mid_out,start,w60,down,w20,right,w20
+menu_save | save | Select menu: Continue Game / Save and Quit | @mid_out,select,w60
+menu_start_location | menu | Continue: Start from ryz's House / Sanctuary / The Mountain Cave | @start,KIT_MID,SAVEQUIT,CONTINUE
+map_lw | map | Light World map | @mid_out,x,w90
+map_dw | map | Dark World map over the Pyramid of Power | @dw,x,w90
+env_dw_pyramid | gameplay | Dark World: top of the Pyramid of Power | @dw
+map_dungeon_eastern | map | Eastern Palace floor map without the dungeon map: floors 1F-2F | @eastern,up:40,x,w90
+env_eastern_entrance | gameplay | Eastern Palace entrance hall | @eastern
+env_desert_entrance | gameplay | Desert Palace entrance | @desert
+env_hera_entrance | gameplay | Tower of Hera entrance | @hera
+env_pod_entrance | gameplay | Palace of Darkness entrance | @pod
+env_ice_entrance | gameplay | Ice Palace entrance hall | @ice
+env_turtle_entrance | gameplay | Turtle Rock entrance | @turtle
+env_gt_entrance | gameplay | Ganon's Tower entrance | @gt
+hud_dungeon | hud | HUD in a dungeon: magic meter, item, rupees, bombs, arrows, small keys, life | @eastern,poke:7EF36F=02,up:20,w30,!
+battle_castle_soldier | battle | Hyrule Castle: sword against a blue soldier | @castle_hall,right:28,up:61,b:4,w6,!
+battle_soldier_hit | battle | A soldier's blow knocks ryz back | @castle_hall,right:28,up:61,b:4,w6,w8,up:13,b:4,w6,w8,right:41,b:4,w6,!
+battle_soldiers_two | battle | Slashing as a blue soldier closes in on ryz | @castle_hall,right:28,up:61,b:4,w6,w8,up:13,b:4,w6,w8,right:41,b:4,w6,w8,up:16,right:17,b:4,w6,w8,left:4,up:29,b:4,w6,w8,left:4,up:29,b:4,w6,!
+battle_heart_drop | battle | A beaten soldier leaves a heart behind | @castle_hall,right:28,up:61,b:4,w6,w8,up:13,b:4,w6,w8,right:41,b:4,w6,w8,up:16,right:17,b:4,w6,w8,left:4,up:29,b:4,w6,w8,left:4,up:29,b:4,w6,w8,down:36,left:36,up:20,left:4,up:8,left:4,up:25,b:4,w6,!
+item_hookshot | system | Hookshot fired across the yard | @mid_out,poke:7EF342=01,poke:7E0202=03,start,w60,start,w60,down:6,y,w6,!
+item_boomerang | system | Boomerang thrown | @mid_out,poke:7E0202=02,start,w60,start,w60,down:6,y,w6,!
+item_bow | system | Bow: an arrow in flight | @mid_out,poke:7E0202=01,start,w60,start,w60,down:6,y,w4,!
+item_bomb | system | A bomb laid at ryz's feet | @mid_out,poke:7E0202=04,start,w60,start,w60,down:6,y,w20,w60,!
+item_bomb_blast | system | The bomb explodes | @mid_out,poke:7E0202=04,start,w60,start,w60,down:6,y,w20,w60,w80,!
+item_somaria | system | Cane of Somaria: a block appears | @mid_out,poke:7EF350=01,poke:7E0202=11,start,w60,start,w60,down:6,y,w6,!
+item_cape | system | Magic Cape: ryz vanishes in a puff of smoke | @mid_out,poke:7EF352=01,poke:7E0202=13,start,w60,start,w60,down:6,y,w6,!
+item_byrna | system | Cane of Byrna: a ring of sparks circles ryz | @mid_out,poke:7EF351=01,poke:7E0202=12,start,w60,start,w60,down:6,y:60,!
+item_hammer | system | Magic Hammer swung | @mid_out,poke:7EF34B=01,poke:7E0202=0C,start,w60,start,w60,down:6,y:2,w2,w3,w4,!
+item_ether | system | Ether medallion: lightning strikes from the sky | @mid_out,poke:7E0202=09,start,w60,start,w60,down:6,y,w30,!
+item_ether_freeze | system | Ether medallion: the screen flashes and ice orbs fan out | @mid_out,poke:7E0202=09,start,w60,start,w60,down:6,y,w30,w60,!
+item_bombos | system | Bombos medallion: pillars of fire round ryz | @mid_out,poke:7EF347=01,poke:7E0202=08,start,w60,start,w60,down:6,y,w30,w60,w60,!
+item_quake | system | Quake medallion: the ground cracks and shakes | @mid_out,poke:7EF349=01,poke:7E0202=0A,start,w60,start,w60,down:6,y,w30,w60,!
+system_bunny | system | Dark World without the Moon Pearl: ryz turns into a pink bunny | @start,KIT_MID,poke:7EF357=00,DW,SAVEQUIT,CONTINUE,w180,!
+system_mirror_flash | system | Magic Mirror: the screen whitens as ryz leaves the Dark World | @dw,down:60,w30,poke:7E0202=14,start,w60,start,w60,y,w30,w60,!
+system_mirror_warp | system | Magic Mirror: ryz arrives on the Light World castle roof | @dw,down:60,w30,poke:7E0202=14,start,w60,start,w60,y,w30,w60,w60,!
+system_mirror_portal | system | The warp portal stays behind after the Magic Mirror warp | @dw,down:60,w30,poke:7E0202=14,start,w60,start,w60,y,w30,w60,w60,w60,!
+env_sewers | gameplay | Hyrule Castle sewers: rats on the floor, keese in the corner | @lw_out,WARP:81,w60,down:30,up:60,w30,!
+boss_ganon | boss | Ganon in his Pyramid chamber hurls his trident at ryz | @dw,WARP:7B,w60,mash:a:400,!
+boss_ganon_trident | boss | Ganon teleports beside the Triforce floor, trident raised | @dw,WARP:7B,w60,mash:a:400,w60,w100,!
+dialogue_ganon | dialogue | Ganon: "I never imagined a boy like you could give me so much trouble" | @dw,WARP:7B,w60,!
+gameover_dying | gameover | Out of hearts: ryz falls on a red screen | @dw,WARP:7B,w60,mash:a:400,w60,w100,w100,w100,w100,w100,!
+gameover_menu | gameover | Game Over: Save And Continue / Save And Quit / Do Not Save And Continue | @dw,poke:7EF366=FFFF,poke:7EF36F=03,WARP:2B,w30,up:60,w60,up:120,w200,up:120,w200,w120
+env_skull_woods_fire | gameplay | Skull Woods: fire bars spin across the corridor | @dw,poke:7EF366=FFFF,poke:7EF36F=03,WARP:2B,w30,up:60,w60,!
+env_desert_laser | gameplay | Desert Palace: an eye statue fires a laser at ryz | @mid_out,poke:7EF366=FFFF,poke:7EF36F=03,WARP:0C,w30,up:60,w60,up:120,w200,up:120,w200,up:60,w200,!
+shop_kakariko | shop | Kakariko shop: red potion 150, shield 10, bombs 50 rupees | @mid_out,WARP:46,w30,!
+shop_potion | shop | Potion Shop: red 120, green 60, blue 160 rupees | @mid_out,WARP:4c,w30,!
+shop_dark_world | shop | Dark World shop: red shield 500, bombs 10, arrows 30 | @dw,WARP:57,w30,!
+env_kakariko_inn | gameplay | Kakariko Inn: a long hall with beds | @mid_out,WARP:44,w30,!
+env_sahasrahla_house | gameplay | Sahasrahla's hideout behind the Eastern Palace | @mid_out,WARP:45,w30,!
+env_smithy | gameplay | The smithies' workshop: anvil and forge | @mid_out,WARP:64,w30,!
+env_fortune_teller | gameplay | The fortune teller behind her crystal ball | @mid_out,WARP:65,w30,!
+env_pond_wishing | gameplay | Cave of the Pond of Wishing | @mid_out,WARP:5c,w30,!
+env_cape_hall | gameplay | Long green hall to the Magic Cape | @mid_out,WARP:5b,w30,!
+minigame_chest_game | minigame | Treasure chest game in Kakariko: pay and open a chest | @mid_out,WARP:3c,w30,!
+minigame_dw_chest_game | minigame | Village of Outcasts: the big treasure chest game room | @dw,WARP:47,w30,!
+minigame_archery | minigame | Dark World archery game: targets behind the counter | @dw,WARP:59,w30,!
+env_kakariko | gameplay | Kakariko Village outside the elder's house | @mid_out,WARP:0d,w30,down:40,w200,!
+env_death_mountain | gameplay | Death Mountain: rocky slopes outside the old man's cave | @mid_out,WARP:30,w30,down:40,w200,!
+env_death_mountain_upper | gameplay | Death Mountain: the upper plateau, a rock on the path | @mid_out,WARP:31,w30,down:40,w200,!
+env_lost_woods | gameplay | Lost Woods: fog drifting through the trees | @mid_out,WARP:2c,w30,down:40,w200,!
+env_river_cave | gameplay | Outside a fairy cave by the river, a whirlpool in the water | @mid_out,WARP:38,w30,down:40,w200,!
+env_lw_south | gameplay | Light World south: the Mad Batter's well and fenced garden | @mid_out,WARP:11,w30,down:40,w200,!
+env_old_man_cave | gameplay | A dark cave on Death Mountain: only the entrance shows | @mid_out,WARP:31,w30,!
+env_dw_house | gameplay | A house in the Village of Outcasts | @dw,WARP:48,w30,!
+env_swamp_hall | gameplay | Dark World swamp: a blue hall with two pillars | @dw,WARP:5f,w30,!

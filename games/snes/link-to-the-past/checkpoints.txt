@@ -1,0 +1,31 @@
+# name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
+# Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
+# title | Title screen, settled | TITLE,settle
+title | Title screen (Master Sword, ZELDA logo, Hyrule Castle by the lake; sparkle animation never settles) | TITLE
+filesel | Player Select with three empty files | @title,start,w120
+s_name | Register Your Name keyboard after picking file 1 (empty name) | @filesel,a,w60
+s_named | Player Select: file 1 named ryz, 3 hearts | @s_name,NAME_RYZ
+start | Link's house at night after Zelda's message and the uncle leaving: first control, Link beside his bed (file 1 ryz, 3 hearts, no sword) | @s_named,a,w120,mash:a:1800,w60
+lw | Link's house by day, early kit poked after the escape (Fighter's Sword and Shield, Lamp, 42 rupees, 3 hearts, progress 2), saved and continued from ryz's House | @start,KIT_EARLY,SAVEQUIT,CONTINUE,a,w180
+lw_out | Light World outside Link's house (area 2C) by day, early kit | @lw,down:100,w120,down:24,w30
+mid | Link's house by day, mid-game kit poked (after Agahnim: Master Sword, 7 hearts, bow, boots, glove, flippers, Moon Pearl, mirror, 287 rupees, progress 3), continued from ryz's House | @start,KIT_MID,SAVEQUIT,CONTINUE,a,w180
+mid_out | Light World outside Link's house (area 2C), mid-game kit | @mid,down:100,w120,down:24,w30
+dw | Dark World: top of the Pyramid of Power, mid-game kit with Moon Pearl (continued with the Dark World flag poked) | @start,KIT_MID,DW,SAVEQUIT,CONTINUE,w180
+s_rain | Rainy night outside Link's house after taking the Lamp from the chest (area 2C, no sword yet) | @start,down:40,right:70,w10,settle,down:12,right:40,a,w120,settle,down:14,right:12,up:6,a,w150,settle,a,w30,left:49,down:60,w150,settle
+s_castle_south | Rain: south edge of the Hyrule Castle area (1B) by the moat, after walking north from Link's house | @s_rain,down:11,w2,w20,down:11,w2,w20,down:11,w2,w20,left:11,w2,w20,left:11,w2,w20,left:11,w2,w20,left:11,w2,w20,left:11,w2,w20,down:11,w2,w20,left:11,w2,w20,down:11,w2,w20,down:11,w2,w20,down:11,w2,w20,down:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,right:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,left:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:11,w2,w20,up:30,w60,settle
+s_sword | Secret passage under Hyrule Castle (room 55): the dying uncle has given ryz the Fighter's Sword and Shield; free control, progress 1. Arrival by WARP:7D (the drop through the bush hole) from s_castle_south: skips the walk round the moat to the bush | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,a,w150,a,w150,settle,left:60,w10,settle,up:28,left:120,w10,settle,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,settle
+sanctuary_priest | Sanctuary: the priest greets Princess Zelda and ryz (Zelda follower poked in the passage, then the sanctuary entrance warp; skips the castle and sewers), first page | @s_sword,poke:7EF3CC=01,WARP:02,up:90,w60,up:120,w120,settle
+sanctuary_done | Sanctuary after the priest's talk: Zelda stays, progress 2 (Zelda rescued), ryz free with sword and shield | @sanctuary_priest,mash:a:1200,w60,settle
+castle_hall | Hyrule Castle main hall in the rain (room 61) with a green soldier, sword and shield, progress 1 (entrance warp 04 from the secret passage) | @s_sword,WARP:04
+eastern | Eastern Palace entrance hall (room C9), mid-game kit | @mid_out,WARP:08
+desert | Desert Palace entrance (room 84), mid-game kit | @mid_out,WARP:09
+hera | Tower of Hera entrance (room 77), mid-game kit | @mid_out,WARP:33
+ag_tower | Hyrule Castle tower (Agahnim's tower) entrance (room E0), mid-game kit | @mid_out,WARP:24
+pod | Palace of Darkness entrance (room 4A), mid-game kit, Dark World | @dw,WARP:26
+swamp | Swamp Palace entrance (room 28), Dark World | @dw,WARP:25
+skull | Skull Woods entrance (room 56), Dark World | @dw,WARP:28
+thieves | Thieves' Town entrance (room DB), Dark World | @dw,WARP:34
+ice | Ice Palace entrance (room 0E), Dark World | @dw,WARP:2D
+mire | Misery Mire entrance (room 98), Dark World | @dw,WARP:27
+turtle | Turtle Rock entrance (room D6), Dark World | @dw,WARP:35
+gt | Ganon's Tower entrance (room 0C), Dark World | @dw,WARP:37

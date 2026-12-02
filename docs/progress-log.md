@@ -13,6 +13,19 @@ Append-only, newest first.
 - Coordinator: cachecheck 19/19 after the scout; `--verify --published` 75/75 and 31/31 from an empty cache; sheets
   looked at. Scout lesson (game-mode warps from disassemblies) promoted into the skill (second case).
 
+## 2026-12-02 - A Link to the Past (SNES, USA): scouted and captured
+- Owner's upload: Dropbox link to `The_Legend_of_Zelda_A_Link_to_the_Past_(SNES)_(U)` (7z; www.dropbox.com refused,
+  fetched from dl.dropboxusercontent.com; py7zr installed to unpack). SHA-1 6d4f10a8... (USA 1.0), registered as
+  `snes/link-to-the-past`, boot check passed, pushed to the vault.
+- Scout: RAM map, save layout and warp recipe from the zelda3 decompilation (GitHub clone works; TCRF, GameFAQs,
+  StrategyWiki 403); `WARP:NN` copies the door transition (entrance id 7E010E, module 0F with 06 queued); later
+  states by save-mirror poke + Save and Quit + Continue; 31 checkpoints (cachecheck 31/31).
+- Capture: `main` 82 (items in use, both worlds, mirror, bunny, shops, minigames, Ganon, game over), `start` 28
+  (power-on to the first save in the castle garden), lenses clean, tools bot.py and entrances.py.
+- Coordinator: both sets re-verified from an empty cache. Skill: entrance-table survey promoted into game-capture
+  (second case after Amberstar). Open: start set beyond the garden (castle, sewers, Sanctuary), dungeon bosses
+  other than Ganon, Fire/Ice Rod, swimming, lifting, fairy fountain.
+
 ## 2026-12-02 - Silent Hill: school, Otherworld school, dogs, darkness
 - Owner's request: dogs, stuff in the dark, Midwich school and its alternate dimension. Capture run 2: `main` 48 -> 98
   (fog and Otherworld school, Split Head, Grey Children, a Larval Stalker, dogs in Old Silent Hill, flashlight on and

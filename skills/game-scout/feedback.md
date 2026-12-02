@@ -46,3 +46,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   object-table leads for the capture run and move on (MechWarrior DOS, 2026-11-30: ~40 calls, no enemy).
 - **Warps poked inside a sub-area** (cave, shop, building) can leave the character frozen: warp from plain field
   play (Legend of Zelda, 2026-12-02).
+- **Checkpoints right after a door or scene change:** end them only once the character stands still (a few steps on);
+  menu buttons are ignored during scripted walks (A Link to the Past, 2026-12-02).

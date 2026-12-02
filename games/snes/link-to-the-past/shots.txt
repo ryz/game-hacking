@@ -1,0 +1,59 @@
+# id | category | caption | route
+# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
+#             minigame ending credits gameover save extra   (docs/capture-guide.md)
+# Plan for the main set (scout 2026-12-02). CAPTURED 2026-12-02: the published list is shots/main/shots.txt (82
+# shots) and shots/start/shots.txt (28); this file keeps the scout's plan. The uncommented lines were all played in one preview.py batch and
+# stood where the caption says; game-capture shoots them (shoot.py link-to-the-past main --only ...), checks the
+# frames and adds the commented targets at the end. play.py snap writes captured shots to
+# work/shots/snes/link-to-the-past/<set>/shots.txt; copy finished lines back here.
+boot_nintendo | boot | Nintendo Presents | w120,!
+cutscene_triforce | cutscene | The Triforce pieces come together over the copyright line | w720,!
+title_screen | title | Title screen: Master Sword, Zelda logo, Hyrule Castle by the lake | @title,!
+cutscene_legend | cutscene | Attract story: Long ago, in the beautiful kingdom of Hyrule | @title,w800,!
+menu_player_select | menu | Player Select: three files, Copy Player, Erase Player | @filesel
+menu_register_name | menu | Register Your Name keyboard, name ryz typed | @s_name,down,right*13,b,down,left*3,b,right,b
+cutscene_zelda_telepathy | cutscene | Night at Link's house: Zelda's telepathic call for help | @s_named,a,w120,mash:a:600,w60
+env_rain_house | gameplay | Rainy night outside Link's house | @s_rain
+env_rain_castle_moat | gameplay | Rain at the moat south of Hyrule Castle | @s_castle_south
+dialogue_uncle | dialogue | The wounded uncle in the secret passage | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,up:28,left:120,w10
+gameplay_castle_soldier | gameplay | Hyrule Castle main hall, a green soldier on guard | @castle_hall
+dialogue_priest | dialogue | Sanctuary: the priest greets Princess Zelda | @sanctuary_priest
+env_lw_house_day | gameplay | Light World by day: Link's house and yard | @mid_out
+gameplay_sword_slash | gameplay | Sword slash | @mid_out,b:4,w6,!
+gameplay_spin_charge | system | Holding B charges the spin attack | @mid_out,b:80,!
+gameplay_pegasus_dash | system | Dashing with the Pegasus Boots (hold A) | @mid_out,down:20,a:40,!
+menu_items | inventory | Item menu: items, crystals, Do abilities, equipment | @mid_out,start,w60
+menu_item_select | inventory | Item menu with the Bug-Catching Net selected | @mid_out,start,w60,down,w20,right,w20
+menu_save | save | Select menu: Continue Game / Save and Quit | @mid_out,select,w60
+menu_start_location | menu | Continue: Start from ryz's House / Sanctuary / The Mountain Cave | @start,KIT_MID,SAVEQUIT,CONTINUE
+map_lw | map | Light World map | @mid_out,x,w90
+map_dw | map | Dark World map over the Pyramid of Power | @dw,x,w90
+env_dw_pyramid | gameplay | Dark World: top of the Pyramid of Power | @dw
+map_dungeon_eastern | map | Eastern Palace dungeon map (floors 1F-2F) | @eastern,up:40,x,w90
+env_eastern_entrance | gameplay | Eastern Palace entrance hall | @eastern
+env_desert_entrance | gameplay | Desert Palace entrance | @desert
+env_hera_entrance | gameplay | Tower of Hera entrance | @hera
+env_pod_entrance | gameplay | Palace of Darkness entrance | @pod
+env_ice_entrance | gameplay | Ice Palace entrance hall | @ice
+env_turtle_entrance | gameplay | Turtle Rock entrance | @turtle
+env_gt_entrance | gameplay | Ganon's Tower entrance | @gt
+# --- plan targets without a route yet (playbook "Shot plan" says how to reach each) ---
+# hud_overworld | hud | Clean overworld HUD: magic meter, item box, rupees, bombs, arrows, keys, life | @mid_out + walk to an empty spot
+# battle_soldier_lw | battle | Sword against the blue soldier south of Link's house | @mid_out,down...
+# gameplay_lift_bush | system | Lifting a bush (A) and throwing it | @mid_out next to the bushes
+# gameplay_bow | gameplay | Shooting an arrow (Y with the bow) at an enemy
+# gameplay_hookshot / fire_rod / bombos / ether / quake / cane_somaria | system | items at work (poke the item, select, Y)
+# system_mirror_warp | system | Magic Mirror: Dark World -> Light World with the portal
+# system_bunny | system | Link as a pink bunny in the Dark World without the Moon Pearl (poke 7EF357=00)
+# gameplay_swim | gameplay | Swimming with Zora's Flippers
+# gameplay_lantern_dark_room | gameplay | Lamp light cone in a dark room (castle sewers)
+# env_kakariko | gameplay | Kakariko Village street | entrance warp to a village house, walk out
+# env_lost_woods / env_death_mountain / env_dw_village / env_dw_swamp | gameplay | more overworld kinds
+# shop_kakariko | shop | Item shop counter (prices over the goods)
+# dialogue_sahasrahla | dialogue | an NPC conversation in a village
+# boss_armos_knights | boss | Eastern Palace boss | play from @eastern (big key needed) or poke
+# boss_agahnim | boss | Agahnim in his tower
+# system_pendant / system_heart_container | system | pendant or heart container pickup after a boss
+# minigame_digging / minigame_chest_game | minigame | Dark World digging game, treasure chest game
+# gameover | gameover | Game over: Save and Continue / Save and Quit / Continue without saving (poke hp low, touch an enemy)
+# system_fairy_fountain | system | fairy fountain healing
