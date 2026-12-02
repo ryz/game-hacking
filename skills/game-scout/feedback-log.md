@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - A Link to the Past (SNES, USA)
+- Task: scout snes/link-to-the-past (playbook, checkpoints through the opening, poked later states, RAM map, main/start plans).
+- Worked: cloning the fan decompilation (zelda3) answered RAM map, save rules and warp recipe in a few greps; copying the game's own door transition (entrance id 7E010E, module 0F with 06 queued) gave clean warps into all 12 dungeons via one macro argument; save-mirror poke -> Save and Quit -> Continue rebuilt HUD and menus; `walk.py map` grid mode found the way out of the house yard in one call; one preview checked all 31 plan routes.
+- Friction: Start/X ignored at a checkpoint taken during the scripted door-exit walk (one batch); presses during the Triforce intro after Save and Quit ignored (two batches); `walk.py map` treats liftable bushes as walls; TCRF, GameFAQs, StrategyWiki 403, Data Crystal has no RAM page.
+- Proposed rule change: docs/emulator/README.md: copy the game's own transition sequence for warps (incl. a queued next module), not a bare poke of the load module; feedback.md: end checkpoints after a door/scene change only once the character stands still.
+- Corrected: none (coordinator: cachecheck --flat leaves 31/31 reproduce, both sheets looked at, every checkpoint on its screen). Start set's castle/sewer escape, bosses, game over not reached.
+- Status: warp lesson already in docs/emulator/README.md "Cataloguing" item 3 (pending-transition variables, Dungeon Magic) - logged as a further case; checkpoint-after-scene-change lesson -> feedback.md (open).
+
 ### 2026-12-01 - Silent Hill (PS1)
 - Task: scout ps1/silent-hill (NA, SLUS-00707): boot macros, controls, RAM map, checkpoints to the first save, explorer tool, save export, shot plan.
 - Worked: heading poke (`FACE`) plus a breadth-first explorer that watches the story bits and with `--act` presses cross and diffs the save data: found the gate, the dark-alley trigger, the cafe items and the notebook without a walkthrough; `preview.py` `?` marks with `--peek` made each probe one call; GameShark addresses from search snippets led to Harry's record.

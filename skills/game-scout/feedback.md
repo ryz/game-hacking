@@ -44,3 +44,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   `if not exist F copy nul F`, never `type nul > F` (Questron II, 2026-11-30).
 - **Real-time 3D combat with no enemy in sight:** stop hand-searching after about 20 calls; write down the
   object-table leads for the capture run and move on (MechWarrior DOS, 2026-11-30: ~40 calls, no enemy).
+- **Checkpoints right after a door or scene change:** end them only once the character stands still (a few steps on);
+  menu buttons are ignored during scripted walks (A Link to the Past, 2026-12-02).
