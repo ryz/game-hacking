@@ -1,0 +1,31 @@
+# id | category | caption | route
+01_power_on | boot | Power-on: GAME LOADING, ESC skips the first menu, RETURN the title | w250,!
+02_loading | boot | The castle picture with "QUESTRON IS LOADING" | w700,!
+03_gate | title | The castle gate opens and a figure walks out | w1800,!
+04_title | title | Title: QUESTRON banner under the castle | TITLE,!
+05_credits | title | Title sequence: BY CHARLES DOUGHERTY | TITLE,w300,!
+06_menu | menu | QUESTRON MENU: scenes, instructions, play a game, number of drives | @menu
+07_instructions | menu | Some simple instructions: the keyboard page | @menu,2,w300,k,w200
+08_game_start | menu | GAME START: new character, restart, view, delete, drives, sound | @menu,3,w300
+09_name | menu | Start a new character: the name RYZ typed at the prompt | @menu,3,w300,1,w300,type:RYZ
+10_created | menu | WELCOME RYZ: character created | @menu,3,w300,1,w300,type:RYZ\n,w400,!
+11_story1 | cutscene | Story page 1: born a serf of Questron, Mesron the great wizard | @story
+12_story2 | cutscene | Story page 2: Mantor escaped with a book of magic to the Land of Evil | @story,space,w900
+13_story3 | cutscene | Story page 3: oxen sold for 57 gold, rawhide armour, food | @story,space,w900,space,w900
+14_insert_disk | menu | INSERT DISK I before the adventure starts | @story,space,w900,space,w900,space,w900,space,w900
+15_first_control | gameplay | First control: RYZ beside Geraldtown, command menu, H.P. FOOD GOLD TIME | @start
+16_inventory | inventory | PLAYER INVENTORY of the serf: all stats 15, rawhide armour | @start,i,w300
+17_town_prompt | gameplay | On the Geraldtown square: "WILL YOU ENTER?" | @start,up,w60,left,w60,left,w60,left,w60,left,w100
+18_geraldtown | gameplay | Geraldtown: walls, shops A F W, townsfolk and guards | @s_geraldtown
+19_weapon_shop | shop | Gerald Mutilation Shop: what to buy | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300
+20_bought | shop | Bought a whip for 13 gold | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300,settle,2,w300
+21_arm | inventory | ARM: choose the weapon to wield | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300,settle,2,w300,settle,w100,a,w200
+22_inventory_whip | inventory | Inventory with the whip marked as armed | @s_whip,i,w300
+23_left_town | gameplay | VACATE: back on the overworld at Geraldtown | @s_outside
+24_attacked | battle | ATTACKED BY 1 MASTON CENTAUR beside Geraldtown | @s_fight
+25_attack | battle | FIGHT: the whip attack misses | @s_fight,f,w300
+26_hit | battle | The whip hits: HIT BY BLOW OF 7 | @s_fight,f,w300,settle,f,w300,settle,f,w300
+27_won | battle | MASTON CENTAUR DIED, 18 gold pieces found | @s_won
+28_end | save | END: insert the character disk to save | @s_won,e,w300
+29_saved | save | RYZ saved: power off to end, DISK I and ESC to continue | @s_won,e,w300,disk:1,esc,w900
+30_continue | gameplay | Back in play after saving | @s_won,e,w300,disk:1,esc,w900,disk:2,esc,w1200
