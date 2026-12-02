@@ -31,6 +31,12 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   presses are ignored (nav.py waits). The Air Screamer's body blocks the window aisle after the fight: the route
   to the door pokes `POS:66160000:00d81000` (x 1.4, z 269.5). Entering the town plays a map-marking scene
   (~600 frames) before control (`town_street`). Item screen and maps are 320x480.
+- **Warps (2026-12-02):** `tools/mksave.py` writes a memory card whose save puts Harry in any map at any spot
+  (map index, x/z, heading, flags, items; checksum fixed); `sav:NAME,TITLE,CONTINUE,w300,!` loads it through the
+  game's own CONTINUE: area, creatures and lighting as the game sets them up. Saves are listed in
+  `tools/warps.txt` (`mksave.py --table` rewrites `saves/`). Maps: 3 school 1F, 4 school 2F, 5 Otherworld school
+  1F, 6 Otherworld 2F/roof, 8 Split Head, 10 Old Silent Hill. Checkpoints `school`, `otherworld_school`,
+  `school_boss`, `town_dogs`.
 - **Open:** dogs and other creatures, the school, the flashlight in the dark, knife attack, the Status tab
   (health colours), Controller Config; town warps through the save block (mapIdx 800BCAD8) not tried.
 
