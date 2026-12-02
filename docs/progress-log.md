@@ -2,6 +2,14 @@
 
 Append-only, newest first.
 
+## 2026-12-02 - Questron (Apple II) to the ending; basicvars.py; vault filled
+- Questron II upload was the IIgs version (not supported); the owner supplied Questron (1984) instead. Scout and
+  capture: `start` 30 (honest), `main` 111 to the ending and credits; the game is Applesoft BASIC, the endgame
+  chain was read from its listings. Verified cold by the coordinator (30/30, 111/111).
+- Tools: `tools/basicvars.py` (Applesoft and C64 BASIC programs, variables, arrays, diff; `set:...:msfloat`).
+- Vault: Wizardry I and II, Might and Magic II, Bard's Tale I and III, Questron (Apple II) pushed with saves.
+- Open: two Apple II pipeline tests fail on the branch independently of this work (chain cache / preview).
+
 ## 2026-12-02 - The Legend of Zelda (NES): registered, scouted, captured
 - Owner's upload: `The_Legend_of_Zelda_(NES)_(U)_(PRG1).nes` (7z from Dropbox, fetched from dl.dropboxusercontent.com;
   SHA-1 4671517d..., CRC32 e47960e0, Rev 1). Registered as `nes/legend-of-zelda`, pushed to the vault (boot sheet:

@@ -132,6 +132,21 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - Questron (Apple II)
+- Task: Questron (Apple II) capture: main (111) and start (30) sets, lens documents, endgame and ending.
+- Worked: reading the BASIC listings and one machine-code move routine made the endgame a known chain (~30 calls
+  from Mantor to the credits, no fight rounds); survey scripts (town shop squares, terrain centres, steps to the
+  first monster) let 4-5 preview batches cover the game; a turn-passing probe found dungeon monsters at once.
+- Friction: keys sent during a message wait only end the wait, and pokes made during one are lost; a final
+  `settle` on overworld screens that pass turns by themselves reproduced warm, not cold (2 shots re-routed);
+  `preview --text` shows leftovers on hi-res screens.
+- Proposed rule change: end such screens with a fixed wait and `!`, pokes after the message; tool wish: wait
+  for the game's input prompt.
+- Corrected: coordinator deleted the cache and reran --verify: start 30/30, main 111/111; sheet 3 (ending)
+  checked; save 09_ending pushed to the vault.
+- Status: idle-turn screens -> docs/emulator/README.md (`!` row, with the encounter rule); input-prompt wait ->
+  backlog; logged.
+
 ### 2026-12-02 - The Legend of Zelda (NES)
 - Task: capture and publish `main` and `start` for The Legend of Zelda (NES), write the three lenses.
 - Worked: warps into all 128 overworld rooms in one preview shrunk to a 16x8 montage gave the world map in one look; a pixel scan for black 16x16 tiles found every cave door, one warp-plus-poke preview showed all 14 cave interiors; the same montage for dungeon rooms gave the enemy variety in two calls; `?` marks with `--peek` on hearts and mode found the honest start fights quickly.

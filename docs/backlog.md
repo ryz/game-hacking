@@ -56,6 +56,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `shoot.py --verify`/`--publish-only` take captions and categories from the work `shots.txt` when they differ from `index.json` (or warn); `preview.py --set` flags identical frames within an unshot plan | 1 | Wizardry II Apple II capture (second `recaption` pass; stairs-down = dark warp found only at shoot) |
 | `lenses.py`: a row that names a whole sequence set (`seq-NAME`) covers all its steps | 1 | Bard's Tale III Apple II sequences |
 | `cachecheck.py`: Apple II flashing text (flash phase not restored by a state load) counted as "frame differs" | 1 | Questron scout (`castle`) |
+| `play.py`/`preview.py`: wait until the game is back at its input prompt (a key sent during a message wait only ends the wait) | 1 | Questron capture (swallowed keys, pokes during waits) |
 | `dis68k.py`: hint when an address points inside an instruction or string (pointer searches off by a few bytes) | 1 | Sword of Vermilion capture run 3 |
 | `set:ADDR=N:bcd` follows the platform's byte order (big-endian on md; today little-endian unless told) | 1 | Sword of Vermilion capture run 4 |
 | Contact sheet labels when frame sizes are mixed (SNES hi-res rows) | 1 | Shin Megami Tensei run 1 |
