@@ -1,0 +1,33 @@
+{
+  "slug": "legend-of-zelda",
+  "title": "legend-of-zelda",
+  "platform": "nes",
+  "region": "na",
+  "model": "ntsc",
+  "rom": "rom/legend-of-zelda.nes",
+  "sha1": "4671517d72d09799403f6c672cd2b395933e926e",
+  "crc32": "e47960e0",
+  "size": 131088,
+  "header": {
+    "format": "NES 2.0",
+    "mapper": 1,
+    "submapper": 0,
+    "prg_kib": 128,
+    "chr_kib": 0,
+    "battery": true,
+    "ram_kib": 8,
+    "mirroring": "horizontal",
+    "trainer": false,
+    "region": "NTSC"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {}
+}
