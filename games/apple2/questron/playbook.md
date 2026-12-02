@@ -6,32 +6,40 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 
 ## Read first
 - **Start:** `rom/questron.zip` (three RDOS disks), model `iie`. `python3 tools/play.py --name q1 start apple2/questron --route @start`.
-  Disk 1 (`1 Disk 1.dsk`) boots and is the **character disk**; disk 2 is the game's "DISK I" (overworld, towns,
-  dungeons), disk 3 is "DISK 2" (castles, dungeons' second part). Prompts say "INSERT DISK n AND HIT 'ESC'":
-  DISK I/1 -> `disk:2,esc`, DISK 2 -> `disk:3,esc`, CHARACTER DISK -> `disk:1,esc`.
-- **The game is an Applesoft BASIC program** (one program per mode: MAP DRIVER, TOWN DRIVER, MAZE DRIVER,
-  CASTLE DRIVER ...). `games/apple2/questron/tools/basic.py` lists the running program and its variables from
-  a `play.py dump`: every rule, price and message is readable there (RAM map below). Values are 5-byte
-  Applesoft floats: `basic.py float N` gives the bytes for `poke:`.
-- **Macros:** `TITLE` (fixed wait, title banner; end routes on it with `!`), `MENU`, `NEWCHAR:NAME`, `NEWGAME`
-  (RYZ to first control), `AT:XF:YF:XB:YB` (overworld position: two floats + two bytes, then take one step),
-  `ENC` / `NOENC` (overworld encounters almost always / never, until the map program reloads), `HERO`
-  (realistic strong stats, HP 3870, gold 2614), `CROSS:ADDR` (walk off the north edge into the Land of Evil).
-- **Checkpoints:** `title menu story start` -> `s_geraldtown s_whip s_outside` (honest start chain) ->
-  `castle`, `evil_arrive` -> `evil_catacombs_gate evil_death_gate evil_mantor_gate` -> `dungeon_catacombs
-  dungeon_death dungeon_mantor` -> `mantor_castle` (endgame room).
+  Disk 1 is the **character disk**; disk 2 is the game's "DISK I" (overworld, towns), disk 3 "DISK 2" (castles,
+  dungeons). Prompts "INSERT DISK n AND HIT 'ESC'": DISK I/1 -> `disk:2,esc`, DISK 2 -> `disk:3,esc`, CHARACTER
+  DISK / DISK 0 -> `disk:1,esc`.
+- **The game is Applesoft BASIC** (one program per mode). `python3 tools/basicvars.py apple2/questron --route @cp
+  vars|arrays|list` reads it live; write numbers with `set:ADDR=N:5:msfloat`. Every rule, price and message is
+  in the listings (RAM map below).
+- **Captured 2026-12-02:** `main` 111 shots (boot to credits), `start` 30 shots (honest RYZ to the first save).
+  Both verified cold and published; lens documents written.
+- **Macros:** `TITLE` (end on it with `!`), `MENU`, `NEWCHAR:NAME`, `NEWGAME`, `AT:XF:YF:XB:YB` (overworld
+  position, then one step), `TOWN:X:Y+1:XHEX:YHEX+1` (warp south of a town square, step up, answer Y),
+  `TP:X:Y` (position inside a town or castle: floats XX/YY, then one step onto the target square), `ENC` /
+  `NOENC`, `HERO`, `CROSS:ADDR`, `PACE` (right,left: the honest first fight is `PACE*24` after one step down).
+- **Checkpoints:** boot `title menu story start`; honest `s_geraldtown s_whip s_outside s_fight s_won`;
+  `castle`; Land of Evil `evil_arrive evil_*_gate dungeon_*`; endgame `mantor_castle -> e_home` (Mantor killed,
+  machine destroyed, back on Questron on the eagle) `-> e_castle` (END save, Castle: THE KING IS WAITING)
+  `-> e_baron` (victory march) `-> e_mesron` (teleport speech) `-> e_credits` (final screen).
+- **Survey tools** (`games/apple2/questron/tools/`): `townscan.py [--evil]` lists every town's shop squares by
+  code with the warp route; `terrainspots.py @cp` finds terrain centres with AT arguments; `fightscan.py`
+  counts honest steps to the first monster; `worldmap.py` prints a continent.
 - **Traps that cost calls:**
-  - Array addresses (inventory `PI%`, weapons `PW%`, encounter table `AM%`) move whenever a new simple
-    variable is created: find them in a dump of the exact state (`basic.py arrays`) before poking. Simple
-    variables up to `TQ` (0x09E4) do not move for a character made by `NEWGAME`.
-  - Messages wait for a key; a move key pressed during "ATTACKED BY ..." only ends the wait. Clear the
-    monster flag (`poke:09A7=00`, or `freeze:09A7=00` during a warp step) before warping.
-  - The text window (bottom four lines) is the text page: `play.py text` reads it; the map is hi-res.
-  - Random monsters are rare on grass (5% per step) and the dice are Applesoft `RND`, which advances only when
-    the program rolls: different waits do not change the next monster, different actions do. Use `ENC`.
-  - The character disk of this dump already holds three strangers' characters (<<KAZUO>>, RONIN, Falcon).
-- **State (2026-12-02):** scouted; nothing captured. Open: Mesron's audience (rank ups), cathedral interior, the
-  Mantor fight and the ending sequence, gambling games, the urn routine.
+  - Messages wait for a key: a key sent during a wait only ends it (the next command is lost). After a long
+    message use one more wait, or send the key twice and check (`f,w300,f,w300` = one fight round).
+  - Array addresses (`PI%` ...) move when the program creates a variable: read them with `arrays` at the
+    exact point (in `mantor_castle` PI% starts at 0D9B; after Mantor dies at 0DA9).
+  - Pokes of XX/YY (town/castle position) only take effect with the next move key; a move key that lands in a
+    message wait is swallowed, so put the pokes after the message is over.
+  - The final save deletes the character's old files first: the character must have been saved once with END
+    or the ending loops on "INSERT DISK 0" (e_castle includes an END save).
+  - Overworld screens pass turns by themselves; end shots there with a fixed wait and `!` (a final `settle`
+    did not reproduce cold: `ending_eagle`, start `27_won`).
+  - `freeze:09A7=00` / `NOENC` during a warp do not stop the monster that the step itself rolls: the env
+    views of the Land of Evil all show a monster (kept as battle shots).
+- **Open:** cathedral services and the urn routine (not read), wandering friendly merchants (Speak), spells in
+  use (none owned), traps, the dungeon safes and the iron key/diamond ring finds, horse/raft/clipper rides.
 
 ## Identity
 | Field | Value |
@@ -107,28 +115,19 @@ ends the wait instead of acting. Idle: the overworld passes a turn by itself aft
   lost, a random square. (program line 2843)
 
 ## Shot plan
-Routes in `shots.txt` (30 lines previewed 2026-12-02, sheet `work/preview/apple2/questron/plan.png`). Planned
-ids by category:
-- boot/title (3): `boot_loading`, `title_screen`, `title_credits`.
-- menu (5): `menu_main`, `menu_instructions`, `menu_game_start`, `menu_view_chars`, `menu_new_name`.
-- cutscene (2): `cutscene_story1`, `cutscene_story3`.
-- gameplay/hud: `gameplay_start` (HUD: menu, H.P./FOOD/GOLD/TIME), `town_geraldtown`, `system_cathedral_gate`,
-  `gameplay_castle`, `gameplay_evil_sea`, `dungeon_catacombs`, `dungeon_death`, `dungeon_mantor`, `gate_death`,
-  `gate_mantor`.
-- shop/system (5): `shop_weapons`, `shop_food`, `shop_armour`, `shop_bank`, `system_blackjack`.
-- inventory (1), battle (2), save (1), boss (1): `inventory_player`, `battle_attacked`, `battle_fight`,
-  `system_save`, `boss_mantor_castle`.
-- Still to plan (capture run): `env_*` plain views (grassland, jungle, swamp, mountains, a Land of Evil coast,
-  a dungeon level 9+); a horse/lamma/clipper ride; a transport shop (54) and magic shop (50) in another town;
-  Speak to a wandering friendly (merchant: buy offers, "VALUABLE INFORMATION"); Xamine; Hold item/Operate
-  (holy water); gambling games (blackjack, double or nothing, roulette); savings bank deposit; Rob and the
-  guards; Mesron's audience ("MESRON HAS CALLED" on the inventory, rank up); cathedral inside (donation ->
-  hit points); dungeon fight, steal from a chest/safe, urn routine, traps, spells (MAGIC MISSILE, FIRE BALL,
-  STONE SPELL, ARMOUR ENHANCE, WALL PASS); Mantor's fight, MANTOR DIES, the Book of Magic, MACHINE DESTROYED,
-  the ending; death ("YOU DIED. MESRON'S MAGIC ..."); KILL SELF.
-- `start` set: `@title`, `@menu`, `menu_game_start`, name prompt, `@story` (3 pages), `@start`, `@s_geraldtown`,
-  weapon shop -> `@s_whip`, inventory, `@s_outside`, a first fight (walk; no `ENC` in the honest set: about 1
-  fight per 20 grass steps), END save (`e,w300,disk:1,esc,w900,disk:2,esc`).
+Captured 2026-12-02 (capture run, routes in `shots.txt` of each set; plan files were `work/plan/questron/a-h.txt`):
+- [x] boot/title (6), menus and instructions (8), story (3), HUD and inventory (3)
+- [x] Geraldtown: weapons, armour, food, bank, three casino games (9 shots), bribe, prisoner, rob, kill self, death
+- [x] other towns: Hidden Port (transport), Free Town (roulette), Royal City, Lake Centre; Land of Evil: Bay Ridge
+  (magic shop), Swamp Fort (Bow Emporium), Snake Landing
+- [x] terrains of Questron and the Land of Evil, monsters on the map (8), cathedral gate and inside
+- [x] the Castle: courtyard, princess, doctor, king, prisoner, Mesron (3), map room (2)
+- [x] dungeon gates (3), the three dungeons (6 views), inventory, pick spell, xamine, climb, steal, monsters (4)
+- [x] Mantor's castle, Mantor speaks/attacks/dies, the book, the machine, eagle, welcome, victory march (4),
+  audience, Mesron, teleport, QUESTRON II, credits
+- [x] `start` set (30): power-on to the END save, honest
+- [ ] not taken: cathedral donation and holy water, Speak to wandering merchants, spells cast, traps, chest and
+  safe finds, rides on horse/raft/clipper, the urn routine, guards attacking
 
 ## Strategy and walkthrough notes
 - The serf starts weak (15 in every stat). Buy a WHIP (13) or SLING (8) in Geraldtown, armour later. Gold comes
@@ -157,6 +156,8 @@ NAME?" (letters arrive as capitals; the game keeps small letters: "Falcon" on th
 | Dungeon gate items | IRON KEY `PI%(8)`, DIAMOND RING `PI%(9)`: `poke:0D65=0001` / `poke:0D67=0001` at the `evil_*_gate` checkpoints | program (MAZE INITIALIZER 18000) | verified |
 | Mantor's castle | in `dungeon_mantor`: `poke:0A3A=8508000000` (LV=17), `poke:400C=1F` (ladder down under the player), `c` | program (MAZE DRIVER 8160) | verified |
 | Saved character on the dump | `<<KAZUO>>`: gold 2067, HP 91, food 234, time 438, riding a WAM LAMMA at (62,96), 4 weapons, 2 armours, rank PAGE: `MENU,3,w300,2,w300,shift+comma,shift+comma,type:KAZUO,shift+period,shift+period,enter,w1500,disk:2,esc,w1200` | disk 1 of the dump | verified (RONIN and Falcon: "never saved") |
+| Town and castle positions | `TOWN:X:Y+1:XH:YH+1` from `@s_outside` (with `w900` before a `TP`), then `TP:X:Y` and one step onto a shop square, `s` | townscan.py | verified (all towns of both lands) |
+| Endgame without dungeons | from `mantor_castle`: `poke:0DA1=0003` (3 magic powder), `h,1`, `TP:9:5,left`, `o` -> MANTOR DIES; `h,2` (book), `TP:25:10,down`, `o` -> machine; `TP:8:5,left`, `o`, `disk:2,esc` -> Questron (checkpoint `e_home`) | castle listing | verified |
 | Codes, debug menus | none found (no GameFAQs/TCRF access; program listing has none) | | |
 
 ### Saves (rom/saves/apple2/questron/, never committed)
@@ -195,7 +196,9 @@ hold for a character made with `NEWGAME` (and for one restarted from disk: the t
 - Dungeons of the Land of Evil need disk 3 ("DISK 2").
 - `cachecheck --flat leaves` (2026-12-02): 15/16 same; `castle` differs from the flat replay in the frame only
   (memory equal, cold == hit): its "WAIT HERE ONE MOMENT" line flashes, and the flash phase after a state load
-  differs. Shots on it reproduce; pick its frame with `!`. Idle screens pass turns by themselves (food drops).
+  differs. Shots on it reproduce; pick its frame with `!`.
+- `cachecheck --flat leaves` (capture run, 2026-12-02): 20/23 same; `castle`, `s_won` and `e_credits` differ
+  from the flat replay only, cold == hit; every shot on them passed a cold `--verify`. Idle screens pass turns by themselves (food drops).
 
 ## Checkpoints
 | Name | What |
@@ -207,6 +210,12 @@ hold for a character made with `NEWGAME` (and for one restarted from disk: the t
 | evil_catacombs_gate, evil_death_gate, evil_mantor_gate | standing on the dungeon squares, enter prompt |
 | dungeon_catacombs, dungeon_death, dungeon_mantor | level 1 of each dungeon |
 | mantor_castle | endgame room below Mantor's Mountain |
+| s_fight, s_won | start set: Maston Centaur after `PACE*24`; killed after 8 fight presses (18 gold) |
+| e_home | Mantor killed (powder poked, held, sprinkled on his square (8,5)), book recited at the machine (25,11) and on the exit square (7,5): back on Questron on a trained eagle at the Castle |
+| e_castle | END save, dismount, enter the Castle: WELCOME RYZ / THE KING IS WAITING |
+| e_baron | throne square (87,20) stepped on: victory march, BARON, MESRON REQUESTS AN AUDIENCE |
+| e_mesron | Mesron (87,54 -> left): the Book is evil, the teleport, GOOD LUCK |
+| e_credits | teleport square (95,50): QUESTRON II, character disk, final credits |
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -219,8 +228,13 @@ hold for a character made with `NEWGAME` (and for one restarted from disk: the t
 | discmaster.textfiles.com hint files | (search result) | unavailable (host not allowed); the search summary gave: clipper 2380 gold, Mesron in the Castle, eagle for Mantor's Mountain | 2026-12-02 |
 
 ## Open questions
-- Mesron's audience in the Castle (route from the courtyard, what Q2 and rank change) and the final scene after
-  "I AM YOUR TICKET OUT".
-- Which squares of Mantor's castle are Mantor (TC 72/73), the machine (74) and the exit (76).
+- ~~Mesron's audience and the final scene~~ solved 2026-12-02: Mesron stands at (86,53-55) of the Castle (code
+  68, TP:87:54,left, Speak): as a serf he appoints PAGE at once (IR is raised to 1 by the audience itself).
+  Ending chain: GF 1 (Mantor dead) -> throne square code 78 at (87,20) -> CONGRATS program (march, baron,
+  GF 2) -> Mesron (GF 3, teleport speech) -> square 48 at (95,50) -> TRANSACT 11000 -> credits.
+- ~~Mantor's castle squares~~: 72 (8,5) Mantor's death square (sprinkle there), 73 (19,5) Mantor speaks and
+  fights, 74 (24-26,11) the machine, 76 (7,5) the exit after the machine (castle map 30 wide at $4000).
+- Castle of Mesron squares (114 wide): 50 princess (67,28), 56 doctor (39,33-35), 58 king's audience (87,36),
+  67 map room (14-16,6-9), 64-66 prisoners (36-40,28), 69/70 entrance hints (52,65)/(54,65).
 - Cathedral interior (CATHEDRAL DRIVER) and the URN ROUTINE, GAMBLING ROUTINES programs: not yet listed.
 - Rank variable addresses (RA, IR) move: read them with `basic.py vars` in the state you need.
