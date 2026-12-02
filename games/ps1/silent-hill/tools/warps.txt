@@ -32,3 +32,10 @@ t_air_screamer | --map 10 --pos -62.0 30.0 --rot 0 --paper 1 --maps 2 --flags 1-
 s1_boiler2 | --map 3 --pos 20.6 -16.0 --rot 800 --paper 5 --maps 1e2 --flags 1-53,146,67
 t_dog_yard | --map 10 --pos -63.0 60.0 --rot 800 --paper 1 --maps 2 --flags 1-53,146
 t_dog_bite | --map 10 --pos -60.0 50.0 --rot a00 --paper 1 --maps 2 --flags 1-53,146
+# Interactions: Harry stands on the event's map point (map_points.h) facing the object; cross right after CONTINUE
+s1_tower_door | --map 3 --pos -13.1 -68.3 --rot 800 --paper 6 --maps 1e2 --flags 1-53,146,67
+s2_piano_keys | --map 4 --pos -99.7 19.9 --rot 400 --paper 7 --maps 1e2 --flags 1-53,146,67,71
+s2_hand_statue | --map 4 --pos -59.2 99.2 --rot 0 --paper 7 --maps 1e2 --flags 1-53,146,67
+s2_chemical | --map 4 --pos -101.0 100.4 --rot c00 --paper 7 --maps 1e2 --flags 1-53,146,67
+a1_phone | --map 5 --pos 23.2 145.4 --rot 0 --paper 10 --maps 1fe2 --flags 1-53,146,67-75
+a2_book | --map 6 --pos -59.35 141.7 --rot 0 --paper 11 --maps 1fe2 --flags 1-53,146,67-75

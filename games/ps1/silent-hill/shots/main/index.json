@@ -635,6 +635,84 @@
    "pixel_sha1": "84ca04772512b0bfb8286168b2d7134d3794d1db"
   },
   {
+   "id": "battle_dog_prowl",
+   "category": "battle",
+   "caption": "Old Silent Hill: a dog prowls in the fog of a back yard",
+   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_dog_prowl.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "9db1060f3546449e8d7db656ab0307e705f9de17"
+  },
+  {
+   "id": "battle_dog_shoot",
+   "category": "battle",
+   "caption": "Harry fires the handgun at a dog in the fog",
+   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_dog_shoot.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "913b6fb90fafd90c4ed085fffa2a0e6f46cd371a"
+  },
+  {
+   "id": "battle_dog_pounce",
+   "category": "battle",
+   "caption": "A dog leaps at Harry",
+   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,w40*4,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_dog_pounce.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "344e9846d7d702009b3084de291596e74e99df44"
+  },
+  {
+   "id": "battle_dog_leap",
+   "category": "battle",
+   "caption": "A dog jumps at Harry by a shed, blood flying",
+   "route": "sav:t_dog_bite,TITLE,CONTINUE,w150,w40*2,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_dog_leap.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "6a5b1d75f863e52174093a5c32aa89e6aae12184"
+  },
+  {
+   "id": "battle_dog_bite",
+   "category": "battle",
+   "caption": "Harry shoots as a dog bites him, blood spraying",
+   "route": "sav:t_dog_bite,TITLE,CONTINUE,w250,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_dog_bite.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "5a60f343c35c5ca7b97b08370e9becfc8f5d7ac9"
+  },
+  {
+   "id": "gameplay_air_screamer_perched",
+   "category": "gameplay",
+   "caption": "An Air Screamer perched at the end of a foggy alley",
+   "route": "sav:t_dogs4,TITLE,CONTINUE,w100,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_gameplay_gameplay_air_screamer_perched.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "4d8d071e9bba74cbe415d14176b77c9326786f22"
+  },
+  {
    "id": "env_school_corridor",
    "category": "gameplay",
    "caption": "Midwich Elementary School: a corridor with a bench and posters",
@@ -700,6 +778,32 @@
    "pixel_sha1": "aa9064d14d592e52dd21045e8563b36eea930a37"
   },
   {
+   "id": "system_tower_locked",
+   "category": "system",
+   "caption": "Courtyard: \"The tower door is locked.\"",
+   "route": "sav:s1_tower_door,TITLE,CONTINUE,w600,cross,w60,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_tower_locked.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "1994396a0a32d9f01c18c1028ef5463c5239ceca"
+  },
+  {
+   "id": "battle_clock_tower",
+   "category": "battle",
+   "caption": "A Grey Child at the foot of the clock tower",
+   "route": "sav:s1_tower1,TITLE,CONTINUE,w300,cross,w90,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_clock_tower.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "92286a36d975cee41c99a62bcfb385fb71fca900"
+  },
+  {
    "id": "gameplay_music_room",
    "category": "gameplay",
    "caption": "Music room: the grand piano and its chair",
@@ -713,6 +817,32 @@
    "pixel_sha1": "c5f0bc3739771836db63169d984731cadfd23b2c"
   },
   {
+   "id": "system_piano_keys",
+   "category": "system",
+   "caption": "Music room piano: \"There's some blood on some of the keys.....\"",
+   "route": "sav:s2_piano_keys,TITLE,CONTINUE,w600,cross,w60,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_piano_keys.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "bba17cabb2458e7e8a0ddd8f044a9259e7bfd3e4"
+  },
+  {
+   "id": "system_hand_statue",
+   "category": "system",
+   "caption": "Close look: \"Statue of an old man's hand.\"",
+   "route": "sav:s2_hand_statue,TITLE,CONTINUE,w600,cross,w60,w80*1,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_hand_statue.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "28ee2d858958a287f50976541c978b4a06c261f5"
+  },
+  {
    "id": "env_school_storeroom",
    "category": "gameplay",
    "caption": "School 2F: shelves of equipment by a door, flashlight on",
@@ -724,6 +854,19 @@
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-02",
    "pixel_sha1": "3db61e279a4d26221770bf430e00804f6bae8281"
+  },
+  {
+   "id": "system_take_chemical",
+   "category": "system",
+   "caption": "Lab: \"There is a Chemical. Take it?\" Yes / No",
+   "route": "sav:s2_chemical,TITLE,CONTINUE,w600,cross,w60,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_take_chemical.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "d23e2c7c9760b5cc211db60e4b8e7317eb629eb7"
   },
   {
    "id": "env_school_boiler",
@@ -765,6 +908,19 @@
    "pixel_sha1": "ccc4c017f3af62756e2a86c3d3f2977792a28255"
   },
   {
+   "id": "system_flashlight_off_creature",
+   "category": "system",
+   "caption": "Flashlight off in the toilets: the lit Grey Child is lost in blue darkness",
+   "route": "sav:s1_toilet,TITLE,CONTINUE,w300,circle,w30,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_flashlight_off_creature.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "4283823c298b4bc02a906b7d438cbd2ed1c18e4a"
+  },
+  {
    "id": "battle_school_classroom",
    "category": "battle",
    "caption": "Grey Children close in on Harry in a dark corridor",
@@ -791,17 +947,56 @@
    "pixel_sha1": "b95274693aa30bd9aaa1d6ba4c915fc43215efa6"
   },
   {
-   "id": "battle_clock_tower",
-   "category": "battle",
-   "caption": "A Grey Child at the foot of the clock tower",
-   "route": "sav:s1_tower1,TITLE,CONTINUE,w300,cross,w90,!",
+   "id": "map_school",
+   "category": "map",
+   "caption": "Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms",
+   "route": "sav:a1_corridor,TITLE,CONTINUE,w300,triangle,w90,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_map_map_school.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "f3e5a0f50d49d51e9fe8ab3a327ab4eb95acc3a0"
+  },
+  {
+   "id": "inventory_school",
+   "category": "inventory",
+   "caption": "Item ring later on: steel pipe, health drinks, first aid kit; health bar green",
+   "route": "sav:a1_corridor,TITLE,CONTINUE,w300,select,w90,!",
    "settled": false,
    "model": "ntsc-u",
    "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_clock_tower.png",
+   "file": "silent-hill_ps1_na_inventory_inventory_school.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-02",
-   "pixel_sha1": "92286a36d975cee41c99a62bcfb385fb71fca900"
+   "pixel_sha1": "9c652f835325a2a076fb149d726121d385095100"
+  },
+  {
+   "id": "inventory_radio",
+   "category": "inventory",
+   "caption": "Pocket radio, Off: \"emits static when monsters are near.\"",
+   "route": "sav:a1_corridor,TITLE,CONTINUE,w300,select,w90,left,w40,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_inventory_inventory_radio.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "1bad7799620ac18c5ecb154ae3ca341cc0635ef7"
+  },
+  {
+   "id": "inventory_flashlight_on",
+   "category": "inventory",
+   "caption": "Flashlight, On: \"One touch on/off switch.\"",
+   "route": "sav:a1_corridor,TITLE,CONTINUE,w300,select,w90,left,w40,left,w40,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_inventory_inventory_flashlight_on.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "95b4b98fff625628c300f50674e8cc61fc66a18e"
   },
   {
    "id": "env_otherworld_corridor",
@@ -895,17 +1090,43 @@
    "pixel_sha1": "fa6bbe01c65ad437331a4c784e3d2c7093a6133e"
   },
   {
-   "id": "map_school",
-   "category": "map",
-   "caption": "Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms",
-   "route": "sav:a1_corridor,TITLE,CONTINUE,w300,triangle,w90,!",
+   "id": "cutscene_phone",
+   "category": "cutscene",
+   "caption": "Otherworld school: a phone rings, Cheryl's voice: \"Daddy— help me—\"",
+   "route": "sav:a1_phone,TITLE,CONTINUE,w600,cross,w60,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_cutscene_cutscene_phone.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "638f2743a2bba47efddafaf175e03417a257dd06"
+  },
+  {
+   "id": "cutscene_phone_cheryl",
+   "category": "cutscene",
+   "caption": "Harry at the phone: \"Cheryl!\"",
+   "route": "sav:a1_phone,TITLE,CONTINUE,w600,cross,w60,w80*3,!",
    "settled": true,
    "model": "ntsc-u",
    "source": "shoot.py",
-   "file": "silent-hill_ps1_na_map_map_school.png",
+   "file": "silent-hill_ps1_na_cutscene_cutscene_phone_cheryl.png",
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-02",
-   "pixel_sha1": "f3e5a0f50d49d51e9fe8ab3a327ab4eb95acc3a0"
+   "pixel_sha1": "47c47af4bed6df563d0bc3af694e1e82fb358f08"
+  },
+  {
+   "id": "system_book_lizard",
+   "category": "system",
+   "caption": "Fairy-tale book: \"I will kill the lizard.\" (a hint for the Split Head fight)",
+   "route": "sav:a2_book,TITLE,CONTINUE,w600,cross,w60,w80*1,!",
+   "settled": true,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_system_system_book_lizard.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "56794d144a307b729877937ab4d28bbea906559c"
   },
   {
    "id": "battle_grey_children",
@@ -1036,84 +1257,6 @@
    "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
    "captured": "2026-12-02",
    "pixel_sha1": "a99e8644ab749aeacb100346f6fd897872374722"
-  },
-  {
-   "id": "battle_dog_prowl",
-   "category": "battle",
-   "caption": "Old Silent Hill: a dog prowls in the fog of a back yard",
-   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_dog_prowl.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "9db1060f3546449e8d7db656ab0307e705f9de17"
-  },
-  {
-   "id": "battle_dog_shoot",
-   "category": "battle",
-   "caption": "Harry fires the handgun at a dog in the fog",
-   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_dog_shoot.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "913b6fb90fafd90c4ed085fffa2a0e6f46cd371a"
-  },
-  {
-   "id": "battle_dog_pounce",
-   "category": "battle",
-   "caption": "A dog leaps at Harry",
-   "route": "sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,w40*4,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_dog_pounce.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "344e9846d7d702009b3084de291596e74e99df44"
-  },
-  {
-   "id": "battle_dog_leap",
-   "category": "battle",
-   "caption": "A dog jumps at Harry by a shed, blood flying",
-   "route": "sav:t_dog_bite,TITLE,CONTINUE,w150,w40*2,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_dog_leap.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "6a5b1d75f863e52174093a5c32aa89e6aae12184"
-  },
-  {
-   "id": "battle_dog_bite",
-   "category": "battle",
-   "caption": "Harry shoots as a dog bites him, blood spraying",
-   "route": "sav:t_dog_bite,TITLE,CONTINUE,w250,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_battle_battle_dog_bite.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "5a60f343c35c5ca7b97b08370e9becfc8f5d7ac9"
-  },
-  {
-   "id": "gameplay_air_screamer_perched",
-   "category": "gameplay",
-   "caption": "An Air Screamer perched at the end of a foggy alley",
-   "route": "sav:t_dogs4,TITLE,CONTINUE,w100,!",
-   "settled": false,
-   "model": "ntsc-u",
-   "source": "shoot.py",
-   "file": "silent-hill_ps1_na_gameplay_gameplay_air_screamer_perched.png",
-   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
-   "captured": "2026-12-02",
-   "pixel_sha1": "4d8d071e9bba74cbe415d14176b77c9326786f22"
   }
  ]
 }

@@ -9,7 +9,8 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
 - **Start:** `python3 tools/play.py start silent-hill --name silent-hill --route @cafe_knife` (cafe, all items) or
   `@town_street` (Old Silent Hill streets, control). Needs `rom/silent-hill.chd`, `rom/bios/scph5501.bin`. ~400
   frames/s; the whole chain from power-on builds in ~5 min. `--jobs 2`, one PS1 run at a time.
-- **Sets (2026-12-01):** `start` 35 shots (power-on to the first save, honest), `main` 48 shots; both verified.
+- **Sets (2026-12-02):** `start` 35 shots (power-on to the first save, honest), `main` 96 shots (48 + school,
+  Otherworld school, Split Head, dogs, flashlight off/on); both verified.
 - **Checkpoint chain (honest: real turns and walks, no pokes, up to `cafe_radio`):** `title` -> `start` ->
   `chase` -> `alley_entry` -> `alley_gate` -> `alley_dark` -> `alley_lighter` -> `alley_corpse` -> `cafe_wake` ->
   `cafe_gun` -> `cafe` -> `cafe_counter` (drink, flashlight) -> `cafe_map` -> `cafe_saved` (first save) ->
@@ -35,10 +36,19 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   (map index, x/z, heading, flags, items; checksum fixed); `sav:NAME,TITLE,CONTINUE,w300,!` loads it through the
   game's own CONTINUE: area, creatures and lighting as the game sets them up. Saves are listed in
   `tools/warps.txt` (`mksave.py --table` rewrites `saves/`). Maps: 3 school 1F, 4 school 2F, 5 Otherworld school
-  1F, 6 Otherworld 2F/roof, 8 Split Head, 10 Old Silent Hill. Checkpoints `school`, `otherworld_school`,
-  `school_boss`, `town_dogs`.
-- **Open:** dogs and other creatures, the school, the flashlight in the dark, knife attack, the Status tab
-  (health colours), Controller Config; town warps through the save block (mapIdx 800BCAD8) not tried.
+  1F, 6 Otherworld 2F/roof, 8 Split Head, 10 Old Silent Hill (all 43: decompilation `include/bodyprog/map/map.h`).
+  Checkpoints `school`, `otherworld_school`, `school_boss`, `town_dogs`. Pick x/z from the decompilation's
+  `src/maps/mapN_sNN/chara_spawns.h` (creatures) and `map_points.h` (doors, objects): open ground there; a spot
+  over a building puts Harry on its roof (y -6, out of view). New save = a line in `warps.txt`, then preview.
+- **Examine = stand on the map point:** cross works right after CONTINUE (`w600,cross,w60`) only with Harry
+  exactly on the event's map point (map_events.c -> mapPointIdx -> map_points.h) and facing the object; one unit
+  off, nothing. Lists: `games/ps1/silent-hill/tools/events.py mapN_sNN`.
+- **Creatures:** Old Silent Hill spawns nothing until flag 146 (scene outside the cafe); dogs then appear at
+  the spawn points (RAM 800F1CAC: 3 tables x 2 groups x 16 x 12 bytes; group 1 = dogs). Grey Children spawn
+  in both schools on load. Split Head: in `boss`, after `w800` walk back (`down:90`): it rises at +60..+110.
+- **Flashlight:** circle toggles it (verified); the item ring shows On/Off. Radio static is sound only.
+- **Open:** Larval Stalkers and Creepers (not at their spawn points), the Split Head kill, later areas (any map
+  is one warp save away), knife/pipe attacks, the Status tab (health colours), Controller Config.
 
 ## Identity
 | Field | Value |
@@ -105,7 +115,8 @@ Input timing: default press (hold 8, wait 40) works in menus. Text is typed: one
 
 ## Shot plan
 Done 2026-12-01: everything below except the items marked open (see `shots/main/index.md`, `shots/start/index.md`).
-Open: `system_flashlight`, `system_health_states` (pokes did not change the ring picture), `battle_knife`, dogs.
+Open: `system_health_states` (pokes did not change the ring picture), `battle_knife`. Done 2026-12-02:
+flashlight off/on, dogs, Midwich school (fog and Otherworld), Split Head (see the four targets below).
 Main set targets (ids, category, how to reach). Routes go into `shots.txt` (plan lines are there as comments).
 - [ ] `boot_konami`, `boot_kcet` - boot - power-on `w1500` / `w1800`
 - [ ] `boot_warning` - boot - content warning ~`w1150`
@@ -127,7 +138,13 @@ Main set targets (ids, category, how to reach). Routes go into `shots.txt` (plan
 - [ ] `system_pickup_prompt` - system - "There is a Flashlight. Take it?" (route of `cafe_items` cut at the prompt)
 - [ ] `map_town` - map - `poke:800BCB98=ffff,triangle` (Old Silent Hill map), with markings `800BCC08`
 - [ ] `system_no_map` - system - `@start,triangle` ("I don't have the map for this place.")
-- [ ] `system_flashlight` - system - flashlight on/off in a dark place (circle)
+- [x] `system_flashlight_off`, `system_flashlight_off_creature`, `gameplay_dark_lobby` - flashlight off/on in the dark (circle)
+- [x] school (fog): `env_school_*`, `gameplay_clock_tower`, `system_tower_locked`, `system_piano_keys`, `system_hand_statue`,
+  `system_take_chemical`, `battle_school_*`, `map_school` (warp saves `s1_*`, `s2_*`)
+- [x] Otherworld school: `env_otherworld_*`, `gameplay_otherworld_*`, `cutscene_phone*`, `system_book_lizard`,
+  `battle_grey_child*`, `gameover_tips_surrounded`; boss `boss_fire_pit`, `boss_split_head_*` (warp saves `a1_*`, `a2_*`, `boss`)
+- [x] dogs: `battle_dog_*` (warp saves `t_dog_yard`, `t_dog_bite`); `gameplay_air_screamer_perched`
+- [ ] Larval Stalker, Creeper, Split Head's death, the radio On in a creature room (sound only)
 - [ ] `system_health_states` - inventory - status portrait at full / orange / red (poke 800BA0BC)
 - [ ] `battle_air_screamer`, `battle_knife`, `battle_handgun` - battle - after the cafe (open)
 - [ ] `gameover_death` - gameover - poke health 0 during a fight (open)
@@ -178,6 +195,9 @@ No names to enter.
 | 800B9FC0 | | g_SysWork (decompilation): player record at +0x4C (800BA00C), NPC records from +0x1A0 (800BA160), 0x128 bytes each | decomp, health offset verified |
 | 800BA210 | 4 | NPC 0 health, Q19.12 (Air Screamer 477.9 = 0x1DE444; handgun hit ~105) | decomp + RAM (falls with hits) |
 | 800BCA34 + | | savegame block (decompilation `s_Savegame`): +0xA4 mapIdx, +0xA5 room, +0xAA equipped weapon (A0 handgun), +0x164 maps, +0x168 event flags (flag n = bit n%32 of word n/32) | decomp, equipped byte verified |
+| 800F1CAC | 3 x 32 x 12 | Old Silent Hill (map 10) spawn tables, s_SpawnInfo {x, chara, rot, flags, difficulty, z}; table by zone flags 172-174, group 0 Air Screamers, group 1 dogs | decomp map2_s00.c + dump |
+| 800BCAE0 | 4 | item toggles (save +AC): bit 0 radio on, bit 1 flashlight off | decomp |
+| 800BCC78 / 800BCC80 | 4 each | saved x / z (save +244 / +24C), heading +248 | decomp, used by mksave.py |
 | 800BCBA0 | 4 | event flags 32-63: 35 knife, 36 flashlight, 37 radio, 38 map, 43 knife+map, 45/50/52 Air Screamer scene, 48 Air Screamer died, 51 its death scene played | decomp, each seen set in play |
 
 ## Emulation notes
@@ -199,7 +219,7 @@ scouting (not committed): `alley_end`, `alley_sw`.
 | Web search summary (StrategyWiki controls) | https://strategywiki.org/wiki/Silent_Hill/Controls | default controls (page 403) | 2026-12-01 |
 | TCRF, GameFAQs, StrategyWiki, gamehacking.org | tcrf.net/Silent_Hill etc. | unavailable (403) | 2026-12-01 |
 | silenthillmemories.net, video-games-museum.com, gamerevolution.com | | not allowed in this environment (DNS) | 2026-12-01 |
-| shdecompilations/silent-hill-decomp (GitHub) | https://github.com/shdecompilations/silent-hill-decomp | would give every RAM structure; not attached to this session | 2026-12-01 |
+| shdecompilations/silent-hill-decomp (GitHub) | https://github.com/shdecompilations/silent-hill-decomp | save block layout and checksum, map indexes, event flags, spawn lists, map points (read-only clone outside the repo; no code copied) | 2026-12-02 |
 
 ## Open questions
 - (2026-12-01, capture) Leaving the cafe: solved (knife + map, door, fight, radio, door). Still open below.
@@ -207,4 +227,5 @@ scouting (not committed): `alley_end`, `alley_sw`.
   no event and no door; try cross at the doors by hand (the two glass doors by the window, `cafe` frame).
 - Weapon controls (R2 + cross) and the flashlight toggle are source only.
 - Item id table beyond A0/80/20; ammo ids.
-- The decomp (GitHub, above) would give the warp variables (overlay/room in 800BCAD8 suggest a load-by-save warp).
+- ~~The decomp would give the warp variables~~: done 2026-12-02, warp saves (`tools/mksave.py`).
+- Why a few spawn points show no creature (Larval Stalkers are invisible in the fog school? Creepers need a flag?).
