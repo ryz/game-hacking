@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-12-01 (3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-12-02 (warps through Continue; 2026-12-01: 3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -57,6 +57,12 @@ edit anything outside the game's folder.
    go @cp "go X Z; face A"` turns position and heading into honest turn and run tokens (game.json "walk"), and
    read the room's collision data before walking among furniture (Silent Hill PS1 2026-12-01: ~40 calls lost
    in the cafe).
+   **Late areas through the game's own Continue.** Where a save layout is known (an open-source
+   reimplementation or a fan decompilation's save loader), write a save with map, position, flags and items
+   (checksum recomputed, a script rebuilds every warp save from a table) and load it with Continue: the game
+   sets up the area, its creatures and lighting itself. Take positions from the game's own spawn and trigger
+   data and peek the height: a spot over a building lands on its roof (Master of Orion DOS 2026-11-30;
+   Silent Hill PS1 2026-12-02: 33 warp saves, every map loaded first try).
    **A port of the game is already captured** (another platform's set): convert its routes with a script
    (position format, warp macro, waits) and preview them in bulk before exploring (Might and Magic I and II
    Apple II, 2026-11-20).

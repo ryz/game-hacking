@@ -124,6 +124,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - Silent Hill (PS1), run 2: school, Otherworld school, dogs, darkness
+- Task: extend Silent Hill `main` with the Otherworld school, the normal school, dogs and darkness via warps.
+- Worked: warps as save blocks (layout from the decompilation, XOR checksum recomputed, `tools/mksave.py` + `warps.txt` rebuild all 33 byte for byte) loaded through CONTINUE: every map loaded first try with creatures and lighting; surveys from the decompilation's spawn and map-point lists, one preview sheet each, found dogs, Grey Children, a Larval Stalker and Split Head in ~10 previews; timeline variants in one preview picked action frames.
+- Friction: cross did nothing near objects until Harry stood exactly on the trigger point (~4 calls); town warp spots over buildings put Harry on roofs (~2 calls); early surveys did not peek y.
+- Proposed rule change: emulator README "RAM" / skill 3D note: save-block warps through the game's Continue before in-RAM warps, positions from spawn/trigger data, peek the height; 3D examine: stand on the trigger point.
+- Corrected: none so far (coordinator re-verifies main from an empty cache). The agent did not look at its opening cachecheck sheet. Not captured: Creepers, Split Head's death, melee, boiler/Golden Sun messages; radio static is sound only.
+- Status: Continue-warp lesson promoted 2026-12-02 into skill.md step 3 (second case after Master of Orion; its line left feedback.md); trigger-point lesson open in feedback.md.
+
 ### 2026-12-01 - Silent Hill (PS1)
 - Task: capture ps1/silent-hill sets `start` and `main`, lenses, playbook; start chain played honestly.
 - Worked: the fan decompilation (`shdecompilations/silent-hill-decomp`, cloned outside the repo) found the cafe exit in a few calls (the map's event table: door needs knife and map; item-take code gave the order) and the creature's health address with no search; closed-loop turns (read angle, press, re-read) converted the alley checkpoints to real turns with identical end positions.

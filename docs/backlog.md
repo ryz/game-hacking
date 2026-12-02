@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `shoot.py --verify` without the work set's pictures (deleted `work/shots/...`) says "no reference, use --published" instead of MISMATCH for every shot | 1 | coordinator 2026-12-02 (Silent Hill: 0/98 "mismatch" after deleting the work set; 98/98 with --published) |
 | `preview.py --timeline` can hold a button across its frames (running in 3D games) | 1 | Silent Hill PS1 scout 2026-12-01 |
 | `play.py find`/`dump`/`diff` over DOS extended memory (100000-400000) for DOS/4GW games | 1 | ShadowCaster scout 2026-12-01 (wrote `games/dos/shadowcaster/tools/scanram.py` etc.) |
 | `play.py export` on DOS leaves out files byte-identical to files in the game ZIP (copies made by BOOT) | 1 | ShadowCaster scout 2026-12-01 |

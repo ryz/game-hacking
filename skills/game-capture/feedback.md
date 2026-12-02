@@ -76,5 +76,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   decoding exits or events: one sheet shows each place and any monster that walks up (Amberstar DOS, 2026-11-30: first fight found).
 - **Town or menu pointers not drawn on settled frames:** watch money/inventory RAM on every menu route; one extra
   key after a message can act on the next line (MechWarrior DOS, 2026-11-30: an extra `down` sold a mech).
-- **Save layouts from open-source reimplementations** (1oom, OpenXcom, ...): their save loader gives the full layout; save edits plus
-  the game's Continue reach late-game screens in one turn. raw.githubusercontent.com works when the GitHub API does not (Master of Orion DOS, 2026-11-30).
+- **3D examine prompts:** stand on the event's trigger point itself (from the map's event data), not merely
+  near the object: cross does nothing a step away (Silent Hill PS1, 2026-12-02, ~4 calls).

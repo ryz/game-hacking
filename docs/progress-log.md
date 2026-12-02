@@ -2,6 +2,16 @@
 
 Append-only, newest first.
 
+## 2026-12-02 - Silent Hill: school, Otherworld school, dogs, darkness
+- Owner's request: dogs, stuff in the dark, Midwich school and its alternate dimension. Capture run 2: `main` 48 -> 98
+  (fog and Otherworld school, Split Head, Grey Children, a Larval Stalker, dogs in Old Silent Hill, flashlight on and
+  off, the phone call). Warps are save blocks (layout from the fan decompilation, checksum recomputed) loaded
+  through the game's own CONTINUE: 33 warp saves rebuilt by `tools/mksave.py --table`. Old Silent Hill spawns
+  nothing until flag 146 (the scene outside the cafe): why run 1 met no creatures.
+- Coordinator: `--verify --published` 98/98 from an empty cache; new shots looked at. Silent Hill game.json gets the
+  shared walker's "walk" block. Skill: Continue-warp lesson promoted (second case).
+- Open: Creepers, Split Head's death, melee, later areas (church, hospital) reachable with the same warp saves.
+
 ## 2026-12-02 - Shared walker `tools/walk.py`
 - Backlog wish asked by three runs (Amberstar scout, Silent Hill scout and capture), built before the next dispatch
   for another game. `game.json` "walk" names the position/heading watches and the controls. `go` steers with real

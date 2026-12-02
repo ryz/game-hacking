@@ -17,7 +17,10 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   `cafe_knife` (drink, knife) -> `cafe_door` (radio scene starts) -> `cafe_fight` -> `cafe_armed` (handgun
   equipped) -> `cafe_killed` (8 hits) -> `cafe_radio` -> `town_cafe` (door reached by a position poke, see
   traps) -> `town` -> `town_street`. `continue` = CONTINUE from `saves/01_first_save.sav`.
-- **Steering helpers:** `games/ps1/silent-hill/tools/nav.py ROUTE "go X Z; face ANG; t TOKENS"` plays a plan with
+- **Steering (2026-12-02):** the shared `python3 tools/walk.py silent-hill go ROUTE "go X Z; face ANG; t TOKENS"`
+  (game.json "walk"; `map ROUTE --act [--poke]` surveys an area) replaces the game's own nav.py/explore.py, which
+  stay for reference. Checked from @start: a route it prints replays to the same position and heading.
+- **Old steering helpers:** `games/ps1/silent-hill/tools/nav.py ROUTE "go X Z; face ANG; t TOKENS"` plays a plan with
   real turns and walks and prints the tokens (x/z in game units; heading hex, 0 north +z, 400 east, left lowers
   it; ~30-34 units per frame of turning). `tools/steer.py CP` converts a checkpoint that pokes the heading.
   Walking (`up`) is slow (~0.008 units a frame); run (`square+up`) for anything over half a unit.
