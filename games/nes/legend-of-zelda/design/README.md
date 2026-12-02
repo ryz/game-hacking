@@ -1,4 +1,4 @@
-# legend-of-zelda - design reference
+# The Legend of Zelda (NES) - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,17 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Top-down action-adventure (Nintendo, Famicom Disk System 1986, NES 1987) **(source)**. Link explores an open
+overworld of 16x8 screens that scroll one at a time (room 77 is the start, a sword cave beside it) **(verified:
+`start`, `cave_sword`)** and nine underground dungeons called Levels, each a grid of single-screen rooms with
+locked doors, keys, a map, a compass, a boss and a piece of the Triforce of Wisdom **(verified: `l1`, `l1_boss`;
+source for the contents)**. The core loop: find a Level entrance on the overworld (some hidden behind bombable
+walls, burnable bushes or the recorder's tune), fight through its rooms with the sword and B-button items, take
+the item it holds and the Triforce piece from its boss; Level 9 (Death Mountain) opens only with all eight pieces
+**(source)**. Health is hearts (3 at the start, up to 16 with heart containers) **(verified: 3 at `start`)**; rupees
+buy items in caves **(source)**. Saving is on the battery: Save on the CONTINUE / SAVE / RETRY screen after a death
+**(verified: `s_saved`)**. Finishing the game opens a harder Second Quest with new dungeon layouts, also started at
+once by registering the name ZELDA **(verified: `q2_zelda`, `q2_file`; quest layouts source)**.
 
 ## Documents
 | Document | Covers |
@@ -38,5 +47,7 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
      enemies.md (+ table), economy.md (money, shops, prices), world.md (areas, map, secrets), modes.md. -->
 
 ## Sources
+- Instruction manual (NES, NA) and Zelda Dungeon / Zelda Universe walkthroughs: see `../playbook.md` Sources.
+- Fan disassembly aldonunez/zelda1-disassembly (game modes, level data): see `../playbook.md` Sources.
 | Source | URL | Used for |
 |---|---|---|

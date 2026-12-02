@@ -1,0 +1,20 @@
+# id | category | caption | route        (set start: honest play from power-on to the first save; checkpoints s_*)
+# shoot.py legend-of-zelda start --list games/nes/legend-of-zelda/shots-start.txt   (copy to the work set first)
+# Plan from the scout 2026-12-02: each route below was built and seen (cachecheck sheet); room 68, room 58 and the
+# moment of death are between checkpoints: pick frames with preview.py --timeline.
+01_title | title | Title screen: THE LEGEND OF ZELDA, PUSH START BUTTON | @title
+02_story | cutscene | Story: Ganon, the Triforce of Wisdom in 8 units, go find them | TITLE,w1350,!
+03_select_empty | menu | Select screen, all three files empty | TITLE,start,w60
+04_register | menu | Register your name: the letter grid | TITLE,start,w60,start,w60
+05_register_ryz | menu | RYZ typed into the first file | @title,start,w60,start,w60,down,right*6,a,down,left*4,a,right,a,w20
+06_select_ryz | menu | Select screen: RYZ, 0 deaths, three hearts | @fileselect
+07_start | gameplay | First control: Link on the start screen, no sword | @start
+08_cave | dialogue | Old man: IT'S DANGEROUS TO GO ALONE! TAKE THIS. | @cave_sword
+09_sword | gameplay | Link holds up the sword | @cave_sword,right:6,up:50,w20,!
+10_sword_slot | gameplay | Sword in the A box, the old man gone | @sword
+11_east | gameplay | One screen east: a field of bushes | @s_east
+12_lake | gameplay | Four screens north: a Zora in the lake, an Octorok ahead | @s_lake
+13_dying | gameplay | Last heart lost: the screen turns red, Link spins | @s_dying,w12*2,!
+14_gameover | gameover | CONTINUE / SAVE / RETRY | @s_gameover
+15_save_choice | save | Select moves the heart to SAVE | @s_gameover,select
+16_saved | save | Saved: back on the Select screen, RYZ with 1 death | @s_saved

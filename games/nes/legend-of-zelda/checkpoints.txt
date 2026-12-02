@@ -1,3 +1,23 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
-# title | Title screen, settled | TITLE,settle
+# --- honest chain (also the start set): power-on, registration, sword, walk toward Level 1, first death, SAVE
+title | Title screen (waterfall animates: no settle) | TITLE,!
+fileselect | File select: slot 1 RYZ registered (0 deaths, 3 hearts), cursor on it | @title,REGISTER,settle
+start | Overworld start screen (room 77), first control, 3 hearts, no sword | @fileselect,NEWGAME,settle
+cave_sword | Sword cave: old man, IT'S DANGEROUS TO GO ALONE! TAKE THIS., sword on the floor | @start,left:38,up:60,w60,settle,w120,settle,w180,settle
+sword | Sword taken in the cave (A button: wooden sword), Link still in the cave | @cave_sword,right:6,up:50,w120,settle
+s_east | Start set: room 78 east of the start, bush grid, Link at the west edge | @sword,down:60,w20,down:40,right:130,w60,settle,down:24,right:130,w60,settle,down:28,right:100,w60,settle,up:6,right:60,w60,settle,w30,settle
+s_lake | Start set: room 48, lake with a Zora, Octorok in front of Link (2.5 hearts) | @s_east,right:80,up:110,w60,settle,up:110,w60,settle,up:40,w60,settle,up:120,w60,settle,right:27,up:80,w60,settle,w30,settle
+s_dying | Start set: room 38 (bridge west to Level 1), Link hit to death, death sequence begins | @s_lake,a,w10,a,w10,up:110,w60,settle,up:40,w60,settle,up:30,w20,settle
+s_gameover | Start set: CONTINUE / SAVE / RETRY after the first death | @s_dying,w300,settle
+s_saved | Start set: SAVE chosen (Select moves the heart); file select, RYZ 1 death | @s_gameover,select,settle,start,w120,settle
+# --- warped (main set): KIT = realistic mid-game inventory; WARP:LL:RR = load level LL (00 overworld room RR, else RR=FF)
+kit | Start screen with the KIT inventory (6 hearts, 87 rupees, bow, candle, boomerang, bombs, 1 Triforce piece) | @start,KIT,w30,settle
+ow_l1 | Overworld room 37: Level 1 entrance (tree trunk on the lake island), KIT | @kit,WARP:00:37,w30,!
+l1 | Level 1 (The Eagle) first room 73, map and compass of Level 1, KIT | @start,KIT,poke:0667=01,poke:0668=01,WARP:01:FF,up:30,w30,settle
+l1_boss | Level 1 boss room 35: Aquamentus, Link at the south door (KIT) | @start,KIT,poke:0667=01,poke:0668=01,ROOM:01:35,up:24,w40,!
+gameover | CONTINUE / SAVE / RETRY reached by forcing the death mode (12=11) in Level 1 | @l1,poke:0011=00,poke:0013=00,poke:0012=11,w600,settle
+q2_file | File select: RYZ in the second quest (quest flag poked; sword icon by the name) | @fileselect,poke:062D=01,poke:651B=01,w30,settle
+q2_start | Second quest start screen (same screen as the first quest) | @q2_file,NEWGAME,settle
+q2_l1 | Second quest Level 1 first room, KIT | @q2_start,KIT,WARP:01:FF,up:30,w30,settle
+q2_zelda | Register screen with the name ZELDA typed (the official second-quest trick) | @title,ZELDA,!

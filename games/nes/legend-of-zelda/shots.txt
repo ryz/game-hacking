@@ -1,6 +1,41 @@
 # id | category | caption | route
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/nes/legend-of-zelda/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# The plan for the main set (scout 2026-12-02: every route below was previewed; more targets without routes are
+# in playbook.md "Shot plan"). play.py snap writes captured shots to work/shots/nes/legend-of-zelda/<set>/shots.txt.
+# The start set's plan is shots-start.txt (shoot.py legend-of-zelda start --list games/nes/legend-of-zelda/shots-start.txt).
+title_screen | title | Title screen: THE LEGEND OF ZELDA, waterfall, PUSH START BUTTON | @title
+cutscene_story | cutscene | Story: Ganon stole the Triforce of Power, Zelda split the Triforce of Wisdom | TITLE,w1350,!
+menu_select_empty | menu | Select screen: three empty files, Register your name, Elimination mode | TITLE,start,w60
+menu_register | menu | Register your name: RYZ typed on the letter grid | @title,start,w60,start,w60,down,right*6,a,down,left*4,a,right,a,w20
+menu_select | menu | Select screen: RYZ, 0 deaths, three hearts | @fileselect
+gameplay_start | gameplay | Start screen: Link alone, cave entrance up and to the left | @start
+dialogue_sword | dialogue | Old man: IT'S DANGEROUS TO GO ALONE! TAKE THIS. | @cave_sword
+gameplay_sword | gameplay | Link holds up the sword in the old man's cave | @cave_sword,right:6,up:50,w20,!
+hud_overworld | hud | Overworld HUD: map, 87 rupees, keys, bombs, B and A items, six hearts | @kit
+inventory_subscreen | inventory | Inventory: boomerang, bombs, bow and arrow, candle, recorder, potion; Triforce | @kit,MENU,!
+inventory_level1 | inventory | Inventory in Level 1: MAP and COMPASS held, no rooms explored yet | @l1,MENU,!
+gameplay_l1_entrance | gameplay | Level 1 entrance: the hollow tree on the lake island | @ow_l1
+env_l1_first_room | gameplay | Level 1 (The Eagle): first room, statues, map on the HUD | @l1
+boss_aquamentus | boss | Level 1: Aquamentus and its fireballs | @l1_boss,!
+gameover_continue | gameover | CONTINUE / SAVE / RETRY with the power-off caution | @gameover
+menu_q2_register | menu | Register your name: ZELDA, the name that starts the Second Quest | @q2_zelda
+menu_q2_select | menu | Select screen: a sword beside RYZ marks the Second Quest | @q2_file
+env_ow_level2 | gameplay | Overworld: Level 2 entrance among green trees | @kit,WARP:00:3C,w30,!
+env_ow_level3 | gameplay | Overworld: Level 3 entrance in a clearing, a Tektite close by | @kit,WARP:00:74,w30,!
+env_ow_level4 | gameplay | Overworld: Level 4 entrance between two rivers | @kit,WARP:00:45,w30,!
+env_ow_graveyard | gameplay | Overworld: the graveyard, rows of headstones and a Ghini | @kit,WARP:00:21,w30,!
+env_ow_death_mountain | gameplay | Death Mountain: Lynels among the rocks | @kit,WARP:00:05,w30,!
+env_ow_desert | gameplay | Overworld: sand flats with Leevers | @kit,WARP:00:2A,w30,!
+env_ow_lake | gameplay | Overworld: the lake shore below the forest | @kit,WARP:00:47,w30,!
+env_ow_coast | gameplay | Overworld: rocky coast in the south-east | @kit,WARP:00:7B,w30,!
+env_ow_forest | gameplay | Overworld: forest maze with Octoroks | @kit,WARP:00:6D,w30,!
+env_level2 | gameplay | Level 2 (The Moon): first room in blue | @start,KIT,WARP:02:FF,up:30,w30
+env_level9 | gameplay | Level 9 (Death Mountain): first room in grey | @start,KIT,WARP:09:FF,up:30,w30
+boss_dodongo | boss | Level 2 boss room: Dodongo | @start,KIT,poke:0657=02,ROOM:02:0E,up:24,w40,!
+boss_manhandla | boss | Level 3 boss room: Manhandla | @start,KIT,poke:0657=02,ROOM:03:4D,up:24,w40,!
+boss_gleeok | boss | Level 4 boss room: Gleeok with two heads | @start,KIT,poke:0657=02,ROOM:04:13,up:24,w40,!
+boss_digdogger | boss | Level 5 boss room: Digdogger | @start,KIT,poke:0657=02,ROOM:05:24,up:24,w40,!
+boss_gohma | boss | Level 6 boss room: Gohma | @start,KIT,poke:0657=02,ROOM:06:1C,up:24,w40,!
+system_bomb | system | A bomb laid on the overworld goes off | @kit,poke:0656=01,b,w20,!
+system_boomerang | system | The boomerang thrown from the B button | @kit,b,w10,!

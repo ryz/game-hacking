@@ -44,3 +44,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   `if not exist F copy nul F`, never `type nul > F` (Questron II, 2026-11-30).
 - **Real-time 3D combat with no enemy in sight:** stop hand-searching after about 20 calls; write down the
   object-table leads for the capture run and move on (MechWarrior DOS, 2026-11-30: ~40 calls, no enemy).
+- **Warps poked inside a sub-area** (cave, shop, building) can leave the character frozen: warp from plain field
+  play (Legend of Zelda, 2026-12-02).

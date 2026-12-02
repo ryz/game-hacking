@@ -3,7 +3,7 @@ skill: game-scout
 project: all games (shared tools at the repo root)
 summary: Research a newly registered game (controls, structure, strategy, shortcuts) into its playbook and verify the basics in the emulator.
 access: write (games/<platform>/<slug>/ except shots/, work/scout/<slug>/)
-updated: 2026-12-01 (explorer before hand search, fan decompilations)
+updated: 2026-12-02 (game-mode warps from disassemblies)
 ---
 
 # Game scout - research a game before anyone plays it
@@ -35,7 +35,8 @@ do not capture the database set (that is `game-capture`), but you do create the 
      differences. Often the fastest way to reach late content.
    - **Data Crystal** (datacrystal.tcrf.net): RAM maps, ROM maps.
    - **Fan decompilations** on GitHub (search `<title> decomp`): public repositories clone without attaching
-     (`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 URL ../<name>`); headers give RAM layouts, item ids, warp variables.
+     (`GIT_LFS_SKIP_SMUDGE=1 git clone --depth 1 URL ../<name>`); headers give RAM layouts, item ids, warp variables. Look for the game-mode / level-load variable
+     first: forcing "load level" with the level number poked is the cleanest warp (Legend of Zelda, 2026-12-02).
    - GameShark / Game Genie code lists (GameFAQs "Cheats", gamehacking.org). NES: no GameShark (use `freeze:`), Game Genie rules in `docs/emulator/nes.md`. GB GameShark `01VVAAAA` = write VV
      to address AAAA, low byte first: use as `gs:` tokens; Game Genie codes go into a `rom:` variant.
    - **Saves:** GameFAQs game pages often have a "Saves" section (100% / late-game battery saves). Fetch the

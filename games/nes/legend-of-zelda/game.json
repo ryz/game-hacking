@@ -1,6 +1,9 @@
 {
   "slug": "legend-of-zelda",
-  "title": "legend-of-zelda",
+  "title": "The Legend of Zelda",
+  "edition": "NES (USA, Rev 1)",
+  "work": "scouted 2026-12-02: boot macros, 19 checkpoints (honest start chain to the first save, warps to any level/room, Second Quest), RAM map, plans for main (35) and start (16); not captured",
+  "open": "capture main and start; shops and NPC caves, items in use (candle, arrows, recorder), Triforce pickup, Level 9 and Ganon, ending, Second Quest differences",
   "platform": "nes",
   "region": "na",
   "model": "ntsc",
@@ -28,6 +31,52 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "TITLE": "w90",
+    "REGISTER": "start,w60,start,w60,down,right*6,a,down,left*4,a,right,a,w20,select*3,w20,start,w60",
+    "NEWGAME": "start,w120",
+    "WARP": "poke:0010={0},poke:0526={1},poke:0011=00,poke:0013=00,poke:0012=02,w300",
+    "MENU": "start,w90",
+    "UNMENU": "start,w90",
+    "KIT": "poke:0657=01,poke:0658=05,poke:0659=01,poke:065A=01,poke:065B=01,poke:065C=01,poke:065E=01,poke:0662=01,poke:0665=01,poke:0674=01,poke:066D=57,poke:066E=02,poke:066F=54,poke:0670=80,poke:0671=01,poke:0656=00",
+    "ZELDA": "start,w60,start,w60,down*2,right*3,a,up*2,right,a,down,left*4,a,up,right*3,a,left*3,a,w20",
+    "ROOM": "poke:0010={0},poke:0011=00,poke:0013=00,poke:0012=02,freeze:6BAD={1},w10*30,unfreeze,w200"
+  },
+  "ram": {
+    "mode": {
+      "addr": "0012",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "level": {
+      "addr": "0010",
+      "size": 1
+    },
+    "room": {
+      "addr": "00EB",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "0070",
+      "size": 1
+    },
+    "y": {
+      "addr": "0084",
+      "size": 1
+    },
+    "hearts": {
+      "addr": "066F",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "rupees": {
+      "addr": "066D",
+      "size": 1
+    },
+    "sword": {
+      "addr": "0657",
+      "size": 1
+    }
+  }
 }

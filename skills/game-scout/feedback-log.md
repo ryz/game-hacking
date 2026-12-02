@@ -12,6 +12,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - The Legend of Zelda (NES)
+- Task: scout The Legend of Zelda (NES, NA PRG1): playbook, checkpoints, main and start plans, first save.
+- Worked: the fan disassembly (aldonunez/zelda1-disassembly) turned warps into pokes: game mode "load level" plus level number (and cave return room for the overworld) opens any Level or overworld room through the game's own load; one preview of 9 boss rooms / 16 overworld rooms surveyed content. Honest walking with room and x/y watches ~15 calls for 6 screens.
+- Friction: no check that route inputs actually move the character: inputs right after leaving a cave are lost, a warp from inside a cave freezes Link; `preview.py --timeline` labels ("+60 = +24") hard to read; StrategyWiki and TCRF 403.
+- Proposed rule change: scout skill: look for game-mode / level-load variables in fan disassemblies first; emulator README: a warp poked in a sub-area (cave, shop) may freeze the character, warp from field play.
+- Corrected: none (coordinator: cachecheck --flat leaves 19/19 from an empty cache, sheet looked at, every checkpoint on its screen). Start plan has 16 lines, below target; shops, Ganon, ending open.
+- Status: promoted 2026-12-02 (game-mode warps: second case after Silent Hill's decompilation, into skill.md); sub-area warp freeze -> open lesson in feedback.md; input-moved check -> backlog.
+
 ### 2026-12-01 - Silent Hill (PS1)
 - Task: scout ps1/silent-hill (NA, SLUS-00707): boot macros, controls, RAM map, checkpoints to the first save, explorer tool, save export, shot plan.
 - Worked: heading poke (`FACE`) plus a breadth-first explorer that watches the story bits and with `--act` presses cross and diffs the save data: found the gate, the dark-alley trigger, the cafe items and the notebook without a walkthrough; `preview.py` `?` marks with `--peek` made each probe one call; GameShark addresses from search snippets led to Harry's record.
