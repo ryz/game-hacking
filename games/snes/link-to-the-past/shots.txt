@@ -1,7 +1,8 @@
 # id | category | caption | route
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# Plan for the main set (scout 2026-12-02). The uncommented lines were all played in one preview.py batch and
+# Plan for the main set (scout 2026-12-02). CAPTURED 2026-12-02: the published list is shots/main/shots.txt (82
+# shots) and shots/start/shots.txt (28); this file keeps the scout's plan. The uncommented lines were all played in one preview.py batch and
 # stood where the caption says; game-capture shoots them (shoot.py link-to-the-past main --only ...), checks the
 # frames and adds the commented targets at the end. play.py snap writes captured shots to
 # work/shots/snes/link-to-the-past/<set>/shots.txt; copy finished lines back here.

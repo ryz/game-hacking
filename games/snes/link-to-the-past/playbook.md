@@ -28,9 +28,14 @@ not yet checked). Never delete a fact that turned out wrong: strike it and say w
   dungeon load draws garbage tiles: `WARP` goes through module 0F (the door spotlight) as the game does.
   Entrance 73 (room 80) gives a red screen: not usable. A rupee poke must set both goal (`7EF360`) and shown
   (`7EF362`) or the counter rolls up for seconds.
-- **State (2026-12-02):** scouted, 31 checkpoints reproduce (cachecheck), 31 main-plan lines previewed with routes in
-  `shots.txt`; save `01_sword` exported. Not captured. Open: the honest castle and sewer escape (start set) from
-  `s_sword` to the sanctuary, bosses, the game-over screen.
+- **State (2026-12-02, capture):** sets `main` (82) and `start` (28) published and verified; lenses written.
+  Open: the honest castle/sewer escape after the garden (start set ends at `27_select_menu`/`28_saved`), bosses
+  other than Ganon, Fire/Ice Rod frames, swimming.
+- **Capture helpers:** `tools/bot.py ROUTE "go X Y; goc X Y; fight N; until KEY F; t TOKS" [--map]` prints
+  honest tokens (closed-loop walking on 7E0022/7E0020, `goc` slashes bushes in the way, `--map` the dungeon
+  collision grid 7F2000). `tools/entrances.py` lists all 129 overworld doors and 19 holes with names and positions.
+  Y item: poke `7E0202` = menu slot (1 bow ... 20 mirror, same order as 7EF340+), then `start,w60,start,w60`.
+  Ganon: `@dw,WARP:7B` (drop into his chamber; he talks, then fights). Game over: `@dw,WARP:2B,up...` (fire bars).
 
 ## Identity
 | Field | Value |
@@ -91,7 +96,7 @@ the side does nothing).
   Agahnim always the top of the Pyramid. (verified)
 
 ## Shot plan
-Routes for the uncommented lines are in `shots.txt` (all 31 previewed 2026-12-02); the rest are targets.
+Captured 2026-12-02: `shots/main/` (82) and `shots/start/` (28); not yet: Armos Knights, Agahnim, Fire/Ice Rod, swimming, lift, fairy fountain, digging game.
 - Boot/title/menus: `boot_nintendo`, `cutscene_triforce`, `title_screen`, `cutscene_legend`, `menu_player_select`,
   `menu_register_name`, `menu_start_location`, `menu_save` (save), `menu_items`, `menu_item_select` (inventory).
 - Prologue: `cutscene_zelda_telepathy`, `env_rain_house`, `env_rain_castle_moat`, `dialogue_uncle`,
@@ -221,8 +226,21 @@ from `mid_out` (Light World) or `dw` (Dark World). All 31 reproduce (`tools/cach
 | TCRF | https://tcrf.net/The_Legend_of_Zelda:_A_Link_to_the_Past | refused (403) | 2026-12-02 |
 | GameFAQs saves, StrategyWiki controls | see Saves; https://strategywiki.org/wiki/The_Legend_of_Zelda:_A_Link_to_the_Past/Controls | refused (403) | 2026-12-02 |
 
+## Capture notes (2026-12-02)
+- Passage after the uncle: `left:84,down:76,w140,up:8,down:68,w60,down:72,w130` from `@s_sword` walks down the
+  stairs and out into the castle garden (area 1B, x 08C8 y 06DB). The garden is closed by a fence: from
+  `down:48,down+left:68` stand at x 08B0, then `right:8,down:1,b:4,w20,down:40` cuts the bush and walks through.
+- The front door (entrance 04, door tile x 07F0 y 06F0) is behind the hedge of pink flowers and the soldiers;
+  `walk.py map` routes past the soldiers get ryz knocked back and killed. A fight-aware route is still open.
+- Interiors by `WARP:NN` and walking out (`down:40,w200`): Light World doors 0D, 30, 31, 2C, 38, 11 come out at
+  their own door (Kakariko, Death Mountain, Lost Woods, river, south); most others return to Link's house; Dark
+  World ones to the Pyramid (design/findings.md).
+- Item frames: hookshot/boomerang/bow/cape/somaria/byrna at `y,w6,!`; hammer `y:2,w2,w3,w4,!`; medallions
+  `y,w30` (Ether), `y,w30,w60,w60` (Bombos), `y,w30,w60` (Quake). Fire Rod and Ice Rod showed no shot at w1-w45.
+- Soldiers: blue soldier blows take 8 points (one heart) (bot fight from `@mid_out`).
+
 ## Open questions
-- The honest castle and sewer escape from `s_sword` to the Sanctuary (start set): not played; also the honest way
-  to the bush hole (east side of the castle; the yard survey stopped at bushes, which need lifting).
+- The honest castle and sewer escape from the castle garden to the Sanctuary (start set): needs a fight-aware
+  walker (soldiers in the courtyard knocked ryz back and killed him); also the honest way to the bush hole.
 - Bosses: no room warp inside dungeons; reach a boss room by play (big key) or find the room-change variables.
 - Game-over screen, TCRF debug content and regional differences: not seen.
