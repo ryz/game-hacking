@@ -1,4 +1,4 @@
-# THE LEGEND OF ZELDA - findings: quirks, exploits and likely bugs
+# The Legend of Zelda: A Link to the Past - findings: quirks, exploits and likely bugs
 
 Each entry: what the game does, what was probably intended, how sure we are, and what it means for a player.
 

@@ -1,8 +1,11 @@
 {
   "slug": "link-to-the-past",
-  "title": "THE LEGEND OF ZELDA",
+  "title": "The Legend of Zelda: A Link to the Past",
   "platform": "snes",
   "region": "na",
+  "edition": "SNES (USA, version 1.0)",
+  "work": "scouted 2026-12-02: boot, 31 checkpoints (opening to the sword, Sanctuary, Light and Dark World, every dungeon entrance by warp), RAM map, warp macro, 31 planned shots with routes; not captured",
+  "open": "honest castle and sewer escape (start set) not played; no boss, game over or minigame reached; no room warp inside dungeons",
   "model": "ntsc",
   "rom": "rom/link-to-the-past.sfc",
   "sha1": "6d4f10a8b10e10dbe624cb23cf03b88bb8252973",
@@ -28,6 +31,93 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {}
+  "macros": {
+    "TITLE": "w1100",
+    "NAME_RYZ": "down,right*13,b,down,left*3,b,right,b,start,w60",
+    "NEWFILE": "TITLE,start,w120,a,w60,NAME_RYZ",
+    "NEWGAME": "NEWFILE,a,w120,mash:a:1800,w60",
+    "SAVEQUIT": "w10,select,w60,down,a,w180",
+    "CONTINUE": "w1000,start,w120,a,w150",
+    "KIT_EARLY": "poke:7EF359=01,poke:7EF35A=01,poke:7EF34A=01,poke:7EF3C5=02,poke:7EF3C6=17,poke:7EF3CC=00,poke:7EF360=2A00,poke:7EF362=2A00",
+    "KIT_MID": "poke:7EF340=02,poke:7EF341=01,poke:7EF343=0B,poke:7EF344=02,poke:7EF348=01,poke:7EF34A=01,poke:7EF34D=01,poke:7EF34E=01,poke:7EF34F=01,poke:7EF35C=03,poke:7EF353=02,poke:7EF354=01,poke:7EF355=01,poke:7EF356=01,poke:7EF357=01,poke:7EF359=02,poke:7EF35A=01,poke:7EF360=1F01,poke:7EF362=1F01,poke:7EF36B=02,poke:7EF36C=38,poke:7EF36D=30,poke:7EF36E=58,poke:7EF377=16,poke:7EF374=07,poke:7EF379=FE,poke:7EF3C5=03,poke:7EF3C6=37,poke:7EF3CC=00",
+    "DW": "poke:7EF3CA=40",
+    "WARP": "poke:7E010E={0}00,poke:7E010C=06,poke:7E00B0=00,poke:7E0011=00,poke:7E0010=0F,w240"
+  },
+  "ram": {
+    "mod": {
+      "addr": "7E0010",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "sub": {
+      "addr": "7E0011",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "room": {
+      "addr": "7E00A0",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "ow": {
+      "addr": "7E008A",
+      "size": 1,
+      "fmt": "hex"
+    },
+    "indoors": {
+      "addr": "7E001B",
+      "size": 1
+    },
+    "y": {
+      "addr": "7E0020",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "x": {
+      "addr": "7E0022",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "hp": {
+      "addr": "7EF36D",
+      "size": 1
+    },
+    "maxhp": {
+      "addr": "7EF36C",
+      "size": 1
+    },
+    "prog": {
+      "addr": "7EF3C5",
+      "size": 1
+    }
+  },
+  "walk": {
+    "mode": "grid",
+    "x": "x",
+    "z": "y",
+    "moves": {
+      "up:11": [
+        0,
+        -1
+      ],
+      "down:11": [
+        0,
+        1
+      ],
+      "left:11": [
+        -1,
+        0
+      ],
+      "right:11": [
+        1,
+        0
+      ]
+    },
+    "after": "w2",
+    "cell": 16,
+    "watch": [
+      "ow",
+      "indoors"
+    ]
+  }
 }

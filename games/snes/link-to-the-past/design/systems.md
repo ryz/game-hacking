@@ -1,4 +1,4 @@
-# THE LEGEND OF ZELDA - systems (game-design lens)
+# The Legend of Zelda: A Link to the Past - systems (game-design lens)
 
 The index of everything the game lets the player do and every rule that shapes play: one row per feature,
 system or mechanic, with the rule in one line, where the details live and which shots show it. Read it to see

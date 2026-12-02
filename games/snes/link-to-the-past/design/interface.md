@@ -1,4 +1,4 @@
-# THE LEGEND OF ZELDA - interface (UI/UX lens)
+# The Legend of Zelda: A Link to the Past - interface (UI/UX lens)
 
 Every screen, menu, prompt and on-screen element of the game, described as an interface: what it is for, what
 it shows, what it accepts, how it answers. Read it to study how the game talks to the player. The same shots

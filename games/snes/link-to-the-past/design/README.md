@@ -1,4 +1,4 @@
-# THE LEGEND OF ZELDA - design reference
+# The Legend of Zelda: A Link to the Past - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -23,8 +23,19 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+A top-down action-adventure: Link walks an open overworld, fights with sword and items in real time, and clears
+dungeons for the item each one holds and the prize at its end **(source)**. The core loop is explore, find the
+item that opens the next way, clear the dungeon, collect its prize and a heart container **(source)**.
+Distinctive: two parallel overworlds, the Light World and the Dark World, linked by the Magic Mirror and portals;
+Link turns into a bunny in the Dark World without the Moon Pearl **(source)**.
+Structure: a rainy-night prologue in Hyrule Castle (the uncle's sword, Zelda's rescue, the Sanctuary;
+verified from the start to the sword and at the Sanctuary), three Light World dungeons for the pendants, the
+Master Sword, Agahnim in the castle tower, seven Dark World dungeons for the crystals, Ganon's Tower and Ganon
+**(source)**; all twelve dungeon entrances seen **(verified)**, checkpoints `eastern` ... `gt`.
+Saving: three battery files; the player saves by Select -> Save and Quit at any time after receiving the sword,
+and the game saves on death; Continue offers ryz's House, the Sanctuary and later the Mountain Cave as start
+points **(verified)**. Health is counted in hearts, magic in a meter, money in rupees **(verified)**; four Pieces
+of Heart make one more heart **(source)**.
 
 ## Documents
 | Document | Covers |
@@ -40,3 +51,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| zelda3 decompilation | https://github.com/snesrev/zelda3 | save rules, start points, progress steps |
+| Wikipedia | https://en.wikipedia.org/wiki/The_Legend_of_Zelda:_A_Link_to_the_Past | structure, story outline |

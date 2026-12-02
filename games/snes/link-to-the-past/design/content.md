@@ -1,4 +1,4 @@
-# THE LEGEND OF ZELDA - content (variety lens)
+# The Legend of Zelda: A Link to the Past - content (variety lens)
 
 What the game is filled with: its places, opponents, things and people, shown as a reasonable variety rather
 than a full list. Read it to see the range of what a player meets. The rules behind the content are in
