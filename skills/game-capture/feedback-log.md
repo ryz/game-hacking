@@ -10,6 +10,14 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-12-02 - A Link to the Past (SNES, USA)
+- Task: capture main and start sets plus the three lenses for snes/link-to-the-past.
+- Worked: preview batches with `?` marks (30-50 frames a sheet) plus a script turning the Nth `?` into a route; the ROM's entrance table listed with names and a warp into every door in one preview found shops, minigames, Ganon's room (entrance 7B) and a game over in two calls; main verified 82/82 from an empty cache first time.
+- Friction: honest overworld walking past soldiers (~15 calls lost in the castle garden); `walk.py map` counts knockback as moves, so its routes in enemy areas lead to death; cutting a blocking bush needs a slash at the right offset.
+- Proposed rule change: skill.md step 2 "Survey first": list the door/entrance table and preview a warp into every door before planning interiors; backlog: `walk.py map` drops cells reached while watched HP falls or the game moves the character.
+- Corrected: none (coordinator: main 82 and start 28 re-verified from an empty cache, sheets looked at). Start set ends at the first save in the castle garden (castle, Zelda's cell, sewers, Sanctuary not played); only boss Ganon; Fire/Ice Rod, swimming, lifting, fairy fountain not captured.
+- Status: entrance survey promoted 2026-12-02 into skill.md step 2 (second case after Amberstar, whose feedback.md line was removed); walk.py wish -> backlog (row "Shared walker", Asked + 1).
+
 ### 2026-11-30 - MechWarrior (DOS)
 - Task: capture MechWarrior (DOS) main and start sets and the three lenses, with priority on an enemy mech in combat.
 - Worked: cycling contracts with Next in one preview found the contract with a visible enemy in 3 calls; a picture-only bot (find the green target box, turn, fire) turned the fight into routes; a memory diff around one observed hit found the enemy armour (0x30113), zeroed by macro KILL for the kill and victory debrief; two 12-line survey previews covered almost every menu.
