@@ -53,10 +53,10 @@ edit anything outside the game's folder.
    **3D games: map data before walking.** Find the level data first (the wall grid in RAM: position pokes into
    the cell before each rare wall survey a level's fixtures in one preview, Alien vs Predator Jaguar
    2026-11-28; room files on the disc, `chdman extractcd`: one rewritten door record warps cleanly to any room,
-   Resident Evil PS1 2026-11-29). Steering by eye with tank controls costs dozens of calls: turn position and
-   angle into turn and walk tokens with a closed-loop helper (read the heading, turn, read again; run, not walk;
-   turn presses are lost while a message closes), and read the room's collision data before walking among
-   furniture (Silent Hill PS1 2026-12-01: `tools/nav.py`, `tools/steer.py`; ~40 calls lost in the cafe).
+   Resident Evil PS1 2026-11-29). Steering by eye with tank controls costs dozens of calls: `tools/walk.py SLUG
+   go @cp "go X Z; face A"` turns position and heading into honest turn and run tokens (game.json "walk"), and
+   read the room's collision data before walking among furniture (Silent Hill PS1 2026-12-01: ~40 calls lost
+   in the cafe).
    **A port of the game is already captured** (another platform's set): convert its routes with a script
    (position format, warp macro, waits) and preview them in bulk before exploring (Might and Magic I and II
    Apple II, 2026-11-20).

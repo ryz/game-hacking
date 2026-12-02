@@ -11,7 +11,6 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | `preview.py --timeline` can hold a button across its frames (running in 3D games) | 1 | Silent Hill PS1 scout 2026-12-01 |
 | `play.py find`/`dump`/`diff` over DOS extended memory (100000-400000) for DOS/4GW games | 1 | ShadowCaster scout 2026-12-01 (wrote `games/dos/shadowcaster/tools/scanram.py` etc.) |
 | `play.py export` on DOS leaves out files byte-identical to files in the game ZIP (copies made by BOOT) | 1 | ShadowCaster scout 2026-12-01 |
-| Shared map walker in `tools/` (position watch + panel-picture popup check; DFS over reachable squares, door/popup pictures) for tile-based DOS/Amiga RPGs and 3D games with heading + position bytes; models: `games/dos/amberstar/tools/walk.py`, `games/ps1/silent-hill/tools/explore.py` (BFS, story-bit and save-data diffs), closed-loop tank steering `games/ps1/silent-hill/tools/nav.py` driven by the x/z/angle watches in game.json | 3 | Amberstar DOS scout 2026-11-30, Silent Hill PS1 scout and capture 2026-12-01: build before the next scout or capture dispatch |
 | `play.py export` leaves no rows for its temporary names in `saves/README.md` | 1 | Amberstar DOS scout 2026-11-30 |
 | Generic picture-driven aim bot in `tools/` (find a coloured box/marker in a screen region, steer toward it, fire), from `games/dos/mechwarrior/tools/combatbot.py` | 1 | MechWarrior DOS capture 2026-11-30; similar per-game bots: River City Ransom `fightbot.py`, Little Samson `bot.py` |
 | `play.py export --only FILE[,FILE]`: keep only named files in a DOS save ZIP (games that write a save per turn) | 1 | Master of Orion DOS scout 2026-11-30 |
@@ -67,6 +66,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| Shared walker for tile and tank-control games (models: Amberstar `walk.py`, Silent Hill `explore.py`, `nav.py`) | 3 | 2026-12-02 `tools/walk.py` (`go`: closed-loop steering with measured turn rate, honest tokens; `map`: breadth-first survey, watch changes, `--act` save-data diffs, `--poke`; game.json "walk"; tests/test_walk.py; checked on Silent Hill: route replays to the same position and heading) |
 | `preview.py --grid`: pixel rulers on the sheet so click coordinates can be read off it | 2 | 2026-11-30 `--grid N` (dotted every N, numbered every 5N, frame coordinates after --crop/--scale; Eye of the Beholder, Ishar DOS scout) |
 | `play.py find` repeated with nothing run in between emptied the candidate set; `find list` | 2 | 2026-11-29 the same find with no input since is not narrowed again, `find list` reprints (Sword of Vermilion, Populous DOS scout) |
 | `dis68k.py --route ROUTE ADDR [N]` / `--xref`: disassemble live RAM at the platform's addresses (Amiga chip RAM, Jaguar DRAM: compressed carts run from RAM) | 2 | 2026-11-27 (Dragonflight capture, Alien vs Predator Jaguar scout) |

@@ -148,6 +148,12 @@ Pick animation frames with `preview.py --timeline` (it prints the exact route of
 `wN` in `play.py`, not with `emu.py` montages: a frame found with emu.py may not appear at the same `wN` in a
 shot (seen with the Safari rock). `w40*3` and `w120` are not the same route in every game: copy the route as printed.
 
+Walking by position (`tools/walk.py`, 2026-12-02): once a game has position (and, for tank controls, heading)
+watches, set up `game.json` "walk" (`python3 tools/walk.py -h`) and let the tool steer instead of guessing presses:
+`walk.py SLUG go @cp "go X Z; face A; t cross,w60"` prints the honest tokens it played (real turns, measured turn
+rate, swallowed presses retried longer); `walk.py SLUG map @cp [--act] [--poke]` surveys an area breadth-first
+(ASCII map, where watched values change, where the action button changes the save data, a route per cell).
+
 One-shot runs with a screenshot per token (good for finding timings): `python3 tools/emu.py SLUG --seq "@title,a,w10,a" --out work/x`
 -> `work/x/NN_token.png`, `sheet.png`, `log.txt` (PC per token, the full route).
 

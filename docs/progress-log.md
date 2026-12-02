@@ -2,6 +2,17 @@
 
 Append-only, newest first.
 
+## 2026-12-02 - Shared walker `tools/walk.py`
+- Backlog wish asked by three runs (Amberstar scout, Silent Hill scout and capture), built before the next dispatch
+  for another game. `game.json` "walk" names the position/heading watches and the controls. `go` steers with real
+  presses and prints the honest tokens (turn rate and direction measured, never assumed; a swallowed press is
+  repeated longer: Silent Hill ignores the first ~12 frames of a run after a turn; turn tolerance at least one
+  frame of turning); `map` surveys breadth-first (ASCII map, watch changes, `--act` save-data diffs, `--poke` for
+  fast non-honest surveys). Grid mode for step games. Tests: tests/test_walk.py (simulated characters).
+- Checked on Silent Hill (@start): go 6 units down Bachman Rd and face east, the printed route replayed to the
+  same position and heading; a 26-cell survey marked the scene trigger to the south. Silent Hill's own
+  explore.py/nav.py stay (in use by the running capture); its game.json gets a "walk" block after that run.
+
 ## 2026-12-01 - PlayStation 480-line pictures: column doubling and the deinterlacer
 - Owner: Silent Hill's title, menus, inventory and map looked stretched vertically and had black lines. Both were tool
   faults. (1) Those screens are 320x480 (interlaced, pixels twice as wide as high) and were saved 1:1. New `game.json`

@@ -73,9 +73,9 @@ do not capture the database set (that is `game-capture`), but you do create the 
      its chain and loaded from the cache must agree in frame, memory and save data (`--after "TOKENS"` to save
      in the game first and compare what reaches the disk; `--flat leaves` for long chains). Look at its sheet:
      a checkpoint that reproduces can still stand on the wrong screen.
-   - The way on is unclear and position bytes are known: run a walker (poke heading or step, read the position
-     back; press the action button per cell and diff the save data) before searching by hand (Dungeon Master,
-     Silent Hill `tools/explore.py`). In 3D games doors and gates often need the action button, not a walk-in.
+   - The way on is unclear and position bytes are known: set up `game.json` "walk" and run `tools/walk.py SLUG
+     map @cp --act` (each move from every reached cell, action button per cell, save data diffed) before
+     searching by hand (Dungeon Master, Silent Hill). In 3D games doors and gates often need the action button, not a walk-in.
    - Record tables (party members, items): check the spacing on the second and the last record on screen, not
      only the first; a helper that decodes a table (`maps.py`) is checked against two squares seen in play.
      Capture runs lost rounds to a scout's 0x7F spacing, a 12-byte header that was 14, a swapped growth group.
