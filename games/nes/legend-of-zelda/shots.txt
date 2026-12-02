@@ -3,7 +3,6 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set (scout 2026-12-02: every route below was previewed; more targets without routes are
 # in playbook.md "Shot plan"). play.py snap writes captured shots to work/shots/nes/legend-of-zelda/<set>/shots.txt.
-# The start set's plan is shots-start.txt (shoot.py legend-of-zelda start --list games/nes/legend-of-zelda/shots-start.txt).
 title_screen | title | Title screen: THE LEGEND OF ZELDA, waterfall, PUSH START BUTTON | @title
 cutscene_story | cutscene | Story: Ganon stole the Triforce of Power, Zelda split the Triforce of Wisdom | TITLE,w1350,!
 menu_select_empty | menu | Select screen: three empty files, Register your name, Elimination mode | TITLE,start,w60

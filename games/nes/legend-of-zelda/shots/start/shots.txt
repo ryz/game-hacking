@@ -1,0 +1,32 @@
+# id | category | caption | route        (set start: honest play from power-on to the first save; checkpoints s_*)
+01_title | title | Title screen: THE LEGEND OF ZELDA, PUSH START BUTTON | @title
+02_story | cutscene | Story: Ganon, the Triforce of Wisdom in 8 units, go find them | TITLE,w1350,!
+03_treasures | cutscene | Attract mode: ALL OF TREASURES, the item list scrolls up | TITLE,w1350,w150*5,!
+04_select_empty | menu | Select screen, all three files empty | TITLE,start,w60
+05_register | menu | Register your name: the letter grid | TITLE,start,w60,start,w60
+06_register_ryz | menu | RYZ typed into the first file | @title,start,w60,start,w60,down,right*6,a,down,left*4,a,right,a,w20
+07_select_ryz | menu | Select screen: RYZ, 0 deaths, three hearts | @fileselect
+08_start | gameplay | First control: Link on the start screen, no sword, a cave up-left | @start
+09_to_cave | gameplay | Link walks up to the dark cave mouth | @start,left:38,up:30,!
+10_cave | dialogue | Old man: IT'S DANGEROUS TO GO ALONE! TAKE THIS. | @cave_sword
+11_sword | gameplay | Link holds up the sword | @cave_sword,right:6,up:50,w20,!
+12_sword_slot | gameplay | Sword in the A box, the old man gone | @sword
+13_out | gameplay | Back outside with the sword | @sword,down:60,w20,down:40,right:130,w60,settle,down:24,!
+14_east | gameplay | One screen east: a field of bushes | @s_east
+15_octoroks | gameplay | North of it: five Octoroks among the bushes | @s_68,!
+16_beam | gameplay | Full hearts: the sword shoots a beam | @s_68,right:20,up:2,a:6,w8,!
+17_kill | gameplay | The beam strikes an Octorok and bursts | @s_68,right:20,up:2,a:6,w8,w30,!
+18_north_field | gameplay | Next screen north: Octoroks spread out between the bushes | @s_58,!
+19_gap | gameplay | Link heads for the gap in the bushes, a rock in flight | @s_58,up:100,!
+20_lake | gameplay | The lake: Link comes through the gap in the bushes | @s_48,!
+21_zora | gameplay | A Zora in the lake fires; Link is hit and flashes | @s_48,right:6,up:60,!
+22_bridge | gameplay | The bridge screen: enemies appear in clouds of smoke | @s_48,right:6,up:60,up:80,w60,!
+23_appear | gameplay | A blue Octorok steps out; a Zora surfaces by the bridge | @s_38,!
+24_fight | gameplay | Link strikes an Octorok, which flashes | @s_38,up:12,right:2,a:6,w10,!
+25_swarm | gameplay | Octoroks close in on Link by the bridge, his hearts nearly gone | @s_38,up:12,right:2,a:6,w10,w20,w40,a:6,w20,up:14,left:60,w20,left:60,w60,w60,w60,up:8,a:6,!
+26_dying | gameplay | Last heart lost: the screen turns red, Link spins | @s_dying,w120,!
+27_fall | gameplay | The field goes black: Link turns grey and falls | @s_dying,w180,!
+28_game_over_text | gameover | GAME OVER | @s_dying,w300,settle
+29_continue | gameover | CONTINUE / SAVE / RETRY | @s_gameover
+30_choose_save | save | Select moves the heart to SAVE | @s_gameover,select
+31_saved | save | Saved: back on the Select screen, RYZ with 1 death | @s_saved

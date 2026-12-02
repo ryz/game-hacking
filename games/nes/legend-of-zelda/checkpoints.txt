@@ -7,9 +7,12 @@ start | Overworld start screen (room 77), first control, 3 hearts, no sword | @f
 cave_sword | Sword cave: old man, IT'S DANGEROUS TO GO ALONE! TAKE THIS., sword on the floor | @start,left:38,up:60,w60,settle,w120,settle,w180,settle
 sword | Sword taken in the cave (A button: wooden sword), Link still in the cave | @cave_sword,right:6,up:50,w120,settle
 s_east | Start set: room 78 east of the start, bush grid, Link at the west edge | @sword,down:60,w20,down:40,right:130,w60,settle,down:24,right:130,w60,settle,down:28,right:100,w60,settle,up:6,right:60,w60,settle,w30,settle
-s_lake | Start set: room 48, lake with a Zora, Octorok in front of Link (2.5 hearts) | @s_east,right:80,up:110,w60,settle,up:110,w60,settle,up:40,w60,settle,up:120,w60,settle,right:27,up:80,w60,settle,w30,settle
-s_dying | Start set: room 38 (bridge west to Level 1), Link hit to death, death sequence begins | @s_lake,a,w10,a,w10,up:110,w60,settle,up:40,w60,settle,up:30,w20,settle
-s_gameover | Start set: CONTINUE / SAVE / RETRY after the first death | @s_dying,w300,settle
+s_68 | Start set: room 68 (north of 78), five Octoroks, Link at the south edge after one swing | @s_east,right:80,up:110,w60,settle,settle,up:16,a,w6
+s_58 | Start set: room 58 after the first Octorok killed by a sword beam in 68 (full hearts) | @s_68,right:20,up:2,a:6,w8,w30,w30,up:110,w60,settle
+s_48 | Start set: room 48, the lake (Zora), Link through the gap in 58, full hearts | @s_58,up:100,right:24,up:80,w60
+s_38 | Start set: room 38 (bridge west to Level 1), Octoroks appearing in smoke, 2.5 hearts | @s_48,right:6,up:60,up:80,w60,up:30,w20
+s_dying | Start set: room 38, Link fought the Octoroks and lost his last heart: death sequence begins | @s_38,up:12,right:2,a:6,w10,w20,w40,a:6,w20,up:14,left:60,w20,left:60,w60,w60,w60,up:8,a:6,w30,a:6,w30
+s_gameover | Start set: CONTINUE / SAVE / RETRY after the first death | @s_dying,w300,settle,w80,settle
 s_saved | Start set: SAVE chosen (Select moves the heart); file select, RYZ 1 death | @s_gameover,select,settle,start,w120,settle
 # --- warped (main set): KIT = realistic mid-game inventory; WARP:LL:RR = load level LL (00 overworld room RR, else RR=FF)
 kit | Start screen with the KIT inventory (6 hearts, 87 rupees, bow, candle, boomerang, bombs, 1 Triforce piece) | @start,KIT,w30,settle
