@@ -19,9 +19,12 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   boss rooms below. **Warp from the overworld in play** (`@start`, `@kit`): warping from inside a cave (`@sword`)
   leaves Link frozen in the dungeon.
 - **Checkpoints:** honest chain `title` -> `fileselect` -> `start` -> `cave_sword` -> `sword` -> `s_east` ->
-  `s_lake` -> `s_dying` -> `s_gameover` -> `s_saved` (start set, first save); warped `kit`, `ow_l1`, `l1`,
-  `l1_boss` (Aquamentus), `gameover`, `q2_file`, `q2_start`, `q2_l1`, `q2_zelda`. All 19 pass cachecheck.
-- **Plans:** `shots.txt` (main, 35 routes previewed) and `shots-start.txt` (start, 16 routes previewed).
+  `s_68` -> `s_58` -> `s_48` -> `s_38` -> `s_dying` -> `s_gameover` -> `s_saved` (start set: Octorok kill by beam
+  in 68, death fighting in 38, SAVE); warped `kit`, `ow_l1`, `l1`, `l1_boss` (Aquamentus), `gameover`, `q2_file`,
+  `q2_start`, `q2_l1`, `q2_zelda`. All reproduce (cachecheck, 2026-12-02 capture).
+- **Sets (captured 2026-12-02):** `main` 75 shots, `start` 31 shots, both published and verified; their routes
+  are in `shots/<set>/shots.txt` (root `shots.txt` = main). Caves: `CAVE:XX:YY` after `WARP:00:RR,w30` (table
+  "Caves" below). Bosses die by a poked HP + one beam (see "Bosses").
 - **Save:** only on CONTINUE / SAVE / RETRY after a death (Select moves the heart, Start confirms); the
   controller-2 Up+A save is not available (one controller only). Export `01_start` exists and loads.
 - **Traps that cost calls:**
@@ -32,8 +35,10 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
   - Link walks on an 8-pixel grid: a turn only happens when aligned; a blocked walk stops dead. Read x/y.
   - Hearts are not a plain count (see RAM map); death screens need `!`/`--timeline` (red flashing frames).
   - The ring poke does not recolour Link (source; seen: Link stays green with KIT).
-- **State:** scouted 2026-12-02, nothing captured. Open: shops, caves with people, items in use (candle fire,
-  arrows, recorder), Level 9 / Ganon, ending, Second Quest dungeon differences.
+- **Ending (verified):** `@start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,up:100,w200,w300` = Link reaches Zelda;
+  then `w100*2` Triforce raised, `w500*2` peace text, `w500*3` staff, `w500*6` ANOTHER QUEST. Forcing mode 13 stalls.
+- **Open:** Ganon (the ROOM warp into L9 room 42, the skull room, shows no Ganon; walking in from 32/41/43/52
+  failed: closed doors, shutters), hidden caves, potion/food/raft/ladder in use, item cellars, Second Quest.
 
 ## Identity
 | Field | Value |
@@ -97,23 +102,50 @@ hides the first-input loss after leaving a cave; in routes put `w60` there.
   the Select screen (verified). Registering the name ZELDA starts it (verified: `q2_zelda` -> file shows the sword).
 
 ## Shot plan
-Routes for every line are in `shots.txt` (main) and `shots-start.txt` (start); all previewed 2026-12-02.
-- Main, planned with routes (35): title, story crawl, Select empty/filled, register (RYZ), sword cave, sword held
-  up, HUD, inventory (overworld, Level 1 with map/compass), Level 1 entrance and first room, Aquamentus, CONTINUE
-  screen, ZELDA register + Second Quest file, 9 overworld environments (L2/L3/L4 entrances, graveyard, Death
-  Mountain, desert, lake, coast, forest), Level 2 and Level 9 rooms, bosses Dodongo, Manhandla, Gleeok,
-  Digdogger, Gohma, bomb and boomerang in use.
-- Main, still to route (capture agent): treasure-list attract screen (`TITLE` then wait about 2000 frames),
-  a shop cave (enter a cave from a warped room: Link stands on the cave square, step `up`), a "money making
-  game" or old woman cave, a dungeon old man hint, keys and locked doors, a dungeon item (Bow in Level 1) held up,
-  the Triforce piece collected (mode 12), heart container, candle fire, arrows, recorder whirlwind, raft, ladder,
-  Level 9 and Ganon, the ending (mode 13 poke?), sword beam, more enemies (Moblins, Darknuts, Wizzrobes, Like
-  Like), Second Quest Level 1 difference.
-- Start (16 with routes, honest): title, story, Select, register, RYZ, first control, cave, sword, room 78,
-  lake (48), death in room 38, CONTINUE screen, SAVE chosen, saved Select screen. Room 68 (Octoroks) and 58 lie
-  between `s_east` and `s_lake`: cut the route there. 30+ shots: add frames of fights along the route.
+Captured 2026-12-02 (routes in `shots/main/shots.txt`, `shots/start/shots.txt`):
+- [x] Main 75: title, story, treasure list x2, Select/register, sword cave, HUD, subscreen, items in use (bomb,
+  boomerang, candle, arrow, recorder, beam), shops and buying, five caves with people, 9 overworld environments,
+  Level 1 (entrance, room, map/compass subscreen, Stalfos, Goriya, Aquamentus hit/death, heart container, Triforce),
+  Levels 2-9 rooms, enemies and hints, bosses Dodongo, Manhandla, Gleeok (2 and 4 heads), Digdogger, Gohma,
+  Level 9 skull and rupee rooms, Zelda, ending, staff roll, ANOTHER QUEST, CONTINUE, Second Quest register/file.
+- [x] Start 31: power-on to the first save, honest, with fights in rooms 68 and 38.
+- [ ] Ganon; hidden caves (money-making game, door repair, secret rupees); potion, food, raft, ladder in use;
+  item cellars (side view); Second Quest dungeon differences; Moblins and Peahats close up.
+
+## Caves (verified 2026-12-02)
+`WARP:00:RR` puts Link at the screen centre (x 78, y 8D), not at the cave. Visible cave doors (black 16x16 tiles,
+found by scanning a warp into all 128 rooms): enter with `@kit,WARP:00:RR,w30,CAVE:XX:YY` where XX = door x,
+YY = door y + 0D (the shot routes spell the pokes out). Text needs `w300` more to finish typing.
+| Room | door x,y | Inside |
+|---|---|---|
+| 04, 64 | C0,50 / 70,50 | old man / woman, no text (unknown purpose) |
+| 0A | 20,50 | white sword: MASTER USING IT AND YOU CAN HAVE THIS. |
+| 0C, 5E | 80,50 / 70,50 | shop: shield 160, key 100, candle 60 |
+| 25, 44, 4A, 66, 6F | A0,50 / 40,50 / B0,50 / 70,50 / 30,50 | shop: shield 130, bombs 20, arrow 80 |
+| 0E | 50,80 | letter: SHOW THIS TO THE OLD WOMAN. |
+| 2F | 60,80 | TAKE ANY ONE YOU WANT. (potion, heart container) |
+| 70 | B0,50 | PAY ME AND I'LL TALK. (10, 30, 50) |
+| 75 | 20,50 | MEET THE OLD MAN AT THE GRAVE. |
+| 77 | 40,50 | sword cave (start) |
+Buying: inside, `settle,up:40,settle,right:6,settle,up:12` aligns Link (x 78) on the middle ware and buys it
+(Link passes over the ware; rupees count down, `w8` = mid-count). Items sit at x 58/78/98.
+
+## Bosses and enemies (verified 2026-12-02)
+- Enemy HP: 0485+slot (Aquamentus slot 1 = 0486, 0x60 = 6 sword hits, the beam takes 0x10). Kill: poke HP to 10,
+  fill hearts (`poke:066F=55,poke:0670=FF`), `up:36,right:3,a:6` from `@l1_boss` lines the beam up with his body
+  (`up:52` misses above, `up:20` below). Burst at `w20`, heart container and open door at `w50`, `right:70` takes it.
+- Triforce: `@start,KIT,ROOM:01:36,up:24,w40,up:60,w60` holds it up (mode 12).
+- `ROOM:0L:RR` shows any room with Level L's colours; rooms of another Level render too (dungeon grids are shared:
+  L1-6 one grid, L7-9 another), so check the Level before captioning. Survey sheets: rooms near each first room
+  (`work/plan/.../dsurvey.txt` pattern: first-16, -32, -15, -17, ...). Enemy rooms used: L1 63 Stalfos, 44 Goriya;
+  L2 6D Ropes; L3 5D Bubbles/Keese/Zols; L6 69 Wizzrobes; L8 5F Pols Voice, 3C Gleeok (4 heads); L9 0B Lanmola,
+  2E Darknuts, 6B blue Goriyas, 52 blue Wizzrobe, 41 Like Likes; hint rooms L4 41, L5 67, L6 6A; L9 08 rupee room.
+- B slots (0656): 2 arrow (costs a rupee), 3 bow alone (no shot), 4 candle, 5 recorder (whirlwind at `b,w180`).
 
 ## Strategy and walkthrough notes
+- Start set route (2026-12-02): in 68 `right:20,up:2,a:6` at full hearts kills an Octorok with the beam; in 58
+  go up the x=80 column, then `right:24,up:80` through the gap (standing still in 58 at y 55 is fatal); in 38 Link
+  dies fighting by the bridge (honest first death = first save).
 - Honest way to Level 1 (source, verified up to room 38): start (77) -> east (78) -> north 68, 58, 48 (lake),
   38 -> west over the bridge (y=141) to 37: the tree on the island is the entrance. In 58 the exit north is the
   gap at x=112-144; in 48 walk the sand column x=120 north. Octoroks' rocks killed Link (3 hearts) on the way:
@@ -181,7 +213,7 @@ shows RYZ 1 on the Select screen, verified).
 | Name | Purpose |
 |---|---|
 | `title`, `fileselect`, `start`, `cave_sword`, `sword` | boot chain; `fileselect` has RYZ in file 1 |
-| `s_east`, `s_lake`, `s_dying`, `s_gameover`, `s_saved` | start set, honest: rooms 78 and 48, death in 38, CONTINUE screen, saved |
+| `s_east`, `s_68`, `s_58`, `s_48`, `s_38`, `s_dying`, `s_gameover`, `s_saved` | start set, honest: rooms 78, 68 (beam kill), 58, 48 (lake), 38 (fight, death), CONTINUE screen, saved |
 | `kit` | start screen + `KIT`: base for overworld warps |
 | `ow_l1`, `l1`, `l1_boss` | Level 1 entrance, first room (map/compass), Aquamentus |
 | `gameover` | CONTINUE screen by forced death (Level 1) |
