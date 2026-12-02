@@ -44,7 +44,8 @@
     "ENC": "poke:61F1=D1",
     "NOENC": "poke:61F1=D0",
     "UP10": "up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60",
-    "CROSS": "freeze:09A7=00,freeze:094C=8848000000,UP10,UP10,UP10,w1500,unfreeze,poke:{0}=00,poke:09A7=00,p,w300"
+    "CROSS": "freeze:09A7=00,freeze:094C=8848000000,UP10,UP10,UP10,w1500,unfreeze,poke:{0}=00,poke:09A7=00,p,w300",
+    "HERO": "poke:08AB=8C23600000,poke:08B2=894E000000,poke:091B=8618000000,poke:0922=8604000000,poke:0929=8624000000,poke:0930=8568000000,poke:093E=8610000000,poke:094C=8C71E00000"
   },
   "ram": {
     "x": {
@@ -82,5 +83,7 @@
         "sha1": "10ec7f62031d0a15dd8f67e0b54c4964722c2202"
       }
     ]
-  }
+  },
+  "work": "scouted 2026-12-02: boot macros, 16 checkpoints (start chain, castle, Land of Evil, three dungeons, Mantor's castle), BASIC lister, warps, RAM map, 30-shot plan; not captured",
+  "open": "capture main and start sets; Mesron's audience and the ending not yet reached; cathedral, gambling and urn programs not listed"
 }

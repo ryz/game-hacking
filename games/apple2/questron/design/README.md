@@ -23,8 +23,17 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+Questron is a single-character fantasy role-playing game seen from above: the serf RYZ walks a 110 by 110 square
+land, enters walled towns to buy weapons, armour, food, transport, magic and hit points, gambles and robs, and
+fights the monsters that step up beside him one at a time (verified: start, Geraldtown, Black Knight fight).
+Progress is by rank, granted by the wizard Mesron in the Castle once hit points, weapons and armour pass his tests
+(source: the game's program, town rank test). A second land, the Land of Evil, lies across the sea to the north
+with three first-person wire-frame dungeons; the last, Mantor's Mountain, is 17 levels deep and leads to Mantor's
+castle, where Mantor must be killed with magic powder and his Book of Magic used to destroy a death machine
+(verified: reaching the dungeons and the castle with pokes; the rest source: program). The game saves one
+character at a time to the character disk with END (verified). Modes: overworld, town, castle, cathedral,
+dungeon, gambling tables (source: program names TOWN DRIVER, CASTLE DRIVER, CATHEDRAL DRIVER, MAZE DRIVER,
+GAMBLING ROUTINES).
 
 ## Documents
 | Document | Covers |
@@ -40,3 +49,5 @@ Genre, perspective, core loop in three to five sentences; what makes it distinct
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| The game's Applesoft programs, listed with `../tools/basic.py` | - | rules, tables, prices, messages (tag: source, "program") |
+| Atari Game Manual: Questron (Internet Archive) | https://archive.org/details/agm_Questron | story, places, monster families |

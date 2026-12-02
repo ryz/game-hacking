@@ -2,5 +2,34 @@
 # Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
-# work/shots/apple2/questron/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+# Scout plan 2026-12-02 (previewed with tools/preview.py --set main). Still to plan: Mesron, cathedral inside, a town of the Land of Evil, dungeon fight, steal/safe, urn, spells, Mantor fight, ending (playbook Shot plan).
+boot_loading | boot | Boot: castle picture with "QUESTRON IS LOADING" | w700,!
+title_screen | title | Title: castle gate, a walking figure and the QUESTRON banner | TITLE,!
+title_credits | title | Title sequence: "BY CHARLES DOUGHERTY" credit under the castle | TITLE,w300,!
+menu_main | menu | QUESTRON MENU: scenes, instructions, play a game, number of drives | @menu
+menu_instructions | menu | Some simple instructions: the keyboard page | @menu,2,w300,k,w200
+menu_game_start | menu | GAME START menu: new character, restart, view, delete, drives, sound | @menu,3,w300
+menu_view_chars | menu | Characters on this disk: the roster on disk 1 | @menu,3,w300,3,w600
+menu_new_name | menu | Create a new character: name prompt | @menu,3,w300,1,w300
+cutscene_story1 | cutscene | Story page 1: a serf of Questron, Geraldtown, Mesron the great wizard | @story
+cutscene_story3 | cutscene | Story page 3: oxen sold for 57 gold, rawhide armour, food for 3 months | @story,space,w900,space,w900
+gameplay_start | gameplay | First control: RYZ on the overworld beside Geraldtown, command menu and status | @start
+inventory_player | inventory | PLAYER INVENTORY: stats of the serf RYZ, whip and rawhide | @s_whip,i,w300
+town_geraldtown | gameplay | Geraldtown: walled town with shops A, F and W, townsfolk and guards | @s_geraldtown
+shop_weapons | shop | Gerald Mutilation Shop: sling 8, whip 13 gold | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300
+shop_food | shop | General Supply: travel packs of food at .5 gold per day | @s_geraldtown,down*5,right*4,s,w300
+shop_armour | shop | George's Gentlemens' Shop: buy or sell armour | @s_geraldtown,down*5,left*8,s,w300
+shop_bank | shop | Geraldtown savings bank: deposit, withdraw, balance | @s_geraldtown,down*5,right*4,down,right,s,w300
+system_blackjack | system | Gambling table in Geraldtown: "PLAY BLACKJACK?" | @s_geraldtown,down*5,right*4,down,right*4,s,w300
+battle_attacked | battle | Overworld fight: a monster beside RYZ, "ATTACKED BY ..." | @s_outside,n,w60,right,w60,ENC,right,w100
+battle_fight | battle | FIGHT: attack with the whip, "HIT BY BLOW OF ..." | @s_outside,n,w60,right,w60,ENC,right,w100,f,w200
+system_save | save | END: "INSERT CHARACTER DISK" before saving | @start,e,w300
+system_cathedral_gate | gameplay | Swamp Cathedral on its hill: "WILL YOU ENTER?" | @s_outside,n,w60,AT:8540000000:8470000000:18:0F,up,w200
+gameplay_castle | gameplay | Inside the Castle: courtyard, guards, "WAIT HERE ONE MOMENT" | @castle
+gameplay_evil_sea | gameplay | Land of Evil: a sea monster in the open water after crossing north | @evil_arrive
+dungeon_catacombs | gameplay | Mountain Catacombs level 1: wire-frame corridor, ladder, compass | @dungeon_catacombs
+dungeon_death | gameplay | Dungeon of Death level 1 corridor | @dungeon_death
+dungeon_mantor | gameplay | Mantor's Mountain level 1: corridor with a ladder | @dungeon_mantor
+gate_death | gameplay | Dungeon of Death: "A HUGE IRON DOOR BLOCKS YOUR ENTRANCE" | @evil_death_gate,y,w600
+gate_mantor | gameplay | Mantor's Mountain: "A GLOWING BOULDER PROHIBITS YOUR ENTRANCE" | @evil_mantor_gate,y,w600
+boss_mantor_castle | boss | Mantor's castle: RYZ in trap 7, "DEATH DEVICE ACTIVATED" | @mantor_castle
