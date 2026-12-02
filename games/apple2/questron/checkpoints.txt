@@ -5,4 +5,14 @@ title | Title: castle, walking figure, QUESTRON banner (animated; fixed wait) | 
 menu | QUESTRON MENU (text): scenes, instructions, play a game, drives | pow,MENU,settle
 story | New character RYZ: story page 1 (hi-res, KEY TO CONT) | @menu,3,w300,1,w300,type:RYZ\n,w2400,settle
 start | First control: overworld next to Geraldtown, HP 200 food 90 gold 57 (disk 2 = DISK I in drive) | @story,space,w900,space,w900,space,w900,space,w900,disk:2,esc,w900,settle
-town_geraldtown | Inside Geraldtown (town driver): shops A, F, W; warped next to it | @start,left,w60,settle,left,w60,settle,up,w60,settle,up,w60,settle,right,w60,settle,right,w60,settle,down,w60,settle,right,w60,right,w60,settle,right,w60,settle,right,w60,settle,poke:095A=8508000000,poke:0961=8530000000,poke:1745=11,poke:1746=16,up,w100,settle,y,w600,settle
+s_geraldtown | Geraldtown entered on foot from the start (4 steps): town map, shops A F W, player at the north gate | @start,up,w60,left,w60,left,w60,left,w60,left,w100,y,w600,settle
+s_whip | Geraldtown: bought a WHIP (13 gold) at Gerald Mutilation Shop and armed it; standing on the shop counter | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300,settle,2,w300,settle,w100,a,w200,settle,1,w300,settle
+s_outside | Left Geraldtown (VACATE): overworld at the town, whip armed | @s_whip,v,w900
+evil_arrive | Land of Evil (continent 2): walked off the north edge of Questron at x=52 and through the 30 squares of open sea (CROSS, monsters held off); in the sea at (52,106) | @s_outside,n,w60,AT:8650000000:8300000000:34:04,CROSS:0ABF,NOENC,settle
+evil_catacombs_gate | Land of Evil: at the Mountain Catacombs entrance (61,66), "WILL YOU ENTER?" prompt | @evil_arrive,freeze:09A7=00,AT:8674000000:8706000000:3D:43,up,w200,unfreeze,w60,settle
+evil_mantor_gate | Land of Evil: on Mantor's Mountain (92,14), "WILL YOU ENTER?" prompt | @evil_arrive,freeze:09A7=00,AT:8738000000:8470000000:5C:0F,up,w200,unfreeze,w60,settle
+evil_death_gate | Land of Evil: at the Dungeon of Death (82,94), "WILL YOU ENTER?" prompt | @evil_arrive,freeze:09A7=00,AT:8724000000:873E000000:52:5F,up,w200,unfreeze,w60,settle
+castle | Inside the Castle (Mesron's castle, (52,96) on Questron), warped to its island: courtyard, guards, "WAIT HERE ONE MOMENT" (disk 3 = DISK 2) | @s_outside,n,w60,AT:8650000000:8742000000:34:61,up,w200,y,w600,disk:3,esc,w1200,settle
+dungeon_catacombs | Mountain Catacombs level 1: first-person corridor, ladder ahead, compass (disk 3 = DISK 2) | @evil_catacombs_gate,y,w600,disk:3,esc,w1500,settle
+dungeon_death | Dungeon of Death level 1 (IRON KEY poked into the pack at the gate): first-person corridor | @evil_death_gate,poke:0D65=0001,y,w600,disk:3,esc,w1500,settle
+dungeon_mantor | Mantor's Mountain level 1 (DIAMOND RING poked into the pack at the gate): first-person corridor, ladder | @evil_mantor_gate,poke:0D67=0001,y,w600,disk:3,esc,w1500,settle
