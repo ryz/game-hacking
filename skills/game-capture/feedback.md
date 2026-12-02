@@ -78,3 +78,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   key after a message can act on the next line (MechWarrior DOS, 2026-11-30: an extra `down` sold a mech).
 - **3D examine prompts:** stand on the event's trigger point itself (from the map's event data), not merely
   near the object: cross does nothing a step away (Silent Hill PS1, 2026-12-02, ~4 calls).
+- **Top-down room games:** warp into every room once, montage the frames and scan for door/cave tiles before
+  routing caves or shops (Legend of Zelda NES, 2026-12-02: 128 rooms, all caves in three calls).

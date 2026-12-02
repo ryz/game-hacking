@@ -2,6 +2,17 @@
 
 Append-only, newest first.
 
+## 2026-12-02 - The Legend of Zelda (NES): registered, scouted, captured
+- Owner's upload: `The_Legend_of_Zelda_(NES)_(U)_(PRG1).nes` (7z from Dropbox, fetched from dl.dropboxusercontent.com;
+  SHA-1 4671517d..., CRC32 e47960e0, Rev 1). Registered as `nes/legend-of-zelda`, pushed to the vault (boot sheet:
+  title, story, treasure list).
+- Scout: macros (TITLE, REGISTER, KIT, WARP, ROOM: warps by forcing the game's own level-load mode, from the fan
+  disassembly), 19 checkpoints, save 01_start. Capture: `start` 31 (honest to the first save), `main` 75 (caves and
+  shops, items in use, bosses of Levels 1-6 and 8, Aquamentus killed, Triforce, enemies, ending and staff roll by
+  room warp), three lenses. Open: Ganon, hidden caves, Second Quest dungeons.
+- Coordinator: cachecheck 19/19 after the scout; `--verify --published` 75/75 and 31/31 from an empty cache; sheets
+  looked at. Scout lesson (game-mode warps from disassemblies) promoted into the skill (second case).
+
 ## 2026-12-02 - Silent Hill: school, Otherworld school, dogs, darkness
 - Owner's request: dogs, stuff in the dark, Midwich school and its alternate dimension. Capture run 2: `main` 48 -> 98
   (fog and Otherworld school, Split Head, Grey Children, a Larval Stalker, dogs in Old Silent Hill, flashlight on and

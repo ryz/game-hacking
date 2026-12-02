@@ -124,6 +124,14 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - The Legend of Zelda (NES)
+- Task: capture and publish `main` and `start` for The Legend of Zelda (NES), write the three lenses.
+- Worked: warps into all 128 overworld rooms in one preview shrunk to a 16x8 montage gave the world map in one look; a pixel scan for black 16x16 tiles found every cave door, one warp-plus-poke preview showed all 14 cave interiors; the same montage for dungeon rooms gave the enemy variety in two calls; `?` marks with `--peek` on hearts and mode found the honest start fights quickly.
+- Friction: the scout's claim that `WARP:00` places Link at the cave spot was wrong (screen centre), ~4 calls; Ganon ~8 calls without result; naming enemies from small sprites is guesswork; montage written by hand three times.
+- Proposed rule change: `preview.py --thumb N` (sheet scaled 1/N with labels) for 100+ route surveys; skill "Survey first": top-down games, warp into every room once and scan for door tiles before routing caves or shops.
+- Corrected: none (coordinator: `--verify --published` main 75/75 and start 31/31 from an empty cache; both sheets looked at). Enemy names from sprites not checked against a reference (darknut, wizzrobe, like like flagged by the agent). Used ~115 of 250 calls.
+- Status: montage -> backlog; room-survey lesson -> open in feedback.md (related to the Amberstar map-warp lesson; promote on the next case).
+
 ### 2026-12-02 - Silent Hill (PS1), run 2: school, Otherworld school, dogs, darkness
 - Task: extend Silent Hill `main` with the Otherworld school, the normal school, dogs and darkness via warps.
 - Worked: warps as save blocks (layout from the decompilation, XOR checksum recomputed, `tools/mksave.py` + `warps.txt` rebuild all 33 byte for byte) loaded through CONTINUE: every map loaded first try with creatures and lighting; surveys from the decompilation's spawn and map-point lists, one preview sheet each, found dogs, Grey Children, a Larval Stalker and Split Head in ~10 previews; timeline variants in one preview picked action frames.
