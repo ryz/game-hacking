@@ -1,0 +1,29 @@
+# id | category | caption | route   (set start: power-on to the first save, played honestly; one position shortcut: WARP:7D = the drop through the bush hole)
+01_nintendo | boot | Nintendo Presents | w120,!
+02_triforce | cutscene | The Triforce over the copyright line | w720,!
+03_title | title | Title screen: Master Sword, Zelda logo, Hyrule Castle by the lake | @title,!
+04_player_select | menu | Player Select: three empty files, Copy Player, Erase Player | @filesel
+05_register_name | menu | Register Your Name: empty name, keyboard under the crosshair | @s_name
+06_name_typed | menu | Register Your Name: ryz typed | @s_name,down,right*13,b,down,left*3,b,right,b
+07_file_named | menu | Player Select: file 1 is ryz with three hearts | @s_named
+08_zelda_help | cutscene | Night in Link's house: Zelda's voice, "Help me..." | @s_named,a,w120,!
+09_zelda_dungeon | cutscene | Zelda: "...seal... I am in the dungeon of the castle." | @s_named,a,w120,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,!
+10_uncle_leaves | cutscene | The uncle, sword in hand, leaves the house in the night | @s_named,a,w120,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,mash:a:150,!
+11_first_control | gameplay | First control: Link by his bed, three hearts, no sword | @start
+12_chest | gameplay | Walking to the chest in the corner of the house | @start,down:40,right:70,w10,settle,down:12,right:40,a,w120,settle,!
+13_lamp | dialogue | You got the Lamp! Light torches and see in darkness | @start,down:40,right:70,w10,settle,down:12,right:40,a,w120,settle,down:14,right:12,up:6,a,w150,settle,!
+14_rain_outside | gameplay | Rainy night outside Link's house | @s_rain
+15_castle_moat | gameplay | Rain at the moat south of Hyrule Castle | @s_castle_south
+16_passage | gameplay | Dropped into the secret passage under the castle | @s_castle_south,WARP:7D,w120,!
+17_zelda_calls | dialogue | Zelda calls again: a hidden path leads from outside into the castle garden | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,!
+18_uncle_wounded | dialogue | The wounded uncle: "Unnh... ryz, I didn't want you involved in this" | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,a,w150,a,w150,settle,left:60,w10,settle,up:28,left:120,w10,settle,!
+19_uncle_sword | dialogue | The uncle: take my sword and shield; hold B to focus power | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,a,w150,a,w150,settle,left:60,w10,settle,up:28,left:120,w10,settle,a,w150,a,w150,!
+20_uncle_last | dialogue | The uncle: "ryz, you can do it! Save the Princess... Zelda is your..." | @s_castle_south,WARP:7D,w120,a,w120,a,w120,a,w120,settle,a,w150,a,w150,settle,a,w150,a,w150,a,w150,a,w150,settle,left:60,w10,settle,up:28,left:120,w10,settle,a,w150,a,w150,a,w150,a,w150,!
+21_sword_shield | gameplay | Sword and shield in hand beside the fallen uncle | @s_sword
+22_passage_stairs | gameplay | Down the stairs of the secret passage | @s_sword,left:84,down:76,w140,up:8,down:68,w60
+23_castle_garden | gameplay | Up the stairs into the castle garden, inside the walls | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130
+24_cut_bush | gameplay | Cutting a bush with the sword to get out of the garden | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130,down:48,down+left:68,right:8,down:1,b:4,w6,!
+25_garden_path | gameplay | Through the gap past the fence, the big tree ahead | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130,down:48,down+left:68,right:8,down:1,b:4,w20,down:40
+26_soldiers | gameplay | Hyrule Castle soldiers patrol the grounds in front of the castle | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130,down:48,down+left:68,right:8,down:1,b:4,w20,down:40,down+left:20,left:60,down+left:56,up+left:32,w30,!
+27_select_menu | save | Select: Continue Game / Save and Quit | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130,down:48,down+left:68,right:8,down:1,b:4,w20,down:40,down+left:20,left:60,down+left:56,up+left:32,select,w60
+28_saved | save | After Save and Quit: Player Select with file 1, ryz | @s_sword,left:84,down:76,w140,up:8,down:68,w60,down:72,w130,down:48,down+left:68,right:8,down:1,b:4,w20,down:40,down+left:20,left:60,down+left:56,up+left:32,select,w60,down,a,w180,w1000,start,w120
