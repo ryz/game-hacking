@@ -12,6 +12,19 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-02 - Questron (Apple II)
+- Task: scout Questron (Apple II): boot, character, checkpoints to the endgame, RAM map, warps, shot plan.
+- Worked: listing the game's Applesoft BASIC (pointers $67/$69/$6B) answered rules, tables, item ids, gates
+  and the endgame path at once; preview batches of 4 warp routes per call made position and gate tests cheap.
+- Friction: ~30 calls lost: integer find cannot see Applesoft floats; per-step loops met no monsters (RND only
+  advances on program rolls); a poke into an array that had moved after a new variable hit the wrong place;
+  message waits swallow the next move key; flashing text makes cachecheck report "frame differs" (castle).
+- Proposed rule change: apple2.md: BASIC games, list the program and variables first (move basic.py to tools/);
+  backlog: a float route token; cachecheck normalising Apple II flash phase.
+- Corrected: coordinator reran cachecheck: 15/16 + castle (flash only, cold == hit), sheet checked.
+- Status: BASIC tool asked twice (with Phantasie's c64vars) -> built 2026-12-02 (`tools/basicvars.py`,
+  `set:...:msfloat`, apple2.md and c64.md); flash phase -> backlog; logged.
+
 ### 2026-12-02 - The Legend of Zelda (NES)
 - Task: scout The Legend of Zelda (NES, NA PRG1): playbook, checkpoints, main and start plans, first save.
 - Worked: the fan disassembly (aldonunez/zelda1-disassembly) turned warps into pokes: game mode "load level" plus level number (and cave return room for the overworld) opens any Level or overworld room through the game's own load; one preview of 9 boss rooms / 16 overworld rooms surveyed content. Honest walking with room and x/y watches ~15 calls for 6 screens.

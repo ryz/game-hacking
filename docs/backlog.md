@@ -55,6 +55,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 | Real-mode x86 disassembler for DOS EXEs (`tools/dis86.py SLUG FILE OFFSET`): MZ relocations, segment-aware display, xref of a DS offset | 2 | Populous DOS scout 2026-11-29 (world-name generator not decoded, ~10 calls); Darklands DOS scout 2026-11-30 (copy-protection check in an overlay EXE not found); due before the next DOS scout |
 | `shoot.py --verify`/`--publish-only` take captions and categories from the work `shots.txt` when they differ from `index.json` (or warn); `preview.py --set` flags identical frames within an unshot plan | 1 | Wizardry II Apple II capture (second `recaption` pass; stairs-down = dark warp found only at shoot) |
 | `lenses.py`: a row that names a whole sequence set (`seq-NAME`) covers all its steps | 1 | Bard's Tale III Apple II sequences |
+| `cachecheck.py`: Apple II flashing text (flash phase not restored by a state load) counted as "frame differs" | 1 | Questron scout (`castle`) |
 | `dis68k.py`: hint when an address points inside an instruction or string (pointer searches off by a few bytes) | 1 | Sword of Vermilion capture run 3 |
 | `set:ADDR=N:bcd` follows the platform's byte order (big-endian on md; today little-endian unless told) | 1 | Sword of Vermilion capture run 4 |
 | Contact sheet labels when frame sizes are mixed (SNES hi-res rows) | 1 | Shin Megami Tensei run 1 |
