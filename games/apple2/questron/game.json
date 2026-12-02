@@ -35,8 +35,22 @@
     "step": 10,
     "limit": 300
   },
-  "macros": {},
-  "ram": {},
+  "macros": {
+    "TITLE": "w2800",
+    "MENU": "TITLE,enter,w400",
+    "NEWCHAR": "MENU,3,w300,1,w300,type:{0}\\n,w2400",
+    "NEWGAME": "NEWCHAR:RYZ,space,w900,space,w900,space,w900,space,w900,disk:2,esc,w900"
+  },
+  "ram": {
+    "x": {
+      "addr": "1745",
+      "size": 1
+    },
+    "y": {
+      "addr": "1746",
+      "size": 1
+    }
+  },
   "source": {
     "note": "Owner's upload 2026-12-02 (Questron_Apple-II_EN.zip, each disk zipped inside). Disk 1 exists twice: the plain dump is registered; the [a] alternate (first difference at byte 5633) is kept aside in the scratch upload only. Disks renamed '1 Disk 1.dsk' .. '3 Disk 3.dsk' so they sort in play order. [RDOS]: SSI's own disk operating system. Nothing of this is committed.",
     "uploaded": [

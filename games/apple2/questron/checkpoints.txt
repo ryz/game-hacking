@@ -1,3 +1,8 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title: castle, walking figure, QUESTRON banner (animated; fixed wait) | pow,TITLE,!
+menu | QUESTRON MENU (text): scenes, instructions, play a game, drives | pow,MENU,settle
+story | New character RYZ: story page 1 (hi-res, KEY TO CONT) | @menu,3,w300,1,w300,type:RYZ\n,w2400,settle
+start | First control: overworld next to Geraldtown, HP 200 food 90 gold 57 (disk 2 = DISK I in drive) | @story,space,w900,space,w900,space,w900,space,w900,disk:2,esc,w900,settle
+town_geraldtown | Inside Geraldtown (town driver): shops A, F, W; warped next to it | @start,left,w60,settle,left,w60,settle,up,w60,settle,up,w60,settle,right,w60,settle,right,w60,settle,down,w60,settle,right,w60,right,w60,settle,right,w60,settle,right,w60,settle,poke:095A=8508000000,poke:0961=8530000000,poke:1745=11,poke:1746=16,up,w100,settle,y,w600,settle
