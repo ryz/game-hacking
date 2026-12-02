@@ -260,3 +260,21 @@ def test_scratch_checkpoints(tmp_path, monkeypatch):
     open(sf, "a").write("title | clash | pow\n")
     with pytest.raises(SystemExit):
         game.checkpoints()
+
+
+def test_basicvars_floats_and_variables():
+    """Microsoft BASIC floats round-trip; a variable table reads back (tools/basicvars.py, set:...:msfloat)."""
+    import basicvars as B, emu
+    for x in (0, 1, -1, 44, 4321, 8973, 65535, 0.5, -123456):
+        assert B.fl(B.tofloat(x)) == x
+    assert B.tofloat(4321).hex().upper() == "8D07080000"
+    assert emu.encode_value(4321, 5, "msfloat") == B.tofloat(4321)
+    mem = bytearray(0xC000)
+    var = 0x0900
+    mem[0x67:0x6F] = bytes([0x01, 0x08, var & 0xFF, var >> 8, (var + 21) & 0xFF, (var + 21) >> 8,
+                            (var + 21) & 0xFF, (var + 21) >> 8])
+    mem[var:var + 7] = b"GO" + B.tofloat(57)                         # GO = 57
+    mem[var + 7:var + 14] = bytes([0xC8, 0xD0, 0x01, 0x2C, 0, 0, 0])  # HP% = 300
+    mem[var + 14:var + 21] = bytes([ord("N"), 0x80 | ord("A"), 3, 0x00, 0x0A, 0, 0])  # NA$ -> 0A00
+    mem[0x0A00:0x0A03] = bytes(0x80 | c for c in b"RYZ")
+    assert B.Basic(mem, "apple2").variables() == [(var + 2, "GO", 57), (var + 9, "HP%", 300), (var + 16, "NA$", "'RYZ'")]

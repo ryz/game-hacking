@@ -34,8 +34,9 @@ Routes are comma-separated tokens:
                                         and the token WARP:04:0A:08 (values as written: hex for poke)
   @checkpoint                           first token only: start from that checkpoint (games/<platform>/<slug>/checkpoints.txt)
 Shortcuts (cataloguing, not a fair playthrough: use them freely, with realistic values; docs/emulator/README.md):
-  set:ADDR=DEC[:N[:bcd|be]]             write a decimal value in N bytes (default 1; little-endian binary,
-                                        `bcd` = packed BCD low byte first, `be` = big-endian): set:C0B0=8973:2
+  set:ADDR=DEC[:N[:bcd|be|msfloat]]     write a decimal value in N bytes (default 1; little-endian binary,
+                                        `bcd` = packed BCD low byte first, `be` = big-endian,
+                                        `msfloat` = a BASIC number, N=5: tools/basicvars.py): set:C0B0=8973:2
   gs:01VVAAAA                           GameShark code: written now and re-written after every token for the
                                         rest of the route, like the device (8n/9n = CGB WRAM bank n)
   freeze:ADDR=HEX / unfreeze            the same for a raw value; unfreeze drops all held values
@@ -293,6 +294,9 @@ def prefix(toks):
 
 
 def encode_value(value, n=1, fmt="le"):
+    if fmt == "msfloat":                    # Microsoft BASIC 5-byte float (Applesoft, C64): tools/basicvars.py
+        import basicvars
+        return basicvars.tofloat(value)
     if fmt == "bcd":
         digits = "%0*d" % (n * 2, value)
         if len(digits) > n * 2:
