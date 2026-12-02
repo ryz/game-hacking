@@ -1,10 +1,8 @@
-# id | category | caption | route
-# Categories: boot title menu options cutscene gameplay hud system map inventory dialogue shop battle boss
-#             minigame ending credits gameover save extra   (docs/capture-guide.md)
-# The plan for the main set (scout 2026-12-02: every route below was previewed; more targets without routes are
-# in playbook.md "Shot plan"). play.py snap writes captured shots to work/shots/nes/legend-of-zelda/<set>/shots.txt.
+# id | category | caption | route   (main set; macros and checkpoints: playbook.md)
 title_screen | title | Title screen: THE LEGEND OF ZELDA, waterfall, PUSH START BUTTON | @title
 cutscene_story | cutscene | Story: Ganon stole the Triforce of Power, Zelda split the Triforce of Wisdom | TITLE,w1350,!
+attract_treasures | cutscene | Attract mode: ALL OF TREASURES begins with hearts, fairy and clock | TITLE,w1350,w150*5,!
+attract_treasures_late | cutscene | Attract mode treasure list: candles, rings, bracelet, recorder, raft, ladder | TITLE,w1350,w150*15,!
 menu_select_empty | menu | Select screen: three empty files, Register your name, Elimination mode | TITLE,start,w60
 menu_register | menu | Register your name: RYZ typed on the letter grid | @title,start,w60,start,w60,down,right*6,a,down,left*4,a,right,a,w20
 menu_select | menu | Select screen: RYZ, 0 deaths, three hearts | @fileselect
@@ -13,13 +11,19 @@ dialogue_sword | dialogue | Old man: IT'S DANGEROUS TO GO ALONE! TAKE THIS. | @c
 gameplay_sword | gameplay | Link holds up the sword in the old man's cave | @cave_sword,right:6,up:50,w20,!
 hud_overworld | hud | Overworld HUD: map, 87 rupees, keys, bombs, B and A items, six hearts | @kit
 inventory_subscreen | inventory | Inventory: boomerang, bombs, bow and arrow, candle, recorder, potion; Triforce | @kit,MENU,!
-inventory_level1 | inventory | Inventory in Level 1: MAP and COMPASS held, no rooms explored yet | @l1,MENU,!
-gameplay_l1_entrance | gameplay | Level 1 entrance: the hollow tree on the lake island | @ow_l1
-env_l1_first_room | gameplay | Level 1 (The Eagle): first room, statues, map on the HUD | @l1
-boss_aquamentus | boss | Level 1: Aquamentus and its fireballs | @l1_boss,!
-gameover_continue | gameover | CONTINUE / SAVE / RETRY with the power-off caution | @gameover
-menu_q2_register | menu | Register your name: ZELDA, the name that starts the Second Quest | @q2_zelda
-menu_q2_select | menu | Select screen: a sword beside RYZ marks the Second Quest | @q2_file
+system_bomb | system | A bomb laid on the overworld goes off | @kit,poke:0656=01,b,w20,!
+system_boomerang | system | The boomerang thrown from the B button | @kit,b,w10,!
+system_candle | system | The blue candle sets a flame in front of Link | @kit,poke:0656=04,w10,b,w12,!
+system_arrow | system | The bow shoots an arrow; each arrow costs a rupee (87 -> 86) | @kit,poke:0656=02,w10,b:4,!
+system_recorder | system | The recorder calls a whirlwind that carries Link away | @kit,poke:0656=05,w10,b,w60,w60,w60,!
+system_beam | system | Full hearts: the sword flies as a beam | @kit,poke:066F=55,poke:0670=FF,w10,a:6,w10,!
+shop_items | shop | Shop: BUY SOMETHIN' WILL YA! Shield 160, key 100, candle 60 rupees | @kit,WARP:00:0C,w30,poke:0070=80,poke:0084=5D,w2,up:40,w200,w300,!
+shop_buy | shop | Buying bombs for 20: Link holds them up while the rupees count down | @kit,WARP:00:25,w30,poke:0070=A0,poke:0084=5D,w2,up:40,w200,w300,settle,up:40,settle,right:6,settle,up:12,w8,!
+dialogue_white_sword | dialogue | Old man: MASTER USING IT AND YOU CAN HAVE THIS. (the white sword) | @kit,WARP:00:0A,w30,poke:0070=20,poke:0084=5D,w2,up:40,w200,w300,!
+dialogue_letter | dialogue | Old man: SHOW THIS TO THE OLD WOMAN. (a letter) | @kit,WARP:00:0E,w30,poke:0070=50,poke:0084=8D,w2,up:40,w200,w300,!
+dialogue_take_any | dialogue | TAKE ANY ONE YOU WANT: a potion or a heart container | @kit,WARP:00:2F,w30,poke:0070=60,poke:0084=8D,w2,up:40,w200,w300,!
+dialogue_pay_hint | dialogue | Old woman: PAY ME AND I'LL TALK. for 10, 30 or 50 rupees | @kit,WARP:00:70,w30,poke:0070=B0,poke:0084=5D,w2,up:40,w200,w300,!
+dialogue_grave_hint | dialogue | Old man: MEET THE OLD MAN AT THE GRAVE. | @kit,WARP:00:75,w30,poke:0070=20,poke:0084=5D,w2,up:40,w200,w300,!
 env_ow_level2 | gameplay | Overworld: Level 2 entrance among green trees | @kit,WARP:00:3C,w30,!
 env_ow_level3 | gameplay | Overworld: Level 3 entrance in a clearing, a Tektite close by | @kit,WARP:00:74,w30,!
 env_ow_level4 | gameplay | Overworld: Level 4 entrance between two rivers | @kit,WARP:00:45,w30,!
@@ -29,12 +33,44 @@ env_ow_desert | gameplay | Overworld: sand flats with Leevers | @kit,WARP:00:2A,
 env_ow_lake | gameplay | Overworld: the lake shore below the forest | @kit,WARP:00:47,w30,!
 env_ow_coast | gameplay | Overworld: rocky coast in the south-east | @kit,WARP:00:7B,w30,!
 env_ow_forest | gameplay | Overworld: forest maze with Octoroks | @kit,WARP:00:6D,w30,!
+gameplay_l1_entrance | gameplay | Level 1 entrance: the hollow tree on the lake island | @ow_l1
+env_l1_first_room | gameplay | Level 1 (The Eagle): first room, statues, map on the HUD | @l1
+inventory_level1 | inventory | Inventory in Level 1: MAP and COMPASS held, no rooms explored yet | @l1,MENU,!
+enemy_stalfos | gameplay | Level 1: Stalfos skeletons | @start,KIT,poke:0657=02,ROOM:01:63,up:24,w60,!
+enemy_goriya | gameplay | Level 1: a Goriya and its boomerang | @start,KIT,poke:0657=02,ROOM:01:44,up:24,w60,!
+boss_aquamentus | boss | Level 1: Aquamentus and its fireballs | @l1_boss,!
+boss_aquamentus_hit | boss | A sword beam strikes Aquamentus | @l1_boss,poke:0486=10,poke:066F=55,poke:0670=FF,up:36,right:3,a:6,w12,!
+boss_aquamentus_dies | boss | Aquamentus bursts apart | @l1_boss,poke:0486=10,poke:066F=55,poke:0670=FF,up:36,right:3,a:6,w20,w20,!
+system_heart_container | system | Aquamentus leaves a heart container; the east door opens | @l1_boss,poke:0486=10,poke:066F=55,poke:0670=FF,up:36,right:3,a:6,w20,w20,w30,!
+system_heart_pickup | system | Heart container taken: seven hearts in the LIFE meter | @l1_boss,poke:0486=10,poke:066F=55,poke:0670=FF,up:36,right:3,a:6,w20,w20,w30,w60,right:70,w6,!
+system_triforce | system | Link holds up a piece of the Triforce in Level 1 | @start,KIT,ROOM:01:36,up:24,w40,up:60,w60,!
 env_level2 | gameplay | Level 2 (The Moon): first room in blue | @start,KIT,WARP:02:FF,up:30,w30
-env_level9 | gameplay | Level 9 (Death Mountain): first room in grey | @start,KIT,WARP:09:FF,up:30,w30
+enemy_rope | gameplay | Level 2: Ropes, the snakes | @start,KIT,poke:0657=02,ROOM:02:6D,up:24,w60,!
 boss_dodongo | boss | Level 2 boss room: Dodongo | @start,KIT,poke:0657=02,ROOM:02:0E,up:24,w40,!
+enemy_bubble_keese | gameplay | Level 3: Bubbles, Keese and Zols | @start,KIT,poke:0657=02,ROOM:03:5D,up:24,w60,!
 boss_manhandla | boss | Level 3 boss room: Manhandla | @start,KIT,poke:0657=02,ROOM:03:4D,up:24,w40,!
+dialogue_l4_hint | dialogue | Level 4 old man: THERE ARE SECRETS WHERE FAIRIES DON'T LIVE. | @start,KIT,poke:0657=02,ROOM:04:41,up:24,w60,w200
 boss_gleeok | boss | Level 4 boss room: Gleeok with two heads | @start,KIT,poke:0657=02,ROOM:04:13,up:24,w40,!
+dialogue_l5_hint | dialogue | Level 5: DIGDOGGER HATES CERTAIN KIND OF SOUND. | @start,KIT,poke:0657=02,ROOM:05:67,up:24,w60,w200
 boss_digdogger | boss | Level 5 boss room: Digdogger | @start,KIT,poke:0657=02,ROOM:05:24,up:24,w40,!
+dialogue_l6_hint | dialogue | Level 6: AIM AT THE EYES OF GOHMA. | @start,KIT,poke:0657=02,ROOM:06:6A,up:24,w60,w200
+enemy_wizzrobe | gameplay | Level 6: Wizzrobes among the blocks | @start,KIT,poke:0657=02,ROOM:06:69,up:24,w60,!
 boss_gohma | boss | Level 6 boss room: Gohma | @start,KIT,poke:0657=02,ROOM:06:1C,up:24,w40,!
-system_bomb | system | A bomb laid on the overworld goes off | @kit,poke:0656=01,b,w20,!
-system_boomerang | system | The boomerang thrown from the B button | @kit,b,w10,!
+enemy_pols_voice | gameplay | Level 8: Pols Voice by the water | @start,KIT,poke:0657=02,ROOM:08:5F,up:24,w60,!
+boss_gleeok_four | boss | Level 8 boss: Gleeok with four heads | @start,KIT,poke:0657=02,ROOM:08:3C,up:24,w40,!
+env_level9 | gameplay | Level 9 (Death Mountain): first room in grey | @start,KIT,WARP:09:FF,up:30,w30
+enemy_lanmola | gameplay | Level 9: a Lanmola centipede in a sand room | @start,KIT,poke:0657=02,ROOM:09:0B,up:24,w40,!
+enemy_darknut | gameplay | Level 9: blue Darknuts, shielded knights, with Bubbles | @start,KIT,poke:0657=02,ROOM:09:2E,up:24,w40,!
+enemy_goriya_blue | gameplay | Level 9: blue Goriyas throw their boomerangs | @start,KIT,poke:0657=02,ROOM:09:6B,up:24,w40,!
+enemy_wizzrobe_blue | gameplay | Level 9: a blue Wizzrobe casts at Link | @start,KIT,poke:0657=02,ROOM:09:52,up:24,w40,!
+enemy_like_like | gameplay | Level 9: Like Likes and blade traps | @start,KIT,poke:0657=02,ROOM:09:41,up:24,w40,!
+gameplay_l9_skull | gameplay | Level 9: the skull-shaped room below Zelda's chamber | @start,KIT,poke:0657=02,ROOM:09:42,w60,!
+gameplay_l9_rupees | gameplay | Level 9: a room of rupees laid out in a diamond | @start,KIT,poke:0657=02,ROOM:09:08,w60,!
+gameplay_zelda | gameplay | Level 9: Zelda behind a ring of flames | @start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,!
+ending_rescue | ending | THANKS LINK, YOU'RE THE HERO OF HYRULE.: Link and Zelda raise the Triforce | @start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,up:100,w200,w300,w100*2,!
+ending_peace | ending | FINALLY, PEACE RETURNS TO HYRULE. THIS ENDS THE STORY. | @start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,up:100,w200,w300,w500*2,!
+credits_staff | credits | Staff roll: producer, director, designer, programmer | @start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,up:100,w200,w300,w500*3,!
+ending_another_quest | ending | ANOTHER QUEST WILL START FROM HERE. PRESS THE START BUTTON. | @start,KIT,poke:0657=02,ROOM:09:32,up:24,w40,up:100,w200,w300,w500*6,!
+gameover_continue | gameover | CONTINUE / SAVE / RETRY with the power-off caution | @gameover
+menu_q2_register | menu | Register your name: ZELDA, the name that starts the Second Quest | @q2_zelda
+menu_q2_select | menu | Select screen: a sword beside RYZ marks the Second Quest | @q2_file
