@@ -30,7 +30,7 @@ Platform apple2, region na, model iie, ROM SHA-1 `f8dd5a0e5298bb3458a10ae1d5c7aa
 | 24_attacked | battle | ATTACKED BY 1 MASTON CENTAUR beside Geraldtown | yes | [png](questron_apple2_na_24_battle_attacked.start.png) |
 | 25_attack | battle | FIGHT: the whip attack misses | yes | [png](questron_apple2_na_25_battle_attack.start.png) |
 | 26_hit | battle | The whip hits: HIT BY BLOW OF 7 | yes | [png](questron_apple2_na_26_battle_hit.start.png) |
-| 27_won | battle | MASTON CENTAUR DIED, 18 gold pieces found | no | [png](questron_apple2_na_27_battle_won.start.png) |
+| 27_won | battle | MASTON CENTAUR DIED, 18 gold pieces found | yes | [png](questron_apple2_na_27_battle_won.start.png) |
 | 28_end | save | END: insert the character disk to save | no | [png](questron_apple2_na_28_save_end.start.png) |
 | 29_saved | save | RYZ saved: power off to end, DISK I and ESC to continue | no | [png](questron_apple2_na_29_save_saved.start.png) |
 | 30_continue | gameplay | Back in play after saving | yes | [png](questron_apple2_na_30_gameplay_continue.start.png) |

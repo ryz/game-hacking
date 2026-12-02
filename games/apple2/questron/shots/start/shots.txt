@@ -25,7 +25,7 @@
 24_attacked | battle | ATTACKED BY 1 MASTON CENTAUR beside Geraldtown | @s_fight
 25_attack | battle | FIGHT: the whip attack misses | @s_fight,f,w300
 26_hit | battle | The whip hits: HIT BY BLOW OF 7 | @s_fight,f,w300,settle,f,w300,settle,f,w300
-27_won | battle | MASTON CENTAUR DIED, 18 gold pieces found | @s_won
+27_won | battle | MASTON CENTAUR DIED, 18 gold pieces found | @s_won,w20,!
 28_end | save | END: insert the character disk to save | @s_won,e,w300
 29_saved | save | RYZ saved: power off to end, DISK I and ESC to continue | @s_won,e,w300,disk:1,esc,w900
 30_continue | gameplay | Back in play after saving | @s_won,e,w300,disk:1,esc,w900,disk:2,esc,w1200

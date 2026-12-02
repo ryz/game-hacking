@@ -1,0 +1,112 @@
+# id | category | caption | route
+boot_loading | boot | Boot: the castle picture with "QUESTRON IS LOADING" | w700,!
+title_gate | title | Title sequence: the gate opens and a figure walks out | w1800,!
+title_ssi | title | Title sequence: STRATEGIC SIMULATIONS PRESENTS | w2500,!
+title_screen | title | Title: castle, walking figure and the QUESTRON banner | TITLE,!
+title_credits | title | Title sequence: BY CHARLES DOUGHERTY | TITLE,w300,!
+title_wieczorek | title | Title sequence: AND GERALD WIECZOREK | TITLE,w600,!
+menu_main | menu | QUESTRON MENU: scenes, instructions, play a game, number of drives | @menu
+menu_scenes | menu | Scenes from Questron | @menu,1,w600
+menu_scenes2 | menu | Scenes from Questron, a later scene | @menu,1,w1800
+menu_instructions | menu | Some simple instructions: the keyboard page | @menu,2,w300,k,w200
+menu_instr_joy | menu | Some simple instructions: the joystick page | @menu,2,w300,j,w200
+menu_game_start | menu | GAME START menu: new character, restart, view, delete, drives, sound | @menu,3,w300
+menu_view_chars | menu | View characters on disk: the roster of the character disk | @menu,3,w300,3,w600
+menu_new_name | menu | Create a new character: the name prompt | @menu,3,w300,1,w300
+cutscene_story1 | cutscene | Story page 1: a serf of Questron, Geraldtown, Mesron the great wizard | @story
+cutscene_story2 | cutscene | Story page 2: Mantor's book of magic and the Land of Evil | @story,space,w900
+cutscene_story3 | cutscene | Story page 3: oxen sold for 57 gold, rawhide armour, food for 3 months | @story,space,w900,space,w900
+gameplay_start | hud | First control: overworld beside Geraldtown, command menu and H.P. FOOD GOLD TIME | @start
+inventory_player | inventory | PLAYER INVENTORY: the serf RYZ, all stats 15, whip and rawhide | @s_whip,i,w300
+inventory_hero | inventory | PLAYER INVENTORY of a stronger RYZ | @s_outside,HERO,i,w300
+town_geraldtown | gameplay | Geraldtown: walled town with shops A, F and W, townsfolk and guards | @s_geraldtown
+shop_weapons | shop | Gerald Mutilation Shop: sling 8, whip 13 gold | @s_geraldtown,down*9,left*6,down*2,s,w300,b,w300
+shop_armour | shop | George's Gentlemens' Shop: armour | @s_geraldtown,down*5,left*8,s,w300
+shop_armour_buy | shop | George's Gentlemens' Shop: armour for sale | @s_outside,HERO,TOWN:17:22:11:16,w300,down*5,left*8,s,w300,b,w300
+shop_food | shop | General Supply: food | @s_geraldtown,down*5,right*4,s,w300
+shop_food_buy | shop | General Supply: 60 days of food ordered at .4 gold per day | @s_outside,HERO,TOWN:17:22:11:16,w300,down*5,right*4,s,w300,type:60\n,w300
+shop_bank | shop | Geraldtown savings bank | @s_geraldtown,down*5,right*4,down,right,s,w300
+gamble_blackjack | minigame | Geraldtown casino: blackjack | @s_geraldtown,down*5,right*4,down,right*4,s,w300
+gamble_blackjack_play | minigame | Black-Jack Emporium: "WOULD YOU LIKE TO WIN A FORTUNE?" | @s_outside,HERO,TOWN:17:22:11:16,w300,down*5,right*4,down,right*4,s,w300,y,w900,y,w900
+gamble_blackjack_hand | minigame | Blackjack: a bet of 150, player 12 against dealer 6, GET CARD OR STAY | @s_outside,HERO,TOWN:17:22:11:16,w300,down*5,right*4,down,right*4,s,w300,y,w900,y,w900,type:150\n,w1200
+gamble_double | minigame | Geraldtown casino: double or nothing | @s_geraldtown,TP:23:6,up,w200,s,w300
+gamble_double_play | minigame | Double or nothing: "PLACE MONEY IN THE POT AND WATCH IT GROW!" | @s_outside,HERO,TOWN:17:22:11:16,w300,TP:23:6,up,w200,s,w300,y,w900,y,w900
+gamble_double_bet | minigame | Double or nothing: a bet of 150 gold typed | @s_outside,HERO,TOWN:17:22:11:16,w300,TP:23:6,up,w200,s,w300,y,w900,y,w900,type:150\n,w1200
+town_bribe | dialogue | Geraldtown guard post: "PSSSST BUDDY GIVE ME 5 GOLD" | @s_geraldtown,TP:24:16,right,w200,s,w300
+town_bribe_paid | dialogue | The bribe paid: "I'LL LOOK THE OTHER WAY 1 TIME." | @s_geraldtown,TP:24:16,right,w200,s,w300,y,w400
+town_prisoner | dialogue | Geraldtown prison door: "NO AUTHORIZATION CLEARANCE." | @s_geraldtown,TP:17:15,right,w200,s,w300
+town_rob | gameplay | ROB at the weapon shop: "THE MERCHANT WON'T LET YOU" | @s_outside,HERO,TOWN:17:22:11:16,w300,down*9,left*6,down*2,r,w300
+town_kill_self | gameplay | KILL SELF? YES NO | @s_geraldtown,k,w300
+gameover_death | gameover | "YOU DIED. MESRON'S MAGIC GIVES YOU ANOTHER CHANCE": 15 gold | @s_geraldtown,k,w300,y,w900
+town_hidden_port | gameplay | Hidden Port | @s_outside,TOWN:56:20:38:14
+shop_transport | shop | Max's Monopoly Motors in Hidden Port: BUY or SELL | @s_outside,HERO,TOWN:56:20:38:14,w900,TP:20:12,right,w200,s,w300
+shop_transport_buy | shop | Max's Monopoly Motors: a wam lamma for 266 gold | @s_outside,HERO,TOWN:56:20:38:14,w900,TP:20:12,right,w200,s,w300,b,w400
+town_free_town | gameplay | Free Town | @s_outside,TOWN:78:56:4E:38
+gamble_roulette | minigame | Free Town casino: "PLAY ROULETTE?" | @s_outside,HERO,TOWN:78:56:4E:38,w900,TP:4:2,right,w200,s,w300
+gamble_roulette_play | minigame | The Easy Winner: roulette board, pick a lucky bonus number | @s_outside,HERO,TOWN:78:56:4E:38,w900,TP:4:2,right,w200,s,w300,y,w900,y,w900
+gamble_roulette_bet | minigame | Roulette: number 17 picked, enter the bet | @s_outside,HERO,TOWN:78:56:4E:38,w900,TP:4:2,right,w200,s,w300,y,w900,y,w900,type:17\n,w900
+town_royal_city | gameplay | Royal City | @s_outside,TOWN:69:94:45:5E
+town_lake_centre | gameplay | Lake Centre | @s_outside,TOWN:38:56:26:38
+env_grass | gameplay | Overworld: open grassland of Questron | @s_outside,n,w60,freeze:09A7=00,AT:8638000000:861C000000:2E:27,up,w200,unfreeze,w60
+env_mountains | gameplay | Mountains of Questron: "NOT EQUIPPED FOR MOUNTAINS" | @s_outside,n,w60,freeze:09A7=00,AT:8600000000:8644000000:20:31,up,w200,unfreeze,w60
+env_jungle | battle | Jungle: ATTACKED BY 1 IRISH STALKER | @s_outside,n,w60,NOENC,AT:8604000000:8740000000:21:60,up,w200
+env_swamp | battle | Swamp: ATTACKED BY 1 PIT SCREAMER | @s_outside,n,w60,NOENC,AT:8736000000:8668000000:5B:3A,up,w200
+env_fog | battle | Lake in the fog: ATTACKED BY 1 MASHER WHALE | @s_outside,n,w60,NOENC,AT:8640000000:8530000000:30:16,up,w200
+cathedral_gate | gameplay | Swamp Cathedral on its hill: "WILL YOU ENTER?" | @s_outside,n,w60,AT:8540000000:8470000000:18:0F,up,w200
+cathedral_inside | gameplay | Inside the Swamp Cathedral: pews, altar and the TAKE command | @s_outside,n,w60,AT:8540000000:8470000000:18:0F,up,w200,y,w600,disk:3,esc,w1500
+castle_courtyard | gameplay | The Castle courtyard: guards, "WAIT HERE ONE MOMENT" | @castle,!
+castle_princess | dialogue | Room of the Princess: 20 charisma for 2,000 gold | @castle,w60,TP:66:28,right,w300,s,w900
+castle_doctor | dialogue | The Doctor's Corner: strength for 10 holy water vials | @castle,w60,TP:39:34,down,w300,s,w1500
+castle_king | dialogue | The king: "I KNIGHT THEE SIR RYZ" | @castle,w60,TP:87:35,down,w300,s,w1200
+castle_prisoner | dialogue | A castle prisoner: "FIND THE TRUMPET AT ALL COSTS!" | @castle,w60,TP:37:28,left,w300,s,w900
+castle_mesron | dialogue | MESRON THE WIZARD SPEAKS!!! | @castle,w60,TP:87:54,left,w300,s,w300
+castle_mesron_page | dialogue | Mesron: "BY THE POWER VESTED IN ME AS MESRON, WIZARD OF QUESTRON" | @castle,w60,TP:87:54,left,w300,s,w1300,!
+castle_mesron_rank | dialogue | Mesron's gift to a new page: 5 jars of magic powder | @castle,w60,TP:87:54,left,w300,s,w2400
+castle_maproom | map | The Castle map room (500 gold): Questron | @castle,w60,set:08AB=1683:5:msfloat,TP:14:6,right,w300,s,w300,y,w300,disk:2,esc,w1200
+castle_maproom2 | map | The Castle map room: the Land of Evil | @castle,w60,set:08AB=1683:5:msfloat,TP:14:6,right,w300,s,w300,y,w300,disk:2,esc,w1200,space,w1200
+evil_sea | gameplay | Land of Evil: a sea monster in the open water after the crossing | @evil_arrive
+evil_jungle | battle | Land of Evil jungle: ATTACKED BY 1 WERE JAGUAR, damage 17 | @evil_arrive,HERO,freeze:09A7=00,AT:873A000000:8730000000:5D:58,up,w200,unfreeze,w60
+evil_mountains | battle | Land of Evil mountains: ATTACKED BY 1 OGRE MONKEY | @evil_arrive,HERO,freeze:09A7=00,AT:8708000000:872A000000:44:55,up,w200,unfreeze,w60
+evil_swamp | battle | Land of Evil swamp: ATTACKED BY 1 FIRE BEETLE | @evil_arrive,HERO,freeze:09A7=00,AT:864C000000:8644000000:33:31,up,w200,unfreeze,w60
+evil_grass | battle | Land of Evil grass: ATTACKED BY 1 MORBETH FIGHTER | @evil_arrive,HERO,freeze:09A7=00,AT:8720000000:870A000000:50:45,up,w200,unfreeze,w60
+town_bay_ridge | gameplay | Bay Ridge, a town of the Land of Evil | @evil_arrive,HERO,freeze:09A7=00,TOWN:36:17:24:11,unfreeze,w900
+shop_magic | shop | Mountain Magic in Bay Ridge: five spells and hit points | @evil_arrive,HERO,freeze:09A7=00,TOWN:36:17:24:11,unfreeze,w900,TP:22:15,right,w200,s,w400
+town_swamp_fort | gameplay | Swamp Fort, Land of Evil | @evil_arrive,HERO,freeze:09A7=00,TOWN:78:35:4E:23,unfreeze,w900
+shop_weapons_evil | shop | The Bow Emporium in Swamp Fort: rope & hooks 37 | @evil_arrive,HERO,freeze:09A7=00,TOWN:78:35:4E:23,unfreeze,w900,TP:26:11,right,w200,s,w300,b,w300
+town_snake_landing | gameplay | Snake Landing, Land of Evil | @evil_arrive,HERO,freeze:09A7=00,TOWN:91:68:5B:44,unfreeze,w900
+gate_catacombs | gameplay | Mountain Catacombs entrance: "WILL YOU ENTER?" | @evil_catacombs_gate
+gate_death | gameplay | Dungeon of Death: "A HUGE IRON DOOR BLOCKS YOUR ENTRANCE" | @evil_death_gate,y,w600
+gate_mantor | gameplay | Mantor's Mountain: "A GLOWING BOULDER PROHIBITS YOUR ENTRANCE" | @evil_mantor_gate,y,w600
+dungeon_catacombs | gameplay | Mountain Catacombs level 1: wire-frame corridor, ladder, compass | @dungeon_catacombs
+dungeon_cat_walk | gameplay | Mountain Catacombs: a wall ahead after a turn | @dungeon_catacombs,up,w200,up,w200,right,w200
+dungeon_cat_walk2 | gameplay | Mountain Catacombs: "STAY OUT OF WALLS." | @dungeon_catacombs,left,w200,up,w200,up,w200
+dungeon_death | gameplay | Dungeon of Death level 1 corridor | @dungeon_death
+dungeon_mantor | gameplay | Mantor's Mountain level 1: corridor with a ladder | @dungeon_mantor
+dungeon_mantor_walk | gameplay | Mantor's Mountain: a chest on the floor ahead | @dungeon_mantor,right,w200,up,w200,up,w200
+dungeon_inventory | inventory | Inventory in the dungeon: whip, rawhide, diamond ring | @dungeon_mantor,i,w300
+dungeon_spell | system | PICK SPELL with no spells: "NOTHING TO PICK SPELL" | @dungeon_mantor,p,w300
+dungeon_xamine | system | XAMINE: "EXAMINE FOR TRAPS" | @dungeon_mantor,x,w300
+dungeon_climb | system | CLIMB the level 1 ladder out: "INSERT DISK 1" | @dungeon_mantor,c,w600
+dungeon_steal | system | STEAL in the Dungeon of Death: "STEAL NOTHING" | @dungeon_death,HERO,s,w300
+dungeon_monster | battle | Mantor's Mountain: ATTACKED BY SPARROW PIRANHA | @dungeon_mantor,HERO,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200
+dungeon_fight2 | battle | Mantor's Mountain: the Sparrow Piranha strikes for 309 | @dungeon_mantor,HERO,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,f,w400,f,w400,f,w400
+dungeon_death_guard | battle | Mountain Catacombs: ATTACKED BY DEATH GUARD | @dungeon_catacombs,HERO,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200
+dungeon_death_guard_fight | battle | Mountain Catacombs: the Death Guard misses | @dungeon_catacombs,HERO,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,p,w200,f,w400,f,w400,f,w400,f,w400
+boss_castle | boss | Mantor's castle below the mountain: RYZ in trap 7 | @mantor_castle
+boss_mantor_speaks | boss | Mantor: "RYZ YOU WILL NEVER STOP ME!" | @mantor_castle,set:094C=5317:5:msfloat,TP:20:5,left,w600
+boss_mantor_attacks | boss | Mantor attacks with magic: FIRE EATER | @mantor_castle,set:094C=5317:5:msfloat,TP:20:5,left,w600,p,w300,p,w300,p,w300
+boss_mantor_dies | boss | Magic powder sprinkled: MANTOR DIES | @mantor_castle,poke:0DA1=0003,set:094C=5317:5:msfloat,h,w200,settle,1,w200,set:09BC=9:5:msfloat,set:09C3=5:5:msfloat,left,w200,settle,o,!
+boss_book | boss | A BOOK OF MAGIC FALLS OUT OF HIS CLOAK | @mantor_castle,poke:0DA1=0003,set:094C=5317:5:msfloat,h,w200,settle,1,w200,set:09BC=9:5:msfloat,set:09C3=5:5:msfloat,left,w200,settle,o,w80,!
+ending_machine_flash | ending | RECITE BOOK OF MAGIC at the death machine | @mantor_castle,poke:0DA1=0003,set:094C=5317:5:msfloat,h,w200,settle,1,w200,set:09BC=9:5:msfloat,set:09C3=5:5:msfloat,left,w200,settle,o,w600,h,w200,settle,w100,settle,h,w300,settle,2,w200,set:09BC=25:5:msfloat,set:09C3=10:5:msfloat,down,w200,settle,o,w240,!
+ending_machine | ending | MACHINE DESTROYED, MISSION ACCOMPLISHED | @mantor_castle,poke:0DA1=0003,set:094C=5317:5:msfloat,h,w200,settle,1,w200,set:09BC=9:5:msfloat,set:09C3=5:5:msfloat,left,w200,settle,o,w600,h,w200,settle,w100,settle,h,w300,settle,2,w200,set:09BC=25:5:msfloat,set:09C3=10:5:msfloat,down,w200,settle,o,w1320,!
+ending_eagle | ending | Back on Questron on a trained eagle beside the Castle | @e_home,w20,!
+ending_welcome | ending | The Castle: WELCOME RYZ, THE KING IS WAITING | @e_castle
+ending_march | ending | MESRON WILL GUIDE YOU THROUGH THE VICTORY MARCH | @e_castle,TP:87:21,up,w900,w300,!
+ending_march2 | ending | The victory march: the guards line the hall | @e_castle,TP:87:21,up,w900,w1500,!
+ending_baron | ending | "SIR RYZ, I APPOINT THEE BARON!" | @e_castle,TP:87:21,up,w900,w4800,w2800,!
+ending_lands | ending | "FOR THY VICTORY, I AWARD THEE ALL LANDS WITHIN 10 DAYS OF GERALDTOWN" | @e_castle,TP:87:21,up,w900,w4800,w3200,!
+ending_audience | ending | BARON RYZ: MESRON REQUESTS AN AUDIENCE | @e_baron
+ending_mesron | ending | Mesron: "THE MAGIC BOOK YOU NOW CARRY IS IMMENSELY EVIL" | @e_baron,TP:87:54,left,w300,s,w600,w1500,!
+ending_teleport | ending | The teleport: TRAVELING THROUGH SPACE AND TIME | @e_mesron,TP:94:50,right,w600,!
+ending_questron2 | ending | TO BE CONTINUED IN... QUESTRON II | @e_mesron,TP:94:50,right,w1300,!
+credits | credits | Final screen: QUESTRON, Charles Dougherty and Gerald M. Wieczorek | @e_credits

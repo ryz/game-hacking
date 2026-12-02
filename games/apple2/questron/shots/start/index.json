@@ -352,14 +352,14 @@
    "id": "27_won",
    "category": "battle",
    "caption": "MASTON CENTAUR DIED, 18 gold pieces found",
-   "route": "@s_won",
-   "settled": false,
+   "route": "@s_won,w20,!",
+   "settled": true,
    "model": "iie",
    "source": "shoot.py",
    "file": "questron_apple2_na_27_battle_won.start.png",
    "rom_sha1": "f8dd5a0e5298bb3458a10ae1d5c7aa70a13af18d",
    "captured": "2026-12-02",
-   "pixel_sha1": "22cdf6755bf871fa7ed244abdb6e90f085e7b55d"
+   "pixel_sha1": "8cca1a39f6a844257a038e5eb5e5b28b1b606c0a"
   },
   {
    "id": "28_end",

@@ -46,7 +46,9 @@
     "UP10": "up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60,up,w60",
     "CROSS": "freeze:09A7=00,freeze:094C=8848000000,UP10,UP10,UP10,w1500,unfreeze,poke:{0}=00,poke:09A7=00,p,w300",
     "HERO": "poke:08AB=8C23600000,poke:08B2=894E000000,poke:091B=8618000000,poke:0922=8604000000,poke:0929=8624000000,poke:0930=8568000000,poke:093E=8610000000,poke:094C=8C71E00000",
-    "PACE": "right,w60,left,w60"
+    "PACE": "right,w60,left,w60",
+    "TP": "set:09BC={0}:5:msfloat,set:09C3={1}:5:msfloat",
+    "TOWN": "n,w60,set:095A={0}:5:msfloat,set:0961={1}:5:msfloat,poke:1745={2},poke:1746={3},up,w200,y,w600"
   },
   "ram": {
     "x": {
