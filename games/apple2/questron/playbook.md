@@ -193,6 +193,9 @@ hold for a character made with `NEWGAME` (and for one restarted from disk: the t
   inventory cursor): fixed waits and `!`.
 - Crash seen: answering a dungeon gate's disk prompt with the wrong disk drops to the monitor (`AE91-`).
 - Dungeons of the Land of Evil need disk 3 ("DISK 2").
+- `cachecheck --flat leaves` (2026-12-02): 15/16 same; `castle` differs from the flat replay in the frame only
+  (memory equal, cold == hit): its "WAIT HERE ONE MOMENT" line flashes, and the flash phase after a state load
+  differs. Shots on it reproduce; pick its frame with `!`. Idle screens pass turns by themselves (food drops).
 
 ## Checkpoints
 | Name | What |
