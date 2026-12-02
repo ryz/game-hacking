@@ -38,6 +38,7 @@ learns where he must go **(verified: `map_marking`)**; notebooks save the game *
 | Opponents | Air Screamer | The first creature: crashes through the cafe window after the radio starts hissing, flies and dives; later perched in the town's alleys | | see content.md | content.md | `cutscene_window_crash`, `battle_air_screamer`, `gameplay_air_screamer_perched` | shown |
 | Opponents | Dogs (Groaner) | Skinned dogs roam Old Silent Hill's yards once the scene outside the cafe has played (flag 146; before it the town spawns nothing, decompilation map2_s00.c); they run at Harry, leap and bite | | spawn tables at 800F1CAC: 3 tables by town zone, up to 16 dogs each (RAM) | content.md | `battle_dog_prowl`, `battle_dog_pounce`, `battle_dog_leap`, `battle_dog_bite` | shown |
 | Opponents | Grey Children | Small knife-wielding figures in the school, fog and Otherworld alike; they come in pairs, cut and knock Harry down, and kill him if he is surrounded | | spawn points per room (decompilation chara_spawns.h) | content.md | `battle_school_toilet`, `battle_school_2f`, `battle_grey_children`, `battle_grey_child_knife`, `gameover_tips_surrounded` | shown |
+| Opponents | Larval Stalkers | Small shadow children that run about fog-school rooms; seen at their spawn points | | | content.md | `battle_larval_stalker` | shown |
 | Opponents | Boss: Split Head | A giant lizard that rises from under the Otherworld courtyard's grating by the burning pit and lunges with its jaws; the fairy-tale book in the school hints at the way to kill it | R2 + cross | | content.md | `boss_fire_pit`, `boss_split_head_rears`, `boss_split_head_jaws`, `boss_split_head_snout`, `boss_split_head_aim`, `system_book_lizard` | shown |
 | Opponents | Radio warning | The pocket radio hisses with static when creatures are near; it can be switched off in the item ring (sound only: no picture shows the static) | ring: On/Off | | | `cutscene_radio`, `inventory_radio` | shown |
 | Items and equipment | Item ring | Items sit on a ring; left/right turn it, cross opens the Command menu (Use, Equip, Reload) | select, left/right, cross | 8 slots at start (RAM) | | `inventory_drink`, `inventory_knife`, `inventory_flashlight`, `inventory_exit` | shown |
@@ -71,6 +72,6 @@ learns where he must go **(verified: `map_marking`)**; notebooks save the game *
 
 ## Open questions
 - Exact damage per creature attack and per weapon; health drink amount.
-- Melee (knife, steel pipe) attacks were not shot. Larval Stalkers and Creepers were not met at their spawn points.
+- Melee (knife, steel pipe) attacks were not shot. Creepers were not met at their spawn points.
 - Split Head's health and the kill; the radio static itself is sound only.
 - Health shown on the status portrait at low health: pokes did not change the ring picture (see findings).

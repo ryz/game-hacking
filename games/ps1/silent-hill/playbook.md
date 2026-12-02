@@ -9,7 +9,7 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
 - **Start:** `python3 tools/play.py start silent-hill --name silent-hill --route @cafe_knife` (cafe, all items) or
   `@town_street` (Old Silent Hill streets, control). Needs `rom/silent-hill.chd`, `rom/bios/scph5501.bin`. ~400
   frames/s; the whole chain from power-on builds in ~5 min. `--jobs 2`, one PS1 run at a time.
-- **Sets (2026-12-02):** `start` 35 shots (power-on to the first save, honest), `main` 96 shots (48 + school,
+- **Sets (2026-12-02):** `start` 35 shots (power-on to the first save, honest), `main` 98 shots (48 + school,
   Otherworld school, Split Head, dogs, flashlight off/on); both verified.
 - **Checkpoint chain (honest: real turns and walks, no pokes, up to `cafe_radio`):** `title` -> `start` ->
   `chase` -> `alley_entry` -> `alley_gate` -> `alley_dark` -> `alley_lighter` -> `alley_corpse` -> `cafe_wake` ->
@@ -47,7 +47,7 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   the spawn points (RAM 800F1CAC: 3 tables x 2 groups x 16 x 12 bytes; group 1 = dogs). Grey Children spawn
   in both schools on load. Split Head: in `boss`, after `w800` walk back (`down:90`): it rises at +60..+110.
 - **Flashlight:** circle toggles it (verified); the item ring shows On/Off. Radio static is sound only.
-- **Open:** Larval Stalkers and Creepers (not at their spawn points), the Split Head kill, later areas (any map
+- **Open:** Creepers (not at their spawn points; Larval Stalker: `s1_larval`, +360 frames), the Split Head kill, later areas (any map
   is one warp save away), knife/pipe attacks, the Status tab (health colours), Controller Config.
 
 ## Identity
@@ -144,7 +144,8 @@ Main set targets (ids, category, how to reach). Routes go into `shots.txt` (plan
 - [x] Otherworld school: `env_otherworld_*`, `gameplay_otherworld_*`, `cutscene_phone*`, `system_book_lizard`,
   `battle_grey_child*`, `gameover_tips_surrounded`; boss `boss_fire_pit`, `boss_split_head_*` (warp saves `a1_*`, `a2_*`, `boss`)
 - [x] dogs: `battle_dog_*` (warp saves `t_dog_yard`, `t_dog_bite`); `gameplay_air_screamer_perched`
-- [ ] Larval Stalker, Creeper, Split Head's death, the radio On in a creature room (sound only)
+- [x] Larval Stalker `battle_larval_stalker`; classroom `env_school_classroom`
+- [ ] Creeper, Split Head's death, the radio On in a creature room (sound only)
 - [ ] `system_health_states` - inventory - status portrait at full / orange / red (poke 800BA0BC)
 - [ ] `battle_air_screamer`, `battle_knife`, `battle_handgun` - battle - after the cafe (open)
 - [ ] `gameover_death` - gameover - poke health 0 during a fight (open)

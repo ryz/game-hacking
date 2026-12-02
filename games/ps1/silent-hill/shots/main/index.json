@@ -934,6 +934,32 @@
    "pixel_sha1": "084419ae8cc38d0920c428ae7b714630fb843a95"
   },
   {
+   "id": "env_school_classroom",
+   "category": "gameplay",
+   "caption": "School classroom: rows of desks and a noticeboard, flashlight on",
+   "route": "sav:s1_classroom2,TITLE,CONTINUE,w150,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_gameplay_env_school_classroom.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "56ea90ea849c8bd840bb3d39fa2498258bc240db"
+  },
+  {
+   "id": "battle_larval_stalker",
+   "category": "battle",
+   "caption": "A small shadow child (Larval Stalker) crosses a dark school room",
+   "route": "sav:s1_larval,TITLE,CONTINUE,w150,w120*3,!",
+   "settled": false,
+   "model": "ntsc-u",
+   "source": "shoot.py",
+   "file": "silent-hill_ps1_na_battle_battle_larval_stalker.png",
+   "rom_sha1": "a69f5ffdbd792ae4672aef21e0daf35ffe37f630",
+   "captured": "2026-12-02",
+   "pixel_sha1": "bab674d1a1726a1f110b974fc6dddeae33858bf5"
+  },
+  {
    "id": "battle_school_2f",
    "category": "battle",
    "caption": "A Grey Child attacks Harry by the 2F bulletin board",

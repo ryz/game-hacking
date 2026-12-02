@@ -1,6 +1,6 @@
 # Silent Hill - shots: main
 
-Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf35ffe37f630`. 96 shots. Contact sheet: [silent-hill_ps1_na_set_sheet.png](silent-hill_ps1_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf35ffe37f630`. 98 shots. Contact sheet: [silent-hill_ps1_na_set_sheet.png](silent-hill_ps1_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -75,6 +75,8 @@ Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf3
 | battle_school_toilet | battle | A Grey Child lit by the flashlight in the school toilets | no | [png](silent-hill_ps1_na_battle_battle_school_toilet.png) |
 | system_flashlight_off_creature | system | Flashlight off in the toilets: the lit Grey Child is lost in blue darkness | no | [png](silent-hill_ps1_na_system_system_flashlight_off_creature.png) |
 | battle_school_classroom | battle | Grey Children close in on Harry in a dark corridor | no | [png](silent-hill_ps1_na_battle_battle_school_classroom.png) |
+| env_school_classroom | gameplay | School classroom: rows of desks and a noticeboard, flashlight on | no | [png](silent-hill_ps1_na_gameplay_env_school_classroom.png) |
+| battle_larval_stalker | battle | A small shadow child (Larval Stalker) crosses a dark school room | no | [png](silent-hill_ps1_na_battle_battle_larval_stalker.png) |
 | battle_school_2f | battle | A Grey Child attacks Harry by the 2F bulletin board | no | [png](silent-hill_ps1_na_battle_battle_school_2f.png) |
 | map_school | map | Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms | yes | [png](silent-hill_ps1_na_map_map_school.png) |
 | inventory_school | inventory | Item ring later on: steel pipe, health drinks, first aid kit; health bar green | no | [png](silent-hill_ps1_na_inventory_inventory_school.png) |

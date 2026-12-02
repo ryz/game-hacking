@@ -23,7 +23,7 @@ Shot ids are from the set `main` unless written `start:`.
 | Dark alley (Otherworld) | past the alley door | near-black, rust, wire fences, only a lighter | `env_dark_alley`, `gameplay_lighter`, `cutscene_corpse` |
 | Interior | Cafe 5to2 | booths, counter, pinball machines | `env_cafe`, `gameplay_search_view` |
 | Back yards | Old Silent Hill behind the houses | sheds, brick walls, grass, fog; dogs roam | `battle_dog_prowl`, `battle_dog_leap` |
-| School (fog world) | Midwich Elementary School | wooden floors, posters, benches, toilets, music room, storeroom; dark, flashlight only | `env_school_corridor`, `env_school_doors`, `env_school_poster`, `env_school_storeroom`, `gameplay_music_room`, `gameplay_dark_lobby`, `battle_school_toilet` |
+| School (fog world) | Midwich Elementary School | wooden floors, posters, benches, toilets, music room, storeroom; dark, flashlight only | `env_school_corridor`, `env_school_doors`, `env_school_poster`, `env_school_storeroom`, `env_school_classroom`, `gameplay_music_room`, `gameplay_dark_lobby`, `battle_school_toilet` |
 | School courtyard | between the school wings | grass, the clock tower and its locked door | `env_school_courtyard`, `gameplay_clock_tower` |
 | Boiler room | school basement | green boiler, grilles, stained concrete | `env_school_boiler` |
 | Otherworld school | the same school in the other world | rusted, blood-streaked walls, grated floors over a void, near darkness | `env_otherworld_corridor`, `env_otherworld_2f`, `env_otherworld_lobby`, `env_otherworld_roof`, `gameplay_otherworld_lockers`, `gameplay_otherworld_bundle`, `cutscene_phone` |
@@ -37,7 +37,8 @@ Shot ids are from the set `main` unless written `start:`.
 | Air Screamer (perched) | Old Silent Hill alleys | the cafe's flying creature at rest | waits at the end of an alley | `gameplay_air_screamer_perched` |
 | Grey Children | dark alley (scripted death), Midwich school in both worlds | small grey child-sized figures with knives | walk at Harry in pairs, cut him and knock him down; several at once kill him | `battle_school_toilet`, `battle_school_classroom`, `battle_school_2f`, `battle_clock_tower`, `battle_grey_children`, `battle_grey_child_hall`, `battle_grey_child_knife`, `battle_grey_child_aim` |
 | Split Head (boss) | Otherworld courtyard | a giant grey lizard with a split jaw | rises from below the grating beside the burning pit and lunges with its jaws | `boss_split_head_rears`, `boss_split_head_jaws`, `boss_split_head_snout`, `boss_split_head_aim` |
-| Larval Stalker, Creeper | school (source: decompilation spawn lists) | | not met at their spawn points in this run | none: not found in the warp survey |
+| Larval Stalker | fog school rooms | a small dark shadow of a child | runs about the room; harmless (source) | `battle_larval_stalker` |
+| Creeper | Otherworld school (decompilation spawn lists) | | not met at its spawn points in this run | none: not found in the warp survey |
 
 ## 4. Items and equipment
 | Item | Type | Got from | What it does | Shots |
@@ -64,4 +65,4 @@ None in the game.
 | Dahlia Gillespie, unnamed girl, a woman in the graveyard | opening film | film | `cutscene_intro_graveyard`, `cutscene_intro_girl`, start: `06_film_dahlia` |
 
 ## Open questions
-- Larval Stalkers and Creepers (school) were not seen; the Split Head kill was not shot.
+- Creepers (school) were not seen; the Split Head kill was not shot.

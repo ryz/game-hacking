@@ -70,6 +70,8 @@ gameplay_dark_lobby | gameplay | Dark school lobby: only the flashlight lights t
 battle_school_toilet | battle | A Grey Child lit by the flashlight in the school toilets | sav:s1_toilet,TITLE,CONTINUE,w300,!
 system_flashlight_off_creature | system | Flashlight off in the toilets: the lit Grey Child is lost in blue darkness | sav:s1_toilet,TITLE,CONTINUE,w300,circle,w30,!
 battle_school_classroom | battle | Grey Children close in on Harry in a dark corridor | sav:s1_classroom,TITLE,CONTINUE,w100,!
+env_school_classroom | gameplay | School classroom: rows of desks and a noticeboard, flashlight on | sav:s1_classroom2,TITLE,CONTINUE,w150,!
+battle_larval_stalker | battle | A small shadow child (Larval Stalker) crosses a dark school room | sav:s1_larval,TITLE,CONTINUE,w150,w120*3,!
 battle_school_2f | battle | A Grey Child attacks Harry by the 2F bulletin board | sav:s2_corridor,TITLE,CONTINUE,w300,!
 map_school | map | Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms | sav:a1_corridor,TITLE,CONTINUE,w300,triangle,w90,!
 inventory_school | inventory | Item ring later on: steel pipe, health drinks, first aid kit; health bar green | sav:a1_corridor,TITLE,CONTINUE,w300,select,w90,!

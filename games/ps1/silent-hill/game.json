@@ -75,6 +75,6 @@
       "fmt": "hex"
     }
   },
-  "work": "captured 2026-12-01/02: sets start (35, power-on to the first save) and main (96: boot, menus, opening, cafe, first fight, town, dogs, Midwich school in fog and Otherworld, Split Head, flashlight off/on), lenses, 28 checkpoints, 31 warp saves (tools/mksave.py)",
-  "open": "Larval Stalkers and Creepers not met; Split Head kill and later areas (church, hospital, central town) not shot (warp saves reach any map); knife/pipe melee, health colours on the Status tab, Controller Config; radio static is sound only; the cafe-to-town checkpoint pokes Harry to the door"
+  "work": "captured 2026-12-01/02: sets start (35, power-on to the first save) and main (98: boot, menus, opening, cafe, first fight, town, dogs, Midwich school in fog and Otherworld, Split Head, Larval Stalker, flashlight off/on), lenses, 28 checkpoints, 33 warp saves (tools/mksave.py)",
+  "open": "Creepers not met; Split Head kill and later areas (church, hospital, central town) not shot (warp saves reach any map); knife/pipe melee, health colours on the Status tab, Controller Config; radio static is sound only; the cafe-to-town checkpoint pokes Harry to the door"
 }

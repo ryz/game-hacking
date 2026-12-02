@@ -16,7 +16,7 @@ flashlight (on), pocket radio, health 91.3, save count 7. They also work in othe
 
 | Save | Where (map overlay) |
 |---|---|
-| `s1_corridor`, `s1_toilet`, `s1_classroom`, `s1_doors`, `s1_lobby2`, `s1_tower1`, `s1_tower3`, `s1_tower_door`, `s1_boiler2` | Midwich Elementary School 1F, courtyard, boiler room (map 3) |
+| `s1_corridor`, `s1_toilet`, `s1_classroom`, `s1_doors`, `s1_lobby2`, `s1_tower1`, `s1_tower3`, `s1_tower_door`, `s1_boiler2`, `s1_larval`, `s1_classroom2` | Midwich Elementary School 1F, courtyard, boiler room (map 3) |
 | `s2_corridor`, `s2_poster`, `s2_piano2`, `s2_piano_keys`, `s2_hand_statue`, `s2_chemlab`, `s2_chemical` | school 2F (map 4) |
 | `a1_corridor`, `a1_pair`, `a1_hall`, `a1_lobby`, `a1_card`, `a1_phone` | Otherworld school 1F (map 5) |
 | `a2_corridor`, `a2_creeper`, `a2_locker`, `a2_roof`, `a2_book` | Otherworld school 2F and roof (map 6) |

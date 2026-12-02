@@ -39,3 +39,5 @@ s2_hand_statue | --map 4 --pos -59.2 99.2 --rot 0 --paper 7 --maps 1e2 --flags 1
 s2_chemical | --map 4 --pos -101.0 100.4 --rot c00 --paper 7 --maps 1e2 --flags 1-53,146,67
 a1_phone | --map 5 --pos 23.2 145.4 --rot 0 --paper 10 --maps 1fe2 --flags 1-53,146,67-75
 a2_book | --map 6 --pos -59.35 141.7 --rot 0 --paper 11 --maps 1fe2 --flags 1-53,146,67-75
+s1_larval | --map 3 --pos 99.9 138.5 --rot 0 --paper 6 --maps 1e2 --flags 1-53,146,67
+s1_classroom2 | --map 3 --pos 140.0 98.0 --rot 0 --paper 6 --maps 1e2 --flags 1-53,146,67
