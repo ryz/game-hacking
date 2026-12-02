@@ -1,6 +1,6 @@
 # Silent Hill - shots: main
 
-Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf35ffe37f630`. 48 shots. Contact sheet: [silent-hill_ps1_na_set_sheet.png](silent-hill_ps1_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf35ffe37f630`. 85 shots. Contact sheet: [silent-hill_ps1_na_set_sheet.png](silent-hill_ps1_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -52,5 +52,42 @@ Platform ps1, region na, model ntsc-u, ROM SHA-1 `a69f5ffdbd792ae4672aef21e0daf3
 | env_town_shops | gameplay | Old Silent Hill: shuttered shops behind a lamppost | no | [png](silent-hill_ps1_na_gameplay_env_town_shops.png) |
 | env_town_trees | gameplay | Harry runs along a sidewalk lined with trees | no | [png](silent-hill_ps1_na_gameplay_env_town_trees.png) |
 | env_town_road | gameplay | Middle of an empty road, lane markings vanish in the fog | no | [png](silent-hill_ps1_na_gameplay_env_town_road.png) |
+| env_school_corridor | gameplay | Midwich Elementary School: a corridor with a bench and posters | no | [png](silent-hill_ps1_na_gameplay_env_school_corridor.png) |
+| env_school_doors | gameplay | School corridor by a pair of wooden doors, flashlight on | no | [png](silent-hill_ps1_na_gameplay_env_school_doors.png) |
+| env_school_poster | gameplay | 2F corridor: an "A Friend in Need" poster above a bench | no | [png](silent-hill_ps1_na_gameplay_env_school_poster.png) |
+| env_school_courtyard | gameplay | School courtyard: grass and the base of the clock tower | no | [png](silent-hill_ps1_na_gameplay_env_school_courtyard.png) |
+| gameplay_clock_tower | gameplay | The clock tower door and its plate in the courtyard, blood on the steps | no | [png](silent-hill_ps1_na_gameplay_gameplay_clock_tower.png) |
+| gameplay_music_room | gameplay | Music room: the grand piano and its chair | no | [png](silent-hill_ps1_na_gameplay_gameplay_music_room.png) |
+| env_school_storeroom | gameplay | School 2F: shelves of equipment by a door, flashlight on | no | [png](silent-hill_ps1_na_gameplay_env_school_storeroom.png) |
+| env_school_boiler | gameplay | Boiler room in the basement: Harry at the boiler's control box | no | [png](silent-hill_ps1_na_gameplay_env_school_boiler.png) |
+| gameplay_dark_lobby | gameplay | Dark school lobby: only the flashlight lights the doors | no | [png](silent-hill_ps1_na_gameplay_gameplay_dark_lobby.png) |
+| battle_school_toilet | battle | A Grey Child lit by the flashlight in the school toilets | no | [png](silent-hill_ps1_na_battle_battle_school_toilet.png) |
+| battle_school_classroom | battle | Grey Children close in on Harry in a dark corridor | no | [png](silent-hill_ps1_na_battle_battle_school_classroom.png) |
+| battle_school_2f | battle | A Grey Child attacks Harry by the 2F bulletin board | no | [png](silent-hill_ps1_na_battle_battle_school_2f.png) |
+| battle_clock_tower | battle | A Grey Child at the foot of the clock tower | no | [png](silent-hill_ps1_na_battle_battle_clock_tower.png) |
+| env_otherworld_corridor | gameplay | Otherworld school: rusted walls and a grated floor in the dark | no | [png](silent-hill_ps1_na_gameplay_env_otherworld_corridor.png) |
+| system_flashlight_off | system | Flashlight off (circle): the same Otherworld corridor goes almost black | no | [png](silent-hill_ps1_na_system_system_flashlight_off.png) |
+| env_otherworld_2f | gameplay | Otherworld 2F: blood-streaked rust walls, a creature crouching nearby | no | [png](silent-hill_ps1_na_gameplay_env_otherworld_2f.png) |
+| env_otherworld_lobby | gameplay | Otherworld school: a rusted door off a grated passage | no | [png](silent-hill_ps1_na_gameplay_env_otherworld_lobby.png) |
+| env_otherworld_roof | gameplay | Otherworld school roof in the dark | no | [png](silent-hill_ps1_na_gameplay_env_otherworld_roof.png) |
+| gameplay_otherworld_lockers | gameplay | Otherworld locker room: rows of rusted lockers | no | [png](silent-hill_ps1_na_gameplay_gameplay_otherworld_lockers.png) |
+| gameplay_otherworld_bundle | gameplay | Otherworld school: a rusted frame and a bloodied lump on the grating | no | [png](silent-hill_ps1_na_gameplay_gameplay_otherworld_bundle.png) |
+| map_school | map | Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms | yes | [png](silent-hill_ps1_na_map_map_school.png) |
+| battle_grey_children | battle | Two Grey Children walk into Harry's flashlight beam | no | [png](silent-hill_ps1_na_battle_battle_grey_children.png) |
+| battle_grey_child_hall | battle | A Grey Child comes at Harry down a rusted Otherworld hall | no | [png](silent-hill_ps1_na_battle_battle_grey_child_hall.png) |
+| battle_grey_child_knife | battle | A Grey Child with a knife at Harry's side | no | [png](silent-hill_ps1_na_battle_battle_grey_child_knife.png) |
+| battle_grey_child_aim | battle | Harry aims the handgun at two Grey Children | no | [png](silent-hill_ps1_na_battle_battle_grey_child_aim.png) |
+| gameover_tips_surrounded | gameover | TIPS after death by Grey Children: do not get surrounded | yes | [png](silent-hill_ps1_na_gameover_gameover_tips_surrounded.png) |
+| boss_fire_pit | boss | Otherworld courtyard: the burning pit as the Split Head fight begins | no | [png](silent-hill_ps1_na_boss_boss_fire_pit.png) |
+| boss_split_head_rears | boss | Split Head rears over Harry beside the burning pit | no | [png](silent-hill_ps1_na_boss_boss_split_head_rears.png) |
+| boss_split_head_jaws | boss | Split Head's jaws close in on Harry | no | [png](silent-hill_ps1_na_boss_boss_split_head_jaws.png) |
+| boss_split_head_snout | boss | Split Head's snout pushes past Harry in the dark courtyard | no | [png](silent-hill_ps1_na_boss_boss_split_head_snout.png) |
+| boss_split_head_aim | boss | Harry aims the handgun at Split Head | no | [png](silent-hill_ps1_na_boss_boss_split_head_aim.png) |
+| battle_dog_prowl | battle | Old Silent Hill: a dog prowls in the fog of a back yard | no | [png](silent-hill_ps1_na_battle_battle_dog_prowl.png) |
+| battle_dog_shoot | battle | Harry fires the handgun at a dog in the fog | no | [png](silent-hill_ps1_na_battle_battle_dog_shoot.png) |
+| battle_dog_pounce | battle | A dog leaps at Harry | no | [png](silent-hill_ps1_na_battle_battle_dog_pounce.png) |
+| battle_dog_leap | battle | A dog jumps at Harry by a shed, blood flying | no | [png](silent-hill_ps1_na_battle_battle_dog_leap.png) |
+| battle_dog_bite | battle | Harry shoots as a dog bites him, blood spraying | no | [png](silent-hill_ps1_na_battle_battle_dog_bite.png) |
+| gameplay_air_screamer_perched | gameplay | An Air Screamer perched at the end of a foggy alley | no | [png](silent-hill_ps1_na_gameplay_gameplay_air_screamer_perched.png) |
 
 Routes (replay with `tools/shoot.py`) are in `index.json` and `shots.txt`.

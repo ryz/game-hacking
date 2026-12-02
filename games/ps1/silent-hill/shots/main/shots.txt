@@ -47,3 +47,40 @@ env_town_cafe | gameplay | Bachman Rd: the front of Cafe 5to2 in the fog | @town
 env_town_shops | gameplay | Old Silent Hill: shuttered shops behind a lamppost | @town_street,square+up:200,square+up:200,square+up:200,!
 env_town_trees | gameplay | Harry runs along a sidewalk lined with trees | @town_street,right:30,w4,square+up:200,square+up:200,!
 env_town_road | gameplay | Middle of an empty road, lane markings vanish in the fog | @town_street,left:30,w4,square+up:200,square+up:200,square+up:200,!
+env_school_corridor | gameplay | Midwich Elementary School: a corridor with a bench and posters | sav:s1_corridor,TITLE,CONTINUE,w300,!
+env_school_doors | gameplay | School corridor by a pair of wooden doors, flashlight on | sav:s1_doors,TITLE,CONTINUE,w300,!
+env_school_poster | gameplay | 2F corridor: an "A Friend in Need" poster above a bench | sav:s2_poster,TITLE,CONTINUE,w300,!
+env_school_courtyard | gameplay | School courtyard: grass and the base of the clock tower | sav:s1_tower3,TITLE,CONTINUE,w300,!
+gameplay_clock_tower | gameplay | The clock tower door and its plate in the courtyard, blood on the steps | sav:s1_tower1,TITLE,CONTINUE,w300,!
+gameplay_music_room | gameplay | Music room: the grand piano and its chair | sav:s2_piano2,TITLE,CONTINUE,w300,cross,w120,!
+env_school_storeroom | gameplay | School 2F: shelves of equipment by a door, flashlight on | sav:s2_chemlab,TITLE,CONTINUE,w300,!
+env_school_boiler | gameplay | Boiler room in the basement: Harry at the boiler's control box | sav:s1_boiler2,TITLE,CONTINUE,w600,up:20,cross,w20,!
+gameplay_dark_lobby | gameplay | Dark school lobby: only the flashlight lights the doors | sav:s1_lobby2,TITLE,CONTINUE,w300,!
+battle_school_toilet | battle | A Grey Child lit by the flashlight in the school toilets | sav:s1_toilet,TITLE,CONTINUE,w300,!
+battle_school_classroom | battle | Grey Children close in on Harry in a dark corridor | sav:s1_classroom,TITLE,CONTINUE,w100,!
+battle_school_2f | battle | A Grey Child attacks Harry by the 2F bulletin board | sav:s2_corridor,TITLE,CONTINUE,w300,!
+battle_clock_tower | battle | A Grey Child at the foot of the clock tower | sav:s1_tower1,TITLE,CONTINUE,w300,cross,w90,!
+env_otherworld_corridor | gameplay | Otherworld school: rusted walls and a grated floor in the dark | sav:a1_corridor,TITLE,CONTINUE,w300,!
+system_flashlight_off | system | Flashlight off (circle): the same Otherworld corridor goes almost black | sav:a1_corridor,TITLE,CONTINUE,w300,circle,w30,!
+env_otherworld_2f | gameplay | Otherworld 2F: blood-streaked rust walls, a creature crouching nearby | sav:a2_corridor,TITLE,CONTINUE,w300,!
+env_otherworld_lobby | gameplay | Otherworld school: a rusted door off a grated passage | sav:a1_lobby,TITLE,CONTINUE,w300,!
+env_otherworld_roof | gameplay | Otherworld school roof in the dark | sav:a2_roof,TITLE,CONTINUE,w300,!
+gameplay_otherworld_lockers | gameplay | Otherworld locker room: rows of rusted lockers | sav:a2_locker,TITLE,CONTINUE,w300,!
+gameplay_otherworld_bundle | gameplay | Otherworld school: a rusted frame and a bloodied lump on the grating | sav:a1_card,TITLE,CONTINUE,w300,!
+map_school | map | Map: Midwich Elementary School 1F, Harry's arrow by the teacher's rooms | sav:a1_corridor,TITLE,CONTINUE,w300,triangle,w90,!
+battle_grey_children | battle | Two Grey Children walk into Harry's flashlight beam | sav:a1_pair,TITLE,CONTINUE,w300,!
+battle_grey_child_hall | battle | A Grey Child comes at Harry down a rusted Otherworld hall | sav:a1_hall,TITLE,CONTINUE,w300,!
+battle_grey_child_knife | battle | A Grey Child with a knife at Harry's side | sav:a2_creeper,TITLE,CONTINUE,w100,!
+battle_grey_child_aim | battle | Harry aims the handgun at two Grey Children | sav:a1_hall,TITLE,CONTINUE,w200,r2:30,r2>cross:20,r2:20,!
+gameover_tips_surrounded | gameover | TIPS after death by Grey Children: do not get surrounded | sav:a2_creeper,TITLE,CONTINUE,w100,w150*9,!
+boss_fire_pit | boss | Otherworld courtyard: the burning pit as the Split Head fight begins | sav:boss,TITLE,CONTINUE,w100,!
+boss_split_head_rears | boss | Split Head rears over Harry beside the burning pit | sav:boss,TITLE,CONTINUE,w800,down:90,w60,w50,!
+boss_split_head_jaws | boss | Split Head's jaws close in on Harry | sav:boss,TITLE,CONTINUE,w800,down:90,w60,w100,!
+boss_split_head_snout | boss | Split Head's snout pushes past Harry in the dark courtyard | sav:boss,TITLE,CONTINUE,w800,down:90,w60,w400,!
+boss_split_head_aim | boss | Harry aims the handgun at Split Head | sav:boss,TITLE,CONTINUE,w800,down:90,w60,w300,r2:30,r2>cross:20,r2:10,!
+battle_dog_prowl | battle | Old Silent Hill: a dog prowls in the fog of a back yard | sav:t_dog_yard,TITLE,CONTINUE,w150,!
+battle_dog_shoot | battle | Harry fires the handgun at a dog in the fog | sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,!
+battle_dog_pounce | battle | A dog leaps at Harry | sav:t_dog_yard,TITLE,CONTINUE,w150,r2:30,r2>cross:20,r2:30,r2>cross:20,w40*4,!
+battle_dog_leap | battle | A dog jumps at Harry by a shed, blood flying | sav:t_dog_bite,TITLE,CONTINUE,w150,w40*2,!
+battle_dog_bite | battle | Harry shoots as a dog bites him, blood spraying | sav:t_dog_bite,TITLE,CONTINUE,w250,!
+gameplay_air_screamer_perched | gameplay | An Air Screamer perched at the end of a foggy alley | sav:t_air_screamer,TITLE,CONTINUE,w100,!

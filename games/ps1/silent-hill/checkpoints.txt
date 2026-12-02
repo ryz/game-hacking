@@ -27,4 +27,4 @@ town_street | Old Silent Hill: after Harry marks the map ("Cheryl" arrow at Finn
 school | Midwich Elementary School 1F (fog world), corridor by the lockers: warp save s1_corridor (tools/mksave.py, tools/warps.txt) loaded by CONTINUE | sav:s1_corridor,TITLE,CONTINUE,w300,!
 otherworld_school | Otherworld school 1F: rusted walls, grated floor, darkness; warp save a1_corridor loaded by CONTINUE | sav:a1_corridor,TITLE,CONTINUE,w300,!
 school_boss | Otherworld school courtyard (map 8): Split Head boss intro starts on load; warp save boss | sav:boss,TITLE,CONTINUE,w300,!
-town_dogs | Old Silent Hill (map 10) after the cafe scene flag: a dog (Groaner) in the street ahead; warp save t_dogs1 | sav:t_dogs1,TITLE,CONTINUE,w300,!
+town_dogs | Old Silent Hill (map 10) after the cafe scene flag: a dog (Groaner) prowls in a back yard; warp save t_dog_yard | sav:t_dog_yard,TITLE,CONTINUE,w150,!
