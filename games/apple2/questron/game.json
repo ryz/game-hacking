@@ -1,0 +1,62 @@
+{
+  "slug": "questron",
+  "title": "Questron",
+  "platform": "apple2",
+  "region": "na",
+  "model": "iie",
+  "rom": "rom/questron.zip",
+  "sha1": "f8dd5a0e5298bb3458a10ae1d5c7aa70a13af18d",
+  "crc32": "de1228bb",
+  "size": 151659,
+  "header": {
+    "disks": [
+      {
+        "name": "1 Disk 1.dsk",
+        "kind": "5.25 inch floppy, 140 KiB sector image",
+        "sha1": "ed93d5f180a7946ff795ae188ab2db63bca0dd5b"
+      },
+      {
+        "name": "2 Disk 2.dsk",
+        "kind": "5.25 inch floppy, 140 KiB sector image",
+        "sha1": "4fd2b5c3aa0db9060026de0948dc6b2e4cefc031"
+      },
+      {
+        "name": "3 Disk 3.dsk",
+        "kind": "5.25 inch floppy, 140 KiB sector image",
+        "sha1": "10ec7f62031d0a15dd8f67e0b54c4964722c2202"
+      }
+    ]
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "macros": {},
+  "ram": {},
+  "source": {
+    "note": "Owner's upload 2026-12-02 (Questron_Apple-II_EN.zip, each disk zipped inside). Disk 1 exists twice: the plain dump is registered; the [a] alternate (first difference at byte 5633) is kept aside in the scratch upload only. Disks renamed '1 Disk 1.dsk' .. '3 Disk 3.dsk' so they sort in play order. [RDOS]: SSI's own disk operating system. Nothing of this is committed.",
+    "uploaded": [
+      {
+        "name": "Questron (1984)(SSI)(Disk 1 of 3)[RDOS].dsk",
+        "sha1": "ed93d5f180a7946ff795ae188ab2db63bca0dd5b"
+      },
+      {
+        "name": "Questron (1984)(SSI)(Disk 1 of 3)[a][RDOS].dsk",
+        "sha1": "e3282bbdfb6263c08940487dfd45d58d2be82b6c",
+        "used": false
+      },
+      {
+        "name": "Questron (1984)(SSI)(Disk 2 of 3)[RDOS].dsk",
+        "sha1": "4fd2b5c3aa0db9060026de0948dc6b2e4cefc031"
+      },
+      {
+        "name": "Questron (1984)(SSI)(Disk 3 of 3)[RDOS].dsk",
+        "sha1": "10ec7f62031d0a15dd8f67e0b54c4964722c2202"
+      }
+    ]
+  }
+}
