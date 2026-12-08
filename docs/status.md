@@ -25,7 +25,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `c64` | VICE x64sc libretro core | 21 s | a D64/G64 (or a ZIP of them), PRG/T64, TAP or CRT | second drive, audio, paddles/mouse/light pen; G64, D71/D81, tapes and cartridges untested; first game Phantasie (2026-11-21) | [c64.md](emulator/c64.md) |
 | `ps1` | Beetle PSX libretro core, software renderer (+ OpenBIOS for tests) | 3 min | a CHD disc image (intake converts .cue/.bin); the region's real BIOS in `rom/bios/` | multi-disc, analog pad, port 2, memory card 2, `.pbp`/`.iso`/`.m3u`, `--patch` on discs; discs over 100 MB do not fit the vault; no game registered yet (backend 2026-11-26) | [ps1.md](emulator/ps1.md) |
 | `jaguar` | Virtual Jaguar libretro core (boot ROMs built in) | 41 s | a `.j64` / `.jag` cartridge | Jaguar CD, port 2 and other controllers, cheat codes; no game registered yet (backend 2026-11-27) | [jaguar.md](emulator/jaguar.md) |
-| `n64` | Mupen64Plus-Next libretro core, software renderer Angrylion Plus + low-level RSP cxd4 (needs libgl-dev, nasm: installed by the target) | 80 s | a `.z64` / `.v64` / `.n64` cartridge (stored as `.z64`) | 64DD, Transfer Pak, ports 2-4, bare `.eep`/`.sra`/`.fla`/`.mpk` saves, MIPS disassembler; **no commercial game run yet**, no game registered (backend 2026-12-08) | [n64.md](emulator/n64.md) |
+| `n64` | Mupen64Plus-Next libretro core, software renderer Angrylion Plus + low-level RSP cxd4 (needs libgl-dev, nasm: installed by the target) | 80 s | a `.z64` / `.v64` / `.n64` cartridge (stored as `.z64`) | 64DD, Transfer Pak, ports 2-4, bare `.eep`/`.sra`/`.fla`/`.mpk` saves (backend 2026-12-08; first game WinBack) | [n64.md](emulator/n64.md) |
 
 ## Tools
 | Tool | State |
@@ -42,6 +42,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `gamestable.py` | writes the game tables below and in `README.md` from each `game.json` |
 | `dis6502.py` | 6502 disassembler for NES games |
 | `dis68k.py` | 68000 disassembler for Mega Drive and Jaguar games (capstone) |
+| `dismips.py` | MIPS disassembler for Nintendo 64 games: live RAM after a route or the cartridge, `--xref` through `lui` pairs and `jal` (own decoder) |
 
 Tests: `python3 -m pytest -q tests` (102, on generated test ROMs, disks and a test disc for all twelve platforms; a platform's
 tests are skipped when its emulator is not built).
@@ -128,6 +129,7 @@ its lens documents. Do not edit between the markers.
 | Resident Evil: Director's Cut - Dual Shock Ver. | `games/ps1/resident-evil-directors-cut-dual-shock/` | [main](../games/ps1/resident-evil-directors-cut-dual-shock/shots/main/index.md) 119, [start](../games/ps1/resident-evil-directors-cut-dual-shock/shots/start/index.md) 35 | yes | crows, Yawn, wasps, adders, sharks and Neptune (story-gated rooms, flag array not found); the ending; RADIO; Chris's own events with Rebecca; saves later in the game; the DualShock's analog stick and vibration are not set up (digital pad only) |
 | Silent Hill | `games/ps1/silent-hill/` | [main](../games/ps1/silent-hill/shots/main/index.md) 98, [start](../games/ps1/silent-hill/shots/start/index.md) 35 | yes | Creepers not met; Split Head kill and later areas (church, hospital, central town) not shot (warp saves reach any map); knife/pipe melee, health colours on the Status tab, Controller Config; radio static is sound only; the cafe-to-town checkpoint pokes Harry to the door |
 | Alien vs Predator | `games/jaguar/alien-vs-predator/` | [main](../games/jaguar/alien-vs-predator/shots/main/index.md) 129, [start](../games/jaguar/alien-vs-predator/shots/start/index.md) 28 | yes | boot logo (ntsc-bios model, no per-shot model in shoot.py); medkit/food/security card pick-ups, med-lab First Aid, Predator health reserve, the self-destruct and escape-capsule terminal pages (endings and timer shown by poke) |
+| WIN BACK | `games/n64/winback/` | none | no | - |
 <!-- games:end -->
 
 ## Container notes

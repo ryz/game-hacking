@@ -116,6 +116,23 @@ def test_dis68k_decodes_and_finds_references():
     assert "; flag" in dis68k.line(ins[0], {0xFFC818: "flag"})
 
 
+def test_dismips_decodes_and_follows_lui_pairs():
+    import dismips
+    d = lambda w, pc=0x80001000: "%s %s" % dismips.decode(w, pc)        # noqa: E731
+    assert d(0) == "nop " and d(0x3C088012) == "lui t0, 0x8012" and d(0x2508D3B0) == "addiu t0, t0, -0x2C50"
+    assert d(0x8FBF0014) == "lw ra, 0x14(sp)" and d(0x03E00008) == "jr ra" and d(0x0C000400) == "jal 80001000"
+    assert d(0x1520FFFB, 0x80025C20) == "bne t1, zero, 80025C10" and d(0x00801025) == "move v0, a0"
+    assert d(0x46020100) == "add.s f4, f0, f2" and d(0x4602003C) == "c.lt.s f0, f2" and d(0x45010003) == "bc1t 80001010"
+    assert d(0xE7A40010) == "swc1 f4, 0x10(sp)" and d(0x0002103F) == "dsra32 v0, v0, 0" and d(0x42000018) == "eret "
+    assert dismips.decode(0xFC000000, 0)[0] == "sd" and dismips.decode(0x70000000, 0)[0] == ".word"
+    t = dismips.Tracker()
+    code = [0x3C028010, 0x8C431234, 0x3C048010, 0x0C000400, 0x24845678, 0x8C450000, 0x8C860004]
+    hits = [t.step(w, 0x80002000 + 4 * i) for i, w in enumerate(code)]
+    # lui v0 / lw v1,0x1234(v0); lui a0 / jal / addiu a0 (delay slot); after the call v0 is gone and a0 is too
+    assert hits == [None, 0x80101234, None, 0x80001000, 0x80105678, None, None]
+    assert dismips.spans(["100008:4", "8033B21E"]) == [(0x80100008, 0x8010000C), (0x8033B21E, 0x8033B21F)]
+
+
 def test_aspect_rule_rowdoubles_flattened_frames(tmp_path, capsys):
     """game.json "aspect" (owner's rule 2026-11-21, per game): 640x200 is row-doubled with "rowdouble", kept with
     "native", and warned about with no decision; square-pixel frames are never touched; shoot.py spots them."""

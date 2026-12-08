@@ -8,7 +8,6 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
-| MIPS disassembler for N64 games (`tools/dismips.py SLUG ADDR [N]`, `--xref`; capstone has MIPS64 big-endian) | 1 | coordinator 2026-12-08 (N64 backend; `dis68k.py` is the model) |
 | N64 `sav:` takes a bare `.eep` / `.sra` / `.fla` / `.mpk` from another emulator (placed into the 296,960-byte save memory by size and the game's chip) | 1 | coordinator 2026-12-08 (N64 backend) |
 | Driver clock kept in the savestates of the other libretro backends (N64 does it); matters only for games with a real-time clock | 1 | coordinator 2026-12-08 (observation, no game affected so far) |
 | `play.py` warns when a movement input leaves the watched position unchanged (lost inputs after a room change, frozen character after a warp) | 1 | Legend of Zelda NES scout 2026-12-02 |
@@ -73,6 +72,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| MIPS disassembler for N64 games | 1 | 2026-12-08 built with the first N64 game: `tools/dismips.py` (own decoder; live RAM with `--route`, `--xref ADDR[:LEN]` through `lui` pairs and `jal`) |
 | Shared walker for tile and tank-control games (models: Amberstar `walk.py`, Silent Hill `explore.py`, `nav.py`) | 4 | 2026-12-02 wish (A Link to the Past): `walk.py map` drops cells reached while a watched HP falls or the game moves the character (knockback), and liftable/cuttable bushes as passable with an action; 2026-12-02 `tools/walk.py` (`go`: closed-loop steering with measured turn rate, honest tokens; `map`: breadth-first survey, watch changes, `--act` save-data diffs, `--poke`; game.json "walk"; tests/test_walk.py; checked on Silent Hill: route replays to the same position and heading) |
 | `preview.py --grid`: pixel rulers on the sheet so click coordinates can be read off it | 2 | 2026-11-30 `--grid N` (dotted every N, numbered every 5N, frame coordinates after --crop/--scale; Eye of the Beholder, Ishar DOS scout) |
 | `play.py find` repeated with nothing run in between emptied the candidate set; `find list` | 2 | 2026-11-29 the same find with no input since is not narrowed again, `find list` reprints (Sword of Vermilion, Populous DOS scout) |

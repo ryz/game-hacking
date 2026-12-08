@@ -2460,6 +2460,14 @@ def test_n64_pipeline(n64_selftest, tmp_path):
                        text=True)
     assert r.returncode and "empty" in r.stdout                     # nothing saved in the game: refused
     run(*P, "stop")
+    out = run("tools/dismips.py", N64_SLUG, "80000400", "3")        # the boot segment, from the cartridge
+    assert "lui      s0, 0x8010" in out and "; = 80100000 frames" in out
+    out = run("tools/dismips.py", N64_SLUG, "--route", "@ready,poke:80000400=24020007", "80000400", "1")   # live RAM
+    assert "li       v0, 0x7" in out
+    out = run("tools/dismips.py", N64_SLUG, "--route", "@ready", "--xref", "80100008")
+    assert "sw       t3, 0x8(s0)" in out and "; = 80100008 pad" in out and "lw       t3, 0x8(s0)" in out
+    out = run("tools/dismips.py", N64_SLUG, "--xref", "100008:4")   # the cartridge sweep: ROM offsets
+    assert "rom 0011C8" in out and "3 references" in out
     assert "1/1 reproduce" in run("tools/shoot.py", N64_SLUG, "main", "--verify")
     run("tools/shoot.py", N64_SLUG, "main", "--publish-only")
     from PIL import Image
