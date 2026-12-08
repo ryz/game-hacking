@@ -81,6 +81,26 @@ across stages and decides the ending (source: Wikipedia).
 - Saving is tied to progress: it is offered only between stages, so a death costs the stage (verified:
   CONTINUE? restarts stage 1 from its first moment).
 
+## 4. The first minutes, in play order (set `start`)
+What a new player meets from power-on, played without aids on a Controller Pak that holds only the game's
+empty note. Shots are ids of the set `start` (`../shots/start/index.md`). The set ends at the first death:
+stage 1 was not cleared in the capture run, so the first save is not in it (the save screens are in `main`:
+`stage_clear_results`, `save_prompt`, `save_file_list`).
+| Step | What happens | Shots |
+|---|---|---|
+| Power-on | two logos and a film that Start skips (verified) | `01_koei`, `02_omega_force`, `03_intro_satellite` |
+| Title | PRESS START; the Pak's settings are read; the mode menu opens on STORY (verified) | `04_title`, `05_pak_message`, `06_mode_menu` |
+| Briefing | with no save on the Pak, STORY starts at once: helicopter, Dan's briefing, the team, Jake on the satellite, the jump over the fence (verified) | `07_briefing_helicopter`, `08_briefing_dan`, `09_briefing_team`, `10_briefing_jake`, `11_landing` |
+| First control | Jean-Luc stands in the yard with a handgun and full life; nothing attacks, so the verbs can be tried: camera, weapon up, reload, crouch (verified) | `12_first_control`, `13_look_left`, `14_weapon_up`, `15_reload`, `16_crouch` |
+| Pause | the map, the weapon, no items, the team (verified) | `17_pause_map`, `18_pause_weapon`, `19_pause_item`, `20_pause_team` |
+| First enemy | running forward starts a scene: a soldier behind crates; the game itself puts Jean-Luc's back to the container, which teaches cover without a word (verified) | `21_run_forward`, `22_enemy_scene`, `23_back_to_container` |
+| First fight | slide to the corner, lean out with R, fire, let go to drop back; the soldier falls to the fifth hit, here after three volleys of two (verified) | `24_slide_to_corner`, `25_lean_out`, `26_first_shot`, `27_target_moves`, `28_back_in_cover`, `29_third_volley`, `30_soldier_killed` |
+| First death | leaving cover and walking on, a soldier in black appears at arm's length and Jean-Luc is dead within seconds (verified) | `31_leaving_cover`, `32_soldier_ambush`, `33_killed` |
+| Game over | OPERATION WINBACK ABORTED, CONTINUE? with its countdown; Start puts him back at the start of the stage (verified) | `34_operation_aborted`, `35_continue`, `36_restart` |
+
+**Observation:** the first three minutes hold no text tutorial inside the story; the lesson is the scripted
+scene and the punishment for walking on in the open. The separate TUTORIAL mode carries the explanations.
+
 ## Open questions
 - Damage per hit zone; what makes a hit lethal.
 - Where stage 1 ends and what the other stage exits look like.

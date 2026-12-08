@@ -93,6 +93,11 @@ TITLE --Start--> [Pak message] -> MODE MENU
 ```
 (verified except the tutorial's later parts, the ending and the versus RESULT screen)
 
+The same flow as a new player meets it, in play order, is the set `start` (`../shots/start/index.md`): title
+`04_title`, Pak message `05_pak_message`, mode menu `06_mode_menu`, first control `12_first_control`, the four
+pause screens `17_pause_map`, `18_pause_weapon`, `19_pause_item`, `20_pause_team`, target marks `25_lean_out`,
+and the game-over chain `34_operation_aborted`, `35_continue`, `36_restart`.
+
 ## 4. Elements in detail
 Play view at the start of stage 1 (verified, `hud_stage1`): magazine stack bottom left, eight cartridges for
 the handgun, one removed per shot; next to it the weapon icon and under it the spare count in green (an

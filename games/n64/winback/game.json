@@ -131,8 +131,8 @@
       "fmt": "float"
     }
   },
-  "work": "scouted 2026-12-08: boot, 14 checkpoints (story start, tutorial, Trial stage select and six stages, Max Power), unlock codes, RAM map, 2 saves; not captured",
-  "open": "no story stage cleared yet: stage-clear and SAVE? screens and a story save are missing; Trial stage checkpoints 04/24/31 stand in their opening scenes; versus needs controllers in ports 2-4",
+  "work": "captured 2026-12-08: main 121 shots (all four areas through Trial, 4 weapons, 5 boss stages, game over, stage clear and save), start 36 shots (to the first death), three lens documents, 21 checkpoints, 3 saves (story save STAGE-05), RAM map with character records and boss bar",
+  "open": "stage 1 not cleared by play (exit not found): start ends at the first death, the story save was made through Trial stage 4 with the Trial bit cleared; not captured: melee, C4, laser trap, items, doors, hit colours, silenced handgun, ending, no-Pak prompt (other model), versus with a second player (ports 2-4)",
   "walk": {
     "mode": "stick",
     "x": "x",

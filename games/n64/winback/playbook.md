@@ -15,15 +15,30 @@ wrong: strike it and say what is true.
   - unlocked chain (Trial, Max Power, Sudden Death, all versus characters): `u_title` -> `u_modes` -> `trial`
     -> `t_stage02/04/14/23/24/31`, `maxpower`. Use it for everything late. `t_stage02`, `t_stage14` and
     `t_stage23` stand in control; `t_stage04`, `t_stage24`, `t_stage31` stand in their opening scenes.
+    From the capture run: `t_boss04` (stage 4 boss fight, in control), `s4_clear` (story-form STAGE-04 CLEAR
+    results), `s5_saved` (stage 5 opening right after saving file 01), `tut_wall` (tutorial, fourth lesson),
+    `s1_continue` (CONTINUE? at 20), `s_kill1` (honest chain: first soldier of stage 1 shot dead from cover).
+  - a third start: `sav:02_stage05` (story save in file 01): `sav:02_stage05,TITLE,start,w180,a,w200` is LOAD
+    GAME / NEW GAME; `a,w200` the file list; `a,w400,start,w300,start,w300` stage 5 in control.
 - **Level select = Trial mode.** Any of the 31 stages: `@trial,down*A,a,w150,down*S,a,w400` (A = area 0-3:
   GROUND, OFFICE, FACTORY, CENTER; S = place in that area's list; leave out `down*0`; `up` in the stage list
-  wraps to the area's last stage). Many stages open with a scene: `start,w300` skips it.
+  wraps to the area's last stage). Many stages open with a scene: `start,w300` skips it; stage 4 has three
+  (`start,w600,start,w300,start,w300`). Every stage from 2 to 31 was entered this way in the capture run.
 - **Macros:** `TITLE`, `NEWGAME` (from the mode menu: Story, both opening scenes skipped), `TUTORIAL`, `PAUSE`,
   `CODE_TRIAL` / `CODE_CHARS` / `CODE_MAXPOWER` / `CODE_SUDDEN` / `CODE_LRECOVER` / `CODE_BIGHEAD` (the game's button codes, typed
   on PRESS START), `TRIAL` (code + menu entry, from a title without the unlocked save).
 - **Fighting:** hold `r` (weapon up, laser sight, auto-target on an enemy in view), tap `a` while holding:
   `r:30,r+a:8,r:16,r+a:8,r:20`. `r+a` pressed together from rest does nothing. In cover at a corner the same
   tokens lean out, fire and return. `gs:8017AABB0064` = full life every frame (does not show while full).
+  Macro `SHOT` = `r+a:8,r:16`. Honest first kill of stage 1: `@start,up:300,w60,left:120`, then three times
+  `r:40,SHOT,SHOT,r:10,w40` (checkpoint `s_kill1`; the soldier has 50 life, a handgun body hit takes 10).
+- **Helper `tools/bot.py`** (this game's folder): `python3 games/n64/winback/tools/bot.py ROUTE "CMD; CMD"
+  [--png OUT] [--model M]` plays in one process and prints a `ROUTE ...` line for the shot file. Commands:
+  `t TOKENS`; `st` (life and position of the first six characters); `look N [D] [TOKS]` (puts Jean-Luc D units
+  from character N, facing him; N = 0: the first one alive); `kill N [D]` (the same, sets that character's
+  life to 1 and fires); `fire N [R] [TOKS]` (honest volleys, prints the target's life). Not honest except
+  `t`, `st`, `fire`: for the main set only. `tools/bfs.py` (breadth-first walk with in-process states) did not
+  get past 27 cells in stage 1: not a usable mapper yet.
 - **Traps that cost calls:**
   - **The Controller Pak is part of every checkpoint** (backend fixed 2026-12-08 by the coordinator, savestate
     format 2: the scout met savestates without the Pak and worked around it with `sav:` prefixes; that
@@ -44,18 +59,35 @@ wrong: strike it and say what is true.
     checkpoints close to the target.
   - Running forward from `start` for about 200 frames triggers the first scripted scene (an enemy behind the
     crates; Jean-Luc is put against the container by the game).
+  - After that scene he stands in wall cover: `walk.py` stops short until `a,w30` takes him off the wall, and
+    its first leg after that is still unreliable. In cover the first `cup` is swallowed (two = sub-machine
+    gun, three = shotgun, four = rocket launcher).
+  - Setting a character's life to 0 does not kill him: set it to 1 and land a hit. Enemy position pokes do
+    not hold (he walks back): move Jean-Luc instead. A boss dies by the BOSS bar `801BE483`, not by his life.
+  - Stage 1's exit was not found in about 60 calls (Strategy): do not try to clear stage 1 honestly without
+    a walkthrough. Walking on past the first container after the first kill is death within three seconds.
+  - A stage's number cannot be changed by a poke at CONTINUE? or before `NEWGAME` (the stage loaded stays 1).
+  - The mission clock was not found in RAM (four candidates had no effect): a time on the results screen is
+    made by waiting (`w10*850` = 2 min 38 s in `s4_clear`).
 - **Walking to a point:** `python3 tools/walk.py n64/winback go @cp "go X Z; go X Z"` prints honest stick tokens
   (game.json "walk", stick mode; verified by the coordinator in stages 1 and 14: arrives within about 25 units
   in open space, stops and says so at a wall or when a scripted scene moves him). `x` and `z` show as numbers in
   every status line. `walk.py n64/winback map @cp` surveys the reachable area from eight stick directions per
-  cell. Position pokes (both floats) remain the fast way for the main set.
+  cell. Position pokes (both floats) remain the fast way for the main set. game.json "walk" was changed in the
+  capture run to `steps` 40 and `cell` 250 (the survey reached only 4 and 15 cells either way).
 - **RAM:** life `8017AABB` (0-100), handgun clip `8017AAB7`, SMG clip `8017AA9F`, weapon in hand `8017AAA8`,
   map id `8016A390`, position floats X `80179350` / Z `80179358` (poke both to move), unlock word `8015D410`.
-- **State:** scouted 2026-12-08. Not captured. Open: no story stage was cleared here, so the stage-clear
-  screen, the SAVE? prompt and a story save (`02_...`) are still to be made (the first one closes the question
-  whether saving works on this backend); C-Down lock-on, wall cover by hand, roll, melee, doors and items are
-  described by the game's own tutorial text but not yet tried one by one; versus needs controllers in ports
-  2-4, which the backend does not have (a match starts, the other players stand still).
+  Characters are records 0x1980 apart (Jean-Luc first; enemy k: life `8017AABB + k*1980`), facing float at
+  `801793B4` with copies `80179460` / `80179464` (poke all three), stage number `80158761` (0-based), BOSS
+  bar `801BE483`, Trial bit 0x10 of `8016A40E`. Watches `e1life`..`e4life`, `e1x`/`e1z`.. are in every status.
+- **State:** captured 2026-12-08: `main` 121 shots, `start` 36 shots, both verified and published. Saving
+  works on this backend: the story save `02_stage05` was written by the game and loads through STORY > LOAD
+  GAME. Open: stage 1 was not cleared by play (exit not found), so `start` ends at the first death and
+  CONTINUE?, and the stage-clear and SAVE? shots of `main` come from Trial stage 4 with the Trial bit cleared
+  (Strategy). Not captured: melee, C4, laser trap, item pickup and medical kit, a door being opened, the
+  coloured hit marks, the silenced handgun, RETRY / CONTINUE / QUIT, OVERWRITE?, the Trial form of the
+  results, the ending, the no-Pak prompt (needs model `ntsc-nopak`: its own set), a versus match with a
+  second player moving (ports 2-4 have no controller) and the versus RESULT screen.
 
 ## Identity
 | Field | Value |
@@ -99,13 +131,13 @@ Button type A (default; OPTION > CONTROLLER offers TYPE A-D, not tried).
 | Play | A while holding R | fire. Empty weapon: reloads instead (ROM text) | verified (clip 8 -> 7: `@start,r:30,r+a:8,r:20`) |
 | Play | B | reload | verified (`@start,b`: magazine drops) |
 | Play | Z | crouch (toggle or hold: not checked) | verified (`@start,z:30`) |
-| Play | A near a wall | back to the wall; A again leaves it. At a corner hold R to lean out, release to return | lean-out verified (`@start,up:300,w60,left:120,r:40`); pressing A by hand not tried (the first scene does it), ROM text |
-| Play | A, moving forward in a crouch | forward roll | ROM text (tutorial) |
+| Play | A near a wall | back to the wall; A again leaves it. At a corner hold R to lean out, release to return | lean-out verified (`@start,up:300,w60,left:120,r:40`); A leaves the wall: verified (`@start,up:300,w60,a,w30`); A to take cover by hand: taught in the tutorial (`tut_wall`), not done by hand |
+| Play | A, moving forward in a crouch | forward roll | verified (`@start,z:10,z+up:20,z+up+a:6,z+up:8`, shot `sys_roll`) |
 | Play | A in front of / behind an enemy | kick / gun-butt strike (from behind: instant kill, source Wikipedia) | ROM text |
-| Play | A at a blue cursor | open doors, pick up items, switches, ladders | ROM text |
-| Play | C-Up | next weapon (handgun -> sub-machine gun -> ...) | verified (`@start,cup`) |
+| Play | A at a blue cursor | open doors, pick up items, switches, ladders | cursor verified (shot `sys_blue_cursor`, stage 15); A on it not tried |
+| Play | C-Up | next weapon (handgun -> sub-machine gun -> shotgun -> rocket launcher in Max Power) | verified (`@start,cup`); in wall cover the first press is swallowed |
 | Play | C-Left / C-Right | pan the camera; twice quickly: back behind him; with a locked target: next enemy | pan verified (`@start,cleft:30`); rest ROM text |
-| Play | C-Down | lock the camera on an enemy in sight | ROM text; `@start,cdown` with no enemy does nothing |
+| Play | C-Down | lock the camera on an enemy in sight | verified (`@start,up:300,w60,left:120,cdown,w20`, shot `sys_lock_on`); with no enemy it does nothing |
 | Play | button the tutorial draws as icon 11 + "DOWN" | set and detonate C4 | ROM text; which control it is (probably D-pad down) not tried |
 | Play | L | nothing; with the L-recovery code: restores life to full | verified both |
 | Play | Start | pause menu: MAP / WEAPON / ITEM / TEAM / CONFIG / EXIT | verified |
@@ -120,8 +152,16 @@ screen opens were never lost in these routes. Codes on the title need faster pre
   "Crying Lions" (source: Wikipedia). 31 stages in four areas (verified, Trial menu): OUTER GROUND 1-3, MAIN
   OFFICE 4-13, FACTORY 14-23, CONTROL CENTER 24-31. Several stages share a map (map id 0 for stages 1 and 2, 3
   for stage 4, 7 for 13, 9 for 14, 0x10 for 23, 0x12 for 24, 0x15 for 31). STORY with a story save on the Pak
-  offers LOAD GAME / NEW GAME (not seen in a consistent state here: see Emulation notes).
-- **Stage end** (ROM text): "STAGE-NN CLEAR", time, TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS, bonuses NO
+  offers LOAD GAME / NEW GAME (verified with `sav:02_stage05`: LOAD GAME opens FILE SELECT, ten rows, "01
+  STAGE-05 NORMAL 00:02:38", the rest NO DATA; A loads stage 5 with its opening scenes).
+- **Bosses** (verified by the BOSS bar): stages 4, 12, 16, 26, 31. Stage 4's bar starts at 130 and loses 15
+  per handgun hit; Lila speaks before that fight.
+- **Death** (verified, stage 1): a scene of Jean-Luc down, "OPERATION WINBACK ABORTED...", then CONTINUE? with
+  a countdown from 20; Start restarts the stage from its beginning, the count running out returns to the
+  title. RETRY / CONTINUE / QUIT (ROM text) was not seen.
+- **Stage end** (verified for the results, SAVE? YES / NO and the file list with NO DATA rows, in the story
+  form of stage 4: `s4_clear`; the rest ROM text; "GAME SAVED." did not appear: the screen goes black for
+  some seconds and the next stage's scene starts): "STAGE-NN CLEAR", time, TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS, bonuses NO
   DAMAGE / HANDGUN ONLY / NO MEDICAL KIT, STAGE POINTS, TOTAL POINTS; "CHECK POINT", "SAVE?", a file list
   "NN: STAGE-NN <difficulty> hh:mm:ss" with "NO DATA" slots, "OVERWRITE?", "GAME SAVED.". After death: RETRY /
   CONTINUE / QUIT. Mission end: "MISSION COMPLETE", TOTAL SCORE, GAME TIME, and the unlock lines "YOU MAY NOW
@@ -144,42 +184,65 @@ screen opens were never lost in these routes. Codes on the title need faster pre
   members with ALIVE status and a profile), CONFIG (CONTROLLER / SOUND / QUIT GAME / EXIT), EXIT.
 
 ## Shot plan
-Main set, about 60 shots. Reach: H = honest chain, T = Trial checkpoints, U = unlocked chain.
-- [ ] boot (2): `boot_koei`, `boot_omega_force` - power-on, `w100` / `w300`
-- [ ] title (2): `title_screen` (H `@title`), `title_attract_demo` (`@title,w450`)
-- [ ] cutscene (4): `intro_satellite` (power-on film), `intro_briefing`, `intro_helicopter`, `intro_landing`
-  (H `@modes,a` + timeline)
-- [ ] menu (6): `menu_modes`, `menu_modes_unlocked` (U), `menu_trial_stage_select` (`@trial`),
-  `menu_versus_setup`, `menu_versus_rules` (mode help page), `pause_menu_map`
-- [ ] options (5): `option_top`, `option_game_config`, `option_sound`, `option_controller`, `option_record`
-- [ ] save (3): `option_controller_pak`, `save_prompt`, `save_file_list` (after a stage clear: play)
-- [ ] hud (1): `hud_stage1` (life bar, magazine, weapon icon)
-- [ ] inventory (3): `pause_weapon`, `pause_item` (with items: later stage), `pause_team`
-- [ ] system (10): `sys_aim_laser`, `sys_fire_lock_on`, `sys_wall_cover`, `sys_lean_out_fire`, `sys_crouch`,
-  `sys_roll`, `sys_reload`, `sys_melee_kick`, `sys_laser_trap`, `sys_c4_set`, `sys_door_blue_cursor`,
-  `sys_medical_kit`, `sys_hit_colours` (blue / green / red hit marks)
-- [ ] gameplay (12): one or two per area plus `env_` views with nothing happening: `env_outer_ground_yard`,
-  `env_outer_ground_wall`, `env_office_hall`, `env_office_corridor`, `env_factory_floor`,
-  `env_factory_heliport`, `env_center_corridor`, `env_center_control_room`; action shots of every weapon
-  firing (handgun, sub-machine gun, shotgun, silenced handgun, rocket launcher: `maxpower`), enemy hit, enemy
-  down, Jean-Luc hit
-- [ ] dialogue (2): `dialogue_steve_tutorial` (`@modes,up,a,w400`), a radio or team talk in a stage
-- [ ] boss (3): one per later area (stage numbers of the bosses: open; try the last stage of each area in
-  Trial: 13, 23, 31)
-- [ ] map (1): `pause_menu_map` of a larger area
-- [ ] gameover (2): `gameover_retry_continue`, `stage_clear_results`
-- [ ] extra (3): `extra_max_power_rocket_launcher`, `extra_versus_split_screen`, `extra_tutorial_training`
-- [ ] ending, credits: only if a late Trial stage leads into them (stage 31)
-Set `start` (honest chain, to the first save): logos, title, mode menu, briefing, landing, first control, first
-scene with the enemy at the crates, cover, first kill, first pickup, the way through stage 1, stage clear,
-SAVE?, file list, GAME SAVED.
+Main set: 121 shots captured 2026-12-08 (ids in `shots/main/index.md`). Reach: H = honest chain, T = Trial
+checkpoints, U = unlocked chain. Ticked = in the set; unticked = still to do, with the reason.
+- [x] boot (2): `boot_koei`, `boot_omega_force`
+- [x] title (2): `title_screen`, `title_attract_demo`
+- [x] cutscene: `intro_satellite`, `intro_helicopter`, `intro_scat_team`, `intro_briefing`,
+  `intro_gulf_satellite`, `intro_take_back`, `intro_landing`; stage openings `cutscene_*` of stages 4, 11, 13,
+  15, 24, 30 (three), 31
+- [x] menu: `menu_modes`, `menu_modes_unlocked`, `menu_trial_stage_select`, `menu_versus_setup`,
+  `versus_players`, `versus_mode_*` (three rule pages), `versus_stage_*`, `versus_time`, `versus_character_*`,
+  `menu_story_load_new`, `pause_quit_game`
+- [x] options (6): `option_top`, `option_game_config`, `option_sound`, `option_controller`, `option_record`,
+  `pause_config`
+- [x] save (5): `option_controller_pak`, `option_pak_load_select`, `save_prompt`, `save_file_list`,
+  `save_load_file_list` (the stage-clear ones through Trial stage 4 with the Trial bit cleared)
+- [x] hud (1): `hud_stage1`
+- [x] inventory: `pause_weapon`, `pause_item` (empty), `pause_team`, `pause_team_dan`, `pause_team_lisa`
+- [x] system: `sys_aim_laser`, `sys_lock_on`, `sys_lean_out_fire`, `sys_crouch`, `sys_roll`, `sys_reload`,
+  `sys_blue_cursor`, the tutorial lessons `tut_*`, `stage_clear_results`
+- [ ] system, not captured: `sys_melee_kick`, `sys_laser_trap`, `sys_c4_set`, `sys_medical_kit`,
+  `sys_hit_colours`, a door being opened, an item picked up (none of these is near a stage start; they need
+  a way through a stage)
+- [x] gameplay: `env_*` views from stages 1-3, 5-11, 13, 14, 17-25, 27-30; `act_handgun_hit`,
+  `act_enemy_hit_flash`, `act_enemy_down`, `act_under_fire`, `act_smg_fire`, `act_shotgun_fire`,
+  `act_rocket_aim`, `act_rocket_blast`, `enemy_*` (stages 17, 22, 27)
+- [ ] gameplay, not captured: the silenced handgun (not in Max Power's hand at the start)
+- [x] dialogue: `dialogue_steve_tutorial`, `tut_hold_weapon`, `dialogue_lisa_stage8`
+- [x] boss (8): stages 4, 12 (two), 16 (two), 26, 31
+- [x] map (3): `pause_menu_map`, `map_factory_area`, `pause_map_after_load`
+- [x] gameover (3): `gameover_death_scene`, `gameover_aborted`, `gameover_continue`
+- [ ] gameover, not captured: RETRY / CONTINUE / QUIT (not met: death in stage 1 goes to CONTINUE?)
+- [x] extra: `extra_max_power_rocket_launcher`, `extra_big_head`, `extra_tutorial_training`,
+  `extra_versus_split_screen`, `extra_versus_three_players`
+- [ ] ending, credits: not reached (stage 31's boss was not beaten; try the `s4_clear` method there:
+  `poke:8016A40E=01,poke:801BE483=01` and a hit)
+- [ ] the no-Pak prompt: needs model `ntsc-nopak`, so its own set
+Set `start` (36 shots, honest chain): logos, film, title, Pak message, mode menu, briefing, landing, first
+control, the verbs, the pause screens, the first scene, cover, three volleys, the first kill, leaving cover,
+the soldier in black, death, OPERATION WINBACK ABORTED, CONTINUE?, restart. It ends there: stage 1 was not
+cleared by play. To extend it: find the exit (Strategy), then stage clear, SAVE?, file list.
 
 ## Strategy and walkthrough notes
 - Stage 1 (verified so far): from the start run forward (`up:300`): a scene shows an enemy behind crates and
   puts Jean-Luc against the blue container. `left:120` slides to the container's corner; `r:40` leans out with
-  the target marked; `r+a:8,r:20` per shot. Six handgun shots were fired in the test; whether the enemy died
-  was not confirmed. The way on and the stage exit are not explored: the pause MAP shows the yard and a red
-  dot to the north-east, probably the goal.
+  the target marked; `r+a:8,r:20` per shot. ~~Six handgun shots were fired in the test; whether the enemy died
+  was not confirmed.~~ True: five body hits kill him (life 50, 10 per hit); `s_kill1` does it with three
+  volleys of two.
+- Stage 1 geography (verified by position, not a full map): start at (3300, 9400), facing -z (north on the
+  pause map; the map draws 70.7 units per raw pixel). A truck blocks the east at x about 3682 for z 8960 to
+  9360; the south wall is at z about 9545; the way north runs west of the crates (x about 2450, z 8600 down to
+  7950). The map's red dot is at about (5650, 5450); stage 2 begins at (5570, 4860). Walking through the gate
+  at (5650, 5450) after position pokes did not end the stage, and no exit trigger was found: the stage may
+  need its enemies killed or a switch first. After the first kill, going on past the container meets a
+  soldier in black at arm's length: life 100 to 0 in about three seconds (set `start`, `32_soldier_ambush`).
+- Bosses: the BOSS bar is `801BE483`. `poke:801BE483=01` and one hit ends the fight. With the Trial bit
+  cleared first (`poke:8016A40E=01`) the stage ends in the story's form: results with TOTAL POINTS, SAVE?,
+  FILE SELECT, and the next stage starts as a story stage (checkpoints `s4_clear`, `s5_saved`; save
+  `02_stage05`). This is how a story save of any boss stage can be made without playing the story.
+- Damage measured on Normal: handgun 10 per body hit, sub-machine gun 8 per round, shotgun 20 per blast; a
+  soldier's hit on Jean-Luc 16.
 - Life: `gs:8017AABB0064` for the whole route, or `poke:8017AABB=..` once. The bar turns yellow near half.
 - Handgun ammunition is unlimited (HUD shows the infinity sign); magazines for the sub-machine gun and shells
   for the shotgun are picked up (ROM text). `gs:8017AA9F001E` keeps the sub-machine gun's clip full.
@@ -218,6 +281,7 @@ Made here, committed in `saves/` (see its README): `00_note` (the game's empty n
 its Saves section was not seen.
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
+| `02_stage05` (made here, committed) | story file 01: STAGE-05 NORMAL 00:02:38, on the unlocked system data; made through Trial stage 4 with the Trial bit cleared, not played from stage 1 | - | see `saves/README.md` | verified: loads through STORY > LOAD GAME (`pause_map_after_load`) |
 | none downloaded | | https://gamefaqs.gamespot.com/n64/199307-winback-covert-operations/saves (for the owner: needs a browser) | | not fetched |
 
 ## RAM map (for `game.json` "ram" watches and pokes)
@@ -232,6 +296,15 @@ Big-endian. Player 1 unless said.
 | `8017AAB9` | 1 | 7 in cover at a corner, 2 and 9 seen against walls (meaning of the values open) | watched |
 | `8017AAB1` | 1 | 4 while the weapon is up | watched |
 | `80179350` / `80179354` / `80179358` | 4 each | player X / Y / Z, floats (start of stage 1: 3300, 0, 9400); copies at +0C; poking X and Z moves him | idle / moved comparison (`work/scout/winback/posfind.py`), poke read back |
+| `801793B4`, `80179460`, `80179464` | 4 each | facing, float in radians: atan2(dx, dz); pi at the start of stage 1 (facing -z). Poke all three | RAM comparison while turning (`work/wb/facefind.py`) |
+| `80179350 + k*1980` ... | - | character records, 0x1980 apart: k = 0 Jean-Luc, k = 1.. enemies and others in the stage. Life at `8017AABB + k*1980` (first enemy `8017C43B`), X `8017ACD0`, Z `8017ACD8` for k = 1 | life found by shooting; positions by the same offsets |
+| `80158904` | 22 each | enemy placement table of the stage: x, y, z as 16-bit values, life at +0D, an area word | RAM dump against the records |
+| `801BED70` | 24 each | a second per-enemy table (meaning open) | same |
+| `80158760` / `80158761` | 1 each | difficulty / stage number, 0-based | Trial stages compared |
+| `8016A40E` | 1 | mode bits: 11 hex in Trial, 01 in the story. Clearing bit 10 hex in a Trial stage makes its end the story's (results with SAVE?) | the stage-clear code at `800E33xx` (calls the results screen `800DE3F8`) |
+| `801BE483` | 1 | BOSS bar (130 at stage 4; 15 per handgun hit); the boss dies when a hit lands at 1 | RAM comparison over hits (`work/wb/bosshp2.py`) |
+| `8011FCA4` | 1 | front-end state (title, menus) | watched |
+| `8020A800` | - | enemy behaviour table of map 0 | pointer from the records |
 | `8016A390` | 2 | map id (0 stages 1-2, 3 stage 4, 7 stage 13, 9 stage 14, 10 hex stage 23, 12 hex stage 24, 15 hex stage 31; 1 in the attract demo and the tutorial) | GameShark list; Trial stages |
 | `8015D408`-`8015D417` | 16 | system data as saved to the Pak: options (`01 01 01 00 60 60 00 00`), unlock word `8015D410` (bits 0-19 versus characters, bit 29 Trial, bit 31 Sudden Death), `8015D414` bit 0 Max Power | codes; `saves/01_unlocked.sav` Pak page 5 |
 | `8010DC7C` | 4 | 1 after the L-recovery code | code handler at `8008F0C8` |
@@ -290,6 +363,10 @@ opening scene and wait. Stage 14 is then in control; stages 4 (Lila talking, als
 Start), 24 (soldiers running through a hall) and 31 (Dan at the world-map screens) are still in their scenes
 on the cachecheck sheet of 2026-12-08. They are entry points for the capture run, which finds each stage's
 first frame of control and saves it as a new checkpoint.
+Added by the capture run (2026-12-08): `tut_wall`, `t_boss04` (use this for stage 4; `t_stage04b` is an
+earlier attempt that still stands in Lila's scene and is kept only because routes are not deleted),
+`s1_continue`, `s4_clear` and `s5_saved` (their route holds the pokes of the story-form clear and writes
+the save), `s_kill1` (honest chain). The published `start` set uses only `sav:00_note` routes and `s_kill1`.
 
 ## Sources
 | Source | URL | Used for | Accessed |
@@ -305,14 +382,14 @@ first frame of control and saves it as a new checkpoint.
 | almarsguides.com, gamerevolution.com | - | outside the session's allowed domains | 2026-12-08 |
 
 ## Open questions
-- Where exactly the story saves (after every stage clear, or only at CHECK POINT stages) and whether a story
-  save written to the Pak loads again through LOAD GAME: needs one cleared stage. Then export it as
-  `02_stage02` and start a chain from it.
-- The way through stage 1 and the stage exits in general; which stages have bosses (names in the ROM text:
-  Deathmask, Cecile, Colonel Coleman per Wikipedia).
-- C-Down lock-on, A at walls, roll, melee, C4 (which control "icon 11 down" is), items and medical kits: try
-  each in the tutorial, which teaches them in order.
+- ~~Whether a story save written to the Pak loads again through LOAD GAME.~~ It does (`02_stage05`). Still
+  open: whether every stage clear offers SAVE? or only some ("CHECK POINT" in the ROM text).
+- The way through stage 1 (what opens its exit) and the stage exits in general. Bosses are in stages 4, 12,
+  16, 26, 31; which name (Deathmask, Cecile, Colonel Coleman per Wikipedia) belongs to which is open.
+- Melee, C4 (which control "icon 11 down" is), items and medical kits: the tutorial teaches them in order
+  after the wall lesson (`tut_wall`); its later lessons were not played.
+- The mission clock's address; what killed Jean-Luc so fast behind the first container.
 - What Sudden Death and the three difficulty settings change in numbers.
-- Whether Trial shows the stage-clear results and writes records to the Pak (a Pak write: export afterwards).
-- The `ntsc-nopak` behaviour on STORY (no reaction in 480 frames).
+- Whether Trial shows the stage-clear results and writes records to the Pak (a Pak write: export afterwards);
+  the code lowers the stage number and skips SAVE? in Trial, the screen itself was not seen.
 - Button types B-D and the SIGHT / CAMERA settings.

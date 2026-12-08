@@ -33,6 +33,9 @@ room is not known here.
 
 The pause MAP names the area and draws the current stretch: `pause_menu_map` (OUTER GROUND),
 `map_factory_area`, `pause_map_after_load` (MAIN OFFICE, stage 5).
+The first yard in play order is the set `start` (`../shots/start/index.md`): `12_first_control`,
+`13_look_left`, `21_run_forward`, `31_leaving_cover`; the briefing's people: `08_briefing_dan`,
+`09_briefing_team`, `10_briefing_jake`; the first soldier: `22_enemy_scene`, `30_soldier_killed`.
 
 ## 3. Opponents
 | Opponent | Where | Behaviour | Shots |
