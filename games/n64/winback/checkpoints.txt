@@ -4,3 +4,14 @@
 title | Title screen: WINBACK logo, PRESS START (Controller Pak already holds the game's empty note) | sav:00_note,TITLE
 modes | Mode menu on the title: TUTORIAL / STORY / VERSUS (OPTION below), cursor on STORY | @title,start,w180
 start | Story stage 1 OUTER GROUND (by the containers): first control, handgun, full life | @modes,NEWGAME
+u_title | Title screen, Pak with the unlocked system data (Trial, Max Power, Sudden Death, all characters) | sav:01_unlocked,TITLE
+u_modes | Mode menu with everything unlocked: TUTORIAL / TRIAL / MAX POWER / SUDDEN DEATH / STORY / VERSUS / OPTION, cursor on STORY | @u_title,start,w180
+trial | Trial mode stage select: GROUND / OFFICE / FACTORY / CENTER, cursor on GROUND | @u_modes,up*3,a,w200
+tutorial | Tutorial: training room after Steve's four welcome pages, first lesson (hold the weapon with R) | @modes,TUTORIAL
+t_stage02 | Trial STAGE-02 (OUTER GROUND, path along the wall): in control | @trial,a,w150,down,a,w400
+t_stage04 | Trial STAGE-04 (MAIN OFFICE, first stage): still in the opening scene with Lila, 600 frames after one Start | @trial,down,a,w150,a,w400,start,w600
+t_stage14 | Trial STAGE-14 (FACTORY, first stage: yard between buildings): in control | @trial,down*2,a,w150,a,w400,start,w300
+t_stage23 | Trial STAGE-23 (FACTORY, last stage: rooftop heliport at dusk): in control | @trial,down*2,a,w150,up,a,w400
+t_stage24 | Trial STAGE-24 (CONTROL CENTER, first stage): still in the opening scene (soldiers running through a hall) | @trial,down*3,a,w150,a,w400,start,w300
+t_stage31 | Trial STAGE-31 (CONTROL CENTER, last stage): still in the opening scene (Dan at the world-map screens) | @trial,down*3,a,w150,up,a,w400,start,w300
+maxpower | MAX POWER mode: story stage 1 start with every weapon | @u_modes,up*2,NEWGAME

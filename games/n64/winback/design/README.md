@@ -1,4 +1,4 @@
-# WIN BACK - design reference
+# WinBack: Covert Operations - design reference
 
 How the game works, for game designers: rules, formulas, progression, data tables, and quirks, built up while
 the game is researched and played. No RAM/ROM addresses here (those live in `../playbook.md`). Screenshots are
@@ -8,13 +8,13 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
 - **Confidence tags** after the claim they cover:
   **(verified)** seen in play here (name the shot id or the route/checkpoint);
   **(source)** from the manual/FAQ/wiki, link in Sources below;
+  **(game text)** read from the cartridge's own text, not yet seen on screen;
   **(RAM)** read from or tested through memory while playing (e.g. the HP formula from before/after values);
   **(inferred)** reasoned from observations with a gap;
   **(computed)** worked out here from a stated rule or table.
   A claim with no tag is not allowed.
 - **Numbers:** decimal; random ranges in prose "a random number from 1 to 8"; dice `NdS+B`; percentages `5%`.
-- **Names:** the game's own on-screen names (English release; give the original name in tables if the game is
-  Japanese-only). Prose uses full names.
+- **Names:** the game's own on-screen names (English release). Prose uses full names.
 - **No engineering words** in prose (byte, flag, routine): say what it means in play.
 - **Structure:** each document starts with an Overview a designer reads in two minutes, then numbered sections
   (`## 1. ...`); one home per rule (other documents link to it); each document ends with **Open questions**
@@ -22,21 +22,40 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
 - **Quirks and likely bugs** go in [findings.md](findings.md): a `##` heading, then `**Behavior:**`,
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
+State: started by the scout on 2026-12-08. No shots exist yet; every "Shots" cell names the planned shot id
+from `../playbook.md` "Shot plan" or says why there is none. Most rules are still **(game text)** or
+**(source)**: the capture run turns them into **(verified)**.
+
 ## Overview
-Genre, perspective, core loop in three to five sentences; what makes it distinctive; length and structure
-(levels/worlds/chapters); save system; modes.
+WinBack: Covert Operations is a third-person shooter built around cover: the player runs Jean-Luc Cougar up to
+a wall or crate, puts his back to it, leans out around the corner with the weapon raised, fires, and drops
+back (verified, checkpoint `start` plus `up:300,w60,left:120,r:40`). He cannot move while the weapon is up
+(source: Wikipedia), so every fight is a choice of position first and aim second. The story is one mission in
+31 stages across four areas of a military complex (OUTER GROUND, MAIN OFFICE, FACTORY, CONTROL CENTER)
+(verified, Trial menu), played against the clock: how fast the control room is reached decides which of
+three endings plays (source: Wikipedia). Between fights there are locked doors with keys and card keys, laser
+traps that kill at a touch, bombs to defuse and C4 charges to place (game text). Each cleared stage is scored
+(damage taken, enemies killed, lethal hits, bonuses for no damage, handgun only and no medical kit) (game
+text). Progress is saved to a Controller Pak (verified: the game creates its 9-page note on the title).
+Besides the story there are a tutorial taught by the instructor Steve (verified, checkpoint `tutorial`), a
+split-screen versus mode for two to four players with six rule sets (verified menus; rules: game text), and
+three modes unlocked by finishing the game or by button codes: Trial (stage select with records), Max Power
+and Sudden Death (verified, checkpoints `trial`, `maxpower`).
 
 ## Documents
 | Document | Covers |
 |---|---|
 | [systems.md](systems.md) | game-design lens: index of every feature, system and mechanic, with rule, details and shots |
 | [interface.md](interface.md) | UI/UX lens: conventions, inventory of every screen, menu, prompt and element, screen flow |
-| [content.md](content.md) | content lens: a reasonable variety of environments, opponents, items, equipment, abilities, people |
+| [content.md](content.md) | content lens: areas and stages, weapons, items, people, versus rule sets |
 | [findings.md](findings.md) | quirks, exploits, likely bugs |
-<!-- Add one document per system, e.g. controls-and-feel.md (movement, physics, input), progression.md (levels,
-     unlocks, difficulty curve), combat.md, characters.md (stats, leveling), items.md (+ an items table),
-     enemies.md (+ table), economy.md (money, shops, prices), world.md (areas, map, secrets), modes.md. -->
+
+Documents the capture run should add once it has the material: `combat.md` (cover, aiming, hit zones, weapon
+numbers), `stages.md` (the 31 stages: map, goal, enemies, items, boss), `versus.md` (six rule sets, characters).
 
 ## Sources
 | Source | URL | Used for |
 |---|---|---|
+| The game's own text (tutorial lessons, messages, menus, versus rule pages) | cartridge, see `../playbook.md` Sources | controls, items, stage-end screens, versus rules |
+| Wikipedia, "WinBack" | https://en.wikipedia.org/wiki/WinBack | release, plot, endings, hit colours, melee rule |
+| Code lists found by web search (GameFAQs, GamesRadar and others; the pages themselves refused access) | see `../playbook.md` Sources | unlock conditions and button codes |

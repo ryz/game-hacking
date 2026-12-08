@@ -3,4 +3,40 @@
 #             minigame ending credits gameover save extra   (docs/capture-guide.md)
 # The plan for the main set. play.py snap writes captured shots (with exact routes) to
 # work/shots/n64/winback/<set>/shots.txt; copy finished lines back here so the plan stays replayable.
-# title_screen | title | Title screen | @title
+#
+# Scout plan, 2026-12-08: nothing is shot yet. Routes were seen in scout previews (work/preview/n64/winback/)
+# unless the caption ends with (?): those are untried timings. Check every caption against its frame. Gameplay never settles: routes end with `!`. Full plan: playbook "Shot plan".
+# boot_koei | boot | Koei logo: KOEI PRESENTS (?) | sav:00_note,w100,!
+# boot_omega_force | boot | Produced by Omega Force logo (?) | sav:00_note,w300,!
+# intro_satellite | cutscene | Intro film: the GULF satellite over Earth (?) | sav:00_note,w1140,!
+# title_screen | title | Title screen: WINBACK Covert Operations, PRESS START | @title,!
+# title_attract_demo | title | Attract demo: Jean-Luc in a building | @title,w450,!
+# menu_modes | menu | Mode menu: TUTORIAL / STORY / VERSUS | @modes
+# menu_modes_unlocked | menu | Mode menu with TRIAL and MAX POWER unlocked | @u_modes,up*3
+# intro_helicopter | cutscene | Briefing film: helicopter OVER WESTHAM MOUNTAINS | @modes,a,w480,!
+# intro_briefing | cutscene | Briefing: Dan explains the mission to the S.C.A.T. team (?) | @modes,a,w1400,!
+# intro_landing | cutscene | Jean-Luc climbs the wall into the complex (?) | @modes,a,w480,start,w200,!
+# hud_stage1 | hud | Stage 1 OUTER GROUND: first control, magazine, handgun, LIFE bar | @start,!
+# env_outer_ground_yard | gameplay | Outer Ground: yard with containers and a truck | @start,cleft:30,!
+# sys_aim_laser | system | Weapon raised with R: laser sight | @start,r:30,!
+# sys_reload | system | Reloading the handgun with B | @start,b,!
+# sys_crouch | system | Crouching with Z | @start,z:30,!
+# sys_lean_out_fire | system | Leaning out from the container's corner, enemy targeted | @start,up:300,w60,left:120,r:40,!
+# pause_menu_map | map | Pause menu: MAP of OUTER GROUND with the play time | @start,PAUSE,!
+# pause_weapon | inventory | Pause menu: WEAPON, HANDGUN .45ACP capacity 8 | @start,PAUSE,down,a,w60,!
+# pause_item | inventory | Pause menu: ITEM | @start,PAUSE,down,down,a,w60,!
+# pause_team | inventory | Pause menu: TEAM, Jean-Luc Cougar's profile | @start,PAUSE,down*3,a,w60,!
+# dialogue_steve_tutorial | dialogue | Tutorial: Steve welcomes Jean-Luc to the training program | @modes,up,a,w400,!
+# extra_tutorial_training | extra | Tutorial: the training room | @tutorial,!
+# menu_trial_stage_select | menu | Trial mode: stage select, OUTER GROUND stages 01-03 | @trial
+# env_outer_ground_wall | gameplay | Stage 2 OUTER GROUND: path between fence and wall | @t_stage02,!
+# env_factory_heliport | gameplay | Stage 23 FACTORY: rooftop heliport at dusk | @t_stage23,!
+# extra_max_power_rocket_launcher | extra | MAX POWER mode: rocket launcher at the start of stage 1 | @maxpower,cup,w30,cup,w30,cup,w30,!
+# option_top | options | OPTION menu | @modes,down,down,a,w150
+# option_game_config | options | GAME CONFIG: STORY MODE NORMAL (?) | @modes,down,down,a,w150,a,w120
+# option_sound | options | SOUND: BGM and SE volume, SOUND TYPE STEREO (?) | @modes,down,down,a,w150,down,a,w120
+# option_controller | options | CONTROLLER 1: sight and camera settings, BUTTON TYPE A (?) | @modes,down,down,a,w150,down*2,a,w120
+# option_record | options | RECORD: total score and game time per difficulty (?) | @modes,down,down,a,w150,down*3,a,w120
+# option_controller_pak | save | CONTROLLER PAK: LOAD / SAVE of the system data (?) | @modes,down,down,a,w150,down*4,a,w120
+# menu_versus_setup | menu | VERSUS setup, 2 players: DEATH MATCH, RANDOM stage, 3 MIN | @modes,down,a,w120,a,w200
+# extra_versus_split_screen | extra | Versus DEATH MATCH: two-player split screen | @modes,down,a,w120,a,w200,a,w300,!

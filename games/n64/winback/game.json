@@ -1,6 +1,6 @@
 {
   "slug": "winback",
-  "title": "WIN BACK",
+  "title": "WinBack: Covert Operations",
   "platform": "n64",
   "region": "na",
   "model": "ntsc",
@@ -31,8 +31,15 @@
     "TITLE": "w600,start,w120,start,w120",
     "MODES": "TITLE,start,w180",
     "NEWGAME": "a,w480,start,w400,start,w300",
-    "TUTORIAL": "up,a,w400",
-    "TRIALCODE": "up:4,w8,down:4,w8,down:4,w8,right:4,w8,right:4,w8,right:4,w8,left:4,w8,left:4,w8,left:4,w8,left:4,w8,cdown>start,w60"
+    "TUTORIAL": "up,a,w400,a,w200,a,w200,a,w200,a,w200",
+    "CODE_TRIAL": "dup:4,w6,ddown:4,w6,ddown:4,w6,dright:4,w6,dright:4,w6,dright:4,w6,dleft:4,w6,dleft:4,w6,dleft:4,w6,dleft:4,w6,cdown+start:8,w30",
+    "CODE_CHARS": "dup:4,w6,ddown:4,w6,ddown:4,w6,dright:4,w6,dright:4,w6,dright:4,w6,dleft:4,w6,dleft:4,w6,dleft:4,w6,dleft:4,w6,cup+start:8,w30",
+    "CODE_MAXPOWER": "l:4,w6,cright:4,w6,cleft:4,w6,cright:4,w6,cleft:4,w6,cdown:4,w6,cup:4,w6,cdown:4,w6,cup:4,w6,l+start:8,w30",
+    "CODE_SUDDEN": "cleft:4,w6,cright:4,w6,cleft:4,w6,cright:4,w6,cup:4,w6,cdown:4,w6,cup:4,w6,cdown:4,w6,l+start:8,w30",
+    "CODE_LRECOVER": "l:4,w6,cup+cleft:4,w6,cdown+cright:4,w6,cleft+cright:4,w6,cup+cdown:4,w6,cleft+cright:4,w6,l+start:8,w30",
+    "TRIAL": "CODE_TRIAL,w150,up,a,w150",
+    "PAUSE": "start,w60",
+    "CODE_BIGHEAD": "r:4,w6,l:4,w6,r:4,w6,l:4,w6,r:4,w6,r:4,w6,r:4,w6,l:4,w6,start:8,w30"
   },
   "ram": {
     "life": {
@@ -46,6 +53,27 @@
     "smg": {
       "addr": "8017AA9F",
       "size": 1
+    },
+    "map": {
+      "addr": "8016A390",
+      "size": 2,
+      "fmt": "hex"
+    },
+    "weapon": {
+      "addr": "8017AAA8",
+      "size": 1
+    },
+    "x": {
+      "addr": "80179350",
+      "size": 4,
+      "fmt": "hex"
+    },
+    "z": {
+      "addr": "80179358",
+      "size": 4,
+      "fmt": "hex"
     }
-  }
+  },
+  "work": "scouted 2026-12-08: boot, 14 checkpoints (story start, tutorial, Trial stage select and six stages, Max Power), unlock codes, RAM map, 2 saves; not captured",
+  "open": "no story stage cleared yet: stage-clear and SAVE? screens and a story save are missing; N64 savestates lack the Controller Pak (checkpoints start from sav: saves); checkpoint t_stage04 differs between chain and power-on replay; versus needs controllers in ports 2-4"
 }

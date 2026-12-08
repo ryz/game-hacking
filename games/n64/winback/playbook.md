@@ -1,87 +1,301 @@
-# WIN BACK - playbook
+# WinBack: Covert Operations - playbook
 
 Everything an agent needs to play this game efficiently: read it before playing, add to it after every run.
-Status of each fact: **verified** (seen in the emulator, with the route) or **source** (manual/FAQ/wiki, not yet
-checked). Never delete a fact that turned out wrong: strike it and say what is true.
+Status of each fact: **verified** (seen in the emulator, with the route), **source** (web, not yet checked) or
+**ROM text** (plain text read from the cartridge, not yet seen on screen). Never delete a fact that turned out
+wrong: strike it and say what is true.
 
 ## Read first
-At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
-- **Start:** (the checkpoint or macro to begin from; model; what must be in `rom/`)
-- **Macros and checkpoints that matter:** (warp, party, fight setup; the chain to the late game)
-- **Traps that cost calls:** (lost keys, stale HUD, pokes that break something, slow loads)
-- **State:** (what is captured, what is open)
+- **Start:** `python3 tools/play.py start n64/winback --route @start` (story stage 1, first control) or
+  `--route @trial` (stage select). Model `ntsc` (640x480 video output); exploring is four times cheaper to look
+  at with `preview.py --model ntsc-raw` (320x240 tiles, its own cache). `rom/winback.z64` must be there.
+- **Two checkpoint chains, both starting from a committed save** (`saves/00_note.sav`, `saves/01_unlocked.sav`):
+  - honest chain (Pak holds only the game's empty note): `title` -> `modes` -> `start`, `tutorial`.
+    Use it for the `start` set.
+  - unlocked chain (Trial, Max Power, Sudden Death, all versus characters): `u_title` -> `u_modes` -> `trial`
+    -> `t_stage02/04/14/23/24/31`, `maxpower`. Use it for everything late.
+- **Level select = Trial mode.** Any of the 31 stages: `@trial,down*A,a,w150,down*S,a,w400` (A = area 0-3:
+  GROUND, OFFICE, FACTORY, CENTER; S = place in that area's list; leave out `down*0`; `up` in the stage list
+  wraps to the area's last stage). Many stages open with a scene: `start,w300` skips it.
+- **Macros:** `TITLE`, `NEWGAME` (from the mode menu: Story, both opening scenes skipped), `TUTORIAL`, `PAUSE`,
+  `CODE_TRIAL` / `CODE_CHARS` / `CODE_MAXPOWER` / `CODE_SUDDEN` / `CODE_LRECOVER` / `CODE_BIGHEAD` (the game's button codes, typed
+  on PRESS START), `TRIAL` (code + menu entry, from a title without the unlocked save).
+- **Fighting:** hold `r` (weapon up, laser sight, auto-target on an enemy in view), tap `a` while holding:
+  `r:30,r+a:8,r:16,r+a:8,r:20`. `r+a` pressed together from rest does nothing. In cover at a corner the same
+  tokens lean out, fire and return. `gs:8017AABB0064` = full life every frame (does not show while full).
+- **Traps that cost calls:**
+  - **Savestates do not carry the Controller Pak** (backend problem, Emulation notes). The game writes its note
+    to the Pak the moment Start is pressed on the title; a checkpoint made after that and loaded in a fresh
+    process meets a blank Pak and the game behaves differently (Story shows LOAD GAME / NEW GAME and "WINBACK
+    GAME DATA NOT FOUND"). So every checkpoint route starts with `sav:NAME` of a save that already holds what the
+    game has written. **After every in-game save: `play.py export NN_name "..."` in the same session, then
+    start the next checkpoint chain with `sav:NN_name`**, and run `tools/cachecheck.py n64/winback`.
+    `undo` / `goto` inside a session do not take Pak writes back either.
+  - The title lasts only about 270 frames, then the attract demo runs; `title` stands 120 frames in. Codes are
+    typed with 4-frame presses (`dup:4,w6`); the default press (8 + 40) is too slow for a ten-key code.
+  - The codes' directions are the D-pad (`dup` ...), and the last step is two buttons pressed in the same
+    frame (`cdown+start:8`), not hold-then-press.
+  - Gameplay never settles (camera sway, idle animation): end routes with `!` or a fixed wait; `settle` runs
+    its 300 frames.
+  - Speed is about 90 frames per second in menus, slower in 3D: a cold `@start` costs about 20 s. Keep
+    checkpoints close to the target.
+  - Running forward from `start` for about 200 frames triggers the first scripted scene (an enemy behind the
+    crates; Jean-Luc is put against the container by the game).
+- **RAM:** life `8017AABB` (0-100), handgun clip `8017AAB7`, SMG clip `8017AA9F`, weapon in hand `8017AAA8`,
+  map id `8016A390`, position floats X `80179350` / Z `80179358` (poke both to move), unlock word `8015D410`.
+- **State:** scouted 2026-12-08. Not captured. Open: no story stage was cleared here, so the stage-clear
+  screen, the SAVE? prompt and a story save (`02_...`) are still to be made (the first one closes the question
+  whether saving works on this backend); C-Down lock-on, wall cover by hand, roll, melee, doors and items are
+  described by the game's own tutorial text but not yet tried one by one; versus needs controllers in ports
+  2-4, which the backend does not have (a match starts, the other players stand still).
 
 ## Identity
 | Field | Value |
 |---|---|
-| Title (EN / original) | |
-| Platform / model used | see `game.json` |
-| Release (region, year) | |
-| Developer / publisher | |
-| Genre | |
-| Players / save system | (battery save, password, none) |
+| Title (EN / original) | WinBack: Covert Operations / WinBack (Japan), Operation: WinBack (Europe) (source: Wikipedia) |
+| Platform / model used | Nintendo 64, `ntsc` (see `game.json`); header title "WIN BACK", game code NWDE, version 0 |
+| Release (region, year) | North America, 19 October 1999 (Japan 23 September 1999, Europe 7 July 2000) (source: Wikipedia) |
+| Developer / publisher | Omega Force (Koei) / Koei (verified: boot logos "KOEI PRESENTS", "Produced by Omega Force") |
+| Genre | third-person cover shooter with light stealth and puzzle elements |
+| Players / save system | 1 (story, tutorial, trial); 2-4 versus. Controller Pak, one note "WIN BACK" of 9 pages (verified: note table of `saves/00_note.sav`); no cartridge save |
+| Dump | CRC32 64c817c5, SHA-1 in `game.json`; not matched against a No-Intro list here (sites refused access) |
 
 ## Boot sequence
-Power-on to the title and to first control. Put the result in `game.json` "macros" (e.g. `TITLE`, `NEWGAME`)
-and make `title` / `start` checkpoints from them.
-- Intake probe: `work/intake/n64/winback/sheet.png` (frame every 60 frames, no input).
-- Route to the title: `TITLE` = ...
-- Route to first gameplay: `NEWGAME` = ...
+- Intake probe: `work/intake/n64/winback/sheet.png` (Koei logo to frame 200, Omega Force logo to 400, black to
+  760, then the intro film: satellite in space, Jean-Luc in a corridor).
+- `TITLE` = `w600,start,w120,start,w120`: the first Start (during the black pause) and the second (in the film)
+  skip to the title: logo, "PRESS START", "LICENSED BY NINTENDO (C) 1999 KOEI CO., LTD." (verified, checkpoint
+  `title`). No `settle`: the title times out into the attract demo about 150 frames later (verified:
+  `@title,w450` shows a demo of stage play; the picture is already fading at `w150`).
+- Start on the title: the message "SYSTEM DATA ON CONTROLLER PAK 1 HAS BEEN LOADED." for about a second, then
+  the mode menu TUTORIAL / STORY / VERSUS / OPTION, cursor on STORY (verified, checkpoint `modes` =
+  `@title,start,w180`). On the very first power-on with an empty Pak the same press creates the game's note.
+- `NEWGAME` = `a,w480,start,w400,start,w300` from `modes`: A on STORY starts a new game at once when the Pak has
+  no story save (verified). Briefing film ("OVER WESTHAM MOUNTAINS", helicopter, S.C.A.T. briefing by Dan),
+  skipped by the first Start; landing scene, skipped by the second; "GO INTO MISSION !"; control about 240
+  frames later (verified, checkpoint `start`). There is no difficulty prompt: difficulty is OPTION > GAME
+  CONFIG > STORY MODE (EASY / NORMAL / HARD, default NORMAL) (verified, the menu; the effect not tested).
+- `TUTORIAL` = `up,a,w400,a,w200,a,w200,a,w200,a,w200` from `modes`: loads the training room, Steve's four
+  welcome pages, one A each (verified, checkpoint `tutorial`).
 
 ## Controls
+Button type A (default; OPTION > CONTROLLER offers TYPE A-D, not tried).
 | Context | Button | Action | Status |
 |---|---|---|---|
-| Title | Start | | |
-| Field / gameplay | D-pad | | |
-| | A | | |
-| | B | | |
-| | Start | | |
-| | Select | | |
-| Menus | A / B | confirm / back | |
+| Title | Start | open the mode menu | verified |
+| Menus | stick or D-pad up/down | move the cursor (lists wrap) | verified (`modes`, option, trial menus) |
+| Menus | A or Start | confirm | verified (`modes`) |
+| Menus | B | back (mode menu -> PRESS START; submenu -> parent) | verified |
+| Play | stick | move, relative to the camera; the camera swings behind him. Full tilt runs; `up40` moves too (speed difference not measured) | verified (`@start,up:60`) |
+| Play | R (hold) | weapon up with laser sight; the stick then aims; an enemy in view is targeted (green cross-hair) | verified (`@start,r:30`; cover test) |
+| Play | A while holding R | fire. Empty weapon: reloads instead (ROM text) | verified (clip 8 -> 7: `@start,r:30,r+a:8,r:20`) |
+| Play | B | reload | verified (`@start,b`: magazine drops) |
+| Play | Z | crouch (toggle or hold: not checked) | verified (`@start,z:30`) |
+| Play | A near a wall | back to the wall; A again leaves it. At a corner hold R to lean out, release to return | lean-out verified (`@start,up:300,w60,left:120,r:40`); pressing A by hand not tried (the first scene does it), ROM text |
+| Play | A, moving forward in a crouch | forward roll | ROM text (tutorial) |
+| Play | A in front of / behind an enemy | kick / gun-butt strike (from behind: instant kill, source Wikipedia) | ROM text |
+| Play | A at a blue cursor | open doors, pick up items, switches, ladders | ROM text |
+| Play | C-Up | next weapon (handgun -> sub-machine gun -> ...) | verified (`@start,cup`) |
+| Play | C-Left / C-Right | pan the camera; twice quickly: back behind him; with a locked target: next enemy | pan verified (`@start,cleft:30`); rest ROM text |
+| Play | C-Down | lock the camera on an enemy in sight | ROM text; `@start,cdown` with no enemy does nothing |
+| Play | button the tutorial draws as icon 11 + "DOWN" | set and detonate C4 | ROM text; which control it is (probably D-pad down) not tried |
+| Play | L | nothing; with the L-recovery code: restores life to full | verified both |
+| Play | Start | pause menu: MAP / WEAPON / ITEM / TEAM / CONFIG / EXIT | verified |
 
-Input timing: (does the game drop presses shorter than N frames? need `wN` between menu presses? hold-to-run?)
+Input timing: the default press (hold 8, wait 40) works in every menu and in play. Menu presses right after a
+screen opens were never lost in these routes. Codes on the title need faster presses (Read first).
 
 ## Game structure
-Modes, menu tree, areas/levels/worlds in order, what unlocks what. Enough to plan a capture route.
+- **Mode menu** (verified): TUTORIAL, STORY, VERSUS, OPTION; with unlocks TUTORIAL, TRIAL, MAX POWER, SUDDEN
+  DEATH, STORY, VERSUS, OPTION (cursor starts on STORY; the list wraps).
+- **Story:** Jean-Luc Cougar of the S.C.A.T. team retakes the GULF satellite's control complex from the
+  "Crying Lions" (source: Wikipedia). 31 stages in four areas (verified, Trial menu): OUTER GROUND 1-3, MAIN
+  OFFICE 4-13, FACTORY 14-23, CONTROL CENTER 24-31. Several stages share a map (map id 0 for stages 1 and 2, 3
+  for stage 4, 7 for 13, 9 for 14, 0x10 for 23, 0x12 for 24, 0x15 for 31). STORY with a story save on the Pak
+  offers LOAD GAME / NEW GAME (not seen in a consistent state here: see Emulation notes).
+- **Stage end** (ROM text): "STAGE-NN CLEAR", time, TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS, bonuses NO
+  DAMAGE / HANDGUN ONLY / NO MEDICAL KIT, STAGE POINTS, TOTAL POINTS; "CHECK POINT", "SAVE?", a file list
+  "NN: STAGE-NN <difficulty> hh:mm:ss" with "NO DATA" slots, "OVERWRITE?", "GAME SAVED.". After death: RETRY /
+  CONTINUE / QUIT. Mission end: "MISSION COMPLETE", TOTAL SCORE, GAME TIME, and the unlock lines "YOU MAY NOW
+  USE TRIAL MODE! / HIDDEN CHARACTERS! / MAX POWER MODE! / SUDDEN DEATH MODE!".
+- **Endings:** three, by how fast the control room is reached (source: Wikipedia).
+- **Trial** (verified): stage select "TRIAL -NORMAL-", per stage best points and time ("----PTS. --:--:--").
+- **Max Power** (verified: `maxpower`): the story with every weapon from the start (rocket launcher in hand
+  after three C-Up) and, per the sources, unlimited ammunition. **Sudden Death** (source): everyone dies from
+  one hit; started here once, looks like the normal start.
+- **Versus** (verified menus, 2 and 4 PLAYER): MODE (DEATH MATCH, LETHAL TAG, CUBE HUNT, QUICK DRAW, TEAM
+  BATTLE, POINT MATCH and 2 VS 2 forms: ROM text with one rule page each), STAGE (RANDOM ...), TIME (1 / 2 / 3 /
+  5 MIN / NO LIMIT), POINT (10000 PTS ...), CHARACTER, CONTROLLER, START. A 2 PLAYER death match starts with
+  a split screen; player 2 has no controller here.
+- **Option** (verified): GAME CONFIG (STORY MODE difficulty), SOUND (BGM VOLUME, SE VOLUME, SOUND TYPE STEREO /
+  MONO / HEAD PHONE), CONTROLLER (per player: SIGHT CTRL, SIGHT SPD, CAMERA CTRL, CAMERA PAN, BUTTON TYPE with
+  a diagram), RECORD (EASY / NORMAL / HARD: total score, game time), CONTROLLER PAK (LOAD / SAVE of the system
+  data, Pak 1-4).
+- **Pause menu** (verified at `start`): MAP (area wireframe, position marker with view cone, play time, area
+  name), WEAPON (handgun, sub-machine gun, shotgun slots with counts; name, caliber, capacity), ITEM, TEAM (ten
+  members with ALIVE status and a profile), CONFIG (CONTROLLER / SOUND / QUIT GAME / EXIT), EXIT.
 
 ## Shot plan
-What this game needs in the database (see `docs/capture-guide.md`): the systems and screens that make it
-distinctive. One line per planned shot id; the routes go into `shots.txt`.
-- [ ] `title_screen` - title
-- [ ] ...
+Main set, about 60 shots. Reach: H = honest chain, T = Trial checkpoints, U = unlocked chain.
+- [ ] boot (2): `boot_koei`, `boot_omega_force` - power-on, `w100` / `w300`
+- [ ] title (2): `title_screen` (H `@title`), `title_attract_demo` (`@title,w450`)
+- [ ] cutscene (4): `intro_satellite` (power-on film), `intro_briefing`, `intro_helicopter`, `intro_landing`
+  (H `@modes,a` + timeline)
+- [ ] menu (6): `menu_modes`, `menu_modes_unlocked` (U), `menu_trial_stage_select` (`@trial`),
+  `menu_versus_setup`, `menu_versus_rules` (mode help page), `pause_menu_map`
+- [ ] options (5): `option_top`, `option_game_config`, `option_sound`, `option_controller`, `option_record`
+- [ ] save (3): `option_controller_pak`, `save_prompt`, `save_file_list` (after a stage clear: play)
+- [ ] hud (1): `hud_stage1` (life bar, magazine, weapon icon)
+- [ ] inventory (3): `pause_weapon`, `pause_item` (with items: later stage), `pause_team`
+- [ ] system (10): `sys_aim_laser`, `sys_fire_lock_on`, `sys_wall_cover`, `sys_lean_out_fire`, `sys_crouch`,
+  `sys_roll`, `sys_reload`, `sys_melee_kick`, `sys_laser_trap`, `sys_c4_set`, `sys_door_blue_cursor`,
+  `sys_medical_kit`, `sys_hit_colours` (blue / green / red hit marks)
+- [ ] gameplay (12): one or two per area plus `env_` views with nothing happening: `env_outer_ground_yard`,
+  `env_outer_ground_wall`, `env_office_hall`, `env_office_corridor`, `env_factory_floor`,
+  `env_factory_heliport`, `env_center_corridor`, `env_center_control_room`; action shots of every weapon
+  firing (handgun, sub-machine gun, shotgun, silenced handgun, rocket launcher: `maxpower`), enemy hit, enemy
+  down, Jean-Luc hit
+- [ ] dialogue (2): `dialogue_steve_tutorial` (`@modes,up,a,w400`), a radio or team talk in a stage
+- [ ] boss (3): one per later area (stage numbers of the bosses: open; try the last stage of each area in
+  Trial: 13, 23, 31)
+- [ ] map (1): `pause_menu_map` of a larger area
+- [ ] gameover (2): `gameover_retry_continue`, `stage_clear_results`
+- [ ] extra (3): `extra_max_power_rocket_launcher`, `extra_versus_split_screen`, `extra_tutorial_training`
+- [ ] ending, credits: only if a late Trial stage leads into them (stage 31)
+Set `start` (honest chain, to the first save): logos, title, mode menu, briefing, landing, first control, first
+scene with the enemy at the crates, cover, first kill, first pickup, the way through stage 1, stage clear,
+SAVE?, file list, GAME SAVED.
 
 ## Strategy and walkthrough notes
-How to progress quickly and safely: the critical path, dangerous spots, boss patterns, grinding needs, what to
-buy. Keep it to what an agent needs to reach the shot targets.
+- Stage 1 (verified so far): from the start run forward (`up:300`): a scene shows an enemy behind crates and
+  puts Jean-Luc against the blue container. `left:120` slides to the container's corner; `r:40` leans out with
+  the target marked; `r+a:8,r:20` per shot. Six handgun shots were fired in the test; whether the enemy died
+  was not confirmed. The way on and the stage exit are not explored: the pause MAP shows the yard and a red
+  dot to the north-east, probably the goal.
+- Life: `gs:8017AABB0064` for the whole route, or `poke:8017AABB=..` once. The bar turns yellow near half.
+- Handgun ammunition is unlimited (HUD shows the infinity sign); magazines for the sub-machine gun and shells
+  for the shotgun are picked up (ROM text). `gs:8017AA9F001E` keeps the sub-machine gun's clip full.
+- Laser traps kill at a touch: walk around or shoot the control box (ROM text). Locked doors need "A KEY" /
+  "A CARD KEY"; bombs are defused in a five-bomb section; C4 opens some ways (ROM text).
+- Position pokes (`poke:80179350=<X float>`, `poke:80179358=<Z float>`, big-endian IEEE) move him at once; the
+  map marker follows. Not tested through walls or across trigger lines.
+- For late content use Trial stages, not story progress; story-only screens (stage clear with SAVE?, team
+  events) need the story.
 
 ## Naming
-Main character: **ryz** (owner's rule); further party members condi, ebo, cubi, deddo, mnz. Name-entry controls
-and the token route that types the name: ...
+The game asks for no name (save files are numbered slots). Nothing to enter.
 
 ## Shortcuts
-Cataloguing beats fair play: completed saves, passwords, GameShark (`gs:`) and Game Genie (`rom:` variant)
-codes, debug menus, level select, sound test, RAM pokes. Values that show on screen stay realistic.
 | What | How (tokens / prefix / code) | Source | Status |
 |---|---|---|---|
+| Stage select (Trial mode) | on PRESS START: D-pad Up, Down, Down, Right x3, Left x4, then C-Down + Start together = `CODE_TRIAL`; adds TRIAL to the mode menu | code lists (GameFAQs, GamesRadar via search); sequence table in the ROM at 0xE8FFC | verified (`@title,TRIAL` -> stage select) |
+| All versus characters | same directions, then C-Up + Start = `CODE_CHARS` | same; ROM 0xE900C | verified (unlock word becomes 000FFFFF: 20 characters) |
+| Max Power mode | L, C-Right, C-Left, C-Right, C-Left, C-Down, C-Up, C-Down, C-Up, L + Start = `CODE_MAXPOWER` | same (lists disagree on the name; the ROM order settles it) | verified (`maxpower`: rocket launcher at the start) |
+| Sudden Death mode | C-Left, C-Right, C-Left, C-Right, C-Up, C-Down, C-Up, C-Down, L + Start = `CODE_SUDDEN` | same | verified (menu entry appears); effect not tested |
+| L button restores life | L, C-Up+C-Left, C-Down+C-Right, C-Left+C-Right, C-Up+C-Down, C-Left+C-Right, L + Start = `CODE_LRECOVER` | TCRF (page refused; summary via search), ROM debug name "L BUTTON RECOVERY" | verified (`@title,CODE_LRECOVER,w150,NEWGAME,poke:8017AABB=20,w30,l,w30`: life 32 -> 100) |
+| Big Head | R, L, R, L, R, R, R, L, Start = `CODE_BIGHEAD` | ROM table; TCRF summary names a Big Head code | verified (`@title,CODE_BIGHEAD,w150,NEWGAME`: Jean-Luc with a huge head) |
+| Several codes in one visit | after a code the menu opens: `b,w60` returns to PRESS START for the next one | - | verified (four codes, `8015D410` = A00FFFFF 00000001) |
+| Everything unlocked from power-on | route prefix `sav:01_unlocked` (committed save, made with the codes and OPTION > CONTROLLER PAK > SAVE) | made here | verified (`u_modes`) |
+| Unlocks by poke | `poke:8015D410=A00FFFFF,poke:8015D414=00000001` on the open mode menu | from the codes' effect | failed in this form: the menu keeps its four entries (its list is built when it opens); use the codes or `sav:01_unlocked` |
+| Full life | `gs:8017AABB0064` (GameShark "Infinite Health P1") | code lists via search (almarsguides, cheatcc) | verified (value 32 hex shows a half bar) |
+| Sub-machine gun ammunition | `gs:8017AA9F001E` | same | address verified (30 -> 26 while firing); code not run |
+| Handgun clip | `gs:8017AAB70009` | same | address verified (8 -> 7 per shot; a full clip is 8, so use `...0008`) |
+| All characters (GameShark) | `gs:8115D412FFFF` + `gs:8115D4100003` | same | address verified; the game's own code sets 000FFFFF, two characters more |
+| Unused versus map | `gs:8116A3900021` + `gs:8116A4EA004A`, then enter a versus stage | same | not tried (`8016A390` is the map id: verified) |
+| Difficulty | OPTION > GAME CONFIG > STORY MODE | menu | seen, not changed |
 
-### Saves (rom/saves/winback/, never committed)
+### Saves
+Made here, committed in `saves/` (see its README): `00_note` (the game's empty note: honest chain) and
+`01_unlocked` (system data with every unlock: unlocked chain). No downloaded saves: GameFAQs refused access, so
+its Saves section was not seen.
 | Name | Contents (progress, party, items) | URL | SHA-1 | Status |
 |---|---|---|---|---|
+| none downloaded | | https://gamefaqs.gamespot.com/n64/199307-winback-covert-operations/saves (for the owner: needs a browser) | | not fetched |
 
 ## RAM map (for `game.json` "ram" watches and pokes)
+Big-endian. Player 1 unless said.
 | Address | Size | Meaning | How found |
 |---|---|---|---|
+| `8017AABB` | 1 | life, 0-100 (64 hex full) | GameShark list; poke 2F shows a yellow half bar |
+| `8017AAB7` | 1 | handgun rounds in the clip (8 full; 1 while the reload plays) | GameShark list; firing |
+| `8017AA9F` | 1 | sub-machine gun rounds in the clip (30 full) | GameShark list; firing |
+| `8017AAA8` | 1 | weapon in hand: 0 handgun, 1 sub-machine gun, 3 rocket launcher (2 presumably shotgun) | changes with C-Up |
+| `8017AAB8` | 1 | 1 standing, 2 moving | watched |
+| `8017AAB9` | 1 | 7 in cover at a corner, 2 and 9 seen against walls (meaning of the values open) | watched |
+| `8017AAB1` | 1 | 4 while the weapon is up | watched |
+| `80179350` / `80179354` / `80179358` | 4 each | player X / Y / Z, floats (start of stage 1: 3300, 0, 9400); copies at +0C; poking X and Z moves him | idle / moved comparison (`work/scout/winback/posfind.py`), poke read back |
+| `8016A390` | 2 | map id (0 stages 1-2, 3 stage 4, 7 stage 13, 9 stage 14, 10 hex stage 23, 12 hex stage 24, 15 hex stage 31; 1 in the attract demo and the tutorial) | GameShark list; Trial stages |
+| `8015D408`-`8015D417` | 16 | system data as saved to the Pak: options (`01 01 01 00 60 60 00 00`), unlock word `8015D410` (bits 0-19 versus characters, bit 29 Trial, bit 31 Sudden Death), `8015D414` bit 0 Max Power | codes; `saves/01_unlocked.sav` Pak page 5 |
+| `8010DC7C` | 4 | 1 after the L-recovery code | code handler at `8008F0C8` |
+| `8010DCC8` | 1 | codes completed on this title visit, one bit per sequence (0 L recovery, 1 all characters, 2 Trial, 3 Max Power, 4 Sudden Death, 5 Big Head); cleared when the menu opens | code at `80090F28`-`80091078` |
+| `8010DCB0` | 6 x 4 | pointers to the six button sequences (16-bit button words, zero-ended; ROM 0xE8FFC-0xE907F) | same |
+| `8010DBE8` | 1 | title state (0A PRESS START, 09 attract demo, 0B menu) | same |
+| `80134718` | 2 | buttons held, as the code checker reads them | same |
+Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE9080 = `8010DC80`).
 
 ## Emulation notes
-Model choice (GB: DMG/CGB/SGB; NES and SNES: ntsc/pal) and why, RNG behaviour, lag, screens that never settle (animations), anything that
-broke a route.
+- **Savestates lack the save memory (backend problem, reported 2026-12-08).** The core's savestate holds the
+  machine but not the Controller Pak (nor EEPROM, SRAM, FlashRAM). WinBack creates its note the moment Start is
+  pressed on PRESS START, so on a blank Pak every state made after that press continued differently in a
+  fresh process: A on STORY gave LOAD GAME / NEW GAME and LOAD said "WINBACK GAME DATA NOT FOUND. INSERT
+  ORIGINAL CONTROLLER PAK", while the same keys replayed from power-on start a new game at once.
+  `tools/cachecheck.py` reported `modes: cold DIFFERS from flat (save)` and `start: ... (frame, memory, save)`.
+  Proof: `work/scout/winback/pakprobe2.py` (the same state continued in a fresh process differs; with the
+  first process's save memory copied in, it is identical).
+  What this playbook does about it: checkpoints start from `sav:00_note` / `sav:01_unlocked`, saves that
+  already hold everything the game has written at those points, so a fresh process has the same Pak;
+  cachecheck then passes. The rule for later saves is in Read first. Once the backend stores the save memory
+  in its states the prefixes can go (the frames are the same).
+- **A state made while an effect with noise is on screen continues with other pixels (backend problem,
+  reported 2026-12-08).** `t_stage04` first ended 300 frames after Start, inside the opening scene with Lila;
+  `cachecheck` said `cold DIFFERS from flat (frame, memory)`. `work/scout/winback/stateprobe.py` shows the
+  cause: the state's RAM equals the run's, but 60 frames after loading 52 words differ, all in the two frame
+  buffers (`800168C8` ... `803F4C24`), a few pixels in a picture that looks the same; 600 frames later both runs
+  are identical again, and a state made 600 frames into the scene shows no difference. Game logic is not
+  affected. Likely the renderer's random numbers (dither or noise) are not in the state. For shots: a frame
+  taken right after loading such a checkpoint can differ in a few pixels from a replay from power-on; end
+  checkpoints outside scenes with flicker or sparks, and trust `cachecheck`.
+- With the `ntsc-nopak` model A on STORY did nothing for 480 frames (`TITLE,start,w180,a`): not followed up;
+  the game has text for "PLEASE INSERT CONTROLLER PAK CAPABLE OF SAVING GAME DATA".
+- Picture: the default model gives 640x480 with the video filters (soft, as on a television); `-raw` gives
+  320x240, sharp and dithered. The scout looked at `-raw` sheets only; which one the sets use is the owner's
+  choice (`docs/emulator/n64.md`).
+- Nothing in play settles; menus settle. No RNG dependence was noticed: the first scene and the enemy's
+  position were the same in every run.
+- Apart from the two problems above nothing misbehaved in about 60 routes: logos, film, 3D stages from all
+  four areas, split screen, menus and text drew correctly; buttons, stick tilts, pokes, `gs:` codes, RAM
+  search by comparison and the MIPS disassembler worked; no crash, no hang.
 
 ## Checkpoints
-Named states are in `checkpoints.txt` (built from routes, never committed as files). Describe the important ones
-here if their purpose is not obvious from the name.
+Routes are in `checkpoints.txt`. `title`, `modes`, `start`, `tutorial`: honest chain on `sav:00_note`.
+`u_title`, `u_modes`, `trial`, `t_stage02`, `t_stage04`, `t_stage14`, `t_stage23`, `t_stage24`, `t_stage31`,
+`maxpower`: unlocked chain on `sav:01_unlocked`. The `t_stage04/14/24/31` routes press Start once on the
+opening scene and wait; these openings are not all skipped by one Start (stage 4: Lila is still talking 300
+frames later; the checkpoint waits 600). They are entry points for the capture run, which finds each stage's
+first frame of control and re-saves the checkpoint under the same name.
 
 ## Sources
 | Source | URL | Used for | Accessed |
 |---|---|---|---|
+| The cartridge's own text (plain ASCII) | ROM 0xF4090, 0xF6E80-0xF7F00, 0x92E200-0x930E00 | menus, messages, item names, versus rules, tutorial lessons (controls) | 2026-12-08 |
+| Wikipedia, "WinBack" | https://en.wikipedia.org/wiki/WinBack | release dates, developer, plot, endings, melee and hit colours | 2026-12-08 |
+| Web search summaries of code lists (GameFAQs cheats page, GamesRadar, almarsguides, cheatcc, gamerevolution) | search only | button codes, GameShark codes | 2026-12-08 |
+| The Cutting Room Floor | https://tcrf.net/WinBack:_Covert_Operations_(Nintendo_64) | refused (403); search summary: Big Head and Recover Health codes, entered on PRESS START | 2026-12-08 |
+| GameFAQs FAQs | https://gamefaqs.gamespot.com/n64/199307-winback-covert-operations/faqs | refused (403); guides by hailjh, DomM64, a boss guide by Spybreak001 exist | 2026-12-08 |
+| StrategyWiki | https://strategywiki.org/wiki/WinBack:_Covert_Operations | refused (403) | 2026-12-08 |
+| gamehacking.org | https://gamehacking.org | refused (403) | 2026-12-08 |
+| Instruction manual (text PDF) | https://archive.org/download/Nintendo64Manuals_201812/WinBack%20-%20Covert%20Operations%20%28USA%29_text.pdf | not readable: the download host `dn*.archive.org` is outside the session's allowed domains | 2026-12-08 |
+| almarsguides.com, gamerevolution.com | - | outside the session's allowed domains | 2026-12-08 |
 
 ## Open questions
+- Where exactly the story saves (after every stage clear, or only at CHECK POINT stages) and whether a story
+  save written to the Pak loads again through LOAD GAME: needs one cleared stage. Then export it as
+  `02_stage02` and start a chain from it.
+- The way through stage 1 and the stage exits in general; which stages have bosses (names in the ROM text:
+  Deathmask, Cecile, Colonel Coleman per Wikipedia).
+- C-Down lock-on, A at walls, roll, melee, C4 (which control "icon 11 down" is), items and medical kits: try
+  each in the tutorial, which teaches them in order.
+- What Sudden Death and the three difficulty settings change in numbers.
+- Whether Trial shows the stage-clear results and writes records to the Pak (a Pak write: export afterwards).
+- The `ntsc-nopak` behaviour on STORY (no reaction in 480 frames).
+- Button types B-D and the SIGHT / CAMERA settings.
