@@ -28,9 +28,13 @@ and one look per route.
   --set SET            also say when a frame is identical to a shot the working set SET already has
   --out NAME           name of the sheet (default: the file's name, or `routes`); a path gives its base name
   --jobs N             processes (default 4, or the CPU count if lower)
+  --limit SECONDS      a route still running after this time is killed and reported as an error, the others go
+                       on (default 1200; 0 = no limit, routes run in this process when there is only one)
 Output: work/preview/PLATFORM/GAME/NAME.png (labels above the tiles), every frame also at native size in
-work/preview/PLATFORM/GAME/NAME/<label>.png. Per route one text line: its label(s), `settled` or not, the
---peek bytes, and `= other` when two frames of the batch are the same picture.
+work/preview/PLATFORM/GAME/NAME/<label>.png. Per route one text line, printed as soon as the route and the
+ones before it are done: its label(s), `settled` or not, the --peek bytes, and `= other` when two frames of
+the batch are the same picture. Shot-list lines whose caption is over the limit `shoot.py` enforces are named
+first.
 """
 import argparse, hashlib, io, os, re, sys
 
@@ -38,6 +42,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.normpath(os.path.join(HERE, ".."))
 sys.path.insert(0, HERE)
 import emu as E  # noqa: E402
+
+
+CAPTION_MAX = 80                 # shoot.py's limit (docs/capture-guide.md, Quality rules)
 
 
 def read_lines(path):
@@ -52,6 +59,8 @@ def read_lines(path):
             parts = ["line%d" % n] + parts
         if len(parts) == 3:
             raise SystemExit("%s:%d: expected `name | route` or `id | category | caption | route`" % (path, n))
+        if len(parts) == 4 and len(parts[2]) > CAPTION_MAX:
+            print("%-28s caption has %d characters (limit %d): shoot.py will refuse it" % (parts[0], len(parts[2]), CAPTION_MAX))
         out.append((parts[0], parts[-1]))
     return out
 
@@ -216,6 +225,7 @@ def main(argv=None):
     ap.add_argument("--out")
     ap.add_argument("--model")
     ap.add_argument("--jobs", type=int, default=min(4, os.cpu_count() or 1))
+    ap.add_argument("--limit", type=int, default=1200)
     a = ap.parse_args(argv)
     game = E.Game(a.game)
     game.check_rom()
@@ -235,10 +245,6 @@ def main(argv=None):
     peeks = [(p.split(":")[0], int(p.split(":")[1], 0)) for p in a.peek]     # LEN: 16 or 0x10
     crop = tuple(int(v) for v in a.crop.split(",")) if a.crop else None
     jobs = [(game.id, a.model or game.model, name, route, timeline, peeks, a.text) for name, route in lines]
-    if a.jobs > 1 and len(jobs) > 1:
-        res = list(E.run_forked(run, jobs, a.jobs))  # a fresh process per route: no growth, a killed one is reported
-    else:
-        res = [run(j) for j in jobs]
     out = os.path.join(ROOT, "work", "preview", game.id,
                        (a.out and os.path.splitext(os.path.basename(a.out.rstrip("/")))[0]) or (os.path.splitext(os.path.basename(a.file))[0] if a.file and a.file != "-" else "routes"))
     os.makedirs(out, exist_ok=True)
@@ -250,12 +256,17 @@ def main(argv=None):
             for s in json.load(open(os.path.join(d, "index.json"), encoding="utf-8"))["shots"]:
                 if "clip" not in s and os.path.exists(os.path.join(d, s["file"])):
                     known.setdefault(s.get("pixel_sha1") or shoot.pixel_sha1(os.path.join(d, s["file"])), "shot " + s["id"])
+    if a.limit > 0 or (a.jobs > 1 and len(jobs) > 1):  # a fresh process per route: no growth, a killed one is reported
+        res = E.run_forked(run, jobs, a.jobs, a.limit, lambda j: (
+            j[2], [], "", "no result after %d s: killed (a game or core that never ends its frame? --limit N)" % a.limit))
+    else:
+        res = (run(j) for j in jobs)
     tiles, bad = [], 0
     from PIL import Image
     for name, frames, info, err in res:
         if err:
             bad += 1
-            print("%-28s ERROR %s" % (name, err))
+            print("%-28s ERROR %s" % (name, err), flush=True)
             continue
         notes = []
         for label, png, text in frames:
@@ -264,7 +275,7 @@ def main(argv=None):
             if h in known and known[h] != label:
                 notes.append("%s = %s" % (label if len(frames) > 1 else "picture", known[h]))
             known.setdefault(h, label)
-        print("%-28s %s%s" % (name, info, ("  " + "; ".join(notes)) if notes else ""))
+        print("%-28s %s%s" % (name, info, ("  " + "; ".join(notes)) if notes else ""), flush=True)
         for label, png, text in frames:
             if a.text and text is not None:
                 print("--- %s" % label)

@@ -72,6 +72,8 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| `preview.py`: a per-route time limit; each route's line printed as it finishes | 1 | 2026-12-08 (WinBack N64 capture follow-up: one hanging route hid 17 results for 20 minutes): `--limit SECONDS` (default 1200; the route is killed and reported, the others go on), lines printed in list order as soon as they are ready (`emu.run_forked(..., limit, late)`) |
+| `preview.py` runs `shoot.py`'s caption check on shot-list lines | 1 | 2026-12-08 (WinBack N64 capture follow-up: 13 captions over 80 characters found only at shoot): named before the routes run |
 | `shoot.py` / `preview.py` silent about settling for routes that end with `!` | 1 | 2026-12-08 (WinBack N64 capture): `shoot.py` prints "as is (route ends with !)", `preview.py` nothing |
 | `walk.py` says why nothing moves when the character is in cover or a scene is open | 1 | 2026-12-08 (WinBack N64 capture): stick mode prints "the stick moves nothing here ..." when no push of a `go` moved him |
 | Float watches (`"fmt": "float"`) and float, big-endian positions in `walk.py`; a walker for analog-stick games | 1 | 2026-12-08 (WinBack N64 scout): `"fmt": "float"` in `play.py` status and `walk.py`; `walk.py` reads the platform's byte order and has `"mode": "stick"` (go and map) |

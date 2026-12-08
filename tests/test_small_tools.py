@@ -295,3 +295,29 @@ def test_basicvars_floats_and_variables():
     mem[var + 14:var + 21] = bytes([ord("N"), 0x80 | ord("A"), 3, 0x00, 0x0A, 0, 0])  # NA$ -> 0A00
     mem[0x0A00:0x0A03] = bytes(0x80 | c for c in b"RYZ")
     assert B.Basic(mem, "apple2").variables() == [(var + 2, "GO", 57), (var + 9, "HP%", 300), (var + 16, "NA$", "'RYZ'")]
+
+
+def _forked_job(job):
+    import time
+    if job == "hangs":
+        time.sleep(600)
+    return job.upper()
+
+
+def test_run_forked_kills_a_job_over_the_limit():
+    """A route that never comes back is killed after the limit; the others' results still arrive, in order."""
+    import time, emu as E
+    t = time.time()
+    res = list(E.run_forked(_forked_job, ["a", "hangs", "b"], 3, limit=2, late=lambda j: "late:" + j))
+    assert res == ["A", "late:hangs", "B"]
+    assert time.time() - t < 30
+    assert list(E.run_forked(_forked_job, ["a", "b"], 2)) == ["A", "B"]
+
+
+def test_preview_names_captions_over_the_limit(tmp_path, capsys):
+    import preview
+    f = tmp_path / "plan.txt"
+    f.write_text("ok | menu | short | a\nlong | menu | %s | b\ncand | c,d\n" % ("x" * 81), encoding="utf-8")
+    assert preview.read_lines(str(f)) == [("ok", "a"), ("long", "b"), ("cand", "c,d")]
+    out = capsys.readouterr().out
+    assert "long" in out and "81 characters (limit 80)" in out and "ok " not in out

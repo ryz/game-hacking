@@ -554,12 +554,14 @@ def _lock(path):
     return held()
 
 
-def run_forked(fn, jobs, n):
+def run_forked(fn, jobs, n, limit=0, late=None):
     """fn(job) for every job, yielded in list order; each job runs in its own forked process, at most n at once.
     A fresh process per job: an emulator core that leaks cannot grow (PS1 workers grew to 5-7 GB over 60
     routes in a shared pool). A process that dies without a result (killed: out of memory) stops the run with
-    a message instead of waiting forever like multiprocessing.Pool does. An exception in fn is raised here."""
-    import multiprocessing
+    a message instead of waiting forever like multiprocessing.Pool does. An exception in fn is raised here.
+    limit > 0: a job still running after `limit` seconds is killed and late(job) stands in for its result
+    (a route that never comes back must not hide the others: WinBack N64, 2026-12-08)."""
+    import multiprocessing, time
     from multiprocessing.connection import wait
     ctx = multiprocessing.get_context("fork")
 
@@ -582,9 +584,9 @@ def run_forked(fn, jobs, n):
                 p = ctx.Process(target=child, args=(w, job))
                 p.start()
                 w.close()
-                running[r] = (i, p)
-            for r in wait(list(running)):
-                i, p = running.pop(r)
+                running[r] = (i, p, time.time(), job)
+            for r in wait(list(running), 1.0 if limit else None):
+                i, p = running.pop(r)[:2]
                 try:
                     kind, val = r.recv()
                 except EOFError:
@@ -599,11 +601,18 @@ def run_forked(fn, jobs, n):
                 if kind == "err":
                     raise RuntimeError("job %d of %d failed: %s" % (i + 1, len(jobs), val))
                 results[i] = val
+            for r in [r for r, v in running.items() if limit and time.time() - v[2] > limit]:
+                i, p, _, job = running.pop(r)
+                p.kill()
+                p.join()
+                r.close()
+                results[i] = late(job)
             while upto in results:
                 yield results.pop(upto)
                 upto += 1
     finally:
-        for r, (i, p) in running.items():
+        for r, v in running.items():
+            p = v[1]
             p.kill()
             p.join()
 
