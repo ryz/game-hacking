@@ -66,14 +66,25 @@
     "x": {
       "addr": "80179350",
       "size": 4,
-      "fmt": "hex"
+      "fmt": "float"
     },
     "z": {
       "addr": "80179358",
       "size": 4,
-      "fmt": "hex"
+      "fmt": "float"
     }
   },
   "work": "scouted 2026-12-08: boot, 14 checkpoints (story start, tutorial, Trial stage select and six stages, Max Power), unlock codes, RAM map, 2 saves; not captured",
-  "open": "no story stage cleared yet: stage-clear and SAVE? screens and a story save are missing; N64 savestates lack the Controller Pak (checkpoints start from sav: saves); checkpoint t_stage04 differs between chain and power-on replay; versus needs controllers in ports 2-4"
+  "open": "no story stage cleared yet: stage-clear and SAVE? screens and a story save are missing; Trial stage checkpoints 04/24/31 stand in their opening scenes; versus needs controllers in ports 2-4",
+  "walk": {
+    "mode": "stick",
+    "x": "x",
+    "z": "z",
+    "near": 30,
+    "hold": 12,
+    "slow": 40,
+    "cell": 150,
+    "steps": 30,
+    "flip": true
+  }
 }

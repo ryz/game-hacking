@@ -44,6 +44,11 @@ wrong: strike it and say what is true.
     checkpoints close to the target.
   - Running forward from `start` for about 200 frames triggers the first scripted scene (an enemy behind the
     crates; Jean-Luc is put against the container by the game).
+- **Walking to a point:** `python3 tools/walk.py n64/winback go @cp "go X Z; go X Z"` prints honest stick tokens
+  (game.json "walk", stick mode; verified by the coordinator in stages 1 and 14: arrives within about 25 units
+  in open space, stops and says so at a wall or when a scripted scene moves him). `x` and `z` show as numbers in
+  every status line. `walk.py n64/winback map @cp` surveys the reachable area from eight stick directions per
+  cell. Position pokes (both floats) remain the fast way for the main set.
 - **RAM:** life `8017AABB` (0-100), handgun clip `8017AAB7`, SMG clip `8017AA9F`, weapon in hand `8017AAA8`,
   map id `8016A390`, position floats X `80179350` / Z `80179358` (poke both to move), unlock word `8015D410`.
 - **State:** scouted 2026-12-08. Not captured. Open: no story stage was cleared here, so the stage-clear
