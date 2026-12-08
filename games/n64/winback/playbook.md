@@ -13,7 +13,8 @@ wrong: strike it and say what is true.
   - honest chain (Pak holds only the game's empty note): `title` -> `modes` -> `start`, `tutorial`.
     Use it for the `start` set.
   - unlocked chain (Trial, Max Power, Sudden Death, all versus characters): `u_title` -> `u_modes` -> `trial`
-    -> `t_stage02/04/14/23/24/31`, `maxpower`. Use it for everything late.
+    -> `t_stage02/04/14/23/24/31`, `maxpower`. Use it for everything late. `t_stage02`, `t_stage14` and
+    `t_stage23` stand in control; `t_stage04`, `t_stage24`, `t_stage31` stand in their opening scenes.
 - **Level select = Trial mode.** Any of the 31 stages: `@trial,down*A,a,w150,down*S,a,w400` (A = area 0-3:
   GROUND, OFFICE, FACTORY, CENTER; S = place in that area's list; leave out `down*0`; `up` in the stage list
   wraps to the area's last stage). Many stages open with a scene: `start,w300` skips it.
@@ -270,9 +271,10 @@ Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE90
 Routes are in `checkpoints.txt`. `title`, `modes`, `start`, `tutorial`: honest chain on `sav:00_note`.
 `u_title`, `u_modes`, `trial`, `t_stage02`, `t_stage04`, `t_stage14`, `t_stage23`, `t_stage24`, `t_stage31`,
 `maxpower`: unlocked chain on `sav:01_unlocked`. The `t_stage04/14/24/31` routes press Start once on the
-opening scene and wait; these openings are not all skipped by one Start (stage 4: Lila is still talking 300
-frames later; the checkpoint waits 600). They are entry points for the capture run, which finds each stage's
-first frame of control and re-saves the checkpoint under the same name.
+opening scene and wait. Stage 14 is then in control; stages 4 (Lila talking, also 600 frames after the
+Start), 24 (soldiers running through a hall) and 31 (Dan at the world-map screens) are still in their scenes
+on the cachecheck sheet of 2026-12-08. They are entry points for the capture run, which finds each stage's
+first frame of control and saves it as a new checkpoint.
 
 ## Sources
 | Source | URL | Used for | Accessed |
