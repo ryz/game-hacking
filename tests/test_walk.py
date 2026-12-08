@@ -138,3 +138,83 @@ def test_grid_go_and_survey():
     assert not w.go(5, -3)                            # the wall at x = 3
     start, cells, _, _, _ = w.survey(maxcells=30)
     assert len(cells) == 30 and all(k[0] < 3 for k in cells)
+
+
+class Stick:
+    """An N64-style character: the analog stick moves him relative to a camera that trails behind his heading;
+    positions are big-endian floats; the world is mirrored against the stick (pushing right moves towards -x when
+    the camera looks along +z); a wall at z = 900."""
+    ENDIAN = "be"
+
+    def __init__(self, cam=2.2):
+        import struct
+        self.struct, self.x, self.z, self.cam = struct, 0.0, 0.0, cam
+        self.mem = bytearray(0x200)
+        self.sync()
+
+    def sync(self):
+        self.mem[0x100:0x104] = self.struct.pack(">f", self.x)
+        self.mem[0x104:0x108] = self.struct.pack(">f", self.z)
+
+    def peek(self, addr, n):
+        return bytes(self.mem[addr:addr + n])
+
+    def save_state(self, path):
+        open(path, "wb").write(repr((self.x, self.z, self.cam)).encode())
+
+    def load_state(self, path):
+        self.x, self.z, self.cam = eval(open(path).read())
+        self.sync()
+
+    def play(self, toks):
+        for t in toks:
+            if t.startswith("w") and t[1:].isdigit():
+                continue
+            keys, _, n = t.partition(":")
+            sx = sy = 0
+            for k in keys.split("+"):
+                name = k.rstrip("0123456789")
+                v = int(k[len(name):] or 80)
+                sx += {"right": v, "left": -v}.get(name, 0)
+                sy += {"up": v, "down": -v}.get(name, 0)
+            for _ in range(int(n or 8)):
+                if not (sx or sy):
+                    break
+                h = self.cam - math.atan2(sx, sy)                  # mirrored: stick right turns the other way
+                v = 0.09 * min(80.0, math.hypot(sx, sy))
+                nx, nz = self.x + v * math.sin(h), self.z + v * math.cos(h)
+                if nz < 900:
+                    self.x, self.z = nx, nz
+                self.cam += 0.1 * ((h - self.cam + math.pi) % (2 * math.pi) - math.pi)   # the camera swings behind
+            self.sync()
+
+
+SRAM = {"x": {"addr": "100", "size": 4, "fmt": "float"}, "z": {"addr": "104", "size": 4, "fmt": "float"}}
+SCFG = {"mode": "stick", "near": 30, "hold": 10, "slow": 40, "cell": 200, "steps": 30}
+
+
+def test_stick_go_measures_camera_and_mirroring(capsys):
+    s = Stick()
+    w = walk.Walker(s, s.play, SCFG, SRAM)
+    assert w.go(-700.0, 400.0) and w.sign == -1
+    assert "mirrored" in capsys.readouterr().out
+    x, z = w.pos()
+    assert math.hypot(x + 700, z - 400) < 30
+    assert w.go(300.0, -500.0)                               # a second leg, the camera somewhere else by now
+    s2 = Stick()
+    s2.play(w.out)                                           # the printed route replays to the same place
+    assert abs(s2.x - s.x) < 1e-6 and abs(s2.z - s.z) < 1e-6
+    w2 = walk.Walker(Stick(), None, dict(SCFG, flip=True), SRAM)
+    w2._play = w2.emu.play
+    assert w2.go(-700.0, 400.0)                              # "flip" given: no probe
+    assert not w.go(0.0, 1500.0) and w.pos()[1] < 900        # the wall
+
+
+def test_stick_survey_and_tokens():
+    s = Stick()
+    w = walk.Walker(s, s.play, SCFG, SRAM)
+    assert w.stick(0.0, 80, 12)[0] == "up:12" and w.stick(math.pi / 2, 40, 5)[0] == "right40:5"
+    tok, real = w.stick(math.radians(200), 80, 9)
+    assert tok == "down+left30:9" and abs(math.degrees(real) + 159.4) < 0.5
+    start, cells, marks, found, left = w.survey(maxcells=20)
+    assert len(cells) == 20 and all(p[1] < 900 for _, p in cells.values())

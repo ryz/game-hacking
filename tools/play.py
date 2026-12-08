@@ -144,7 +144,10 @@ class Session:
             b = self.emu.peek(int(v["addr"], 16), n)
             endian = getattr(self.emu, "ENDIAN", "le")      # the CPU's byte order (68000: big-endian)
             fmt = v.get("fmt", endian)
-            if fmt == "bcd":          # packed BCD, most significant byte first (as most GB games store money)
+            if fmt == "float":        # IEEE float in the CPU's byte order (positions in N64 games)
+                import struct
+                out.append("%s=%.2f" % (k, struct.unpack(("<" if endian == "le" else ">") + "fd"[n == 8], bytes(b))[0]))
+            elif fmt == "bcd":        # packed BCD, most significant byte first (as most GB games store money)
                 out.append("%s=%s" % (k, b.hex().lstrip("0") or "0"))
             elif fmt == "hex":        # as the playbook writes it (coordinates, ids, flags), in the CPU's byte order
                 out.append("%s=$%0*X" % (k, 2 * n, int.from_bytes(b, "big" if endian == "be" else "little")))

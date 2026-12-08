@@ -190,8 +190,9 @@ class Game:
         return own + self.scratch_used(cps[name]["route"], seen + (name,))
 
     def ram(self):
-        """game.json "ram": {"lives": {"addr": "C0A2", "size": 1, "fmt": "le|be|bcd", "note": "..."}} -> the
-        values every play.py do/status prints (fmt bcd = packed BCD, high byte first, e.g. money)."""
+        """game.json "ram": {"lives": {"addr": "C0A2", "size": 1, "fmt": "le|be|bcd|hex|float", "note": "..."}} ->
+        the values every play.py do/status prints (bcd = packed BCD, high byte first, e.g. money; hex = as the
+        playbook writes ids and flags; float = a 4- or 8-byte IEEE float in the CPU's byte order)."""
         return self.meta.get("ram", {})
 
 

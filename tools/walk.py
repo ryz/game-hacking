@@ -17,13 +17,20 @@ Amberstar DOS, Silent Hill PS1 scout and capture). Set up per game by game.json 
       --poke (tank, needs "face_poke"): set the heading by poke instead of turning: faster, but the routes in
       cells.txt are then not honest (fine for main-set warps, not for start sets).
 
-game.json "walk" (watch names refer to game.json "ram" entries: addr, size; all little-endian):
+game.json "walk" (watch names refer to game.json "ram" entries: addr, size; values in the platform's byte order,
+"fmt": "le"/"be" overrides it, "fmt": "float" reads a 4- or 8-byte IEEE float, as N64 games keep positions):
   {"mode": "tank", "x": "x", "z": "z", "angle": "angle", "signed": true, "unit": 4096, "circle": 4096,
    "run": "square+up", "walk": "up", "left": "left", "right": "right", "near": 0.15,
    "steps": 48, "cell": 2, "watch": ["events"], "act": "cross,w60,cross,w60",
    "diff": {"addr": "800BCA34", "size": 576}, "face_poke": ["800BA032", "800BA036"]}
   {"mode": "grid", "x": "x", "z": "y", "moves": {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]},
    "after": "w20"}
+  {"mode": "stick", "x": "x", "z": "z", "near": 30, "hold": 10, "slow": 40, "cell": 200, "steps": 30}
+      an analog stick that moves the character relative to the camera (N64 3D games; tokens `up`, `up40+right20`).
+      go: push, read the position back, work out how stick directions map to world directions (the camera
+      turns while he walks, so every push re-measures it), aim the next push; full tilt while far, "slow" tilt
+      within four times "near". The first go measures whether the world is mirrored against the stick (two
+      short pushes, up and right) unless "flip" (true/false) says so. map: eight stick directions per cell.
 Turn rate and direction are measured on the first turn (one press, heading read back), never assumed. A turn press
 the game ignores (a message still closing) is retried after w10. One emulator process (PS1: about 2 GB)."""
 import math, os, sys, tempfile, zlib
@@ -42,8 +49,11 @@ class Walker:
     def __init__(self, emu, play, cfg, ram):
         self.emu, self._play, self.cfg = emu, play, dict(cfg)
         self.mode = self.cfg.get("mode", "tank")
-        if self.mode not in ("tank", "grid"):
-            raise SystemExit('game.json "walk" "mode" must be tank or grid')
+        if self.mode not in ("tank", "grid", "stick"):
+            raise SystemExit('game.json "walk" "mode" must be tank, grid or stick')
+        self.endian = "big" if getattr(emu, "ENDIAN", "le") == "be" else "little"
+        self.rot = None                       # stick mode: world heading of "stick up" (radians), measured
+        self.sign = {True: -1, False: 1}.get(self.cfg.get("flip"))
         self.ram = ram
         for k in ("x", "z") + (("angle",) if self.mode == "tank" else ()):
             if self.cfg.get(k, k) not in ram:
@@ -56,8 +66,13 @@ class Walker:
     # ---- reading
     def value(self, name, signed=None):
         r = self.ram[name]
-        b = self.emu.peek(int(r["addr"], 16), int(r.get("size", 1)))
-        return int.from_bytes(b, "little", signed=self.cfg.get("signed", False) if signed is None else signed)
+        b = bytes(self.emu.peek(int(r["addr"], 16), int(r.get("size", 1))))
+        fmt = r.get("fmt")
+        endian = {"le": "little", "be": "big"}.get(fmt, self.endian)
+        if fmt == "float":
+            import struct
+            return struct.unpack(("<" if endian == "little" else ">") + ("f" if len(b) == 4 else "d"), b)[0]
+        return int.from_bytes(b, endian, signed=self.cfg.get("signed", False) if signed is None else signed)
 
     def pos(self):
         return (self.value(self.cfg.get("x", "x")) / self.unit, self.value(self.cfg.get("z", "z")) / self.unit)
@@ -123,6 +138,8 @@ class Walker:
         near = float(self.cfg.get("near", 0.15))
         if self.mode == "grid":
             return self.go_grid(int(x), int(z))
+        if self.mode == "stick":
+            return self.go_stick(x, z)
         best, stall, boost = 1e18, 0, 1
         run, walk = self.cfg.get("run", "square+up"), self.cfg.get("walk", "up")
         for _ in range(160):
@@ -153,6 +170,69 @@ class Walker:
                 stall = max(0, stall - 1)
             elif self.pos() != p0:
                 boost = 1
+        return False
+
+    # ---- stick mode
+    def stick(self, ang, mag, n):
+        """(token, the angle really pushed) for the stick at `ang` (radians: 0 = up, a quarter turn = right) and
+        tilt `mag`, held n frames. Tilts come in steps, so the pushed angle differs a little from the asked one."""
+        step, top = int(self.cfg.get("tilt_step", 10)), int(self.cfg.get("tilt_max", 80))
+        comp, parts = [], []
+        for v, pos, neg in ((math.cos(ang) * mag, "up", "down"), (math.sin(ang) * mag, "right", "left")):
+            m = min(top, int(round(abs(v) / step)) * step)
+            comp.append(m if v > 0 else -m)
+            if m:
+                parts.append((pos if v > 0 else neg) + ("" if m == top else str(m)))
+        if not parts:
+            parts, comp = ["up%d" % step], [step, 0]
+        return "%s:%d" % ("+".join(parts), n), math.atan2(comp[1], comp[0])
+
+    def push(self, ang, mag, n):
+        """Push the stick for n frames; (distance moved, world heading moved in or None, the angle pushed). The
+        heading is read over the last four frames: the camera swings while he turns, and the next push must be
+        aimed with where it is now, not with the average over the push."""
+        p0 = self.pos()
+        if n > 6:
+            self.run([self.stick(ang, mag, n - 4)[0]])
+            n = 4
+        tok, real = self.stick(ang, mag, n)
+        p1 = self.pos()
+        self.run([tok])
+        p2 = self.pos()
+        last = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
+        return (math.hypot(p2[0] - p0[0], p2[1] - p0[1]),
+                math.atan2(p2[0] - p1[0], p2[1] - p1[1]) if last > 1e-6 else None, real)
+
+    def go_stick(self, x, z):
+        near, hold = float(self.cfg.get("near", 0.15)), int(self.cfg.get("hold", 10))
+        top = int(self.cfg.get("tilt_max", 80))
+        slow = int(self.cfg.get("slow", top // 2))
+        wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi          # noqa: E731
+        if self.sign is None:                    # is the world mirrored against the stick? up, then right
+            d1, w1, _ = self.push(0.0, top, 4)
+            d2, w2, _ = self.push(math.pi / 2, top, 4)
+            if w1 is None or w2 is None:
+                return False
+            self.sign = 1 if wrap(w2 - w1) > 0 else -1
+            self.rot = wrap(w2 - self.sign * math.pi / 2)
+            print('walk: stick and world are %s ("flip": %s in game.json "walk" skips this probe)'
+                  % (("mirrored", "true") if self.sign < 0 else ("the same way round", "false")))
+        best, blocked, idle = 1e18, 0, 0
+        for _ in range(240):
+            px, pz = self.pos()
+            d = math.hypot(x - px, z - pz)
+            if d < near:
+                return True
+            idle = 0 if d < best - near / 15 else idle + 1
+            best = min(best, d)
+            if blocked >= 3 or idle >= 10:       # a wall (no movement), or sliding along one (no progress)
+                return False
+            far = d > 4 * near
+            ang = 0.0 if self.rot is None else self.sign * wrap(math.atan2(x - px, z - pz) - self.rot)
+            moved, w, real = self.push(ang, top if far else slow, hold if far else max(3, hold // 2))
+            blocked = blocked + 1 if moved < near / 50 else 0
+            if w is not None:
+                self.rot = wrap(w - self.sign * real)
         return False
 
     def go_grid(self, x, z):
@@ -190,6 +270,9 @@ class Walker:
             return [(k, "%s,%s" % (k, after)) for k in (self.cfg.get("moves") or
                     {"up": 0, "down": 0, "left": 0, "right": 0})]
         steps = int(self.cfg.get("steps", 48))
+        if self.mode == "stick":
+            return [(h, "%s,w10" % self.stick(h * math.pi / 4, int(self.cfg.get("tilt_max", 80)), steps)[0])
+                    for h in range(8)]
         out = []
         for h in range(8):
             a = h * self.circle // 8
