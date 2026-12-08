@@ -81,13 +81,14 @@ wrong: strike it and say what is true.
   `801793B4` with copies `80179460` / `80179464` (poke all three), stage number `80158761` (0-based), BOSS
   bar `801BE483`, Trial bit 0x10 of `8016A40E`. Watches `e1life`..`e4life`, `e1x`/`e1z`.. are in every status.
 - **State:** captured 2026-12-08: `main` 134 shots (13 added in a follow-up: stage 31's two fights and scenes,
-  STAGE-31 CLEAR, the Trial results; the ending itself was not reached, see Strategy "Stage 31"), `start` 36 shots, both verified and published. Saving
+  STAGE-31 CLEAR, the Trial results; the ending itself was not reached, see Strategy "Stage 31"), `start` 36
+  shots, both verified and published. Saving
   works on this backend: the story save `02_stage05` was written by the game and loads through STORY > LOAD
   GAME. Open: stage 1 was not cleared by play (exit not found), so `start` ends at the first death and
   CONTINUE?, and the stage-clear and SAVE? shots of `main` come from Trial stage 4 with the Trial bit cleared
   (Strategy). Not captured: melee, C4, laser trap, item pickup and medical kit, a door being opened, the
-  coloured hit marks, the silenced handgun, RETRY / CONTINUE / QUIT, OVERWRITE?, the Trial form of the
-  results, the ending, the no-Pak prompt (needs model `ntsc-nopak`: its own set), a versus match with a
+  coloured hit marks, the silenced handgun, RETRY / CONTINUE / QUIT, OVERWRITE?, the ending and
+  credits, the no-Pak prompt (needs model `ntsc-nopak`: its own set), a versus match with a
   second player moving (ports 2-4 have no controller) and the versus RESULT screen.
 
 ## Identity
@@ -386,15 +387,19 @@ Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE90
   choice (`docs/emulator/n64.md`).
 - Nothing in play settles; menus settle. No RNG dependence was noticed: the first scene and the enemy's
   position were the same in every run.
-- Follow-up run, two things not explained (2026-12-08):
-  - a preview of one route did not come back: stage 31 with `poke:80158763=01` placed before the first
-    fight's forced end (line `a01` of `work/plan/n64/winback/fl.txt`), run alone with `timeout 420`: exit 124,
-    the worker at 99 % CPU; the same route with `=02` (`a02`) finished. Earlier the same two workers ran 20
-    minutes inside a 18-route preview until killed. Not isolated: a game loop or the core.
-  - one route gave different pictures under `ntsc-raw` and `ntsc`: `@e31_clear,w600,start,w600,` position
-    pokes (z `45228000`) `,w20,r:30`: raw showed Cecile in the sights, `ntsc` a wall with Jean-Luc out of view
-    (sheets `work/preview/n64/winback/end4_4.png` tile `cec2 ?2` and `cec.png` tile `o60 ?1`). Seen once.
-- Apart from the two problems above nothing misbehaved in about 60 routes: logos, film, 3D stages from all
+- Follow-up run, two reports (2026-12-08), both settled by the coordinator the same day:
+  - **A route that never came back** (line `a01` of `work/plan/n64/winback/fl/`: stage 31 with
+    `poke:80158763=01` placed before the first fight's forced end). Cause: with that flag the game hands its
+    graphics microcode a list on which the RSP waits for the RDP for good (it polls DPC_CURRENT, which never
+    moves); the core ran that task forever inside one frame. Fixed in the backend (`docs/emulator/n64.md`): the
+    route now finishes, and from about 100 frames into the second `w600` the picture is frozen (Jean-Luc from
+    behind in the control room) while frames go on. So this poke placement hangs the game's drawing: do not use
+    it. Whether a console hangs the same way is not known.
+  - **"Two models, two pictures"**: not a model difference. The two routes compared were not the same: `cec2`
+    pokes the height `80179354=43960000` (300, Cecile's level), `o60` pokes `00000000`. The `cec2` route played
+    from power-on under `ntsc` and `ntsc-raw` leaves identical RAM (0 differing words of 2 million) and the same
+    scene (`work/coord/modelprobe.py`).
+- Apart from the hanging route nothing misbehaved in about 60 routes: logos, film, 3D stages from all
   four areas, split screen, menus and text drew correctly; buttons, stick tilts, pokes, `gs:` codes, RAM
   search by comparison and the MIPS disassembler worked; no crash, no hang.
 

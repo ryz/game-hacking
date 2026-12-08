@@ -10,6 +10,26 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-12-08 - WinBack: Covert Operations (N64), follow-up: ending and credits
+- Task: add ending and credits to `main`, the Trial form of the results if cheap, fix three stale lines (90 calls).
+- Worked: long `?`-mark timelines from a hand-written checkpoint showed within two previews that the "ending" of
+  the first run was a mid-stage scene (stage 31 has two fights: Dan, then Cecile); a RAM dump kept as a binary
+  file allowed searches for text, jump tables and callers offline without spending calls; running suspect
+  routes one per process under `timeout` found the route that hung.
+- Friction: `preview.py` prints nothing until every route is done, so one hanging route hid the results of the
+  17 others (two workers ran 20 minutes); the 80-character caption limit is reported only by `shoot.py`, after
+  the preview was accepted (one reshoot of 14 ids); the first report had named a scene "the ending" from one
+  sheet without watching what followed. The ending was not reached: after the forced STAGE-31 CLEAR and SAVE?
+  the screen stays black (24,000 frames), 52 of 90 calls used plus about 17 `dismips.py` calls.
+- Proposed rule change: lesson: do not call a scene an ending until the frames after it show credits or a return
+  to the title; tool wishes: `preview.py` with a per-route time limit that prints each route's line as it
+  finishes, and `preview.py` running `shoot.py`'s caption check on shot-list lines.
+- Corrected: the first entry's "(stage 31) ending" below was Dan's scene, not the ending. Coordinator replayed
+  the committed set from an empty cache and looked into the two unexplained backend reports (hanging route,
+  raw/filtered picture difference): results in `docs/progress-log.md`.
+- Status: lesson -> open lessons in feedback.md (and the first run's "try it on the last stage" lesson reworded:
+  the trick gave the last stage's clear, not the ending); tool wishes: see `docs/backlog.md`; logged.
+
 ### 2026-12-08 - WinBack: Covert Operations (N64)
 - Task: capture `main` and `start` for n64/winback, with lens documents and playbook (first game on the N64 backend).
 - Worked: Trial's stage select as the level select gave views of 24 stages in two preview batches; preview sheets

@@ -81,6 +81,8 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **3D stage with no walkthrough reachable:** cap honest exit-finding at about 30 calls; first find the
   stage-clear call in code (the results screen's text or the stage number variable, `--xref`) and read what
   triggers it (WinBack N64, 2026-12-08: about 60 calls on stage 1's exit, not found).
-- **A trick that produces one story-only screen** (stage clear, save prompt): try it on the last stage at once:
-  it may give the ending (WinBack N64, 2026-12-08: found with the budget's last preview).
+- **A trick that produces one story-only screen** (stage clear, save prompt): try it on the last stage at once
+  (WinBack N64, 2026-12-08: it gave both final fights' scenes and the last stage's clear, though not the ending).
+- **Do not call a scene an ending** until the frames after it show credits or a return to the title: watch on
+  with `?` marks first (WinBack N64, 2026-12-08: the reported "ending" was the first of two fights in the stage).
 

@@ -2,6 +2,32 @@
 
 Append-only, newest first.
 
+## 2026-12-08 - WinBack (N64) follow-up: stage 31's two fights; endless RSP task no longer hangs the tool; preview time limit
+- Capture follow-up (ending and credits): **not reached**. What the first run called the ending is Dan's scene,
+  the first of two fights in stage 31 (Dan, then Cecile). Forcing both gives STAGE-31 CLEAR, SAVE? and the
+  file list, then a black screen for good (24,000 frames watched); what was tried and two leads (story flag
+  `80158763` bit 0 changes stage 31's script; the staff text is script data at ROM 0x924B34) are in the
+  playbook, Strategy "Stage 31". Added to `main` (now 134): both fights and their scenes, STAGE-31 CLEAR, the
+  Trial form of the results and the Trial record list; all forced by pokes, said in the captions. Three stale
+  lines corrected (`design/content.md` stage 31 boss, playbook Shot plan, BOSS bar note). 24 checkpoints.
+- Backend, found by the run: one route never came back (stage 31 with the story flag forced before the first
+  fight). Cause: the RSP's microcode waits for the RDP's read pointer for good; the cxd4 interpreter ran the
+  task forever inside one memory write, and the patch's frame-end rule let no frame end while a task was
+  unfinished. `tools/mupen64plus-debug.patch`: a task gets 33 million instructions, then returns unfinished
+  and is marked stuck (short resumptions; the mark is in the savestate already, the format is unchanged);
+  frames end with a stuck task; loading a state restores the task lock from the mark. The route now finishes
+  with a frozen picture. Test: the N64 test cartridge starts an endless RSP program while Z is held
+  (`test_n64_backend`: frames go on, a state taken there continues identically).
+- The run's second report ("two models, two pictures") is not a backend problem: the two routes differed in a
+  height poke; the same route gives identical RAM under `ntsc` and `ntsc-raw`.
+- `preview.py`: `--limit SECONDS` per route (default 1200: killed and reported, the others go on), lines
+  printed as routes finish, shot-list captions over 80 characters named before the routes run
+  (`emu.run_forked(..., limit, late)`). Both wishes came from this run's feedback.
+- Coordinator: `main` replayed from an empty cache against the committed pictures before the core change
+  (134/134), both sets again after it: `main` 134/134, `start` 36/36 (the core change alters no picture). New
+  shots looked at on the sheet and singly.
+- Tests: 107 (70 pass here, 37 skipped).
+
 ## 2026-12-08 - WinBack (N64): registered, scouted; backend fixes from its first real game; dismips.py; walk.py stick mode
 - Owner's upload `WinBack_Covert_Operations_(N64)_(U).z64` (7z; SHA-1 fa04477b..., CRC32 64c817c5, header WIN BACK
   / NWDE). Registered as `n64/winback`, boot check passed (logos, intro film), pushed to the vault. First
