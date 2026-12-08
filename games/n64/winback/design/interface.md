@@ -58,11 +58,11 @@ the reason, never as a fact. Shots are ids of the set `main` (`../shots/main/ind
 | ITEM | screen | pause | items carried | empty slots at the start (verified); "USE?" prompt (game text) | up/down, A | "MEDICAL KIT IS NOT NEEDED AT THIS TIME." (game text) | `pause_item` | - |
 | TEAM | screen | pause | who is alive | ten names with a status light, portrait, ALIVE or MISSING, age, weight, height (verified) | up/down | - | `pause_team`, `pause_team_dan`, `pause_team_lisa` | - |
 | CONFIG | menu | pause | settings in play | CONTROLLER / SOUND / QUIT GAME / EXIT; QUIT GAME asks YES / NO with NO preselected (verified) | A, B | - | `pause_config`, `pause_quit_game` | - |
-| Stage clear | screen | end of a stage | score | STAGE-NN CLEAR and the difficulty, clock, TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS with points, three bonuses, STAGE POINTS, TOTAL POINTS over the S.C.A.T. emblem (verified) | A | - | `stage_clear_results` | - |
+| Stage clear | screen | end of a stage | score | STAGE-NN CLEAR and the difficulty, clock, TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS with points, three bonuses, STAGE POINTS, TOTAL POINTS over the S.C.A.T. emblem (verified); in Trial the last line reads TOTAL BEST POINTS and no SAVE? follows (verified) | A | - | `stage_clear_results`, `stage_clear_stage31`, `stage_clear_trial` | - |
 | SAVE? | prompt | stage clear -> file list or next stage | save progress | a small YES / NO box over the results, YES preselected (verified) | up/down, A | - | `save_prompt` | - |
 | FILE SELECT (save) | list | SAVE? YES -> next stage | pick a file | CONTROLLER PAK 1, ten numbered rows, NO DATA when empty (verified); OVERWRITE? for a used row (game text) | up/down, A, B | the screen goes black for some seconds while writing, then the next stage's scene starts (verified); "GAME SAVED." exists in the text but was not shown here | `save_file_list` | **Observation:** nothing on screen confirms the write. |
 | Death and game over | transition, prompt | life gone -> stage restart or title | recover | a scene of Jean-Luc down, red "OPERATION WINBACK ABORTED...", blue CONTINUE? with an orange countdown (verified); RETRY / CONTINUE / QUIT (game text, not seen) | Start continues | the count runs 20 to 00, then the title (verified) | `gameover_death_scene`, `gameover_aborted`, `gameover_continue` | - |
-| Trial stage select | menu | TRIAL | pick a stage | areas at the left, that area's stages with best points and time at the right, difficulty in the title bar (verified) | up/down, A, B | - | `menu_trial_stage_select` | - |
+| Trial stage select | menu | TRIAL | pick a stage | areas at the left, that area's stages with best points and time at the right, difficulty in the title bar (verified); a cleared stage's row shows its points and time, "STAGE-04 766PTS. 00:02:38" (verified) | up/down, A, B | - | `menu_trial_stage_select`, `menu_trial_record` | - |
 | Player count | menu | VERSUS | how many play | 2 PLAYER / 3 PLAYER / 4 PLAYER in place of the mode list (verified) | up/down, A, B | - | `versus_players` | - |
 | VERSUS setup | menu | player count -> match | set up a match | MODE, STAGE, TIME with their values, CHARACTER, portraits of the players, CONTROLLER, QUIT, START (verified) | up/down, A opens a value list | - | `menu_versus_setup` | - |
 | MODE list | list | VERSUS setup | choose the rules | five rule sets (two-player list) with the rules of the highlighted one below (verified) | up/down, A | - | `versus_mode_death_match`, `versus_mode_lethal_tag`, `versus_mode_cube_hunt` | - |
@@ -111,5 +111,6 @@ it and covers part of the bonus lines (`save_prompt`).
 
 ## Open questions
 - RETRY / CONTINUE / QUIT, OVERWRITE? and GAME SAVED. as drawn (only their text is known).
+- The ending, the credits and the MISSION COMPLETE screen with TOTAL SCORE and GAME TIME (game text): not reached.
 - How SOUND and CONTROLLER values are changed (left/right or A), and BUTTON TYPE B-D layouts.
 - The versus RESULT screen; the QUICK DRAW, TEAM BATTLE and POINT MATCH rule pages.

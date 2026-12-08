@@ -1,6 +1,6 @@
 # WinBack: Covert Operations - shots: main
 
-Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa6ef72041`. 121 shots. Contact sheet: [winback_n64_na_set_sheet.png](winback_n64_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa6ef72041`. 134 shots. Contact sheet: [winback_n64_na_set_sheet.png](winback_n64_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -72,6 +72,8 @@ Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa
 | menu_story_load_new | menu | STORY with a save on the Pak: LOAD GAME / NEW GAME | no | [png](winback_n64_na_menu_menu_story_load_new.png) |
 | save_load_file_list | save | LOAD GAME: file 01 STAGE-05 NORMAL 00:02:38 | yes | [png](winback_n64_na_save_save_load_file_list.png) |
 | pause_map_after_load | map | Stage 5 after loading the save: pause MAP of MAIN OFFICE | yes | [png](winback_n64_na_map_pause_map_after_load.png) |
+| stage_clear_trial | system | Trial results, boss forced down by a BOSS bar poke: TOTAL BEST POINTS | yes | [png](winback_n64_na_system_stage_clear_trial.png) |
+| menu_trial_record | menu | Trial stage list after the forced clear: STAGE-04 766PTS. 00:02:38 | yes | [png](winback_n64_na_menu_menu_trial_record.png) |
 | env_office_corridor_dark | gameplay | Stage 5 MAIN OFFICE: dark corridor | no | [png](winback_n64_na_gameplay_env_office_corridor_dark.png) |
 | env_office_storage | gameplay | Stage 6 MAIN OFFICE: storage room with crates | no | [png](winback_n64_na_gameplay_env_office_storage.png) |
 | env_office_corridor_shutter | gameplay | Stage 7 MAIN OFFICE: corridor with a shutter and a card reader | no | [png](winback_n64_na_gameplay_env_office_corridor_shutter.png) |
@@ -112,7 +114,18 @@ Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa
 | cutscene_cecile_stage30 | cutscene | Stage 30: Cecile, "Who said crime doesn't pay?!" | no | [png](winback_n64_na_cutscene_cutscene_cecile_stage30.png) |
 | env_center_office_stage30 | gameplay | Stage 30 CONTROL CENTER: office with a starred blue carpet | no | [png](winback_n64_na_gameplay_env_center_office_stage30.png) |
 | cutscene_dan_stage31 | cutscene | Stage 31: Dan, "I had a feeling you'd make it, Jean-Luc" | no | [png](winback_n64_na_cutscene_cutscene_dan_stage31.png) |
-| boss_stage31_target | boss | Stage 31: the final boss behind a crate at the world map screens | no | [png](winback_n64_na_boss_boss_stage31_target.png) |
+| boss_stage31_target | boss | Stage 31, first fight: Dan behind a crate at the world map screens | no | [png](winback_n64_na_boss_boss_stage31_target.png) |
+| cutscene_dan_falls_stage31 | cutscene | Stage 31, fight forced by pokes: Dan down, "I knew you were strong Jean-Luc" | no | [png](winback_n64_na_cutscene_cutscene_dan_falls_stage31.png) |
+| cutscene_dan_why_stage31 | cutscene | Stage 31 (forced fight): Jean-Luc, "Tell me, Dan. Why'd you do it?" | no | [png](winback_n64_na_cutscene_cutscene_dan_why_stage31.png) |
+| cutscene_dan_saroczian_stage31 | cutscene | Stage 31 (forced fight): Dan, "I'm half Saroczian..." | no | [png](winback_n64_na_cutscene_cutscene_dan_saroczian_stage31.png) |
+| cutscene_dan_last_words_stage31 | cutscene | Stage 31 (forced fight): Dan, "I just wanted it to end..." | no | [png](winback_n64_na_cutscene_cutscene_dan_last_words_stage31.png) |
+| cutscene_too_late_stage31 | cutscene | Stage 31 (forced fight): Jean-Luc over Dan, "Now it's too late." | no | [png](winback_n64_na_cutscene_cutscene_too_late_stage31.png) |
+| boss_stage31_cecile | boss | Stage 31, second fight (first one forced by pokes): Cecile in the sights | no | [png](winback_n64_na_boss_boss_stage31_cecile.png) |
+| cutscene_cecile_falls_stage31 | cutscene | Stage 31, fight forced by pokes: Cecile, "Impossible! I... I am invincible!" | no | [png](winback_n64_na_cutscene_cutscene_cecile_falls_stage31.png) |
+| stage_clear_stage31 | system | STAGE-31 CLEAR, forced (Trial bit cleared, BOSS bar poked); no ending follows | yes | [png](winback_n64_na_system_stage_clear_stage31.png) |
+| cutscene_cecile_found_stage31 | cutscene | Stage 31, story flag forced by poke: Cecile, "You found me." | no | [png](winback_n64_na_cutscene_cutscene_cecile_found_stage31.png) |
+| cutscene_cecile_space_junk_stage31 | cutscene | Stage 31, story flag forced by poke: Cecile, the satellite is "space junk" | no | [png](winback_n64_na_cutscene_cutscene_cecile_space_junk_stage31.png) |
+| cutscene_cecile_ruin_stage31 | cutscene | Stage 31, story flag forced: Cecile, "Now it's time I really ruined your day" | no | [png](winback_n64_na_cutscene_cutscene_cecile_ruin_stage31.png) |
 | menu_versus_setup | menu | VERSUS setup, 2 players: DEATH MATCH, RANDOM stage, 3 MIN | yes | [png](winback_n64_na_menu_menu_versus_setup.png) |
 | versus_players | menu | VERSUS on the title: 2 PLAYER / 3 PLAYER / 4 PLAYER | no | [png](winback_n64_na_menu_versus_players.png) |
 | versus_mode_death_match | menu | VERSUS MODE list with the DEATH MATCH rules | yes | [png](winback_n64_na_menu_versus_mode_death_match.png) |

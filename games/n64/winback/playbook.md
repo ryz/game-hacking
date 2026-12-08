@@ -80,7 +80,8 @@ wrong: strike it and say what is true.
   Characters are records 0x1980 apart (Jean-Luc first; enemy k: life `8017AABB + k*1980`), facing float at
   `801793B4` with copies `80179460` / `80179464` (poke all three), stage number `80158761` (0-based), BOSS
   bar `801BE483`, Trial bit 0x10 of `8016A40E`. Watches `e1life`..`e4life`, `e1x`/`e1z`.. are in every status.
-- **State:** captured 2026-12-08: `main` 121 shots, `start` 36 shots, both verified and published. Saving
+- **State:** captured 2026-12-08: `main` 134 shots (13 added in a follow-up: stage 31's two fights and scenes,
+  STAGE-31 CLEAR, the Trial results; the ending itself was not reached, see Strategy "Stage 31"), `start` 36 shots, both verified and published. Saving
   works on this backend: the story save `02_stage05` was written by the game and loads through STORY > LOAD
   GAME. Open: stage 1 was not cleared by play (exit not found), so `start` ends at the first death and
   CONTINUE?, and the stage-clear and SAVE? shots of `main` come from Trial stage 4 with the Trial bit cleared
@@ -190,10 +191,13 @@ checkpoints, U = unlocked chain. Ticked = in the set; unticked = still to do, wi
 - [x] title (2): `title_screen`, `title_attract_demo`
 - [x] cutscene: `intro_satellite`, `intro_helicopter`, `intro_scat_team`, `intro_briefing`,
   `intro_gulf_satellite`, `intro_take_back`, `intro_landing`; stage openings `cutscene_*` of stages 4, 11, 13,
-  15, 24, 30 (three), 31
+  15, 24, 30 (three), 31; stage 31 (forced fights): `cutscene_dan_falls_stage31`,
+  `cutscene_dan_why_stage31`, `cutscene_dan_saroczian_stage31`, `cutscene_dan_last_words_stage31`,
+  `cutscene_too_late_stage31`, `cutscene_cecile_falls_stage31`, and Cecile's other entrance (story flag forced):
+  `cutscene_cecile_found_stage31`, `cutscene_cecile_space_junk_stage31`, `cutscene_cecile_ruin_stage31`
 - [x] menu: `menu_modes`, `menu_modes_unlocked`, `menu_trial_stage_select`, `menu_versus_setup`,
   `versus_players`, `versus_mode_*` (three rule pages), `versus_stage_*`, `versus_time`, `versus_character_*`,
-  `menu_story_load_new`, `pause_quit_game`
+  `menu_story_load_new`, `pause_quit_game`, `menu_trial_record` (the stage list with a record)
 - [x] options (6): `option_top`, `option_game_config`, `option_sound`, `option_controller`, `option_record`,
   `pause_config`
 - [x] save (5): `option_controller_pak`, `option_pak_load_select`, `save_prompt`, `save_file_list`,
@@ -201,7 +205,8 @@ checkpoints, U = unlocked chain. Ticked = in the set; unticked = still to do, wi
 - [x] hud (1): `hud_stage1`
 - [x] inventory: `pause_weapon`, `pause_item` (empty), `pause_team`, `pause_team_dan`, `pause_team_lisa`
 - [x] system: `sys_aim_laser`, `sys_lock_on`, `sys_lean_out_fire`, `sys_crouch`, `sys_roll`, `sys_reload`,
-  `sys_blue_cursor`, the tutorial lessons `tut_*`, `stage_clear_results`
+  `sys_blue_cursor`, the tutorial lessons `tut_*`, `stage_clear_results`, `stage_clear_stage31`,
+  `stage_clear_trial` (Trial form: TOTAL BEST POINTS)
 - [ ] system, not captured: `sys_melee_kick`, `sys_laser_trap`, `sys_c4_set`, `sys_medical_kit`,
   `sys_hit_colours`, a door being opened, an item picked up (none of these is near a stage start; they need
   a way through a stage)
@@ -210,14 +215,14 @@ checkpoints, U = unlocked chain. Ticked = in the set; unticked = still to do, wi
   `act_rocket_aim`, `act_rocket_blast`, `enemy_*` (stages 17, 22, 27)
 - [ ] gameplay, not captured: the silenced handgun (not in Max Power's hand at the start)
 - [x] dialogue: `dialogue_steve_tutorial`, `tut_hold_weapon`, `dialogue_lisa_stage8`
-- [x] boss (8): stages 4, 12 (two), 16 (two), 26, 31
+- [x] boss (9): stages 4, 12 (two), 16 (two), 26, 31 (Dan: `boss_stage31_target`; Cecile: `boss_stage31_cecile`)
 - [x] map (3): `pause_menu_map`, `map_factory_area`, `pause_map_after_load`
 - [x] gameover (3): `gameover_death_scene`, `gameover_aborted`, `gameover_continue`
 - [ ] gameover, not captured: RETRY / CONTINUE / QUIT (not met: death in stage 1 goes to CONTINUE?)
 - [x] extra: `extra_max_power_rocket_launcher`, `extra_big_head`, `extra_tutorial_training`,
   `extra_versus_split_screen`, `extra_versus_three_players`
-- [ ] ending, credits: not reached (stage 31's boss was not beaten; try the `s4_clear` method there:
-  `poke:8016A40E=01,poke:801BE483=01` and a hit)
+- [ ] ending, credits: not reached. The forced clear of stage 31 (both fights) ends in STAGE-31 CLEAR, SAVE?
+  and then a black screen; what was tried is in Strategy "Stage 31". Next step: read the stage's script.
 - [ ] the no-Pak prompt: needs model `ntsc-nopak`, so its own set
 Set `start` (36 shots, honest chain): logos, film, title, Pak message, mode menu, briefing, landing, first
 control, the verbs, the pause screens, the first scene, cover, three volleys, the first kill, leaving cover,
@@ -241,6 +246,29 @@ cleared by play. To extend it: find the exit (Strategy), then stage clear, SAVE?
   cleared first (`poke:8016A40E=01`) the stage ends in the story's form: results with TOTAL POINTS, SAVE?,
   FILE SELECT, and the next stage starts as a story stage (checkpoints `s4_clear`, `s5_saved`; save
   `02_stage05`). This is how a story save of any boss stage can be made without playing the story.
+- Stage 31 (follow-up run, all on Trial stage 31 with `poke:8016A40E=01`): the boss at the world-map screens is
+  Dan. `poke:801BE483=01` and three handgun shots: the bar went from 1 to 0xFB (it wrapped below zero) and
+  the scene still started (checkpoint `e31_clear`). Dan's scene lasts about 11,700 frames (Start skips it);
+  then Cecile attacks in the same room with a full bar (slot 1, about (2106, 2928), height 300; Dan's body is
+  slot 2). The same method on her (`e31_cecile`): "IMPOSSIBLE! I... I AM INVINCIBLE!", about 1000 frames
+  later STAGE-31 CLEAR, which waits for a button, then SAVE? and the file list as after stage 4.
+  **After that the screen stays black for good** (24,000 frames watched): the stage byte is 1F, the section
+  stays 3E, Jean-Luc still moves (his x and z change with `up:60`), Start shows nothing. Tried without effect:
+  answering YES or NO; `poke:8010DD31=FF` before the answer; clearing the Trial bit at the Trial menu or
+  during loading; values 10-2F in `8011FCA4` on the black screen; `poke:80138226=3F/50/3D/40` before or
+  after the answer; clearing flag 3F; story flags `80158763` = 02..80 (one bit each).
+  `poke:80158763=01` at the start of the second fight changes the script: the shots at Cecile are followed by
+  her entrance scene in another version ("THE GULF SATELLITE IS ALREADY A PILE OF SPACE JUNK ... THIRD
+  BLAST"; checkpoint `e31_end3`), then the fight starts; about 7000 frames after the checkpoint the picture
+  turned to frozen noise (not followed up; the route had poked a character during a scene).
+  Where the ending is not: it is no section of the section table (sections 3F and 4B give an empty dark
+  room, 50 is the Secretary and Kenneth scene, 51 the tutorial, 00 the briefing; loaded by `gs:8116A4EA00SS` +
+  `gs:8116A39000MM` before choosing a Trial stage, which runs the section's script on the wrong map).
+  Staff names are script text in the ROM (0x924B34 "Project Director" ..., 0x92501F "PROJECT WIN BACK STAFF"),
+  loaded by the script interpreter (`8009A354`, `8009A564`: text blocks from ROM 0x9264B0); MISSION COMPLETE
+  is screen 0x14 of the screen dispatcher `800E2AFC` and is opened only from the file-select code at
+  `800DE16C` in the code seen. Next step: find the script of section 3E and read what follows Cecile's
+  death in it.
 - Damage measured on Normal: handgun 10 per body hit, sub-machine gun 8 per round, shotgun 20 per blast; a
   soldier's hit on Jean-Luc 16.
 - Life: `gs:8017AABB0064` for the whole route, or `poke:8017AABB=..` once. The bar turns yellow near half.
@@ -303,7 +331,14 @@ Big-endian. Player 1 unless said.
 | `80158760` / `80158761` | 1 each | difficulty / stage number, 0-based | Trial stages compared |
 | `8016A40E` | 1 | mode bits: 11 hex in Trial, 01 in the story. Clearing bit 10 hex in a Trial stage makes its end the story's (results with SAVE?) | the stage-clear code at `800E33xx` (calls the results screen `800DE3F8`) |
 | `801BE483` | 1 | BOSS bar (130 at stage 4; 15 per handgun hit); the boss dies when a hit lands at 1 | RAM comparison over hits (`work/wb/bosshp2.py`) |
-| `8011FCA4` | 1 | front-end state (title, menus) | watched |
+| `8011FCA4` | 4 | ~~front-end state (title, menus)~~ True: the transition state of the menu screens opened by the dispatcher `800E2AFC` (2B opening, 1C/1D/20/23 closing); poking it during play does nothing | code at `800E295C` |
+| `80138225` / `80138226` | 1 each | section in play (0-51 hex; stage 31 is 3E) / section asked for next (FF none) | code at `8009CA54`, `8009CB48` |
+| `8016A4EA` | 2 | section as the loader uses it; with `8016A390` (map) forced by `gs:` codes while a Trial stage loads, that section's script runs | GameShark list ("unused versus map"); tried |
+| `8010D5A0` | 82 | map id of each section (00 00 01 02 03 03 07 07 ...; 3C-3E are 15 14 15; 40-4B are 17-22) | code at `8009CA80` |
+| `8010D5F4` | 31 | first section of each stage, 0-based (00 01 03 04 05 07 0A 0E 12 13 15 18 19 1C 1E 20 21 23 25 27 28 2B 2C 2E 2F 32 33 35 39 3A 3E); after a stage clear the next section is this table's entry for the new stage number | RAM at the stage 4 results (section 04 -> 05) |
+| `80137A14` | 16 | event flags 00-3F and 62-7F, one bit each (flag n: word n/32, bit n%32); cleared at every stage change except 3F | getter `80099330`, setter `800993AC`, `8009CAD8` |
+| `80158763` | 1 | story flags 80-87, kept through the game and in the save block (`80158760` difficulty, `61` stage, `62` life); bit 0 switches stage 31 to the "third blast" scenes | same; tried |
+| `8011CAD0` | 24 x 4 | jump table of the screen dispatcher `800E2AFC` (screen id in a0): 0D stage clear (`800E3394`), 14 MISSION COMPLETE (`800E347C`, draws through `800DF0AC`) | disassembly |
 | `8020A800` | - | enemy behaviour table of map 0 | pointer from the records |
 | `8016A390` | 2 | map id (0 stages 1-2, 3 stage 4, 7 stage 13, 9 stage 14, 10 hex stage 23, 12 hex stage 24, 15 hex stage 31; 1 in the attract demo and the tutorial) | GameShark list; Trial stages |
 | `8015D408`-`8015D417` | 16 | system data as saved to the Pak: options (`01 01 01 00 60 60 00 00`), unlock word `8015D410` (bits 0-19 versus characters, bit 29 Trial, bit 31 Sudden Death), `8015D414` bit 0 Max Power | codes; `saves/01_unlocked.sav` Pak page 5 |
@@ -351,6 +386,14 @@ Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE90
   choice (`docs/emulator/n64.md`).
 - Nothing in play settles; menus settle. No RNG dependence was noticed: the first scene and the enemy's
   position were the same in every run.
+- Follow-up run, two things not explained (2026-12-08):
+  - a preview of one route did not come back: stage 31 with `poke:80158763=01` placed before the first
+    fight's forced end (line `a01` of `work/plan/n64/winback/fl.txt`), run alone with `timeout 420`: exit 124,
+    the worker at 99 % CPU; the same route with `=02` (`a02`) finished. Earlier the same two workers ran 20
+    minutes inside a 18-route preview until killed. Not isolated: a game loop or the core.
+  - one route gave different pictures under `ntsc-raw` and `ntsc`: `@e31_clear,w600,start,w600,` position
+    pokes (z `45228000`) `,w20,r:30`: raw showed Cecile in the sights, `ntsc` a wall with Jean-Luc out of view
+    (sheets `work/preview/n64/winback/end4_4.png` tile `cec2 ?2` and `cec.png` tile `o60 ?1`). Seen once.
 - Apart from the two problems above nothing misbehaved in about 60 routes: logos, film, 3D stages from all
   four areas, split screen, menus and text drew correctly; buttons, stick tilts, pokes, `gs:` codes, RAM
   search by comparison and the MIPS disassembler worked; no crash, no hang.
@@ -363,6 +406,8 @@ opening scene and wait. Stage 14 is then in control; stages 4 (Lila talking, als
 Start), 24 (soldiers running through a hall) and 31 (Dan at the world-map screens) are still in their scenes
 on the cachecheck sheet of 2026-12-08. They are entry points for the capture run, which finds each stage's
 first frame of control and saves it as a new checkpoint.
+Follow-up run (2026-12-08): `e31_clear` (Dan falls), `e31_cecile` (Cecile falls; results follow), `e31_end3`
+(Cecile's other entrance; see Strategy "Stage 31"). All three hold pokes.
 Added by the capture run (2026-12-08): `tut_wall`, `t_boss04` (use this for stage 4; `t_stage04b` is an
 earlier attempt that still stands in Lila's scene and is kept only because routes are not deleted),
 `s1_continue`, `s4_clear` and `s5_saved` (their route holds the pokes of the story-form clear and writes
@@ -390,6 +435,8 @@ the save), `s_kill1` (honest chain). The published `start` set uses only `sav:00
   after the wall lesson (`tut_wall`); its later lessons were not played.
 - The mission clock's address; what killed Jean-Luc so fast behind the first container.
 - What Sudden Death and the three difficulty settings change in numbers.
-- Whether Trial shows the stage-clear results and writes records to the Pak (a Pak write: export afterwards);
-  the code lowers the stage number and skips SAVE? in Trial, the screen itself was not seen.
+- ~~Whether Trial shows the stage-clear results.~~ It does, with TOTAL BEST POINTS, and the stage list then
+  shows the record (`stage_clear_trial`, `menu_trial_record`); whether the record is written to the Pak was
+  not checked.
+- What starts the ending after stage 31 (Strategy "Stage 31").
 - Button types B-D and the SIGHT / CAMERA settings.

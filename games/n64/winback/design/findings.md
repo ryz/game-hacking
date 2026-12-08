@@ -43,7 +43,8 @@ launcher (verified in Max Power, `act_smg_fire`, `act_shotgun_fire`, `act_rocket
 cleared in Trial ends without the save question and returns to the stage list (RAM: the capture run switched
 a Trial stage to the story form in memory to reach `stage_clear_results`, `save_prompt`, `save_file_list`).
 **Intended:** yes.
-**Confidence:** the story form is verified on screen; the Trial form is read from the game's code, not seen.
+**Confidence:** both forms are verified on screen (`stage_clear_trial`: the last line is TOTAL BEST POINTS, then
+the stage list with the new record, `menu_trial_record`).
 **Impact:** Trial cannot be used to make progress in the story.
 
 ## Nothing confirms a save
@@ -61,3 +62,17 @@ black to arm's length; Jean-Luc's life went from 100 to 0 in about three seconds
 **Intended:** probably: the game teaches approaching corners with the weapon up.
 **Confidence:** seen once; what he hits with (a burst at close range, a blow) is not established.
 **Impact:** running on after the first kill ends the first attempt.
+
+## The last stage holds two fights, and its forced clear leads nowhere
+**Behavior:** stage 31 opens on Dan at the world-map screens; when he is beaten a long scene plays in which he
+explains his betrayal, then Cecile attacks in the same room with a full BOSS bar; when she falls the game
+shows STAGE-31 CLEAR and SAVE? like any stage (verified: `cutscene_dan_falls_stage31`, `boss_stage31_cecile`,
+`cutscene_cecile_falls_stage31`, `stage_clear_stage31`; both fights were ended by memory changes in a stage
+entered through Trial). After that screen nothing follows: the picture stays black, the stage counter
+reads 32, and Jean-Luc can still be moved in the unseen room (RAM).
+**Intended:** no. In real play an ending and credits must follow (staff names and MISSION COMPLETE are in the
+cartridge's text); what starts them was not found. A second version of Cecile's entrance exists for a
+mission in which the satellite has fired three times (`cutscene_cecile_space_junk_stage31`), so the last
+stage reads story markers that a stage entered through Trial does not carry.
+**Confidence:** the black screen is verified on three routes; the cause is inferred.
+**Impact:** none for players; for this reference the ending is still missing.

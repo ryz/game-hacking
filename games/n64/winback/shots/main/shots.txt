@@ -66,6 +66,8 @@ save_file_list | save | FILE SELECT: Controller Pak 1, ten slots, all NO DATA | 
 menu_story_load_new | menu | STORY with a save on the Pak: LOAD GAME / NEW GAME | sav:02_stage05,TITLE,start,w180,a,w200,!
 save_load_file_list | save | LOAD GAME: file 01 STAGE-05 NORMAL 00:02:38 | sav:02_stage05,TITLE,start,w180,a,w200,a,w200,!
 pause_map_after_load | map | Stage 5 after loading the save: pause MAP of MAIN OFFICE | sav:02_stage05,TITLE,start,w180,a,w200,a,w200,a,w400,start,w300,start,w300,!
+stage_clear_trial | system | Trial results, boss forced down by a BOSS bar poke: TOTAL BEST POINTS | @t_boss04,gs:8017AABB0064,a,w30,w10*850,poke:801BE483=01,poke:80179350=45A11ACA,poke:80179354=00000000,poke:80179358=45E6B48C,poke:801793B4=C028D2A4,poke:80179460=C028D2A4,poke:80179464=C028D2A4,poke:8017C43B=01,r:30,SHOT,r:10,poke:80179350=459952DC,poke:80179354=00000000,poke:80179358=45DA0E8C,poke:801793B4=3EFA6DD3,poke:80179460=3EFA6DD3,poke:80179464=3EFA6DD3,poke:8017C43B=01,r:30,SHOT,r:10,poke:80179350=45990EC5,poke:80179354=00000000,poke:80179358=45D9B97A,poke:801793B4=3EFCC490,poke:80179460=3EFCC490,poke:80179464=3EFCC490,poke:8017C43B=01,r:30,SHOT,r:10,w600,!
+menu_trial_record | menu | Trial stage list after the forced clear: STAGE-04 766PTS. 00:02:38 | @t_boss04,gs:8017AABB0064,a,w30,w10*850,poke:801BE483=01,poke:80179350=45A11ACA,poke:80179354=00000000,poke:80179358=45E6B48C,poke:801793B4=C028D2A4,poke:80179460=C028D2A4,poke:80179464=C028D2A4,poke:8017C43B=01,r:30,SHOT,r:10,poke:80179350=459952DC,poke:80179354=00000000,poke:80179358=45DA0E8C,poke:801793B4=3EFA6DD3,poke:80179460=3EFA6DD3,poke:80179464=3EFA6DD3,poke:8017C43B=01,r:30,SHOT,r:10,poke:80179350=45990EC5,poke:80179354=00000000,poke:80179358=45D9B97A,poke:801793B4=3EFCC490,poke:80179460=3EFCC490,poke:80179464=3EFCC490,poke:8017C43B=01,r:30,SHOT,r:10,w600,a,w200,!
 env_office_corridor_dark | gameplay | Stage 5 MAIN OFFICE: dark corridor | @trial,down*1,a,w150,down*1,a,w400,start,w300,!
 env_office_storage | gameplay | Stage 6 MAIN OFFICE: storage room with crates | @trial,down*1,a,w150,down*2,a,w400,start,w300,!
 env_office_corridor_shutter | gameplay | Stage 7 MAIN OFFICE: corridor with a shutter and a card reader | @trial,down*1,a,w150,down*3,a,w400,start,w300,!
@@ -106,7 +108,18 @@ cutscene_advisor_stage30 | cutscene | Stage 30: the advisor reports to the Secre
 cutscene_cecile_stage30 | cutscene | Stage 30: Cecile, "Who said crime doesn't pay?!" | @trial,down*3,a,w150,down*6,a,w400,start,w300,start,w300,w300,!
 env_center_office_stage30 | gameplay | Stage 30 CONTROL CENTER: office with a starred blue carpet | @trial,down*3,a,w150,down*6,a,w400,start,w300,start,w300,start,w300,start,w300,start,w300,!
 cutscene_dan_stage31 | cutscene | Stage 31: Dan, "I had a feeling you'd make it, Jean-Luc" | @trial,down*3,a,w150,down*7,a,w400,start,w300,!
-boss_stage31_target | boss | Stage 31: the final boss behind a crate at the world map screens | @trial,down*3,a,w150,down*7,a,w400,start,w300,start,w300,gs:8017AABB0064,w30,poke:80179350=450398F1,poke:80179354=00000000,poke:80179358=446488C4,poke:801793B4=C0480197,poke:80179460=C0480197,poke:80179464=C0480197,r:30,r:10,!
+boss_stage31_target | boss | Stage 31, first fight: Dan behind a crate at the world map screens | @trial,down*3,a,w150,down*7,a,w400,start,w300,start,w300,gs:8017AABB0064,w30,poke:80179350=450398F1,poke:80179354=00000000,poke:80179358=446488C4,poke:801793B4=C0480197,poke:80179460=C0480197,poke:80179464=C0480197,r:30,r:10,!
+cutscene_dan_falls_stage31 | cutscene | Stage 31, fight forced by pokes: Dan down, "I knew you were strong Jean-Luc" | @e31_clear,w600,!
+cutscene_dan_why_stage31 | cutscene | Stage 31 (forced fight): Jean-Luc, "Tell me, Dan. Why'd you do it?" | @e31_clear,w900,!
+cutscene_dan_saroczian_stage31 | cutscene | Stage 31 (forced fight): Dan, "I'm half Saroczian..." | @e31_clear,w1800,!
+cutscene_dan_last_words_stage31 | cutscene | Stage 31 (forced fight): Dan, "I just wanted it to end..." | @e31_clear,w10800,!
+cutscene_too_late_stage31 | cutscene | Stage 31 (forced fight): Jean-Luc over Dan, "Now it's too late." | @e31_clear,w11700,!
+boss_stage31_cecile | boss | Stage 31, second fight (first one forced by pokes): Cecile in the sights | @e31_clear,w600,start,w600,poke:80179350=4503A9B2,poke:80179354=43960000,poke:80179358=452761AE,poke:801793B4=3A6A1FE2,poke:80179460=3A6A1FE2,poke:80179464=3A6A1FE2,r:30,r:30,r:30,!
+cutscene_cecile_falls_stage31 | cutscene | Stage 31, fight forced by pokes: Cecile, "Impossible! I... I am invincible!" | @e31_cecile,w300,!
+stage_clear_stage31 | system | STAGE-31 CLEAR, forced (Trial bit cleared, BOSS bar poked); no ending follows | @e31_cecile,w1200,!
+cutscene_cecile_found_stage31 | cutscene | Stage 31, story flag forced by poke: Cecile, "You found me." | @e31_end3,w900,!
+cutscene_cecile_space_junk_stage31 | cutscene | Stage 31, story flag forced by poke: Cecile, the satellite is "space junk" | @e31_end3,w2400,!
+cutscene_cecile_ruin_stage31 | cutscene | Stage 31, story flag forced: Cecile, "Now it's time I really ruined your day" | @e31_end3,w4800,!
 menu_versus_setup | menu | VERSUS setup, 2 players: DEATH MATCH, RANDOM stage, 3 MIN | @modes,down,a,w120,a,w200
 versus_players | menu | VERSUS on the title: 2 PLAYER / 3 PLAYER / 4 PLAYER | @u_modes,down,a,w120,!
 versus_mode_death_match | menu | VERSUS MODE list with the DEATH MATCH rules | @u_modes,down,a,w120,a,w200,down,a,w60,!

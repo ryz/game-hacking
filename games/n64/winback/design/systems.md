@@ -56,7 +56,7 @@ across stages and decides the ending (source: Wikipedia).
 | World and navigation | Laser traps | Touching a beam kills; go around or destroy the control panel (game text) | - | - | - | - (none reached) | described |
 | World and navigation | Hidden rooms | Six numbered hidden rooms (game text: "HIDDEN ROOM #1" to "#6") | - | 6 (game text) | - | - (not found) | open |
 | Goals and gating | Mission | Reach the control room and stop the satellite; on the way defuse five bombs (game text; goal: source) | - | 5 bombs (game text) | - | `intro_gulf_satellite`, `intro_take_back` | shown |
-| Goals and gating | Stage exit | A stage ends at a fixed place or with its boss; in stage 1 the place was not found (see [findings.md](findings.md)) | - | - | - | `stage_clear_results` | shown |
+| Goals and gating | Stage exit | A stage ends at a fixed place or with its boss; in stage 1 the place was not found (see [findings.md](findings.md)); stage 31 has two boss fights in a row before its results (verified with forced fights) | - | - | - | `stage_clear_results`, `stage_clear_stage31` | shown |
 | Goals and gating | Endings | Three, by the time taken (source: Wikipedia) | - | 3 | - | - (not reached) | open |
 | Goals and gating | Unlocks | Finishing the game opens Trial, Max Power, Sudden Death and hidden versus characters (game text: "YOU MAY NOW USE ..."); the same by button codes on the title (verified) | - | three rows of ten roster boxes with all unlocked, two of them "?" (verified) | `../playbook.md` Shortcuts | `menu_modes_unlocked`, `versus_character_select` | shown |
 | Chance | none seen | The first fight played out the same in every run (verified); nothing random is documented | - | - | - | - (nothing to show) | open |
@@ -104,5 +104,7 @@ scene and the punishment for walking on in the open. The separate TUTORIAL mode 
 ## Open questions
 - Damage per hit zone; what makes a hit lethal.
 - Where stage 1 ends and what the other stage exits look like.
+- What starts the ending: after the forced STAGE-31 CLEAR and SAVE? the screen stays black while Jean-Luc can
+  still be moved (see [findings.md](findings.md)); how a mission's speed picks one of the three endings.
 - What the three difficulty settings and Sudden Death change.
 - Which stages hold bombs and hidden rooms; the bosses' names.

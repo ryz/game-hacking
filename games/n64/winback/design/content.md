@@ -11,7 +11,7 @@ room is not known here.
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
 | Environments | 4 areas, 31 stages (verified, Trial menu) | 30 views from 24 stages, the training room, 2 versus arenas | section 2 |
-| Opponents | soldiers in several uniforms, 5 boss stages (4, 12, 16, 26, 31: verified by the BOSS bar) | 3 soldier types, 5 bosses | section 3 |
+| Opponents | soldiers in several uniforms, 5 boss stages (4, 12, 16, 26, 31: verified by the BOSS bar) | 3 soldier types, 6 bosses (stage 31 has two fights) | section 3 |
 | Weapons | 5 plus handgun custom parts (verified 4; game text for the rest) | 4 in use | section 4 |
 | Items | 8 kinds named in the game's text | none picked up | section 5 |
 | People | 10 team members (verified), enemy officers (source) | 8 by name | section 6 |
@@ -48,11 +48,13 @@ The first yard in play order is the set `start` (`../shots/start/index.md`): `12
 | Boss, stage 12 | pillared hall (verified) | keeps distance among the pillars (inferred from two views) | `boss_stage12_hall`, `boss_stage12_target` |
 | Boss, stage 16 | FACTORY (verified) | in orange with a heavy weapon; bursts of flame (verified) | `boss_stage16_flames`, `boss_stage16_target` |
 | Boss, stage 26 | CONTROL CENTER (verified) | fires from a doorway (verified) | `boss_stage26` |
-| Final boss, stage 31 | room of world-map screens (verified) | behind a crate (verified); Cecile per the source | `boss_stage31_target` |
+| Dan, stage 31, first fight | room of world-map screens (verified) | the team's own leader, behind a crate (verified: the scene that follows the fight names him; the fight itself was ended by a memory change, not played). Beaten, he lies wounded and explains himself: half Saroczian, a former Navy SEAL (verified) | `boss_stage31_target`, `cutscene_dan_falls_stage31`, `cutscene_dan_saroczian_stage31` |
+| Cecile, stage 31, second fight | the same control room, right after Dan's scene (verified) | in a red coat behind consoles and crates, far across the room, BOSS bar full again (verified); falls with "Impossible! I... I am invincible!" (verified, fight ended by a memory change). Whether she is the last opponent of the game is not verified: the ending was not reached | `boss_stage31_cecile`, `cutscene_cecile_falls_stage31` |
 
 Names in the game's text and the source (Wikipedia): the Crying Lions under Colonel Kenneth Coleman,
-Cecile, Deathmask, Lila (speaks before the stage 4 fight: verified, `cutscene_lila_stage4`). Which boss
-stage belongs to which name is not established here beyond Lila's scene and the last stage.
+Cecile, Deathmask, Lila (speaks before the stage 4 fight: verified, `cutscene_lila_stage4`). Stage 31
+holds Dan and then Cecile (verified by their scenes); which names belong to stages 4, 12, 16 and 26 is not
+established here beyond Lila's scene before stage 4.
 
 ## 4. Weapons
 | Weapon | Ammunition | Notes | Status | Shots |
@@ -81,13 +83,13 @@ All from the game's text; none picked up. The ITEM screen is empty at the start 
 | Person | Role | Shots |
 |---|---|---|
 | Jean-Luc Cougar | the player; age 27, 172 lbs, 5'10" (verified, TEAM screen) | `pause_team`, `hud_stage1` |
-| Dan (Danniel Stewart) | team leader, gives the briefing; MISSING during the mission; speaks again in stage 31 (verified) | `intro_briefing`, `pause_team_dan`, `cutscene_dan_stage31` |
+| Dan (Danniel Stewart) | team leader, gives the briefing; MISSING during the mission; in stage 31 he turns out to be on the other side, fights Jean-Luc and dies explaining why (verified) | `intro_briefing`, `pause_team_dan`, `cutscene_dan_stage31`, `cutscene_dan_why_stage31`, `cutscene_dan_last_words_stage31`, `cutscene_too_late_stage31` |
 | Jake | explains the GULF satellite in the briefing (verified) | `intro_gulf_satellite`, `intro_take_back` |
 | Steve | the tutorial's instructor (verified) | `dialogue_steve_tutorial`, `tut_shoot` |
 | Lisa (Lisa Roberts) | MISSING at the start; meets Jean-Luc in stage 8 (verified) | `pause_team_lisa`, `dialogue_lisa_stage8` |
 | Mike, Tom, Law, Matt, Keith | the rest of the team on the TEAM screen (verified); team members meet Jean-Luc at the start of stage 13 | `intro_scat_team`, `cutscene_team_stage13` |
 | Lila | enemy officer, speaks before the stage 4 fight (verified) | `cutscene_lila_stage4` |
-| Cecile | enemy officer, speaks in stage 30 (verified) | `cutscene_cecile_stage30`, `cutscene_stage30_red_coat` |
+| Cecile | enemy officer, speaks in stage 30 and fights in stage 31 (verified). In a second version of her stage 31 entrance she says the satellite is already "space junk" after its third blast (verified; shown here by setting a story marker in memory, so when the game itself picks this version is inferred: a slow mission) | `cutscene_cecile_stage30`, `cutscene_stage30_red_coat`, `cutscene_cecile_found_stage31`, `cutscene_cecile_space_junk_stage31`, `cutscene_cecile_ruin_stage31` |
 | The advisor and the Secretary | a government scene in stage 30 (verified) | `cutscene_advisor_stage30` |
 | Soldiers of the Crying Lions | the garrison (verified; name: source) | `cutscene_center_stage24` |
 
@@ -117,5 +119,6 @@ unlocked (`versus_character_select`); Leon is one of the unlockable fighters (ve
 
 ## Open questions
 - Stage by stage: goal, enemies, items, boss names.
+- The ending and the credits (staff names are in the cartridge's text: game text); what follows Cecile's fall in real play.
 - Items and the two late weapons as picked up.
 - The versus roster by name.
