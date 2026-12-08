@@ -2,6 +2,28 @@
 
 Append-only, newest first.
 
+## 2026-12-08 - WinBack (N64): registered, scouted; backend fixes from its first real game; dismips.py; walk.py stick mode
+- Owner's upload `WinBack_Covert_Operations_(N64)_(U).z64` (7z; SHA-1 fa04477b..., CRC32 64c817c5, header WIN BACK
+  / NWDE). Registered as `n64/winback`, boot check passed (logos, intro film), pushed to the vault. First
+  commercial game on the N64 backend: title, menus, 3D stages render correctly, about 90 frames per second in
+  menus and 50-70 in play.
+- Scout: playbook, macros (boot, new game, tutorial, six button codes read from the cartridge's own table), 14
+  checkpoints (story start, tutorial, Trial stage select = level select, six stages, Max Power), RAM map (life,
+  clips, weapon, map, position floats), saves 00_note and 01_unlocked, about 60 planned shots.
+- Backend bugs the scout found, fixed the same day (commit 0170a00, savestate format 2):
+  savestates did not hold the save memory (WinBack writes its Controller Pak note on the title: a checkpoint
+  loaded in a fresh process met an empty Pak) nor the plugins' own state (Angrylion's texture memory, modes,
+  noise seeds, video filter buffer; cxd4's registers: a state made during a noise effect continued with other
+  pixels for some hundred frames). `retro_gamedb_plugin_state` in the core patch; the scout's two probes now
+  give identical RAM, frames and save memory; cachecheck 14/14 from an empty cache. The scout's third report
+  (no-Pak model: Story "does nothing") is the game's own YES/NO prompt.
+- Tools: `tools/dismips.py` (MIPS disassembler, own decoder: live RAM after a route, cartridge boot segment,
+  `--xref ADDR[:LEN]` through `lui` pairs and `jal`); `"fmt": "float"` watches; `tools/walk.py` reads the
+  platform's byte order and floats and has a stick mode (camera-relative analog stick: 12-frame pushes, the
+  stick-to-world mapping re-measured when the heading is steady, walls and scripted scenes reported). On
+  WinBack: three open-space legs in stage 14 arrive within 25 units.
+- Tests: 105 (68 pass here with the gb, sms/md and n64 cores built, 37 skipped).
+
 ## 2026-12-08 - Nintendo 64 backend (twelfth platform)
 - Owner's request: set up an N64 emulator. `sh tools/setup_emu.sh n64` builds Mupen64Plus-Next (libretro, pinned
   commit 8623e49) with Angrylion Plus (software RDP, pixel-accurate, no GPU) and the low-level RSP cxd4; about
