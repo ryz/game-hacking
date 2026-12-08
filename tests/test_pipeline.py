@@ -2426,6 +2426,29 @@ def test_n64_backend(n64_selftest, tmp_path):
         assert s.battery(0) == sav.read_bytes()
     finally:
         s.close()
+    # an RSP task that never ends (WinBack with a forced story flag, 2026-12-08: retro_run did not return):
+    # frames go on, and a state taken in that condition continues like the run that made it
+    s = platforms.backend("n64").open(str(n64_selftest))
+    try:
+        s.frames(5)
+        s.input(["z"]); s.frames(3); s.input([])
+        s.frames(4)
+        assert frames(s) == 12 and s.c.L.retro_gamedb_rsp_stuck() == 1
+        s.save_state(str(tmp_path / "stuck.state"))
+        s.frames(6)
+        want = (frames(s), bytes(s.peek(0x80100000, 0x200)), bytes(s.peek(0xA4000000, 0x2000)))
+    finally:
+        s.close()
+    s = platforms.backend("n64").open(str(n64_selftest))
+    try:
+        assert s.c.L.retro_gamedb_rsp_stuck() == 0
+        s.load_state(str(tmp_path / "stuck.state"))
+        assert s.c.L.retro_gamedb_rsp_stuck() == 1
+        s.frames(6)
+        assert (frames(s), bytes(s.peek(0x80100000, 0x200)), bytes(s.peek(0xA4000000, 0x2000))) == want
+        assert want[0] == 18
+    finally:
+        s.close()
     sav.write_bytes(b"\x00" * 2048)
     with pytest.raises(SystemExit):
         platforms.backend("n64").open(str(n64_selftest), sav=str(sav))            # a bare .eep is not taken

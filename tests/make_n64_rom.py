@@ -6,8 +6,8 @@ The program waits for the vertical interrupt flag once a frame, then: 80100000 c
 holds what the controller in port 1 answered (buttons in the upper 16 bits: 8000 A, 4000 B, 2000 Z, 1000 Start,
 0800 0400 0200 0100 D-pad up down left right, 0020 L, 0010 R, 0008 0004 0002 0001 C up down left right; then the
 stick's X and Y as signed bytes), 80100008 keeps every button bit that was ever set, 8010000C what was read
-back from A0500000 after 12345678 was written there (RAM above 4 MiB: the Expansion Pak). ROM offset 10000 holds
-"N64!". The header names it "GAMEDB TEST" with the game code NGTE (E: North America; build(country=b"P") makes a
+back from A0500000 after 12345678 was written there (RAM above 4 MiB: the Expansion Pak). While Z is held it
+starts an RSP program that never ends (the frames must go on all the same). ROM offset 10000 holds "N64!". The header names it "GAMEDB TEST" with the game code NGTE (E: North America; build(country=b"P") makes a
 PAL cartridge, b"J" a Japanese one).
 Hand-assembled MIPS (the encoders below), no game data.
   python3 tests/make_n64_rom.py OUT.z64"""
@@ -82,6 +82,12 @@ def program(pal):
     c += [lw(T1, 8, S3), andi(T1, T1, 2), beq(T1, ZERO, -3), NOP, sw(ZERO, 0x18, S2)]
     c += [lw(T2, 0x84, S0), sw(T2, 4, S0)]                              # buttons, X, Y
     c += [srl(T4, T2, 16), lw(T3, 8, S0), or_(T3, T3, T4), sw(T3, 8, S0)]
+    # while Z is held: start an RSP program that never ends (`j 0`, `nop` at the start of IMEM), as a game
+    # does that feeds its microcode broken data
+    task = li(T0, 0xA4001000) + [lui(T1, 0x0800), sw(T1, 0, T0), sw(ZERO, 4, T0)]
+    task += li(T0, 0xA4080000) + [sw(ZERO, 0, T0)]                      # SP_PC = 0
+    task += li(T0, 0xA4040000) + [addiu(T1, ZERO, 1), sw(T1, 0x10, T0)]  # SP_STATUS: clear halt = run
+    c += [andi(T0, T4, 0x2000), beq(T0, ZERO, len(task) + 1), NOP] + task
     c += li(T5, 0x003F003F)                                             # two blue pixels (RGBA 5551)
     c += [bgez(T2, 3), NOP]                                             # A is bit 31
     c += li(T5, 0xF801F801)                                             # two red pixels

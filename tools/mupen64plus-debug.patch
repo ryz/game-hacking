@@ -46,7 +46,7 @@ index 8a132d4..f11b0e9 100644
     bool cbuttons_mode = false;
     int16_t ret        = 0;
 diff --git a/libretro/libretro.c b/libretro/libretro.c
-index 4a9f129..8870f0e 100644
+index 4a9f129..e73512f 100644
 --- a/libretro/libretro.c
 +++ b/libretro/libretro.c
 @@ -393,6 +393,12 @@ static void cleanup_global_paths()
@@ -112,7 +112,7 @@ index 4a9f129..8870f0e 100644
     if (current_rdp_type == RDP_PLUGIN_GLIDEN64)
     {
        if(EnableThreadedRenderer)
-@@ -2277,6 +2303,65 @@ void retro_cheat_set(unsigned index, bool enabled, const char* codeLine)
+@@ -2277,6 +2303,81 @@ void retro_cheat_set(unsigned index, bool enabled, const char* codeLine)
      cheat_set_enabled(&g_cheat_ctx, name, enabled);
  }
  
@@ -161,6 +161,7 @@ index 4a9f129..8870f0e 100644
 +   filter buffer; cxd4: the RSP's registers). buf NULL: the size; load 0: write; load 1: read (0 = refused). */
 +size_t angrylion_gamedb_state(unsigned char *buf, int load);
 +size_t cxd4_gamedb_state(unsigned char *buf, int load);
++int cxd4_gamedb_stuck(void);
 +RETRO_API size_t retro_gamedb_plugin_state(unsigned char *buf, int load)
 +{
 +    size_t n = 0, m;
@@ -170,9 +171,24 @@ index 4a9f129..8870f0e 100644
 +            return 0;
 +        n += m;
 +    }
-+    if (current_rsp_type == RSP_PLUGIN_CXD4)
++    if (current_rsp_type == RSP_PLUGIN_CXD4) {
 +        n += cxd4_gamedb_state(buf ? buf + n : NULL, load);
++        /* the core's savestate does not hold rsp_task_locked (a state is normally never taken with a task
++         * unfinished). A frame may end with a stuck task (retro_gamedb_rsp_stuck): the mark comes back with
++         * the RSP's state, the lock follows from it. */
++        if (buf && load && cxd4_gamedb_stuck()) {
++            g_dev.sp.rsp_task_locked = 1;
++            g_dev.r4300.cp0.interrupt_unsafe_state |= INTR_UNSAFE_RSP;
++        }
++    }
 +    return n;
++}
++
++/* A task of the RSP that never ends (cxd4, run_task: WinBack with a story flag forced waited for the RDP
++ * forever) keeps the machine in the "unsafe" state in which no frame ended: retro_run never returned. */
++RETRO_API int retro_gamedb_rsp_stuck(void)
++{
++    return current_rsp_type == RSP_PLUGIN_CXD4 && cxd4_gamedb_stuck();
 +}
 +
  void retro_return(void)
@@ -207,10 +223,10 @@ index f4b1492..07726bd 100644
          ? 0
          : *(time_t*)clock;
 diff --git a/mupen64plus-core/src/device/r4300/interrupt.c b/mupen64plus-core/src/device/r4300/interrupt.c
-index 9c81a18..3c2cca2 100644
+index 9c81a18..d7ea890 100644
 --- a/mupen64plus-core/src/device/r4300/interrupt.c
 +++ b/mupen64plus-core/src/device/r4300/interrupt.c
-@@ -532,7 +532,24 @@ static void call_interrupt_handler(const struct cp0* cp0, size_t index)
+@@ -532,7 +532,29 @@ static void call_interrupt_handler(const struct cp0* cp0, size_t index)
      handler->callback(handler->opaque);
  }
  
@@ -219,15 +235,20 @@ index 9c81a18..3c2cca2 100644
 + * itself saves states. The core returned from inside the handler, so retro_serialize and retro_unserialize had to
 + * run the machine on to the next such point: a savestate cost a hidden frame. Now they work on the spot.
 + * A program that has not switched the video interface on gets no vertical interrupts, and retro_run never
-+ * returned: there a frame ends at the first interrupt after a frame's length of time (gamedb_frame_end). */
++ * returned: there a frame ends at the first interrupt after a frame's length of time (gamedb_frame_end).
++ * The one unsafe state in which a frame still ends is an RSP task that is stuck for good
++ * (retro_gamedb_rsp_stuck): it would never become safe. */
 +int gamedb_frame_end(struct r4300_core* r4300);
++int retro_gamedb_rsp_stuck(void);
 +void retro_return(void);
 +static void gen_interrupt_inner(struct r4300_core* r4300);
 +
  void gen_interrupt(struct r4300_core* r4300)
 +{
 +    gen_interrupt_inner(r4300);
-+    if (!r4300->cp0.interrupt_unsafe_state && gamedb_frame_end(r4300))
++    if ((!r4300->cp0.interrupt_unsafe_state
++         || (r4300->cp0.interrupt_unsafe_state == INTR_UNSAFE_RSP && retro_gamedb_rsp_stuck()))
++        && gamedb_frame_end(r4300))
 +        retro_return();
 +}
 +
@@ -299,11 +320,27 @@ index e0246bb..0a1e947 100644
  
      uint8_t media = g_rom_size == 0 ? 0 : *((uint8_t*)mem_base_u32(g_mem_base, MM_CART_ROM) + (0x3b ^ S8));
  
+diff --git a/mupen64plus-rsp-cxd4/module.c b/mupen64plus-rsp-cxd4/module.c
+index 6b1c56b..fec21cd 100644
+--- a/mupen64plus-rsp-cxd4/module.c
++++ b/mupen64plus-rsp-cxd4/module.c
+@@ -158,8 +158,10 @@ EXPORT u32 CALL API_PREFIX(DoRspCycles)(u32 cycles)
+     }
+ 
+ #ifdef WAIT_FOR_CPU_HOST
+-    for (i = 0; i < 32; i++)
++    for (i = 1; i < 32; i++) /* gamedb: [0] marks a stuck task (run_task), kept until a task starts at PC 0 */
+         MFC0_count[i] = 0;
++    if ((GET_RCP_REG(SP_PC_REG) & 0xFFC) == 0)
++        MFC0_count[0] = 0;
+ #endif
+     run_task();
+ 
 diff --git a/mupen64plus-rsp-cxd4/rsp.c b/mupen64plus-rsp-cxd4/rsp.c
-index 7709ada..28a05ce 100644
+index 7709ada..16f9bc7 100644
 --- a/mupen64plus-rsp-cxd4/rsp.c
 +++ b/mupen64plus-rsp-cxd4/rsp.c
-@@ -30,3 +30,23 @@
+@@ -30,3 +30,33 @@
  #include "module.c"
  
  unsigned char rsp_conf[32];
@@ -327,6 +364,59 @@ index 7709ada..28a05ce 100644
 +    return n;
 +}
 +#undef GAMEDB_IO
++
++/* gamedb: a task ran out of its instruction budget and has not ended since (su.c, run_task) */
++int cxd4_gamedb_stuck(void)
++{
++#ifdef WAIT_FOR_CPU_HOST
++    return MFC0_count[0] != 0;
++#else
++    return 0;
++#endif
++}
+diff --git a/mupen64plus-rsp-cxd4/su.c b/mupen64plus-rsp-cxd4/su.c
+index 96613ac..4053514 100644
+--- a/mupen64plus-rsp-cxd4/su.c
++++ b/mupen64plus-rsp-cxd4/su.c
+@@ -66,7 +66,7 @@ void SP_CP0_MF(unsigned int rt, unsigned int rd)
+         return;
+     }
+ #ifdef WAIT_FOR_CPU_HOST
+-    if (rd == 0x4) {
++    if (rd == 0x4 && rt != 0) { /* gamedb: MFC0_count[0] marks a stuck task (run_task) */
+         MFC0_count[rt] += 1;
+         GET_RCP_REG(SP_STATUS_REG) |= (MFC0_count[rt] >= MF_SP_STATUS_TIMEOUT);
+     }
+@@ -1989,9 +1989,21 @@ static INLINE void COP2(u32 inst)
+ NOINLINE void run_task(void)
+ {
+     register u32 PC;
++    /* gamedb: a task that never reaches BREAK must not hang the frontend (WinBack with a story flag forced:
++     * the microcode waits for DPC_CURRENT to move, and the RDP never moves it). After this many
++     * instructions, far more than any real task takes, control goes back to the CPU with the task
++     * unfinished, like a wait for the CPU (WAIT_FOR_CPU_HOST); the core resumes it on the next SP_STATUS
++     * write. A task that has run out once is stuck: its resumptions get a short run each, or every write
++     * of the game would cost the long one. The mark is MFC0_count[0] (the count for register $zero, which
++     * nothing reads; it is part of the savestate already), cleared by BREAK and by a task started at PC 0. */
++    register i32 budget = MFC0_count[0] ? 0x400 : 0x2000000;
+ 
+     PC = FIT_IMEM(GET_RCP_REG(SP_PC_REG));
+     for (;;) {
++        if (--budget < 0) {
++            MFC0_count[0] = 1;
++            goto RSP_halted_CPU_exit_point;
++        }
+         inst_word = *(pi32)(IMEM + FIT_IMEM(PC));
+ #ifdef EMULATE_STATIC_PC
+         PC = (PC + 0x004);
+@@ -2010,6 +2022,7 @@ EX:
+         case 000: /* SPECIAL */
+             switch (SPECIAL(inst_word, PC)) {
+             case -1: /* BREAK */
++                MFC0_count[0] = 0; /* gamedb: the task ended, see above */
+                 goto RSP_halted_CPU_exit_point;
+             case +1: /* JR and JALR */
+                 JUMP;
 diff --git a/mupen64plus-video-angrylion/n64video.c b/mupen64plus-video-angrylion/n64video.c
 index f136e51..99feaf7 100644
 --- a/mupen64plus-video-angrylion/n64video.c
