@@ -2638,6 +2638,8 @@ class Ps1(Libretro):
         L = self.c.L
         L.retro_set_controller_port_device(0, 1)            # RETRO_DEVICE_JOYPAD: digital pad
         L.retro_gamedb_pc.restype = ctypes.c_uint32
+        L.retro_gamedb_plugin_state.restype = ctypes.c_size_t
+        L.retro_gamedb_plugin_state.argtypes = [ctypes.c_void_p, ctypes.c_int]
         # The disc's own region picks the console region and the BIOS file (the region option is only the
         # core's fallback); a disc of another region would boot without the BIOS given here: refused.
         L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
@@ -2785,6 +2787,8 @@ class Jaguar(Libretro):
         L.retro_gamedb_peek.restype, L.retro_gamedb_peek.argtypes = ctypes.c_int, [ctypes.c_uint32]
         L.retro_gamedb_poke.restype, L.retro_gamedb_poke.argtypes = ctypes.c_int, [ctypes.c_uint32, ctypes.c_uint8]
         L.retro_gamedb_pc.restype = ctypes.c_uint32
+        L.retro_gamedb_plugin_state.restype = ctypes.c_size_t
+        L.retro_gamedb_plugin_state.argtypes = [ctypes.c_void_p, ctypes.c_int]
         # The disc's own region picks the console region and the BIOS file (the region option is only the
         # core's fallback); a disc of another region would boot without the BIOS given here: refused.
         L.retro_gamedb_region.restype, L.retro_gamedb_bios_found.restype = ctypes.c_uint, ctypes.c_int
@@ -2887,7 +2891,7 @@ class N64(Libretro):
     RDRAM = 0x800000
     SEARCH = [(0x80000000, 0x800000)]
     EPOCH = 946684800                       # 2000-01-01 00:00:00 UTC (cartridge clocks)
-    STATE = b"GAMEDB-N64-STATE-1\n"
+    STATE = b"GAMEDB-N64-STATE-2\n"
     SAVE_HELP = ("`.sav` = the core's save memory, 296,960 bytes: EEPROM (2 KiB), four Controller Paks (32 KiB "
                  "each), SRAM (32 KiB), FlashRAM (128 KiB), in that order. Rename it to the game's `.srm` for "
                  "RetroArch's Mupen64Plus-Next core; other emulators want the part the game uses as its own "
@@ -2997,6 +3001,8 @@ class N64(Libretro):
         L.retro_gamedb_invalidate.restype = None
         L.retro_gamedb_invalidate.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
         L.retro_gamedb_pc.restype = ctypes.c_uint32
+        L.retro_gamedb_plugin_state.restype = ctypes.c_size_t
+        L.retro_gamedb_plugin_state.argtypes = [ctypes.c_void_p, ctypes.c_int]
         for port in (1, 2, 3):
             L.retro_set_controller_port_device(port, 0)         # RETRO_DEVICE_NONE: one controller, in port 1
         ram = self.c.memory(lrcore.MEM_SAVE_RAM)
@@ -3039,18 +3045,35 @@ class N64(Libretro):
         return im
 
     def save_state(self, path):
-        import struct
+        """The clock, the core's state, the plugins' own state (renderer: texture memory, modes, noise
+        generators; RSP registers) and the save memory (Controller Paks, EEPROM, SRAM, FlashRAM): the core's
+        savestate holds neither of the last two, and a game can write a Controller Pak on its title screen."""
+        import ctypes, lrcore, struct
+        L = self.c.L
+        plug = (ctypes.c_ubyte * L.retro_gamedb_plugin_state(None, 0))()
+        L.retro_gamedb_plugin_state(plug, 0)
+        parts = [self.c.serialize(), bytes(plug), bytes(self.c.memory(lrcore.MEM_SAVE_RAM))]
         open(os.path.abspath(path), "wb").write(
-            self.STATE + struct.pack("<q", self.c.clock) + zlib.compress(self.c.serialize(), 1))
+            self.STATE + struct.pack("<q3I", self.c.clock, *map(len, parts)) + zlib.compress(b"".join(parts), 1))
 
     def load_state(self, path):
-        import struct
+        import ctypes, lrcore, struct
         data = open(os.path.abspath(path), "rb").read()
         if not data.startswith(self.STATE):
             raise RuntimeError("not a Nintendo 64 savestate of this tool version (delete work/cache): %s" % path)
         n = len(self.STATE)
-        self.c.clock = struct.unpack("<q", data[n:n + 8])[0]    # the cartridge clock goes on from the state's time
-        self.c.unserialize(zlib.decompress(data[n + 8:]))
+        clock, a, b, c = struct.unpack("<q3I", data[n:n + 20])
+        body = zlib.decompress(data[n + 20:])
+        save = self.c.memory(lrcore.MEM_SAVE_RAM)
+        L = self.c.L
+        if len(body) != a + b + c or c != len(save) or b != L.retro_gamedb_plugin_state(None, 0):
+            raise RuntimeError("Nintendo 64 savestate of another core build (delete work/cache): %s" % path)
+        self.c.clock = clock                                    # the cartridge clock goes on from the state's time
+        self.c.unserialize(body[:a])
+        plug = (ctypes.c_ubyte * b).from_buffer_copy(body[a:a + b])
+        if not L.retro_gamedb_plugin_state(plug, 1):
+            raise RuntimeError("Nintendo 64 savestate of another core build (delete work/cache): %s" % path)
+        ctypes.memmove(save, body[a + b:], c)
 
     def battery(self, size):
         """The core's whole save memory; empty while it is as the core formatted it at power-on (nothing was

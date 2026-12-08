@@ -2412,6 +2412,18 @@ def test_n64_backend(n64_selftest, tmp_path):
     try:
         s.frames(10)
         assert s.battery(0) == sav.read_bytes()
+        s.save_state(str(tmp_path / "withsave.state"))             # the save memory travels in the savestate
+    finally:
+        s.close()
+    s = platforms.backend("n64").open(str(n64_selftest))
+    try:
+        assert s.battery(0) == b""
+        s.load_state(str(tmp_path / "withsave.state"))
+        assert s.battery(0) == sav.read_bytes()                     # (the core's own state holds no Controller Pak)
+        s.frames(3)
+        s.save_state(str(tmp_path / "again.state"))                 # and the plugins' state survives a round trip
+        s.load_state(str(tmp_path / "again.state"))
+        assert s.battery(0) == sav.read_bytes()
     finally:
         s.close()
     sav.write_bytes(b"\x00" * 2048)
