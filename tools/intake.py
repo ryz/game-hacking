@@ -12,6 +12,10 @@ code; NES: PAL = eu); otherwise --region is required.
 PlayStation discs: give the .cue (its .bin tracks next to it) or a .chd; a .cue is converted to one CHD
 (chdman), and game.json "source" "dump" records the .cue and .bin names, sizes and SHA-1s.
 
+Nintendo 64 dumps in .v64 or .n64 byte order are stored in the cartridge's own order (.z64), whatever the file
+is called: SHA-1 and CRC32 are then the ones No-Intro lists; game.json "source" "converted_from" records the
+file given.
+
 --patch (repeatable, applied in order; IPS, BPS, UPS via tools/patch.py): ROM is then the unpatched dump. The
 patched ROM is what gets registered and played; the dump goes to rom/src/<slug>-base.<ext>, the patches to
 rom/patches/<slug>/, and game.json "source" records names, SHA-1s and layouts (rebuild: tools/patch.py).
@@ -77,11 +81,18 @@ def main():
                              "files with its own tool, then register the patched .cue (and keep the patch)")
         a.rom, dump = cls.convert(a.rom, os.path.join(ROOT, "work", "intake", pname, "convert"))
     data = open(a.rom, "rb").read()
+    ext, came_as = os.path.splitext(a.rom)[1].lower(), None
+    if hasattr(cls, "normalize"):               # N64: any byte order -> the cartridge's own (.z64), the dump as
+        fixed, ext, order = cls.normalize(data)     # No-Intro lists it and as patches expect it
+        if fixed != data:
+            came_as = {"name": os.path.basename(a.rom), "byte_order": order, "sha1": hashlib.sha1(data).hexdigest()}
+            print("byte order: %s -> %s" % (order, ext[1:]))
+            data = fixed
     base, applied = data, []
     for spec in a.patch:
         path, _, layout = spec.partition(":")
         pdata = open(path, "rb").read()
-        data, used, kind = patch.apply(data, pdata, os.path.splitext(a.rom)[1], layout or "auto")
+        data, used, kind = patch.apply(data, pdata, ext, layout or "auto")
         applied.append((path, pdata, used, kind))
         print("patched: %s (%s, %s layout)" % (os.path.basename(path), kind, used))
     info = cls.identify(data)
@@ -97,7 +108,6 @@ def main():
     if not region:
         raise SystemExit("error: the header does not say where this dump was released: add --region jp|na|eu "
                          "(a translated Japanese ROM is jp)")
-    ext = os.path.splitext(a.rom)[1].lower()
     rom_rel = "rom/%s%s" % (slug, ext)
     for other in sorted(os.listdir(os.path.join(ROOT, "games"))):      # the same slug on another platform with the
         gj2 = os.path.join(ROOT, "games", other, slug, "game.json")    # same file name: keep the dumps apart
@@ -128,6 +138,8 @@ def main():
                 shutil.copyfile(p, os.path.join(ROOT, copy))
             source["patches"].append({"name": os.path.basename(p), "format": kind,
                                       "sha1": hashlib.sha1(pdata).hexdigest(), "copy": copy, "layout": used})
+    elif came_as:
+        open(dst, "wb").write(data)
     elif os.path.abspath(a.rom) != os.path.abspath(dst):
         shutil.copyfile(a.rom, dst)
 
@@ -160,6 +172,10 @@ def main():
         if dump:
             source = {"note": "%s was made from the files below (the dump as Redump lists it) with chdman "
                               "createcd; only the CHD is played and kept in the vault." % rom_rel, "dump": dump}
+        if came_as:
+            source = dict(source or {}, converted_from=dict(
+                came_as, note="the file given was in %s byte order; %s holds it in the cartridge's own order (.z64)"
+                % (came_as["byte_order"], rom_rel if not applied else source["base_copy"])))
         if source:
             meta["source"] = source
         json.dump(meta, open(gj, "w", encoding="utf-8"), indent=2, ensure_ascii=False)

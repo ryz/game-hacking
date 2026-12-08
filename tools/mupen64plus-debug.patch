@@ -1,0 +1,283 @@
+diff --git a/custom/mupen64plus-core/plugin/audio_libretro/audio_backend_libretro.c b/custom/mupen64plus-core/plugin/audio_libretro/audio_backend_libretro.c
+index 15a490f..f501907 100644
+--- a/custom/mupen64plus-core/plugin/audio_libretro/audio_backend_libretro.c
++++ b/custom/mupen64plus-core/plugin/audio_libretro/audio_backend_libretro.c
+@@ -266,6 +266,11 @@ void set_audio_format_via_libretro(void* user_data,
+ 
+ static void aiLenChanged(void* user_data, const void* buffer, size_t size)
+ {
++   /* game-hacking (tools/mupen64plus-debug.patch): no audio is produced. This function swapped the samples in
++    * place, in the game's own RAM, and crashed in the resampler when a program played a sample before it had
++    * set a rate (PeterLemon's LongShot sound test). The audio interface itself is emulated as before. */
++   if (1)
++      return;
+    uint32_t i;
+    int16_t *out      = NULL;
+    int16_t *raw_data = (int16_t*)buffer;
+diff --git a/custom/mupen64plus-core/plugin/emulate_game_controller_via_libretro.c b/custom/mupen64plus-core/plugin/emulate_game_controller_via_libretro.c
+index 8a132d4..f11b0e9 100644
+--- a/custom/mupen64plus-core/plugin/emulate_game_controller_via_libretro.c
++++ b/custom/mupen64plus-core/plugin/emulate_game_controller_via_libretro.c
+@@ -308,8 +308,26 @@ static void inputGetKeys_reuse(int16_t analogX, int16_t analogY, int Control, BU
+    }
+ }
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): the frontend sets what each controller answers, as the
++ * BUTTONS word (bits 0-7: D-pad right left down up, Start, Z, B, A; 8-13: C right left down up, R, L; 16-23 the
++ * stick's X, 24-31 its Y, signed), so every button and any stick position is reachable without RetroPad
++ * mappings, dead zones or scaling. */
++static int      gamedb_pad_on;
++static uint32_t gamedb_pad_value[4];
++
++RETRO_API void retro_gamedb_pad(unsigned port, uint32_t value)
++{
++   gamedb_pad_on = 1;
++   gamedb_pad_value[port & 3] = value;
++}
++
+ void inputGetKeys_default( int Control, BUTTONS *Keys )
+ {
++   if (gamedb_pad_on)
++   {
++      Keys->Value = gamedb_pad_value[Control & 3];
++      return;
++   }
+    unsigned i;
+    bool cbuttons_mode = false;
+    int16_t ret        = 0;
+diff --git a/libretro/libretro.c b/libretro/libretro.c
+index 4a9f129..08169e5 100644
+--- a/libretro/libretro.c
++++ b/libretro/libretro.c
+@@ -393,6 +393,12 @@ static void cleanup_global_paths()
+     }
+ }
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): silent logger for frontends without a log interface. */
++static void gamedb_no_log(enum retro_log_level level, const char *fmt, ...)
++{
++    (void)level; (void)fmt;
++}
++
+ static void n64StateCallback(void *Context, m64p_core_param param_type, int new_value)
+ {
+     if(param_type == M64CORE_STATE_LOADCOMPLETE || param_type == M64CORE_STATE_SAVECOMPLETE)
+@@ -711,7 +717,8 @@ void retro_init(void)
+     if (environ_cb(RETRO_ENVIRONMENT_GET_LOG_INTERFACE, &log))
+         log_cb = log.log;
+     else
+-        log_cb = NULL;
++        log_cb = gamedb_no_log;     /* game-hacking: the core calls log_cb unchecked; a frontend without a log
++                                       interface (tools/lrcore.py) crashed in retro_load_game */
+ 
+     if (environ_cb(RETRO_ENVIRONMENT_GET_PERF_INTERFACE, &perf_cb))
+         perf_get_cpu_features_cb = perf_cb.get_cpu_features;
+@@ -2130,6 +2137,9 @@ size_t retro_get_memory_size(unsigned type)
+     return 0;
+ }
+ 
++extern int gamedb_frame_due;      /* game-hacking: main.c, see gen_interrupt */
++extern uint32_t gamedb_last_frame;
++
+ size_t retro_serialize_size (void)
+ {
+     return 16788288 + 1024 + 4 + 4096;
+@@ -2145,6 +2155,13 @@ bool retro_serialize(void *data, size_t size)
+ 
+    savestates_set_job(savestates_job_save, savestates_type_m64p, data);
+ 
++   if (current_rdp_type != RDP_PLUGIN_GLIDEN64)
++   {
++      /* game-hacking: the emulation is parked where a state can be saved (gen_interrupt): no frame is run */
++      savestates_save();
++      return !!retro_savestate_result;
++   }
++
+    if (current_rdp_type == RDP_PLUGIN_GLIDEN64)
+    {
+       if(EnableThreadedRenderer)
+@@ -2178,6 +2195,15 @@ bool retro_unserialize(const void *data, size_t size)
+ 
+    savestates_set_job(savestates_job_load, savestates_type_m64p, data);
+ 
++   if (current_rdp_type != RDP_PLUGIN_GLIDEN64)
++   {
++      /* game-hacking: loaded on the spot; the emulation continues from the state when the next frame is run */
++      savestates_load();
++      gamedb_frame_due = 0;
++      gamedb_last_frame = r4300_cp0_regs(&g_dev.r4300.cp0)[CP0_COUNT_REG];
++      return !!retro_savestate_result;
++   }
++
+    if (current_rdp_type == RDP_PLUGIN_GLIDEN64)
+    {
+       if(EnableThreadedRenderer)
+@@ -2277,6 +2303,47 @@ void retro_cheat_set(unsigned index, bool enabled, const char* codeLine)
+     cheat_set_enabled(&g_cheat_ctx, name, enabled);
+ }
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): memory and program counter for tools/platforms.py.
++ * retro_gamedb_mem: 0 = the cartridge ROM, 1 = SP DMEM + IMEM (0x2000 bytes), both kept as host-order 32-bit
++ * words like the RDRAM; 2 = PIF RAM (64 bytes). Valid once the emulation has started (the first retro_run). */
++
++RETRO_API void *retro_gamedb_mem(unsigned kind, size_t *size)
++{
++    switch (kind)
++    {
++        case 0: *size = g_dev.cart.cart_rom.rom_size; return g_dev.cart.cart_rom.rom;
++        case 1: *size = 0x2000; return g_dev.sp.mem;
++        case 2: *size = 64; return g_dev.pif.ram;
++    }
++    *size = 0;
++    return NULL;
++}
++
++/* The physical address of a mapped (TLB) virtual address, 0 when no entry maps it. No exception is raised. */
++RETRO_API uint32_t retro_gamedb_phys(uint32_t address)
++{
++    const struct tlb* tlb = &g_dev.r4300.cp0.tlb;
++    uint32_t entry = tlb->LUT_r[address >> 12];
++    return entry ? ((entry & UINT32_C(0xFFFFF000)) | (address & UINT32_C(0xFFF))) : 0;
++}
++
++/* Decoded or compiled code in [address, address + size) is thrown away (after a poke that may have patched
++ * instructions), and the CPU core looks its place up again when it goes on: a loop that never leaves its block
++ * would otherwise keep running the old code. Call it between frames only. */
++RETRO_API void retro_gamedb_invalidate(uint32_t address, uint32_t size)
++{
++    struct r4300_core* r4300 = &g_dev.r4300;
++    if (!size || r4300->emumode == EMUMODE_PURE_INTERPRETER)
++        return;
++    invalidate_r4300_cached_code(r4300, address, size);
++    generic_jump_to(r4300, *r4300_pc(r4300));
++}
++
++RETRO_API uint32_t retro_gamedb_pc(void)
++{
++    return *r4300_pc(&g_dev.r4300);
++}
++
+ void retro_return(void)
+ {
+     if(!(current_rdp_type == RDP_PLUGIN_GLIDEN64 && EnableThreadedRenderer))
+diff --git a/mupen64plus-core/src/backends/clock_ctime_plus_delta.c b/mupen64plus-core/src/backends/clock_ctime_plus_delta.c
+index f4b1492..07726bd 100644
+--- a/mupen64plus-core/src/backends/clock_ctime_plus_delta.c
++++ b/mupen64plus-core/src/backends/clock_ctime_plus_delta.c
+@@ -21,11 +21,23 @@
+ 
+ #include "clock_ctime_plus_delta.h"
+ 
++#include <stdint.h>
+ #include <time.h>
+ 
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): the cartridge clocks follow the time the frontend sets
++ * (microseconds since 1970), not the host's clock: the same route reads the same date on every run. */
++static int64_t gamedb_time_usec = -1;
++
++__attribute__((visibility("default"))) void retro_gamedb_set_time(int64_t usec)
++{
++    gamedb_time_usec = usec;
++}
++
+ time_t ctime_plus_delta_get_time(void* clock)
+ {
++    if (gamedb_time_usec >= 0)
++        return (time_t)(gamedb_time_usec / 1000000);
+     time_t user_delta = (clock == NULL)
+         ? 0
+         : *(time_t*)clock;
+diff --git a/mupen64plus-core/src/device/r4300/interrupt.c b/mupen64plus-core/src/device/r4300/interrupt.c
+index 9c81a18..3c2cca2 100644
+--- a/mupen64plus-core/src/device/r4300/interrupt.c
++++ b/mupen64plus-core/src/device/r4300/interrupt.c
+@@ -532,7 +532,24 @@ static void call_interrupt_handler(const struct cp0* cp0, size_t index)
+     handler->callback(handler->opaque);
+ }
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): a frame ends (control returns to the frontend) after the vertical
++ * interrupt's handler has finished and the machine is in a state a savestate can hold, the point where the core
++ * itself saves states. The core returned from inside the handler, so retro_serialize and retro_unserialize had to
++ * run the machine on to the next such point: a savestate cost a hidden frame. Now they work on the spot.
++ * A program that has not switched the video interface on gets no vertical interrupts, and retro_run never
++ * returned: there a frame ends at the first interrupt after a frame's length of time (gamedb_frame_end). */
++int gamedb_frame_end(struct r4300_core* r4300);
++void retro_return(void);
++static void gen_interrupt_inner(struct r4300_core* r4300);
++
+ void gen_interrupt(struct r4300_core* r4300)
++{
++    gen_interrupt_inner(r4300);
++    if (!r4300->cp0.interrupt_unsafe_state && gamedb_frame_end(r4300))
++        retro_return();
++}
++
++static void gen_interrupt_inner(struct r4300_core* r4300)
+ {
+     uint32_t* cp0_regs = r4300_cp0_regs(&r4300->cp0);
+     unsigned int* cp0_next_interrupt = r4300_cp0_next_interrupt(&r4300->cp0);
+diff --git a/mupen64plus-core/src/main/main.c b/mupen64plus-core/src/main/main.c
+index 620f4ce..55d6747 100644
+--- a/mupen64plus-core/src/main/main.c
++++ b/mupen64plus-core/src/main/main.c
+@@ -812,6 +812,26 @@ static void pause_loop(void)
+     }
+ }
+ 
++/* game-hacking (tools/mupen64plus-debug.patch): see gen_interrupt. gamedb_frame_due: a vertical interrupt has
++ * happened. gamedb_last_frame: the Count register when the last frame ended (set again when a state is loaded;
++ * states are only saved and loaded at a frame's end, so a loaded state continues like the run that saved it). */
++int gamedb_frame_due;
++uint32_t gamedb_last_frame;
++
++int gamedb_frame_end(struct r4300_core* r4300)
++{
++    uint32_t count = r4300_cp0_regs(&r4300->cp0)[CP0_COUNT_REG];
++    if (!gamedb_frame_due)
++    {
++        if (get_event(&r4300->cp0.q, VI_INT) != NULL
++            || count - gamedb_last_frame < g_dev.vi.clock / g_dev.vi.expected_refresh_rate)
++            return 0;
++    }
++    gamedb_frame_due = 0;
++    gamedb_last_frame = count;
++    return 1;
++}
++
+ /* called on vertical interrupt.
+  * Allow the core to perform various things */
+ void new_vi(void)
+@@ -826,7 +846,9 @@ void new_vi(void)
+     main_check_inputs();
+ 
+     netplay_check_sync(&g_dev.r4300.cp0);
+-    retro_return();
++    /* game-hacking (tools/mupen64plus-debug.patch): do not hand control back to the frontend here, in the
++     * middle of the vertical interrupt's handler: gen_interrupt does it once the handler is done. */
++    gamedb_frame_due = 1;
+ }
+ 
+ static void main_switch_pak(int control_id)
+@@ -1411,7 +1433,7 @@ m64p_error main_run(void)
+     }
+ 
+     /* Seed MPK ID gen using current time */
+-    uint64_t mpk_seed = !netplay_is_init() ? (uint64_t)time(NULL) : 0;
++    uint64_t mpk_seed = 0;      /* game-hacking: was the host's time (the serial of a newly formatted Controller Pak) */
+     l_mpk_idgen = xoshiro256pp_seed(mpk_seed);
+ 
+     no_compiled_jump = 0; //ConfigGetParamBool(g_CoreConfig, "NoCompiledJump");
+diff --git a/mupen64plus-core/src/plugin/plugin.c b/mupen64plus-core/src/plugin/plugin.c
+index e0246bb..0a1e947 100644
+--- a/mupen64plus-core/src/plugin/plugin.c
++++ b/mupen64plus-core/src/plugin/plugin.c
+@@ -209,7 +209,7 @@ static void backcompat_setRenderCallbackIntercept(void (*callback)(int))
+ 
+ m64p_error plugin_start_gfx(void)
+ {
+-    printf("plugin_start_gfx\n");
++    /* game-hacking: the core printed "plugin_start_gfx" on stdout here, into the tools' own output */
+ 
+     uint8_t media = g_rom_size == 0 ? 0 : *((uint8_t*)mem_base_u32(g_mem_base, MM_CART_ROM) + (0x3b ^ S8));
+ 

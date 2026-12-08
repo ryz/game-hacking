@@ -2850,8 +2850,316 @@ class Jaguar(Libretro):
         return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
 
 
+# ------------------------------------------------------------------ Nintendo 64 (Mupen64Plus-Next libretro core)
+class N64(Libretro):
+    """Mupen64Plus-Next (libretro core, in-process through tools/lrcore.py) with the software renderer Angrylion
+    Plus and the low-level RSP cxd4: the picture is computed pixel for pixel as the console did, without a GPU.
+    Patched with tools/mupen64plus-debug.patch: a frame ends where a savestate can be taken (saving and loading
+    no longer run a hidden frame), retro_gamedb_pad/mem/phys/pc/invalidate/set_time, no audio output, no host
+    clock. Deterministic, exact savestates (stored zlib-compressed). Cartridges only (.z64, .v64, .n64); 64DD
+    and the Transfer Pak are not set up.
+    Model: REGION[-4mb][-rumble|-nopak][-interp][-raw]. REGION is ntsc (60 Hz) or pal (50 Hz) and must be the
+    cartridge's own (the core takes it from the header). -4mb: no Expansion Pak (default: 8 MiB). Port 1 holds
+    a Controller Pak; -rumble: a Rumble Pak instead; -nopak: nothing. -interp: the cached interpreter instead
+    of the recompiler (slower; for a game the recompiler breaks). -raw: the picture is the game's frame buffer
+    as rendered (usually 320x240), without the video interface's filters; default is the video output.
+    Buttons: a b z start l r, the stick up down left right (full tilt, 80; upNN ... for a partial tilt, NN = 10
+    to 70 in steps of 10), the D-pad dup ddown dleft dright, the C buttons cup cdown cleft cright (port 1).
+    Memory: CPU addresses, big-endian. RAM 80000000-807FFFFF (also A0000000- and a bare offset 000000-7FFFFF),
+    the cartridge B0000000- (read only), SP memory A4000000-A4001FFF, PIF RAM BFC007C0-BFC007FF; an address a
+    TLB entry maps (below 80000000 or from C0000000) is translated. The battery save is the core's whole save
+    memory: EEPROM, four Controller Paks, SRAM, FlashRAM (290 KiB)."""
+    # button -> bit of the BUTTONS word the controller answers with (tools/mupen64plus-debug.patch)
+    PAD = {"dright": 0, "dleft": 1, "ddown": 2, "dup": 3, "start": 4, "z": 5, "b": 6, "a": 7,
+           "cright": 8, "cleft": 9, "cdown": 10, "cup": 11, "r": 12, "l": 13}
+    STICK = {"up": (0, 1), "down": (0, -1), "left": (-1, 0), "right": (1, 0)}
+    FULL = 80                               # the stick's range on a real controller is about -80..80
+    TILT = {d + (str(n) if n != 80 else ""): (x * n, y * n)
+            for d, (x, y) in STICK.items() for n in (10, 20, 30, 40, 50, 60, 70, 80)}
+    keys = set(PAD) | set(TILT)
+    extensions = (".z64", ".v64", ".n64")
+    native_size = (640, 480)
+    emulator = "Mupen64Plus-Next libretro core"
+    SO = os.path.join(HERE, "mupen64plus", "mupen64plus_next_libretro.so")
+    FLAGS = ("4mb", "rumble", "nopak", "interp", "raw")
+    PC_FORMAT = "%08x"
+    ENDIAN = "be"
+    RDRAM = 0x800000
+    SEARCH = [(0x80000000, 0x800000)]
+    EPOCH = 946684800                       # 2000-01-01 00:00:00 UTC (cartridge clocks)
+    STATE = b"GAMEDB-N64-STATE-1\n"
+    SAVE_HELP = ("`.sav` = the core's save memory, 296,960 bytes: EEPROM (2 KiB), four Controller Paks (32 KiB "
+                 "each), SRAM (32 KiB), FlashRAM (128 KiB), in that order. Rename it to the game's `.srm` for "
+                 "RetroArch's Mupen64Plus-Next core; other emulators want the part the game uses as its own "
+                 "file (.eep, .mpk, .sra, .fla).")
+    # country code of the header (3E) -> (region as intake names it, video standard)
+    COUNTRIES = {"J": ("Japan", "ntsc"), "E": ("North America", "ntsc"), "N": ("Canada", "ntsc"),
+                 "P": ("Europe", "pal"), "D": ("Germany", "pal"), "F": ("France", "pal"), "I": ("Italy", "pal"),
+                 "S": ("Spain", "pal"), "U": ("Australia", "pal"), "X": ("Europe", "pal"), "Y": ("Europe", "pal"),
+                 "H": ("Netherlands", "pal"), "W": ("Sweden/Scandinavia", "pal"), "L": ("Gateway 64 (PAL)", "pal"),
+                 "G": ("Gateway 64 (NTSC)", "ntsc"), "B": ("Brazil", "ntsc"), "K": ("Korea", "ntsc"),
+                 "C": ("China", "ntsc"), "A": ("Asia", "ntsc")}
+    ORDERS = {b"\x80\x37\x12\x40": "z64", b"\x37\x80\x40\x12": "v64", b"\x40\x12\x37\x80": "n64"}
+
+    # ---- the cartridge
+    @classmethod
+    def byte_order(cls, data):
+        """z64 (the cartridge's own order, big-endian), v64 (bytes swapped in pairs), n64 (little-endian words),
+        None when the first four bytes are none of them."""
+        return cls.ORDERS.get(bytes(data[:4]))
+
+    @classmethod
+    def normalize(cls, data):
+        """intake: the dump in the cartridge's own byte order (.z64, what No-Intro lists and patches expect),
+        and the order it came in."""
+        order = cls.byte_order(data)
+        if order is None:
+            raise SystemExit("not a Nintendo 64 cartridge dump (the first bytes are %s, not 80371240 in any "
+                             "byte order)" % bytes(data[:4]).hex())
+        if order != "z64":
+            import array
+            if len(data) % 4:
+                data = bytes(data) + b"\x00" * (4 - len(data) % 4)
+            a = array.array("H" if order == "v64" else "I", bytes(data))
+            a.byteswap()
+            data = a.tobytes()
+        return bytes(data), ".z64", order
+
+    @classmethod
+    def identify(cls, data):
+        data, _, order = cls.normalize(data[:0x40])
+        code = data[0x3B:0x3F].decode("ascii", "replace")
+        region, standard = cls.COUNTRIES.get(code[3:], (None, "ntsc"))
+        info = {"platform": "n64", "model": standard, "byte_order": order,
+                "header_title": data[0x20:0x34].decode("shift_jis", "replace").replace("\x00", " ").strip() or None,
+                "game_code": code if code.strip("\x00 ") else None, "version": data[0x3F],
+                "crc1": data[0x10:0x14].hex().upper(), "crc2": data[0x14:0x18].hex().upper(),
+                "entry": data[0x08:0x0C].hex().upper(), "ram_kib": 290}
+        if region:
+            info["region"] = region
+        return info
+
+    @staticmethod
+    def gameshark(code):
+        """'80AAAAAA 00VV' (8-bit write) or '81AAAAAA VVVV' (16-bit) -> (None, 80AAAAAA, bytes), for the gs:
+        token (written every frame, like the device); A0/A1 are the same writes. Conditional (D0-D3), boot
+        (F0/F1), button (88/89) and repeat (50) codes are refused."""
+        c = re.sub(r"[\s:-]", "", code).upper()
+        if not re.fullmatch(r"[0-9A-F]{12}", c):
+            raise ValueError("Nintendo 64 GameShark code must be TTAAAAAA VVVV (12 hex digits): %r" % code)
+        kind, addr, v = c[:2], 0x80000000 | int(c[2:8], 16), int(c[8:], 16)
+        if kind in ("80", "A0") and v <= 0xFF:
+            return None, addr, bytes([v])
+        if kind in ("81", "A1"):
+            return None, addr, v.to_bytes(2, "big")
+        raise ValueError("GameShark %s: only constant writes (80 = 8 bit, 81 = 16 bit) can be held; use "
+                         "freeze:ADDR=HEX for others" % code)
+
+    # ---- running
+    def open(self, rom, model=None, seed=1, turbo=True, sav=None):
+        import ctypes, tempfile
+        import lrcore
+        if not os.path.exists(self.SO):
+            raise SystemExit("%s missing: run sh tools/setup_emu.sh n64" % self.emulator)
+        head = open(rom, "rb").read(0x40)
+        own = self.identify(head)["model"]
+        parts = (model or own).split("-")
+        flags = set(parts[1:])
+        if parts[0] not in ("ntsc", "pal") or not flags <= set(self.FLAGS) or len(flags) != len(parts) - 1 \
+                or {"rumble", "nopak"} <= flags:
+            raise SystemExit("Nintendo 64 model %r unknown (REGION[-4mb][-rumble|-nopak][-interp][-raw]; REGION: "
+                             "ntsc, pal)" % model)
+        if parts[0] != own:
+            raise SystemExit("this cartridge is %s; the model is %s (game.json \"model\": %s)" % (
+                own, model, "-".join([own] + parts[1:])))
+        self.raw = "raw" in flags
+        # fixed setup: the console as it was. One renderer thread: the tools run several games side by side.
+        options = {"mupen64plus-rdp-plugin": "angrylion", "mupen64plus-rsp-plugin": "cxd4",
+                   "mupen64plus-cpucore": "cached_interpreter" if "interp" in flags else "dynamic_recompiler",
+                   "mupen64plus-angrylion-vioverlay": "Unfiltered" if self.raw else "Filtered",
+                   "mupen64plus-angrylion-sync": "High", "mupen64plus-angrylion-multithread": "1",
+                   "mupen64plus-angrylion-overscan": "disabled", "mupen64plus-FrameDuping": "False",
+                   "mupen64plus-Framerate": "Original", "mupen64plus-virefresh": "Auto",
+                   "mupen64plus-ForceDisableExtraMem": "True" if "4mb" in flags else "False",
+                   "mupen64plus-IgnoreTLBExceptions": "False", "mupen64plus-CountPerOp": "0",
+                   "mupen64plus-CountPerOpDenomPot": "0",
+                   "mupen64plus-pak1": "rumble" if "rumble" in flags else "none" if "nopak" in flags else "memory",
+                   "mupen64plus-pak2": "none", "mupen64plus-pak3": "none", "mupen64plus-pak4": "none"}
+        self.tmp = tempfile.mkdtemp(prefix="gamedb-core")
+        self.c = lrcore.Core(self.SO, os.path.abspath(rom), system_dir=self.tmp, save_dir=self.tmp,
+                             options=options, defaults=True, av_info=True, epoch=self.EPOCH,
+                             frame_usec=20000 if own == "pal" else 16667, private=True)
+        L = self.c.L
+        L.retro_gamedb_pad.restype, L.retro_gamedb_pad.argtypes = None, [ctypes.c_uint, ctypes.c_uint32]
+        L.retro_gamedb_mem.restype = ctypes.c_void_p
+        L.retro_gamedb_mem.argtypes = [ctypes.c_uint, ctypes.POINTER(ctypes.c_size_t)]
+        L.retro_gamedb_phys.restype, L.retro_gamedb_phys.argtypes = ctypes.c_uint32, [ctypes.c_uint32]
+        L.retro_gamedb_invalidate.restype = None
+        L.retro_gamedb_invalidate.argtypes = [ctypes.c_uint32, ctypes.c_uint32]
+        L.retro_gamedb_pc.restype = ctypes.c_uint32
+        for port in (1, 2, 3):
+            L.retro_set_controller_port_device(port, 0)         # RETRO_DEVICE_NONE: one controller, in port 1
+        ram = self.c.memory(lrcore.MEM_SAVE_RAM)
+        self._blank = bytes(ram)                                # as the core formats it: nothing saved yet
+        if sav:
+            data = open(sav, "rb").read()
+            if len(data) != len(ram):
+                raise SystemExit("%s is %d bytes; the save memory is %d (EEPROM, four Controller Paks, SRAM, "
+                                 "FlashRAM: the .srm of RetroArch's Mupen64Plus-Next)" % (sav, len(data), len(ram)))
+            ctypes.memmove(ram, data, len(data))
+        self.c.size = (320, 240) if self.raw else (640, 576 if own == "pal" else 480)
+        self._search = self._base = None
+        self.input([])
+        # Power-on is the first frame's end: the core starts its emulation inside the first frame, and only
+        # there can a savestate be taken. (No picture yet: the boot code is still running.)
+        self.c.run(1)
+        self._mem = {}                                          # the machine exists once its emulation runs
+        for kind, name in ((0, "rom"), (1, "sp"), (2, "pif")):
+            n = ctypes.c_size_t()
+            ptr = L.retro_gamedb_mem(kind, ctypes.byref(n))
+            self._mem[name] = (ctypes.c_ubyte * n.value).from_address(ptr) if ptr and n.value else None
+        return self
+
+    def input(self, keys):
+        value, x, y = 0, 0, 0
+        for k in keys:
+            if k in self.PAD:
+                value |= 1 << self.PAD[k]
+            else:
+                x, y = x + self.TILT[k][0], y + self.TILT[k][1]
+        x, y = max(-self.FULL, min(self.FULL, x)), max(-self.FULL, min(self.FULL, y))
+        self.c.L.retro_gamedb_pad(0, value | (x & 0xFF) << 16 | (y & 0xFF) << 24)
+
+    def image(self):
+        """The core's frame; a progressive frame (240 or 288 lines for 640 columns) with every line twice: the
+        video output has pixels twice as wide as high, and a television shows it 4:3."""
+        im = self.c.image()
+        if im.height * 2 <= im.width:
+            im = im.resize((im.width, im.height * 2), 0)        # 0 = Image.NEAREST
+        return im
+
+    def save_state(self, path):
+        import struct
+        open(os.path.abspath(path), "wb").write(
+            self.STATE + struct.pack("<q", self.c.clock) + zlib.compress(self.c.serialize(), 1))
+
+    def load_state(self, path):
+        import struct
+        data = open(os.path.abspath(path), "rb").read()
+        if not data.startswith(self.STATE):
+            raise RuntimeError("not a Nintendo 64 savestate of this tool version (delete work/cache): %s" % path)
+        n = len(self.STATE)
+        self.c.clock = struct.unpack("<q", data[n:n + 8])[0]    # the cartridge clock goes on from the state's time
+        self.c.unserialize(zlib.decompress(data[n + 8:]))
+
+    def battery(self, size):
+        """The core's whole save memory; empty while it is as the core formatted it at power-on (nothing was
+        saved in the game)."""
+        import lrcore
+        data = bytes(self.c.memory(lrcore.MEM_SAVE_RAM))
+        return b"" if data == self._blank else data
+
+    # ---- memory
+    def _where(self, addr):
+        """(memory, offset, words, physical address) of a CPU address. words: True = RAM the core keeps as
+        host-order 32-bit words, None = the cartridge (kept the same way, read only), False = plain bytes."""
+        import lrcore
+        addr &= 0xFFFFFFFF
+        if 0x00800000 <= addr < 0x80000000 or addr >= 0xC0000000:
+            mapped = self.c.L.retro_gamedb_phys(addr)           # TLB
+            if not mapped:
+                raise ValueError("%08X is not mapped (no TLB entry)" % addr)
+            addr = mapped
+        phys = addr & 0x1FFFFFFF
+        if phys < self.RDRAM:
+            return self.c.memory(lrcore.MEM_SYSTEM_RAM), phys, True, phys
+        if 0x04000000 <= phys < 0x04002000:
+            return self._mem["sp"], phys - 0x04000000, True, phys
+        rom = self._mem["rom"]
+        if rom is not None and 0x10000000 <= phys < 0x10000000 + len(rom):
+            return rom, phys - 0x10000000, None, phys
+        if 0x1FC007C0 <= phys < 0x1FC00800:
+            return self._mem["pif"], phys - 0x1FC007C0, False, phys
+        raise ValueError("%08X cannot be read (RAM 80000000-807FFFFF, cartridge B0000000-, SP memory A4000000-, "
+                         "PIF RAM BFC007C0-; hardware registers are not peeked)" % addr)
+
+    @staticmethod
+    def _words(mem, off, n):
+        """n bytes at off of a memory the core keeps as host-order 32-bit words, in the console's byte order."""
+        import array
+        lo, hi = off & ~3, (off + n + 3) & ~3
+        a = array.array("I", bytes(mem[lo:hi]))
+        if sys.byteorder == "little":
+            a.byteswap()
+        return a.tobytes()[off - lo:off - lo + n]
+
+    def peek(self, addr, n, bank=None):
+        if bank is not None:
+            raise NotImplementedError("peek reads the CPU address space only (no bank argument)")
+        out = bytearray()
+        while n > 0:
+            mem, off, words, _ = self._where(addr)
+            m = min(n, len(mem) - off, 0x1000 - (addr & 0xFFF))     # a page at a time: TLB pages map apart
+            out += bytes(mem[off:off + m]) if words is False else self._words(mem, off, m)
+            addr, n = addr + m, n - m
+        return bytes(out)
+
+    def poke(self, addr, data):
+        swap = 3 if sys.byteorder == "little" else 0
+        for i, b in enumerate(bytes(data)):
+            mem, off, words, phys = self._where(addr + i)
+            if not words:
+                raise ValueError("%08X is not RAM (the cartridge and the PIF are read only)" % (addr + i))
+            mem[off ^ swap] = b
+            if phys < self.RDRAM and (i == 0 or not phys & 3):
+                # decoded or compiled code of the word written to is thrown away: a poke may patch instructions
+                for base in {0x80000000 | phys, 0xA0000000 | phys, (addr + i) & 0xFFFFFFFF}:
+                    self.c.L.retro_gamedb_invalidate(base & ~3, 4)
+
+    # ---- RAM search over 8 MiB: snapshots stay bytes, the candidates an array of offsets (a dict per address,
+    # as the shared code keeps, would take about a gigabyte)
+    def _ram(self):
+        import lrcore
+        return self._words(self.c.memory(lrcore.MEM_SYSTEM_RAM), 0, self.RDRAM)
+
+    def ram_search(self, expr, wide=False, max_results=64):
+        import array
+        if not re.fullmatch(r"[\s\w+\-*/%<>=!&|^()~]+", expr) or "__" in expr:
+            raise ValueError("search expression may only use new, old, numbers and operators: %r" % expr)
+        code = compile(expr, "<search>", "eval")
+        now = self._ram()
+        if self._search is None or self._search[0] != wide:
+            self._search = (wide, self._base or now, None)
+        _, old, cand = self._search
+        size = self.RDRAM - (1 if wide else 0)
+        seen, keep = {}, array.array("I")
+        if wide:
+            value = lambda d, i: d[i] << 8 | d[i + 1]
+        else:
+            value = lambda d, i: d[i]
+        for i in (range(size) if cand is None else cand):
+            if i >= size:
+                continue
+            pair = (value(now, i), value(old, i))
+            hit = seen.get(pair)
+            if hit is None:
+                hit = seen[pair] = bool(eval(code, {"__builtins__": {}}, {"new": pair[0], "old": pair[1]}))
+            if hit:
+                keep.append(i)
+        self._search = (wide, now, keep)
+        rows = [{"addr": self.PC_FORMAT % (0x80000000 + i), "value": value(now, i)} for i in keep[:max_results]]
+        return {"count": len(keep), "results": rows}
+
+    def ram_search_reset(self):
+        """Start a new search from the RAM as it is now (the next find compares against this)."""
+        self._search, self._base = None, self._ram()
+
+    def regs(self):
+        return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
+
+
 PLATFORMS = {"gb": GameBoy, "gbc": GameBoy, "nes": Nes, "snes": Snes, "sms": Sms, "md": MegaDrive, "dos": Dos, "apple2": Apple2,
-             "amiga": Amiga, "c64": C64, "ps1": Ps1, "jaguar": Jaguar}
+             "amiga": Amiga, "c64": C64, "ps1": Ps1, "jaguar": Jaguar, "n64": N64}
 
 
 def backend(platform):

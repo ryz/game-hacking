@@ -8,6 +8,9 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| MIPS disassembler for N64 games (`tools/dismips.py SLUG ADDR [N]`, `--xref`; capstone has MIPS64 big-endian) | 1 | coordinator 2026-12-08 (N64 backend; `dis68k.py` is the model) |
+| N64 `sav:` takes a bare `.eep` / `.sra` / `.fla` / `.mpk` from another emulator (placed into the 296,960-byte save memory by size and the game's chip) | 1 | coordinator 2026-12-08 (N64 backend) |
+| Driver clock kept in the savestates of the other libretro backends (N64 does it); matters only for games with a real-time clock | 1 | coordinator 2026-12-08 (observation, no game affected so far) |
 | `play.py` warns when a movement input leaves the watched position unchanged (lost inputs after a room change, frozen character after a warp) | 1 | Legend of Zelda NES scout 2026-12-02 |
 | `preview.py --thumb N`: sheet of all frames scaled 1/N with labels (surveys of 100+ warp routes) | 1 | Legend of Zelda NES capture 2026-12-02 (montage written by hand three times) |
 | `shoot.py --verify` without the work set's pictures (deleted `work/shots/...`) says "no reference, use --published" instead of MISMATCH for every shot | 1 | coordinator 2026-12-02 (Silent Hill: 0/98 "mismatch" after deleting the work set; 98/98 with --published) |

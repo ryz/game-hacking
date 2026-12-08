@@ -48,7 +48,17 @@
 #   nugget     PCSX-Redux's MIPS tree, for OpenBIOS (free PlayStation BIOS: the ps1 tests and the -openbios
 #              models; games use the real BIOS in rom/bios/). Needs a MIPS cross compiler; the ps1 target also
 #              installs chdman (mame-tools: .cue/.bin to CHD in tools/intake.py) and the compiler with apt.
-# sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64|ps1|jaguar]   (default: all)
+#   mupen64plus  Mupen64Plus-Next as a libretro core (same driver), run with the software renderer Angrylion Plus
+#              and the low-level RSP cxd4 (no GPU needed; the core still links against libGL: the n64 target
+#              installs libgl-dev with apt when the headers are missing; nasm is needed for the recompiler).
+#              Backend for n64 (a game = a .z64/.v64/.n64 cartridge dump).
+#              tools/mupen64plus-debug.patch: a frame ends where a savestate can be taken, so saving and loading
+#              a state no longer emulate a hidden frame and a loaded state continues exactly like the run that
+#              made it; a program without video output still ends its frames; retro_gamedb_pad (buttons and
+#              stick set directly), retro_gamedb_mem/phys/pc/invalidate, retro_gamedb_set_time (cartridge
+#              clocks follow the driver, not the host); no audio output (it swapped samples in the game's RAM
+#              and could crash); a silent fallback logger (the core crashed without a frontend log interface).
+# sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64|ps1|jaguar|n64]   (default: all)
 set -e
 cd "$(dirname "$0")"
 want=${1:-all}
@@ -160,4 +170,19 @@ if [ "$want" = all ] || [ "$want" = jaguar ]; then
   fi
   make -C virtualjaguar -j"$(nproc 2>/dev/null || echo 2)"
   python3 -c "import capstone" 2>/dev/null || pip install -q capstone   # tools/dis68k.py
+fi
+if [ "$want" = all ] || [ "$want" = n64 ]; then
+  need=""
+  [ -e /usr/include/GL/gl.h ] || need="$need libgl-dev"
+  command -v nasm >/dev/null 2>&1 || need="$need nasm"
+  if [ -n "$need" ]; then
+    apt-get install -y $need >/dev/null || { apt-get update -q >/dev/null && apt-get install -y $need >/dev/null; }
+  fi
+  if [ ! -d mupen64plus ]; then
+    mkdir mupen64plus
+    (cd mupen64plus && git init -q && git remote add origin https://github.com/libretro/mupen64plus-libretro-nx.git &&
+      git fetch -q --depth 1 origin 8623e490a8773fcb6c10f424cebbdb0ac44e88ea && git checkout -q FETCH_HEAD &&
+      git apply ../mupen64plus-debug.patch)
+  fi
+  make -C mupen64plus HAVE_THR_AL=1 LLE=1 -j"$(nproc 2>/dev/null || echo 2)"
 fi

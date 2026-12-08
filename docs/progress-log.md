@@ -2,6 +2,29 @@
 
 Append-only, newest first.
 
+## 2026-12-08 - Nintendo 64 backend (twelfth platform)
+- Owner's request: set up an N64 emulator. `sh tools/setup_emu.sh n64` builds Mupen64Plus-Next (libretro, pinned
+  commit 8623e49) with Angrylion Plus (software RDP, pixel-accurate, no GPU) and the low-level RSP cxd4; about
+  80 s; installs `libgl-dev` and `nasm` when missing. `tools/platforms.py` class `N64`; notes: `docs/emulator/n64.md`.
+- `tools/mupen64plus-debug.patch`: frames end at a safe point after the vertical interrupt's handler (savestates
+  no longer run a hidden frame: save and load act on the spot and a loaded state continues exactly); frames for
+  programs that never enable video (the core hung); direct pad and stick input; memory pointers, TLB translation
+  and code invalidation for peek/poke; cartridge clock from the driver's clock; fixed Controller Pak serial; audio
+  output off (it crashed and wrote into game RAM); silent logger.
+- Models `ntsc|pal[-4mb][-rumble|-nopak][-interp][-raw]`. Default picture: the video output, 640x480 (PAL 640x576,
+  240/288-line pictures row-doubled); `-raw` gives the frame buffer (320x237). Default CPU: the recompiler
+  (bit-identical to the cached interpreter on everything tried). One renderer thread.
+- `tools/intake.py`: `.v64` and `.n64` dumps are stored as `.z64` (`source.converted_from` keeps the original's
+  name and SHA-1), so hashes match No-Intro and patches apply. `.gitignore`: `*.z64`, `*.v64`, `*.n64`.
+- Tests: `tests/make_n64_rom.py` (hand-assembled test cartridge) and `test_n64_identify`, `test_n64_backend`,
+  `test_n64_pipeline` (102 tests in all). Also run by hand, not committed: Goose64 (libultra 3D homebrew, about 70
+  frames per second, four at once about the same each) and three PeterLemon programs; straight run, save-and-
+  continue and load in a fresh process gave identical RAM and pictures.
+- Open: no commercial game has run (none was supplied): the first registered game is the real test. Not set up:
+  64DD, Transfer Pak, ports 2-4, bare `.eep`/`.sra`/`.fla`/`.mpk` saves, a MIPS disassembler (backlog).
+- Observation: the other libretro backends do not put the driver's clock into their savestates (N64 does); a
+  game with a real-time clock could differ after a state load there. Not checked on any game.
+
 ## 2026-12-02 - Questron (Apple II) to the ending; basicvars.py; vault filled
 - Questron II upload was the IIgs version (not supported); the owner supplied Questron (1984) instead. Scout and
   capture: `start` 30 (honest), `main` 111 to the ending and credits; the game is Applesoft BASIC, the endgame

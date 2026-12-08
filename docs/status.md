@@ -25,6 +25,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `c64` | VICE x64sc libretro core | 21 s | a D64/G64 (or a ZIP of them), PRG/T64, TAP or CRT | second drive, audio, paddles/mouse/light pen; G64, D71/D81, tapes and cartridges untested; first game Phantasie (2026-11-21) | [c64.md](emulator/c64.md) |
 | `ps1` | Beetle PSX libretro core, software renderer (+ OpenBIOS for tests) | 3 min | a CHD disc image (intake converts .cue/.bin); the region's real BIOS in `rom/bios/` | multi-disc, analog pad, port 2, memory card 2, `.pbp`/`.iso`/`.m3u`, `--patch` on discs; discs over 100 MB do not fit the vault; no game registered yet (backend 2026-11-26) | [ps1.md](emulator/ps1.md) |
 | `jaguar` | Virtual Jaguar libretro core (boot ROMs built in) | 41 s | a `.j64` / `.jag` cartridge | Jaguar CD, port 2 and other controllers, cheat codes; no game registered yet (backend 2026-11-27) | [jaguar.md](emulator/jaguar.md) |
+| `n64` | Mupen64Plus-Next libretro core, software renderer Angrylion Plus + low-level RSP cxd4 (needs libgl-dev, nasm: installed by the target) | 80 s | a `.z64` / `.v64` / `.n64` cartridge (stored as `.z64`) | 64DD, Transfer Pak, ports 2-4, bare `.eep`/`.sra`/`.fla`/`.mpk` saves, MIPS disassembler; **no commercial game run yet**, no game registered (backend 2026-12-08) | [n64.md](emulator/n64.md) |
 
 ## Tools
 | Tool | State |
@@ -42,7 +43,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `dis6502.py` | 6502 disassembler for NES games |
 | `dis68k.py` | 68000 disassembler for Mega Drive and Jaguar games (capstone) |
 
-Tests: `python3 -m pytest -q tests` (85, on generated test ROMs, disks and a test disc for all eleven platforms; a platform's
+Tests: `python3 -m pytest -q tests` (102, on generated test ROMs, disks and a test disc for all twelve platforms; a platform's
 tests are skipped when its emulator is not built).
 
 **Published sets re-verified with the 2026-11-20 tools** (chained checkpoint builds, parallel replays), each

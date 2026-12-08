@@ -29,6 +29,9 @@
 *.chd
 *.j64
 *.jag
+*.z64
+*.v64
+*.n64
 *.cue
 *.pbp
 *.mcr
@@ -48,6 +51,7 @@ work/
 **/tools/beetle-psx/
 **/tools/nugget/
 **/tools/virtualjaguar/
+**/tools/mupen64plus/
 __pycache__/
 *.bps
 *.ips

@@ -2262,3 +2262,207 @@ def test_jaguar_pipeline(jag_selftest):
     out = run("tools/dis68k.py", JAG_SLUG, "--route", "@ready,poke:100200=4E71", "100200", "1")   # live DRAM
     assert out.startswith("100200") and "nop" in out
     assert "move.w   d0, $f14000.l" in run("tools/dis68k.py", JAG_SLUG, "802026", "1")        # the cartridge
+
+
+# ------------------------------------------------------------------ Nintendo 64 (Mupen64Plus-Next libretro core)
+N64_SLUG = "zz-selftest-n64"
+
+
+@pytest.fixture
+def n64_selftest(tmp_path):
+    if not os.path.exists(platforms.N64.SO):
+        pytest.skip("Mupen64Plus-Next core not built (sh tools/setup_emu.sh n64)")
+    sys.path.insert(0, os.path.dirname(__file__))
+    import make_n64_rom
+    rom = tmp_path / "t.z64"
+    rom.write_bytes(make_n64_rom.build())
+    yield rom
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "play.py"), "--name", N64_SLUG, "stop"],
+                   capture_output=True)
+    for sub in ("games/n64", "work/shots/n64", "work/cache/n64", "work/intake/n64", "work/play"):
+        shutil.rmtree(os.path.join(ROOT, sub, N64_SLUG), ignore_errors=True)
+    if os.path.exists(os.path.join(ROOT, "rom", N64_SLUG + ".z64")):
+        os.remove(os.path.join(ROOT, "rom", N64_SLUG + ".z64"))
+    if os.path.isdir(os.path.join(ROOT, "games", "n64")) and not os.listdir(os.path.join(ROOT, "games", "n64")):
+        os.rmdir(os.path.join(ROOT, "games", "n64"))
+
+
+def _n64_orders(rom):
+    """The same dump as .v64 (bytes swapped in pairs) and as .n64 (little-endian words)."""
+    import array
+    v, n = array.array("H", rom), array.array("I", rom)
+    v.byteswap()
+    n.byteswap()
+    return v.tobytes(), n.tobytes()
+
+
+def test_n64_identify():
+    sys.path.insert(0, os.path.dirname(__file__))
+    import make_n64_rom
+    rom = make_n64_rom.build()
+    h = platforms.N64.identify(rom)
+    assert h["platform"] == "n64" and h["model"] == "ntsc" and h["region"] == "North America"
+    assert h["header_title"] == "GAMEDB TEST" and h["game_code"] == "NGTE" and h["byte_order"] == "z64"
+    assert h["entry"] == "80000400" and h["ram_kib"] == 290
+    v64, n64 = _n64_orders(rom)
+    for data, order in ((v64, "v64"), (n64, "n64")):
+        assert data[:4] != rom[:4]
+        h = platforms.N64.identify(data)
+        assert h["byte_order"] == order and h["header_title"] == "GAMEDB TEST" and h["game_code"] == "NGTE"
+        assert platforms.N64.normalize(data) == (rom, ".z64", order)
+    assert platforms.N64.normalize(rom) == (rom, ".z64", "z64")
+    with pytest.raises(SystemExit):
+        platforms.N64.normalize(b"\x00" * 64)
+    pal, jp = platforms.N64.identify(make_n64_rom.build(b"P")), platforms.N64.identify(make_n64_rom.build(b"J"))
+    assert pal["model"] == "pal" and pal["region"] == "Europe" and jp["model"] == "ntsc" and jp["region"] == "Japan"
+    for ext in ("z64", "V64", "n64"):
+        assert platforms.by_extension("x/GAME." + ext)[0] == "n64"
+    assert {"a", "b", "z", "start", "l", "r", "up", "left40", "dup", "cdown"} <= platforms.N64.keys
+    assert "up80" not in platforms.N64.keys and "up5" not in platforms.N64.keys
+    assert platforms.N64.gameshark("8033B21E 0008") == (None, 0x8033B21E, b"\x08")
+    assert platforms.N64.gameshark("8133B176 FFFF") == (None, 0x8033B176, b"\xff\xff")
+    with pytest.raises(ValueError):
+        platforms.N64.gameshark("D033AFA1 0020")
+
+
+def test_n64_backend(n64_selftest, tmp_path):
+    from PIL import Image
+    import io
+    sys.path.insert(0, os.path.dirname(__file__))
+    import make_n64_rom
+    img = lambda x: Image.open(io.BytesIO(x.screen())).convert("RGB")
+    frames = lambda x: int.from_bytes(x.peek(0x80100000, 4), "big")
+    e = platforms.backend("n64").open(str(n64_selftest))
+    try:
+        assert frames(e) == 0 and img(e).size == (640, 480) and img(e).getbbox() is None     # power-on: black
+        e.frames(30)
+        assert frames(e) == 30                                                     # one count per frame
+        assert img(e).size == (640, 480) and img(e).getpixel((320, 240)) == (0, 0, 248)
+        assert img(e).getpixel((320, 100)) == img(e).getpixel((320, 101))          # 240 lines, each twice
+        assert e.peek(0xB0010000, 4) == b"N64!" and e.peek(0xB0000000, 4) == b"\x80\x37\x12\x40"
+        assert e.peek(0xB0000020, 11) == b"GAMEDB TEST" and e.peek(0x80100001, 3) == b"\x00\x00\x1e"
+        assert e.peek(0x100000, 4) == e.peek(0xA0100000, 4) == b"\x00\x00\x00\x1e"   # the same RAM three ways
+        assert e.peek(0xA4000040, 4) == e.peek(0xB0000040, 4)                      # the boot stub in SP memory
+        assert 0x80000400 <= int(e.regs()["pc"], 16) < 0x80000600
+        for key, bit in sorted(platforms.N64.PAD.items(), key=lambda kv: kv[1]):   # every button
+            e.input([key])
+            e.frames(2)
+            word = 1 << (bit + 8 if bit < 8 else bit - 8)                          # as the controller sends them
+            assert e.peek(0x80100004, 4) == (word << 16).to_bytes(4, "big"), key
+        for keys, x, y in ((["up"], 0, 80), (["down"], 0, -80), (["left"], -80, 0), (["right"], 80, 0),
+                           (["up40"], 0, 40), (["left10", "down70"], -10, -70), (["up", "up40"], 0, 80),
+                           (["left", "right"], 0, 0)):
+            e.input(keys)
+            e.frames(2)
+            assert e.peek(0x80100004, 4) == bytes([0, 0, x & 0xFF, y & 0xFF]), keys
+        e.input(["a", "right30"])
+        e.frames(2)
+        assert img(e).getpixel((320, 240)) == (248, 0, 0) and e.peek(0x80100004, 4) == b"\x80\x00\x1e\x00"
+        e.input([])
+        e.frames(2)
+        assert e.peek(0x80100004, 8) == b"\x00\x00\x00\x00\x00\x00\xff\x3f"
+        before, st = frames(e), str(tmp_path / "a.state")
+        e.save_state(st)
+        assert frames(e) == before and os.path.getsize(st) < 1 << 20              # no hidden frame; compressed
+        e.input(["b"]); e.frames(20); e.input([]); e.frames(20)
+        pic, ram = e.screen(), e.peek(0x80000000, 0x800000)
+        e.load_state(st)
+        assert frames(e) == before                                                # loading runs nothing either
+        e.input(["b"]); e.frames(20); e.input([]); e.frames(20)
+        assert e.screen() == pic and e.peek(0x80000000, 0x800000) == ram          # the same route: the same frames
+        e.ram_search("new == old")
+        e.frames(3)
+        assert "80100003" in [x["addr"] for x in e.ram_search("new == old + 3")["results"]]
+        e.poke(0x80100100, b"\x12\x34")
+        e.ram_search_reset()
+        e.poke(0x80100100, b"\x12\x35")
+        assert "80100100" in [x["addr"] for x in e.ram_search("new == old + 1", wide=True)["results"]]   # big-endian
+        code = e.peek(0x80000400, 0x200)
+        at = 0x80000400 + code.index(bytes.fromhex("25080001"))                   # addiu t0,t0,1: frames += 1
+        e.poke(at, bytes.fromhex("25080002"))                                     # patched code is run at once
+        before = frames(e)
+        e.frames(5)
+        assert frames(e) == before + 10
+        e.poke(0xA4001000, b"\x56")
+        assert e.peek(0xA4001000, 1) == b"\x56"                                   # SP memory
+        with pytest.raises(ValueError):
+            e.poke(0xB0010000, b"\x00")                                           # cartridge ROM
+        with pytest.raises(ValueError):
+            e.peek(0xA4400000, 4)                                                 # a hardware register
+        with pytest.raises(ValueError):
+            e.peek(0x7F000000, 4)                                                 # nothing mapped there
+        assert e.peek(0x8010000C, 4) == b"\x12\x34\x56\x78" and e.battery(0) == b""   # 8 MiB; nothing saved
+    finally:
+        e.close()
+    # the cached interpreter gives the same machine as the recompiler; -raw is the frame buffer itself; -4mb
+    i = platforms.backend("n64").open(str(n64_selftest), model="ntsc-4mb-interp-raw")
+    try:
+        i.frames(30)
+        i.input(["a"]); i.frames(2)
+        assert frames(i) == 32 and img(i).size[0] == 320 and img(i).getpixel((160, 120)) == (248, 0, 0)
+        assert i.peek(0x8010000C, 4) != b"\x12\x34\x56\x78"                    # no RAM above 4 MiB
+        i.poke(at, bytes.fromhex("25080003"))
+        i.frames(5)
+        assert frames(i) == 32 + 15
+    finally:
+        i.close()
+    sav = tmp_path / "x.sav"
+    sav.write_bytes(bytes(n % 251 for n in range(296960)))
+    s = platforms.backend("n64").open(str(n64_selftest), sav=str(sav))
+    try:
+        s.frames(10)
+        assert s.battery(0) == sav.read_bytes()
+    finally:
+        s.close()
+    sav.write_bytes(b"\x00" * 2048)
+    with pytest.raises(SystemExit):
+        platforms.backend("n64").open(str(n64_selftest), sav=str(sav))            # a bare .eep is not taken
+    palrom = tmp_path / "p.z64"
+    palrom.write_bytes(make_n64_rom.build(b"P"))
+    p = platforms.backend("n64").open(str(palrom))
+    try:
+        p.frames(30)
+        assert frames(p) == 30 and img(p).size == (640, 576) and img(p).getpixel((320, 288)) == (0, 0, 248)
+    finally:
+        p.close()
+    for model in ("ntsc", "pal-turbo", "pal-rumble-nopak"):
+        with pytest.raises(SystemExit):
+            platforms.backend("n64").open(str(palrom), model=model)               # a PAL cartridge; unknown flags
+
+
+def test_n64_pipeline(n64_selftest, tmp_path):
+    v64 = tmp_path / "Test (U).v64"
+    v64.write_bytes(_n64_orders(n64_selftest.read_bytes())[0])
+    out = run("tools/intake.py", str(v64), "--slug", N64_SLUG, "--probe", "120")   # the header gives the region
+    assert "byte order: v64 -> z64" in out
+    gj = os.path.join(ROOT, "games", "n64", N64_SLUG, "game.json")
+    meta = json.load(open(gj))
+    assert meta["platform"] == "n64" and meta["model"] == "ntsc" and meta["region"] == "na"
+    assert meta["rom"] == "rom/%s.z64" % N64_SLUG and meta["title"] == "GAMEDB TEST"
+    import hashlib
+    assert meta["sha1"] == hashlib.sha1(n64_selftest.read_bytes()).hexdigest()     # the dump in cartridge order
+    assert meta["source"]["converted_from"]["byte_order"] == "v64"
+    assert open(os.path.join(ROOT, meta["rom"]), "rb").read() == n64_selftest.read_bytes()
+    meta["macros"] = {"BOOT": "w30"}
+    meta["ram"] = {"pad": {"addr": "80100008", "size": 4, "fmt": "hex"}, "frames": {"addr": "80100000", "size": 4}}
+    json.dump(meta, open(gj, "w"))
+    P = ["tools/play.py", "--name", N64_SLUG]
+    run(*P, "start", N64_SLUG)
+    run(*P, "do", "BOOT")
+    assert "saved" in run(*P, "checkpoint", "ready", "test program running")
+    run(*P, "do", "a+dup:4,start:2,up40+cleft:2,w2,poke:80100100=2A,set:80100104=4660:2")
+    st = run(*P, "status")
+    assert "pad=$00009802" in st                                    # the sticky mask: A, D-pad up, Start, C left
+    assert "2a" in run(*P, "peek", "80100100", "1") and "12 34" in run(*P, "peek", "80100104", "2")
+    run(*P, "do", "a:30")
+    run(*P, "snap", "held_a", "gameplay", "after button A was held")
+    r = subprocess.run([sys.executable, *P, "export", "early", "nothing saved"], cwd=ROOT, capture_output=True,
+                       text=True)
+    assert r.returncode and "empty" in r.stdout                     # nothing saved in the game: refused
+    run(*P, "stop")
+    assert "1/1 reproduce" in run("tools/shoot.py", N64_SLUG, "main", "--verify")
+    run("tools/shoot.py", N64_SLUG, "main", "--publish-only")
+    from PIL import Image
+    im = Image.open(os.path.join(ROOT, "games", "n64", N64_SLUG, "shots", "main",
+                                 "zz-selftest-n64_n64_na_gameplay_held_a.png")).convert("RGB")
+    assert im.size == (640, 480) and im.getpixel((320, 240)) == (0, 0, 248)        # A released: blue again
