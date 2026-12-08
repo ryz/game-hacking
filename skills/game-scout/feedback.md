@@ -48,3 +48,11 @@ Tool wishes are not listed here: `docs/backlog.md`.
   play (Legend of Zelda, 2026-12-02).
 - **Checkpoints right after a door or scene change:** end them only once the character stands still (a few steps on);
   menu buttons are ignored during scripted walks (A Link to the Past, 2026-12-02).
+- **The same keys behave differently from a checkpoint and from power-on:** run `tools/cachecheck.py SLUG` at once
+  before theorising about the game; it names the layer (frame, memory, save) that differs (WinBack N64,
+  2026-12-08: about 15 calls spent on title timing before the savestate was suspected).
+- **Never chain an edit script with commit and push in one shell block:** a script that stops on a failed match
+  has already written its earlier files (WinBack N64, 2026-12-08: a half-applied playbook edit was pushed).
+- **Plain text in the ROM is a source:** when the manual and the FAQ sites are blocked, dump the cartridge's
+  ASCII strings first (tutorial, menus, messages, rule texts); search for the button-mask sequence of one known
+  code to find the code table (WinBack N64, 2026-12-08).

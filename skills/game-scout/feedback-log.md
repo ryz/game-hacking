@@ -12,6 +12,30 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-08 - WinBack: Covert Operations (N64)
+- Task: scout WinBack (N64, USA), the first commercial game on the N64 backend written the same day.
+- Worked: `preview.py --model ntsc-raw` (quarter-size tiles) with `?` marks and `--peek` answered 6-12 questions
+  per look; the cartridge's plain ASCII text replaced the manual and every blocked site; searching the ROM for
+  the button-mask sequence of one known code found the whole code table (ROM E8FFC); `cachecheck` caught both
+  backend problems and small probe scripts over `emu.py` pinned each down; `dismips.py --xref` (built mid-run)
+  decoded the code checker in three calls.
+- Friction: (1) N64 savestates did not carry the save memory: the game writes its Controller Pak note on the
+  title, so checkpoints loaded in a fresh process met a blank Pak; looked like a game quirk for about 15 calls.
+  (2) A state made during a noisy effect continued with different frame-buffer pixels (renderer state not in
+  the state). (3) `ntsc-nopak`: A on STORY did nothing for 480 frames (not followed up). A shell block where a
+  failed Python edit was followed by commit and push let a half-applied edit be pushed (corrected in bbb556b).
+  `walk.py` and watches had no float support. TCRF, GameFAQs, StrategyWiki, gamehacking.org 403; archive.org
+  download hosts not allowed by the network policy.
+- Proposed rule change: backend: save memory into N64 savestates; n64.md: Controller Pak games may write on the
+  title; skill step 3: same keys behaving differently from a checkpoint and from power-on -> run `cachecheck`
+  at once; backlog: float watches, float positions in `walk.py`, cachecheck for transient pixel differences.
+- Corrected: coordinator fixed (1) and (2) in the backend the same session (savestate format 2: plugin state and
+  save memory; both of the scout's probes now give identical RAM, frames and save memory), built float watches
+  and `walk.py` stick mode. The playbook's `sav:` stopgap stays valid but is no longer needed. No `01_start`
+  story save exists (no stage cleared): left to the capture run.
+- Status: backend fixes done 2026-12-08; float/walker wish built 2026-12-08; cachecheck lesson -> open lesson in
+  feedback.md; nopak question -> n64.md open item; logged.
+
 ### 2026-12-02 - Questron (Apple II)
 - Task: scout Questron (Apple II): boot, character, checkpoints to the endgame, RAM map, warps, shot plan.
 - Worked: listing the game's Applesoft BASIC (pointers $67/$69/$6B) answered rules, tables, item ids, gates

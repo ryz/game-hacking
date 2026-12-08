@@ -25,13 +25,15 @@ wrong: strike it and say what is true.
   `r:30,r+a:8,r:16,r+a:8,r:20`. `r+a` pressed together from rest does nothing. In cover at a corner the same
   tokens lean out, fire and return. `gs:8017AABB0064` = full life every frame (does not show while full).
 - **Traps that cost calls:**
-  - **Savestates do not carry the Controller Pak** (backend problem, Emulation notes). The game writes its note
-    to the Pak the moment Start is pressed on the title; a checkpoint made after that and loaded in a fresh
-    process meets a blank Pak and the game behaves differently (Story shows LOAD GAME / NEW GAME and "WINBACK
-    GAME DATA NOT FOUND"). So every checkpoint route starts with `sav:NAME` of a save that already holds what the
-    game has written. **After every in-game save: `play.py export NN_name "..."` in the same session, then
-    start the next checkpoint chain with `sav:NN_name`**, and run `tools/cachecheck.py n64/winback`.
-    `undo` / `goto` inside a session do not take Pak writes back either.
+  - **The Controller Pak is part of every checkpoint** (backend fixed 2026-12-08 by the coordinator, savestate
+    format 2: the scout met savestates without the Pak and worked around it with `sav:` prefixes; that
+    workaround is no longer needed, the two chains simply keep their `sav:` starts). The game writes its note
+    to the Pak the moment Start is pressed on the title. After an in-game save, `play.py export NN_name "..."`
+    for the owner as usual; a checkpoint made after the save holds it, and `undo` / `goto` take it back.
+  - Without a Pak (`ntsc-nopak`) Start on the title asks "YOU CANNOT SAVE DATA WITHOUT A CONTROLLER PAK. START
+    GAME WITHOUT CONTROLLER PAK ANYWAY? YES / NO" (verified by the coordinator: `preview.py n64/winback --model
+    ntsc-nopak-raw -r "x | TITLE,start ?,w180,a,w60"`); A = YES leads to the mode menu. A shot for the set
+    (category `system`), reachable only with that model: its own small set or a `rom_variants`-style note.
   - The title lasts only about 270 frames, then the attract demo runs; `title` stands 120 frames in. Codes are
     typed with 4-frame presses (`dup:4,w6`); the default press (8 + 40) is too slow for a ten-key code.
   - The codes' directions are the D-pad (`dup` ...), and the last step is two buttons pressed in the same
@@ -247,6 +249,8 @@ Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE90
   already hold everything the game has written at those points, so a fresh process has the same Pak;
   cachecheck then passes. The rule for later saves is in Read first. Once the backend stores the save memory
   in its states the prefixes can go (the frames are the same).
+  **Fixed 2026-12-08 (coordinator):** N64 savestates now hold the save memory (`docs/emulator/n64.md`);
+  `pakprobe2.py` gives the same frame, RAM and save memory in all three cases.
 - **A state made while an effect with noise is on screen continues with other pixels (backend problem,
   reported 2026-12-08).** `t_stage04` first ended 300 frames after Start, inside the opening scene with Lila;
   `cachecheck` said `cold DIFFERS from flat (frame, memory)`. `work/scout/winback/stateprobe.py` shows the
@@ -256,8 +260,14 @@ Code: the cartridge's boot segment is loaded at ROM offset + 80024C00 (ROM 0xE90
   affected. Likely the renderer's random numbers (dither or noise) are not in the state. For shots: a frame
   taken right after loading such a checkpoint can differ in a few pixels from a replay from power-on; end
   checkpoints outside scenes with flicker or sparks, and trust `cachecheck`.
-- With the `ntsc-nopak` model A on STORY did nothing for 480 frames (`TITLE,start,w180,a`): not followed up;
-  the game has text for "PLEASE INSERT CONTROLLER PAK CAPABLE OF SAVING GAME DATA".
+  **Fixed 2026-12-08 (coordinator):** the renderer's and the RSP's state are in the savestate now;
+  `stateprobe.py` with the 300-frame state gives 0 differing words and the same frame. Checkpoints may end
+  anywhere.
+- ~~With the `ntsc-nopak` model A on STORY did nothing for 480 frames (`TITLE,start,w180,a`): not followed up;~~
+  the game has text for "PLEASE INSERT CONTROLLER PAK CAPABLE OF SAVING GAME DATA". True (coordinator,
+  2026-12-08): without a Pak, Start on the title opens a YES / NO prompt ("YOU CANNOT SAVE DATA WITHOUT A
+  CONTROLLER PAK. START GAME WITHOUT CONTROLLER PAK ANYWAY?"); the `a` answered it and the mode menu appeared
+  240 frames later. The game's behaviour, not the backend's.
 - Picture: the default model gives 640x480 with the video filters (soft, as on a television); `-raw` gives
   320x240, sharp and dithered. The scout looked at `-raw` sheets only; which one the sets use is the owner's
   choice (`docs/emulator/n64.md`).
