@@ -3,7 +3,7 @@ skill: game-capture
 project: all games (shared tools at the repo root)
 summary: Play a scouted game from its playbook and capture the database screenshot set (gameplay, systems, screens).
 access: write (work/, games/<platform>/<slug>/ checkpoints.txt, shots.txt, playbook.md, game.json)
-updated: 2026-12-02 (entrance-table survey promoted; warps through Continue; 2026-12-01: 3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
+updated: 2026-12-08 (start set play-order table in systems.md; 2026-12-02: entrance-table survey promoted; warps through Continue; 2026-12-01: 3D: closed-loop steering, collision data; 2026-11-30: enemy health by a diff around one visible hit; 3D games: map data before walking; 2026-11-22: survey first promoted; captions from the frame; start sets: path-search walks, headless fight scan; 2026-11-21: won fights: group record first; gamestable left to the coordinator; 2026-11-20: routes converted from a captured port; batches with preview.py as the default loop; native pictures; budget in calls; shared cachecheck; start set ids numbered in play order)
 ---
 
 # Game capture - play and photograph a game for the database
@@ -123,7 +123,8 @@ edit anything outside the game's folder.
      kind of place with nothing happening (`env_...`), and the set `start`: the early game in play order to
      the first save, played honestly (capture guide, "Sets"). Its ids are numbered in play order
      (`01_power_on`, `02_title`, ...) and its `shots.txt` lists them in that order; the tools put the number
-     in front of the category in the file names (owner's rule 2026-11-20).
+     in front of the category in the file names (owner's rule 2026-11-20). Its play-order table (every shot of the
+     set, one row each) goes into `design/systems.md` as its own section, so `lenses.py SLUG start` is clear.
      Walk it honestly with a path search over the map in RAM or the game's map file (people from the object
      table), a few steps per `do`, not position pokes; find an honest first fight by scanning turn-count
      variants headless; checkpoint before each fight and replay the exact blows (three start sets, 2026-11-22).

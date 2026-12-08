@@ -78,3 +78,9 @@ Tool wishes are not listed here: `docs/backlog.md`.
   near the object: cross does nothing a step away (Silent Hill PS1, 2026-12-02, ~4 calls).
 - **Top-down room games:** warp into every room once, montage the frames and scan for door/cave tiles before
   routing caves or shops (Legend of Zelda NES, 2026-12-02: 128 rooms, all caves in three calls).
+- **3D stage with no walkthrough reachable:** cap honest exit-finding at about 30 calls; first find the
+  stage-clear call in code (the results screen's text or the stage number variable, `--xref`) and read what
+  triggers it (WinBack N64, 2026-12-08: about 60 calls on stage 1's exit, not found).
+- **A trick that produces one story-only screen** (stage clear, save prompt): try it on the last stage at once:
+  it may give the ending (WinBack N64, 2026-12-08: found with the budget's last preview).
+

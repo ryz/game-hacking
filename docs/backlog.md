@@ -72,6 +72,8 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| `shoot.py` / `preview.py` silent about settling for routes that end with `!` | 1 | 2026-12-08 (WinBack N64 capture): `shoot.py` prints "as is (route ends with !)", `preview.py` nothing |
+| `walk.py` says why nothing moves when the character is in cover or a scene is open | 1 | 2026-12-08 (WinBack N64 capture): stick mode prints "the stick moves nothing here ..." when no push of a `go` moved him |
 | Float watches (`"fmt": "float"`) and float, big-endian positions in `walk.py`; a walker for analog-stick games | 1 | 2026-12-08 (WinBack N64 scout): `"fmt": "float"` in `play.py` status and `walk.py`; `walk.py` reads the platform's byte order and has `"mode": "stick"` (go and map) |
 | MIPS disassembler for N64 games | 1 | 2026-12-08 built with the first N64 game: `tools/dismips.py` (own decoder; live RAM with `--route`, `--xref ADDR[:LEN]` through `lui` pairs and `jal`) |
 | Shared walker for tile and tank-control games (models: Amberstar `walk.py`, Silent Hill `explore.py`, `nav.py`) | 4 | 2026-12-02 wish (A Link to the Past): `walk.py map` drops cells reached while a watched HP falls or the game moves the character (knockback), and liftable/cuttable bushes as passable with an action; 2026-12-02 `tools/walk.py` (`go`: closed-loop steering with measured turn rate, honest tokens; `map`: breadth-first survey, watch changes, `--act` save-data diffs, `--poke`; game.json "walk"; tests/test_walk.py; checked on Silent Hill: route replays to the same position and heading) |

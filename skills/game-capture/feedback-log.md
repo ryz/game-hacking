@@ -10,6 +10,30 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-12-08 - WinBack: Covert Operations (N64)
+- Task: capture `main` and `start` for n64/winback, with lens documents and playbook (first game on the N64 backend).
+- Worked: Trial's stage select as the level select gave views of 24 stages in two preview batches; preview sheets
+  with `?` marks and `--peek` on the `ntsc-raw` model were the cheapest way to look; a RAM diff over hits found
+  the BOSS bar after the life byte turned out not to decide the fight; one in-process helper (`bot.py`) that
+  prints a route replaced many `play.py` calls; clearing the Trial bit and setting the BOSS bar to 1 made the
+  game run its own story-form stage clear, SAVE? prompt, file select and (stage 31) ending.
+- Friction: about 60 calls went into stage 1's exit without result (no walkthrough reachable; `walk.py map` and a
+  breadth-first walk did not get past the first obstacles; a soldier in black kills within three seconds);
+  `walk.py` failed without explanation while the character stood in wall cover; `shoot.py` printed "NOT settled
+  (animated?)" for every route ending in `!`; `lenses.py` reports every `start` shot as unused until a document
+  lists the whole set, and the skill does not say where that list goes; the story-form clear was tried on the
+  last stage only at the very end, so the ending is not in the set. The container restarted before the final
+  empty-cache verify of `main` finished.
+- Proposed rule change: lesson: in a 3D game without a walkthrough cap honest exit-finding at 30 calls and first
+  look for the stage-clear call in code; lesson: when a trick produces one story-only screen, try it on the last
+  stage at once; tool wishes: `shoot.py` silent about settling for `!` routes, `walk.py` says when the stick moves
+  nothing; skill text: name the place for the `start` set's play-order table.
+- Corrected: coordinator reran both sets from an empty cache against the committed pictures (result in
+  `docs/progress-log.md`), looked at the sheets, built both tool wishes the same day, and sent a follow-up run
+  for the ending. `start` ends at the first death, not the first save: stage 1 was not cleared by play.
+- Status: both tool wishes built 2026-12-08; the two lessons -> open lessons in feedback.md; play-order table ->
+  skill.md step 6 (one clause); logged.
+
 ### 2026-12-02 - A Link to the Past (SNES, USA)
 - Task: capture main and start sets plus the three lenses for snes/link-to-the-past.
 - Worked: preview batches with `?` marks (30-50 frames a sheet) plus a script turning the Nth `?` into a route; the ROM's entrance table listed with names and a warp into every door in one preview found shops, minigames, Ganon's room (entrance 7B) and a game over in two calls; main verified 82/82 from an empty cache first time.
