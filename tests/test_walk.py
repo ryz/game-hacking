@@ -142,13 +142,15 @@ def test_grid_go_and_survey():
 
 class Stick:
     """An N64-style character: the analog stick moves him relative to a camera that trails behind his heading;
-    positions are big-endian floats; the world is mirrored against the stick (pushing right moves towards -x when
-    the camera looks along +z); a wall at z = 900."""
+    he starts moving four frames after the stick is pushed and turns at most 0.09 rad a frame; positions are
+    big-endian floats; the world is mirrored against the stick (pushing right moves towards -x when the camera
+    looks along +z); a wall at z = 900."""
     ENDIAN = "be"
 
     def __init__(self, cam=2.2):
         import struct
         self.struct, self.x, self.z, self.cam = struct, 0.0, 0.0, cam
+        self.head, self.late = None, 0
         self.mem = bytearray(0x200)
         self.sync()
 
@@ -160,15 +162,17 @@ class Stick:
         return bytes(self.mem[addr:addr + n])
 
     def save_state(self, path):
-        open(path, "wb").write(repr((self.x, self.z, self.cam)).encode())
+        open(path, "wb").write(repr((self.x, self.z, self.cam, self.head, self.late)).encode())
 
     def load_state(self, path):
-        self.x, self.z, self.cam = eval(open(path).read())
+        self.x, self.z, self.cam, self.head, self.late = eval(open(path).read())
         self.sync()
 
     def play(self, toks):
+        wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi          # noqa: E731
         for t in toks:
             if t.startswith("w") and t[1:].isdigit():
+                self.head, self.late = None, 0                     # stick released: he stops
                 continue
             keys, _, n = t.partition(":")
             sx = sy = 0
@@ -180,17 +184,23 @@ class Stick:
             for _ in range(int(n or 8)):
                 if not (sx or sy):
                     break
-                h = self.cam - math.atan2(sx, sy)                  # mirrored: stick right turns the other way
+                want = self.cam - math.atan2(sx, sy)               # mirrored: stick right turns the other way
+                if self.head is None:
+                    self.late += 1
+                    if self.late <= 4:
+                        continue
+                    self.head = want
+                self.head += max(-0.09, min(0.09, wrap(want - self.head)))
                 v = 0.09 * min(80.0, math.hypot(sx, sy))
-                nx, nz = self.x + v * math.sin(h), self.z + v * math.cos(h)
+                nx, nz = self.x + v * math.sin(self.head), self.z + v * math.cos(self.head)
                 if nz < 900:
                     self.x, self.z = nx, nz
-                self.cam += 0.1 * ((h - self.cam + math.pi) % (2 * math.pi) - math.pi)   # the camera swings behind
+                self.cam += 0.005 * wrap(self.head - self.cam)     # the camera swings slowly behind him
             self.sync()
 
 
 SRAM = {"x": {"addr": "100", "size": 4, "fmt": "float"}, "z": {"addr": "104", "size": 4, "fmt": "float"}}
-SCFG = {"mode": "stick", "near": 30, "hold": 10, "slow": 40, "cell": 200, "steps": 30}
+SCFG = {"mode": "stick", "near": 30, "hold": 12, "slow": 40, "cell": 200, "steps": 30}
 
 
 def test_stick_go_measures_camera_and_mirroring(capsys):

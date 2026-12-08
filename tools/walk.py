@@ -25,12 +25,14 @@ game.json "walk" (watch names refer to game.json "ram" entries: addr, size; valu
    "diff": {"addr": "800BCA34", "size": 576}, "face_poke": ["800BA032", "800BA036"]}
   {"mode": "grid", "x": "x", "z": "y", "moves": {"up": [0, -1], "down": [0, 1], "left": [-1, 0], "right": [1, 0]},
    "after": "w20"}
-  {"mode": "stick", "x": "x", "z": "z", "near": 30, "hold": 10, "slow": 40, "cell": 200, "steps": 30}
+  {"mode": "stick", "x": "x", "z": "z", "near": 30, "hold": 12, "slow": 40, "rest": "w8", "cell": 200, "steps": 30}
       an analog stick that moves the character relative to the camera (N64 3D games; tokens `up`, `up40+right20`).
-      go: push, read the position back, work out how stick directions map to world directions (the camera
-      turns while he walks, so every push re-measures it), aim the next push; full tilt while far, "slow" tilt
-      within four times "near". The first go measures whether the world is mirrored against the stick (two
-      short pushes, up and right) unless "flip" (true/false) says so. map: eight stick directions per cell.
+      go: push "hold" frames, read the position back, and when the heading has become steady work out how
+      stick directions map to world directions (characters start late and turn gradually, and the camera
+      swings behind them), aim the next push; full tilt while far, "slow" tilt and a "rest" before each push
+      within five times "near". The first go measures whether the world is mirrored against the stick (pushes
+      up, then right, each until steady) unless "flip" (true/false) says so. map: eight stick directions per
+      cell.
 Turn rate and direction are measured on the first turn (one press, heading read back), never assumed. A turn press
 the game ignores (a message still closing) is retried after w10. One emulator process (PS1: about 2 GB)."""
 import math, os, sys, tempfile, zlib
@@ -188,36 +190,49 @@ class Walker:
         return "%s:%d" % ("+".join(parts), n), math.atan2(comp[1], comp[0])
 
     def push(self, ang, mag, n):
-        """Push the stick for n frames; (distance moved, world heading moved in or None, the angle pushed). The
-        heading is read over the last four frames: the camera swings while he turns, and the next push must be
-        aimed with where it is now, not with the average over the push."""
+        """Push the stick for n frames (at least 12); (distance moved, world heading at the end or None, the
+        angle pushed, steady). The heading is read over the last four frames, and over the four before them:
+        "steady" says the two agree. Characters start late and turn gradually, and the camera swings behind
+        them, so only a steady heading tells how the stick maps to the world right now."""
+        n = max(12, n)
         p0 = self.pos()
-        if n > 6:
-            self.run([self.stick(ang, mag, n - 4)[0]])
-            n = 4
-        tok, real = self.stick(ang, mag, n)
+        self.run([self.stick(ang, mag, n - 8)[0]])
+        tok, real = self.stick(ang, mag, 4)
         p1 = self.pos()
         self.run([tok])
         p2 = self.pos()
-        last = math.hypot(p2[0] - p1[0], p2[1] - p1[1])
-        return (math.hypot(p2[0] - p0[0], p2[1] - p0[1]),
-                math.atan2(p2[0] - p1[0], p2[1] - p1[1]) if last > 1e-6 else None, real)
+        self.run([tok])
+        p3 = self.pos()
+        head = lambda a, b: math.atan2(b[0] - a[0], b[1] - a[1])          # noqa: E731
+        d1, d2 = math.hypot(p2[0] - p1[0], p2[1] - p1[1]), math.hypot(p3[0] - p2[0], p3[1] - p2[1])
+        moving = d1 > 1e-6 and d2 > 1e-6 and min(d1, d2) > max(d1, d2) / 4
+        steady = moving and abs((head(p2, p3) - head(p1, p2) + math.pi) % (2 * math.pi) - math.pi) < 0.12
+        return math.hypot(p3[0] - p0[0], p3[1] - p0[1]), (head(p2, p3) if d2 > 1e-6 else None), real, steady
+
+    def steady(self, ang, mag, n):
+        """Push in one direction until the heading is steady (up to five pushes); (heading or None, angle pushed)."""
+        w = real = None
+        for _ in range(5):
+            _, w, real, ok = self.push(ang, mag, n)
+            if ok:
+                break
+        return w, real
 
     def go_stick(self, x, z):
-        near, hold = float(self.cfg.get("near", 0.15)), int(self.cfg.get("hold", 10))
+        near, hold = float(self.cfg.get("near", 0.15)), int(self.cfg.get("hold", 12))
         top = int(self.cfg.get("tilt_max", 80))
-        slow = int(self.cfg.get("slow", top // 2))
+        slow, rest = int(self.cfg.get("slow", top // 2)), self.cfg.get("rest", "w8")
         wrap = lambda a: (a + math.pi) % (2 * math.pi) - math.pi          # noqa: E731
         if self.sign is None:                    # is the world mirrored against the stick? up, then right
-            d1, w1, _ = self.push(0.0, top, 4)
-            d2, w2, _ = self.push(math.pi / 2, top, 4)
+            w1, _ = self.steady(0.0, top, hold)
+            w2, _ = self.steady(math.pi / 2, top, hold)
             if w1 is None or w2 is None:
                 return False
             self.sign = 1 if wrap(w2 - w1) > 0 else -1
             self.rot = wrap(w2 - self.sign * math.pi / 2)
             print('walk: stick and world are %s ("flip": %s in game.json "walk" skips this probe)'
                   % (("mirrored", "true") if self.sign < 0 else ("the same way round", "false")))
-        best, blocked, idle = 1e18, 0, 0
+        best, blocked, idle, unsteady, deaf = 1e18, 0, 0, 0, 0
         for _ in range(240):
             px, pz = self.pos()
             d = math.hypot(x - px, z - pz)
@@ -225,14 +240,28 @@ class Walker:
                 return True
             idle = 0 if d < best - near / 15 else idle + 1
             best = min(best, d)
-            if blocked >= 3 or idle >= 10:       # a wall (no movement), or sliding along one (no progress)
+            if blocked >= 3 or idle >= 12:       # a wall (no movement), or sliding along one (no progress)
                 return False
-            far = d > 4 * near
+            far = d > 5 * near
+            if not far:
+                self.run([rest])                 # close: every push starts from standing still, so it is short
             ang = 0.0 if self.rot is None else self.sign * wrap(math.atan2(x - px, z - pz) - self.rot)
-            moved, w, real = self.push(ang, top if far else slow, hold if far else max(3, hold // 2))
+            moved, w, real, ok = self.push(ang, top if far else slow, hold)
             blocked = blocked + 1 if moved < near / 50 else 0
-            if w is not None:
-                self.rot = wrap(w - self.sign * real)
+            unsteady = 0 if ok else unsteady + 1
+            if w is not None and (ok or self.rot is None or unsteady >= 3):
+                new = wrap(w - self.sign * real)             # (a camera that never rests: take what there is)
+                # The camera cannot swing far during one push. A heading far from where the stick pointed
+                # means something else decides where he goes: a wall he slides along, or the game moving him
+                # (a scripted scene). Keep the old mapping; after three such pushes in a row give up.
+                if self.rot is not None and abs(wrap(new - self.rot)) > 1.05:
+                    deaf += 1
+                    if deaf >= 3:
+                        print("walk: he does not go where the stick points (sliding along a wall, or a scripted "
+                              "scene): plan around it with more go items")
+                        return False
+                else:
+                    deaf, self.rot = 0, new
         return False
 
     def go_grid(self, x, z):
