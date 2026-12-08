@@ -6,74 +6,83 @@ also appear in [interface.md](interface.md) and [content.md](content.md); overla
 Notation: [README.md](README.md). Check: `python3 tools/lenses.py n64/winback`.
 
 Status: `shown` (a shot shows it at work), `described` (known, no shot: say why), `open` (not understood).
-No set exists yet (scout stage, 2026-12-08): every row is `described` and its Shots cell names the planned id.
+Shots are ids of the set `main` (`../shots/main/index.md`) unless a set is named.
 
 ## 1. Core loop
 Move to cover, look, lean out, shoot, drop back, reload; then advance to the next piece of cover (verified for
-the first fight of stage 1). Between fights: find the key, card key or switch that opens the way, avoid or
-switch off laser traps, pick up magazines, shells and medical kits (game text). A stage ends at its exit with
-a score screen and a chance to save (game text); the mission clock keeps running across stages and decides
-the ending (source: Wikipedia).
+the first fight of stage 1: `sys_lean_out_fire`, `act_handgun_hit`, `act_enemy_down`). A soldier who is hit
+leaves his cover and runs to another, so the second and third volleys are fired at a moving target (verified,
+set `start` shots `27_target_moves`, `29_third_volley`). Walking into the open ends quickly: a soldier in black
+waits past the first crates: Jean-Luc's life went from full to nothing within three seconds of meeting him
+(RAM; set `start` `32_soldier_ambush`, `33_killed`). Between fights: find the key, card key or switch that opens the way, avoid or switch off laser
+traps, pick up magazines, shells and medical kits (game text). Some stages are a single fight against a boss
+with its own bar (verified: stages 4, 12, 16, 26, 31). A stage ends with a score screen and the question
+SAVE? (verified after the stage 4 boss: `stage_clear_results`, `save_prompt`); the mission clock keeps running
+across stages and decides the ending (source: Wikipedia).
 
 ## 2. Systems
 | Group | System / mechanic | Rule in one line | Player's inputs | Numbers known | Details | Shots | Status |
 |---|---|---|---|---|---|---|---|
-| Player verbs | Move | Runs where the stick points, relative to the camera, which swings behind him (verified, `start`) | stick | - | - | `env_outer_ground_yard` | described |
-| Player verbs | Raise weapon and aim | Holding R raises the weapon with a laser sight; the stick aims; he stands still meanwhile (verified raise and sight; standing still: source) | R + stick | - | - | `sys_aim_laser` | described |
-| Player verbs | Fire | A while R is held; an empty weapon reloads instead (verified fire; reload rule: game text) | R + A | handgun clip 8 (verified) | - | `sys_fire_lock_on` | described |
-| Player verbs | Reload | B drops the magazine and loads a new one (verified) | B | - | - | `sys_reload` | described |
-| Player verbs | Back to the wall | A near a wall puts his back to it; the stick slides along it; A leaves (game text; sliding verified) | A, stick | - | - | `sys_wall_cover` | described |
-| Player verbs | Lean out | At a corner, holding R steps out and aims; releasing returns, unless he stepped out too far (verified; "too far": game text) | R, release | - | - | `sys_lean_out_fire` | described |
-| Player verbs | Crouch and roll | Z crouches; A while moving forward in a crouch rolls (crouch verified; roll: game text) | Z, A | - | - | `sys_crouch`, `sys_roll` | described |
-| Player verbs | Hand-to-hand | A in front of an enemy kicks, behind him strikes with the gun butt (game text); from behind it kills at once (source) | A | - | - | `sys_melee_kick` | described |
-| Player verbs | Change weapon | C-Up takes the next weapon carried (verified) | C-Up | - | - | action shots per weapon | described |
-| Player verbs | Camera | C-Left / C-Right pan; twice quickly returns behind him (pan verified; return: game text) | C-Left, C-Right | - | - | - (camera only) | described |
-| Player verbs | Lock on | C-Down locks the camera on an enemy in sight; C-Left / C-Right change target (game text) | C-Down | - | - | `sys_fire_lock_on` | described |
-| Player verbs | Use | A at a blue cursor opens doors, picks up items, works switches, climbs ladders (game text) | A | - | - | `sys_door_blue_cursor` | described |
-| Player verbs | C4 | Set a charge and detonate it; a set charge can be picked up again (game text) | the control the tutorial names, A | - | - | `sys_c4_set` | described |
-| Player verbs | Pause | Start opens MAP / WEAPON / ITEM / TEAM / CONFIG (verified) | Start | - | [interface.md](interface.md) | `pause_menu_map` | described |
-| Characters and progression | Jean-Luc Cougar | The only playable story character; no statistics or levels (verified: TEAM screen shows age, weight, height only) | - | age 27 (verified) | - | `pause_team` | described |
-| Characters and progression | The team | Ten S.C.A.T. members each with a status line (ALIVE) on the TEAM screen; some die depending on the pace (status verified; deaths: source) | - | 10 (verified) | [content.md](content.md) | `pause_team` | described |
-| Resources and economy | Life | One bar; damage empties it; medical kits and some places restore it ("HEALTH RESTORED.") (bar verified; restore: game text) | - | 100 at full (RAM) | - | `hud_stage1` | described |
-| Resources and economy | Ammunition | Handgun unlimited; sub-machine gun magazines and shotgun shells are found; an ammunition pouch raises what can be carried (handgun verified on the HUD; rest: game text) | - | sub-machine gun clip 30 (RAM) | - | `pause_weapon` | described |
-| Resources and economy | Time | A mission clock shown on the pause screen (verified); it selects the ending (source) | - | - | - | `pause_menu_map` | described |
-| Conflict | Hit zones | Limb, body and head hits differ; marked blue, green and red (source: Wikipedia) | aim | - | - | `sys_hit_colours` | described |
-| Conflict | Destructible objects | A red cursor when aiming means the object can be destroyed; some explode (game text) | aim, fire | - | - | - | described |
-| Opponents | Soldiers | Crying Lions soldiers behind cover; the first stands behind crates in stage 1 (verified) | - | - | [content.md](content.md) | `sys_lean_out_fire` | described |
-| Opponents | Bosses | Named officers of the Crying Lions, each with a unique weapon (source: Wikipedia) | - | - | [content.md](content.md) | `boss_*` | open |
-| Items and equipment | Weapons | Handgun, sub-machine gun, shotgun, silenced handgun, rocket launcher; custom parts for the handgun (verified: first three on the WEAPON screen, rocket launcher in Max Power; others: game text) | C-Up | handgun .45ACP capacity 8 (verified) | [content.md](content.md) | `pause_weapon` | described |
-| Items and equipment | Tools and keys | Medical kit, flashlight, C4 explosives, bomb detector, key, card key, ammunition pouch (game text) | A to pick up; ITEM screen | - | [content.md](content.md) | `pause_item` | described |
+| Player verbs | Move | Runs where the stick points, relative to the camera, which swings behind him (verified) | stick | - | - | `env_outer_ground_yard`, `hud_stage1` | shown |
+| Player verbs | Raise weapon and aim | Holding R raises the weapon with a laser sight; an enemy in view is marked with a green cross-hair; he stands still meanwhile (verified raise, sight and mark; standing still: source) | R + stick | - | - | `sys_aim_laser`, `tut_hold_weapon` | shown |
+| Player verbs | Fire | A while R is held; an empty weapon reloads instead (verified both: the tutorial says so and the clip refills) | R + A | handgun clip 8 (verified) | - | `tut_shoot`, `tut_auto_reload`, `act_handgun_hit` | shown |
+| Player verbs | Reload | B drops the magazine and loads a new one (verified) | B | - | - | `sys_reload`, `tut_reload` | shown |
+| Player verbs | Back to the wall | A near a wall puts his back to it; the stick slides along it; A leaves (verified: the first scene puts him there, left slides, A leaves) | A, stick | - | - | `tut_wall_lesson`, `sys_lean_out_fire` | shown |
+| Player verbs | Lean out | At a corner, holding R steps out and aims; releasing returns (verified) | R, release | - | - | `sys_lean_out_fire` | shown |
+| Player verbs | Crouch and roll | Z crouches; A while moving forward in a crouch rolls (verified both) | Z, A | - | - | `sys_crouch`, `sys_roll` | shown |
+| Player verbs | Hand-to-hand | A in front of an enemy kicks, behind him strikes with the gun butt (game text); from behind it kills at once (source) | A | - | - | - (not tried: needs an enemy within reach who does not strike first) | described |
+| Player verbs | Change weapon | C-Up takes the next weapon carried: handgun, sub-machine gun, shotgun, rocket launcher in MAX POWER (verified) | C-Up | - | - | `act_smg_fire`, `act_shotgun_fire`, `act_rocket_aim` | shown |
+| Player verbs | Camera | C-Left / C-Right pan; twice quickly returns behind him (pan verified; return: game text) | C-Left, C-Right | - | - | `env_outer_ground_yard` (after a pan) | shown |
+| Player verbs | Lock on | C-Down locks the camera on an enemy in sight and marks him; C-Left / C-Right change target (lock verified; change: game text) | C-Down | - | - | `sys_lock_on` | shown |
+| Player verbs | Use | A at a blue cursor opens doors, picks up items, works switches, climbs ladders (cursor verified in stages 15, 18, 19; the action: game text, A from a few steps away did nothing) | A | - | - | `sys_blue_cursor`, `env_factory_cage_lift`, `title_attract_demo` | shown |
+| Player verbs | C4 | Set a charge and detonate it; a set charge can be picked up again (game text) | the control the tutorial names, A | - | - | - (no C4 carried in any stage start reached) | described |
+| Player verbs | Pause | Start opens MAP / WEAPON / ITEM / TEAM / CONFIG / EXIT (verified) | Start | - | [interface.md](interface.md) | `pause_menu_map`, `pause_config` | shown |
+| Characters and progression | Jean-Luc Cougar | The only playable story character; no statistics or levels (verified: TEAM screen shows age, weight, height only) | - | age 27 (verified) | - | `pause_team` | shown |
+| Characters and progression | The team | Ten S.C.A.T. members each with a status on the TEAM screen: Jean-Luc ALIVE, the others MISSING at the start of stage 1 (verified) | - | 10 (verified) | [content.md](content.md) | `pause_team`, `pause_team_dan`, `pause_team_lisa` | shown |
+| Resources and economy | Life | One bar; damage empties it and turns it yellow, then red; medical kits and some places restore it ("HEALTH RESTORED.") (bar verified; restore: game text) | - | 100 at full; one rifle hit took 16 (RAM) | - | `hud_stage1`, `act_under_fire` | shown |
+| Resources and economy | Ammunition | Handgun unlimited; sub-machine gun magazines and shotgun shells are found; both weapons are listed from the start with nothing loaded (verified: "0/1", "0/8") | - | sub-machine gun clip 30, shotgun 8 shells (verified, MAX POWER HUD and WEAPON screen) | - | `pause_weapon`, `act_shotgun_fire` | shown |
+| Resources and economy | Time | A mission clock on the pause screen, the stage-clear screen and each save file (verified); it selects the ending (source) | - | - | - | `pause_menu_map`, `stage_clear_results`, `save_load_file_list` | shown |
+| Conflict | Damage | A body hit with the handgun takes 10 from a soldier's life, a sub-machine gun round 8, a shotgun blast 20 (RAM, first soldier of stage 1); a soldier's third volley killed him from 40, so some hits count far more (RAM; lethal hits are counted on the stage-clear screen) | aim | soldier life 35 to 70, first soldier 50 (RAM) | - | `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down` | shown |
+| Conflict | Hit zones | Limb, body and head hits differ; marked blue, green and red (source: Wikipedia) | aim | - | - | - (hit colour not isolated in a frame) | described |
+| Conflict | Destructible objects | A red cursor when aiming means the object can be destroyed; some explode (game text) | aim, fire | - | - | - (none met) | described |
+| Opponents | Soldiers | Crying Lions soldiers take cover behind crates, lean out to fire, run to new cover when hit, and close in (verified) | - | - | [content.md](content.md) | `sys_lean_out_fire`, `enemy_soldier_crates_stage17`, `enemy_soldier_stairs_stage22`, `enemy_masked_pair_stage27` | shown |
+| Opponents | Bosses | One named opponent with a BOSS bar at the top left; the stage ends when the bar is empty (verified, stage 4) | - | bar 130, a handgun hit takes 15 (RAM, stage 4) | [content.md](content.md) | `boss_stage04_shotgun`, `boss_stage12_hall`, `boss_stage12_target`, `boss_stage16_flames`, `boss_stage16_target`, `boss_stage26`, `boss_stage31_target` | shown |
+| Items and equipment | Weapons | Handgun, sub-machine gun, shotgun, rocket launcher (verified in hand); silenced handgun, custom parts for the handgun (game text) | C-Up | handgun .45ACP capacity 8 (verified) | [content.md](content.md) | `pause_weapon`, `act_rocket_blast`, `extra_max_power_rocket_launcher` | shown |
+| Items and equipment | Tools and keys | Medical kit, flashlight, C4 explosives, bomb detector, key, card key, ammunition pouch (game text); the ITEM screen is empty at the start (verified) | A to pick up; ITEM screen | - | [content.md](content.md) | `pause_item`, `env_office_courtyard` (a white case lies on the grass) | shown |
 | Abilities and magic | none | - | - | - | - | - | - |
-| World and navigation | Areas and stages | 31 stages in four areas; a stage is a stretch of a larger map (verified: Trial menu; several stages share a map (RAM)) | - | 3 + 10 + 10 + 8 stages (verified) | [content.md](content.md) | `menu_trial_stage_select` | described |
-| World and navigation | Map | Pause MAP shows the area as a wireframe with his position and view cone (verified) | Start | - | - | `pause_menu_map` | described |
-| World and navigation | Doors, locks, elevators | Locked doors need a key or card key; some open from the other side only; elevators may be out of order (game text) | A | - | - | `sys_door_blue_cursor` | described |
-| World and navigation | Laser traps | Touching a beam kills; go around or destroy the control panel (game text) | - | - | - | `sys_laser_trap` | described |
-| World and navigation | Hidden rooms | Six numbered hidden rooms (game text: "HIDDEN ROOM #1" to "#6") | - | 6 (game text) | - | - | open |
-| Goals and gating | Mission | Reach the control room and stop the satellite; on the way defuse five bombs (game text; goal: source) | - | 5 bombs (game text) | - | - | described |
-| Goals and gating | Endings | Three, by the time taken (source: Wikipedia) | - | 3 | - | `ending_*` if reachable | open |
-| Goals and gating | Unlocks | Finishing the game opens Trial, Max Power, Sudden Death and hidden versus characters (game text: "YOU MAY NOW USE ..."); the same by button codes on the title (verified) | - | 20 versus characters with all unlocked (RAM) | `../playbook.md` Shortcuts | `menu_modes_unlocked` | described |
-| Chance | none seen | The first fight played out the same in every run (verified); nothing random is documented | - | - | - | - | open |
-| Failure and recovery | Death | Life gone or a laser trap: RETRY / CONTINUE / QUIT (game text) | - | - | - | `gameover_retry_continue` | described |
-| Saving and sessions | Story save | "SAVE?" with a numbered file list (stage, difficulty, time), "OVERWRITE?", "GAME SAVED." (game text); where it is offered is not yet seen | - | 9 Pak pages for everything (verified) | - | `save_prompt`, `save_file_list` | open |
-| Saving and sessions | System data | Options, records and unlocks; loaded when Start is pressed on the title; saved by hand in OPTION > CONTROLLER PAK (verified) | - | - | - | `option_controller_pak` | described |
-| Pacing and difficulty | Difficulty | STORY MODE EASY / NORMAL / HARD in OPTION > GAME CONFIG, records kept per setting (verified menus; effect unknown) | - | - | - | `option_game_config`, `option_record` | described |
-| Pacing and difficulty | Scoring | Per stage: damage taken, enemies killed, lethal hits, bonuses for no damage, handgun only, no medical kit (game text) | - | - | - | `stage_clear_results` | described |
-| Pacing and difficulty | Tutorial | Steve teaches each verb in order, then a training run and a duel with him (opening verified; lessons: game text) | - | - | - | `dialogue_steve_tutorial` | described |
-| Modes | Trial | Any stage alone, with best points and time per stage (verified menu) | - | - | - | `menu_trial_stage_select` | described |
-| Modes | Max Power | The story with every weapon from the start (verified: rocket launcher at the start); unlimited ammunition (source) | - | - | - | `extra_max_power_rocket_launcher` | described |
-| Modes | Sudden Death | One hit kills either side (source); entry verified, effect not | - | - | - | - | open |
-| Modes | Code extras | Button codes on the title: L restores life in play; Big Head mode (both verified) | codes | - | `../playbook.md` Shortcuts | - (cheat extras; `extra_big_head` if wanted) | described |
-| Modes | Versus | Two to four players, split screen; DEATH MATCH, LETHAL TAG, CUBE HUNT, QUICK DRAW, TEAM BATTLE, POINT MATCH (setup menu and split screen verified; rules: game text, see [content.md](content.md)) | - | time 1 / 2 / 3 / 5 minutes or no limit (verified) | [content.md](content.md) | `menu_versus_setup`, `extra_versus_split_screen` | described |
+| World and navigation | Areas and stages | 31 stages in four areas; a stage is a stretch of a larger map, and several stages share one (verified: Trial menu; RAM) | - | 3 + 10 + 10 + 8 stages (verified) | [content.md](content.md) | `menu_trial_stage_select` | shown |
+| World and navigation | Map | Pause MAP shows the area as a wireframe with his position, view cone and a red dot (verified; the dot lies where the next stage begins (RAM, stage 1), so it marks the way on (inferred)) | Start | - | - | `pause_menu_map`, `map_factory_area`, `pause_map_after_load` | shown |
+| World and navigation | Doors, locks, elevators | Locked doors need a key or card key; card readers sit beside doors; some open from the other side only; elevators may be out of order (readers verified; rest: game text) | A | - | - | `env_office_corridor_shutter`, `env_office_door_stage13`, `env_center_steel_room` | shown |
+| World and navigation | Laser traps | Touching a beam kills; go around or destroy the control panel (game text) | - | - | - | - (none reached) | described |
+| World and navigation | Hidden rooms | Six numbered hidden rooms (game text: "HIDDEN ROOM #1" to "#6") | - | 6 (game text) | - | - (not found) | open |
+| Goals and gating | Mission | Reach the control room and stop the satellite; on the way defuse five bombs (game text; goal: source) | - | 5 bombs (game text) | - | `intro_gulf_satellite`, `intro_take_back` | shown |
+| Goals and gating | Stage exit | A stage ends at a fixed place or with its boss; in stage 1 the place was not found (see [findings.md](findings.md)) | - | - | - | `stage_clear_results` | shown |
+| Goals and gating | Endings | Three, by the time taken (source: Wikipedia) | - | 3 | - | - (not reached) | open |
+| Goals and gating | Unlocks | Finishing the game opens Trial, Max Power, Sudden Death and hidden versus characters (game text: "YOU MAY NOW USE ..."); the same by button codes on the title (verified) | - | three rows of ten roster boxes with all unlocked, two of them "?" (verified) | `../playbook.md` Shortcuts | `menu_modes_unlocked`, `versus_character_select` | shown |
+| Chance | none seen | The first fight played out the same in every run (verified); nothing random is documented | - | - | - | - (nothing to show) | open |
+| Failure and recovery | Death | Life gone: a short scene, "OPERATION WINBACK ABORTED...", then CONTINUE? with a countdown from 20; Start restarts the stage, letting it run out returns to the title (verified) | Start | 20 counts (verified) | - | `gameover_death_scene`, `gameover_aborted`, `gameover_continue` | shown |
+| Saving and sessions | Story save | After the stage-clear screen: SAVE? YES / NO, then FILE SELECT with ten numbered files on the Pak (stage, difficulty, time); the next stage begins after the write; STORY then offers LOAD GAME / NEW GAME (verified) | A | 10 files; 9 Pak pages for everything (verified) | - | `save_prompt`, `save_file_list`, `menu_story_load_new`, `save_load_file_list` | shown |
+| Saving and sessions | System data | Options, records and unlocks; loaded when Start is pressed on the title; saved by hand in OPTION > CONTROLLER PAK (verified) | - | - | - | `option_controller_pak`, `option_pak_load_select` | shown |
+| Pacing and difficulty | Difficulty | STORY MODE EASY / NORMAL / HARD in OPTION > GAME CONFIG, records kept per setting (verified menus; effect unknown) | - | - | - | `option_game_config`, `option_record` | shown |
+| Pacing and difficulty | Scoring | Per stage: points for little damage taken (300 with none), for enemies killed and lethal hits, 100 each for no damage, handgun only and no medical kit; stage points add to the total (verified, one screen; how damage lowers the 300: open) | - | 0 damage 300, 1 kill 166, bonuses 100 each, total 766 (verified) | - | `stage_clear_results` | shown |
+| Pacing and difficulty | Tutorial | Steve teaches each verb in order and waits until it has been done: hold, shoot, reload, wall (verified so far); then more lessons, a training run and a duel with him (game text) | - | - | - | `dialogue_steve_tutorial`, `tut_hold_weapon`, `tut_shoot`, `tut_reload`, `tut_wall_lesson`, `extra_tutorial_training` | shown |
+| Modes | Trial | Any stage alone, with best points and time per stage; its clear screen totals TOTAL BEST POINTS instead of TOTAL POINTS (verified, seen in a preview; no shot of the Trial form) | - | - | - | `menu_trial_stage_select` | shown |
+| Modes | Max Power | The story with every weapon from the start and no ammunition count (verified: infinity signs on the WEAPON screen) | - | - | - | `extra_max_power_rocket_launcher`, `act_rocket_aim`, `act_rocket_blast` | shown |
+| Modes | Sudden Death | One hit kills either side (source); entry verified, effect not | - | - | - | - (looks like the normal start) | open |
+| Modes | Code extras | Button codes on the title: L restores life in play; Big Head mode (both verified) | codes | - | `../playbook.md` Shortcuts | `extra_big_head` | shown |
+| Modes | Versus | Two to four players, split screen; DEATH MATCH, LETHAL TAG, CUBE HUNT, QUICK DRAW, TEAM BATTLE with a rule page each (verified); POINT MATCH (game text) | - | time 1 / 2 / 3 / 5 minutes or no limit (verified) | [content.md](content.md) | `versus_players`, `menu_versus_setup`, `versus_mode_death_match`, `versus_mode_lethal_tag`, `versus_mode_cube_hunt`, `versus_time`, `extra_versus_split_screen`, `extra_versus_three_players` | shown |
 
 ## 3. How the systems feed each other
 - Cover decides fights: standing in the open with the weapon up means standing still under fire, so the map's
-  walls and crates are the real resource (inferred from the verified controls and the source's rule).
+  walls and crates are the real resource (verified: `act_under_fire` against `sys_lean_out_fire`).
 - Speed against safety: the clock rewards moving on, the score rewards no damage and no medical kits, the
-  handgun-only bonus rewards leaving the stronger weapons unused (game text; how much each is worth: open).
+  handgun-only bonus rewards leaving the stronger weapons unused (verified bonuses, `stage_clear_results`).
 - Pickups extend reach: magazines and shells let the stronger weapons be used, the pouch raises the cap (game text).
+- Saving is tied to progress: it is offered only between stages, so a death costs the stage (verified:
+  CONTINUE? restarts stage 1 from its first moment).
 
 ## Open questions
-- Damage numbers per weapon and hit zone; enemy life.
-- Where saving is offered and what a save keeps.
+- Damage per hit zone; what makes a hit lethal.
+- Where stage 1 ends and what the other stage exits look like.
 - What the three difficulty settings and Sudden Death change.
-- Which stages hold bosses, bombs, hidden rooms.
+- Which stages hold bombs and hidden rooms; the bosses' names.

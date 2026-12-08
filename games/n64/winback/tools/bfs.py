@@ -1,6 +1,6 @@
 """WinBack helper: breadth-first survey of a stage with real stick moves (in-process savestates).
 
-  python3 games/n64/winback/tools/bfs.py ROUTE OUTDIR [--cells N] [--cell SIZE] [--box X0,Z0,X1,Z1] [--model M]
+  python3 games/n64/winback/tools/bfs.py ROUTE OUTDIR [--cells N] [--cell SIZE] [--box X0,Z0,X1,Z1] [--model M] [--frames N] [--dirs 4|8]
 From the end of ROUTE try eight stick directions (45 frames each) from every reached cell; a new cell keeps a
 savestate and its route. Writes OUTDIR/cells.txt (`cx,cz | x z | notes | tokens after ROUTE`) and prints an ASCII
 map (x right, z down as on the pause map). Notes: `scene` when the game moved him further than a run can,
@@ -14,7 +14,7 @@ X, L, S = 0x80179350, 0x8017AABB, 0x1980
 DIRS = ['up', 'up+right', 'right', 'down+right', 'down', 'down+left', 'left', 'up+left']
 def main():
     a = sys.argv[1:]
-    opt = {'--cells': '300', '--cell': '200', '--box': '0,0,12000,12000', '--model': 'ntsc-raw', '--frames': '45'}
+    opt = {'--cells': '300', '--cell': '200', '--box': '0,0,12000,12000', '--model': 'ntsc-raw', '--frames': '45', '--dirs': '8'}
     for k in list(opt):
         if k in a: i = a.index(k); opt[k] = a[i + 1]; del a[i:i + 2]
     route, out = a[0], a[1]
@@ -40,7 +40,7 @@ def main():
     log = open(os.path.join(out, 'cells.txt'), 'w')
     while q and len(seen) < maxc:
         k = q.popleft(); x0, z0, toks, _ = seen[k]
-        for d in DIRS:
+        for d in (DIRS if opt['--dirs'] == '8' else DIRS[::2]):
             emu.load_state(os.path.join(out, 's_%d_%d.state' % k))
             mv = '%s:%s,w10' % (d, opt['--frames'])
             E.play(emu, game, E.expand(game, E.split(mv)))

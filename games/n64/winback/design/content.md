@@ -3,76 +3,116 @@
 What the game is filled with: its places, opponents, things and people, shown as a reasonable variety rather
 than a full list. The rules behind the content are in [systems.md](systems.md), the screens it appears on in
 [interface.md](interface.md). Notation: [README.md](README.md). Check: `python3 tools/lenses.py n64/winback`.
-No set exists yet (scout stage, 2026-12-08): Shots cells name planned ids.
+Shots are ids of the set `main` (`../shots/main/index.md`). Stages after the first were entered through
+Trial's stage select (unlocked system data), not reached by playing: what a stage holds beyond its first
+room is not known here.
 
 ## 1. Kinds of content
 | Kind | In the game (count if known) | Shown here | Full list |
 |---|---|---|---|
-| Environments | 4 areas, 31 stages (verified, Trial menu) | one sample per area planned | section 2 |
-| Opponents | soldiers and named bosses (count open) | - | section 3 |
-| Weapons | 5 plus handgun custom parts (verified 4; game text for the rest) | - | section 4 |
-| Items | 8 kinds named in the game's text | - | section 5 |
-| People | 10 team members (verified), enemy officers (source) | - | section 6 |
-| Modes | tutorial, story, trial, max power, sudden death, versus with 6 rule sets (verified menus) | - | section 7 |
+| Environments | 4 areas, 31 stages (verified, Trial menu) | 30 views from 24 stages, the training room, 2 versus arenas | section 2 |
+| Opponents | soldiers in several uniforms, 5 boss stages (4, 12, 16, 26, 31: verified by the BOSS bar) | 3 soldier types, 5 bosses | section 3 |
+| Weapons | 5 plus handgun custom parts (verified 4; game text for the rest) | 4 in use | section 4 |
+| Items | 8 kinds named in the game's text | none picked up | section 5 |
+| People | 10 team members (verified), enemy officers (source) | 8 by name | section 6 |
+| Modes | tutorial, story, trial, max power, sudden death, versus with 6 rule sets (verified menus) | all but sudden death in play | section 7 |
 
 ## 2. Environments
 | Environment | Where | What sets it apart | Shots |
 |---|---|---|---|
-| OUTER GROUND | stages 1-3 (verified) | open yard under a grey sky: shipping containers, crates, a truck, low stone walls, corrugated fences (verified, `start`, `t_stage02`) | `env_outer_ground_yard`, `env_outer_ground_wall` |
-| MAIN OFFICE | stages 4-13 (verified) | concrete interior with galleries and wooden crates (verified, opening scene of stage 4) | `env_office_hall`, `env_office_corridor` |
-| FACTORY | stages 14-23 (verified) | industrial halls; the last stage is a rooftop heliport at dusk with an orange sky (verified, `t_stage23`) | `env_factory_floor`, `env_factory_heliport` |
-| CONTROL CENTER | stages 24-31 (verified) | grey high-tech corridors with striped barriers, bright ceiling panels (verified, openings of stages 24 and 31) | `env_center_corridor`, `env_center_control_room` |
-| Training facility | Tutorial (verified) | brown hall with an ELEVATORS sign and the S.C.A.T. emblem, then plain training rooms | `extra_tutorial_training` |
-| Versus arenas | Versus (verified one) | walled concrete arena seen from above at the start of a match | `extra_versus_split_screen` |
+| OUTER GROUND | stages 1-3 (verified) | open yard under a grey sky: shipping containers, crates, a truck, low stone walls, corrugated fences, a concrete perimeter wall (verified) | `env_outer_ground_yard`, `env_outer_ground_wall`, `env_outer_ground_stage3` |
+| MAIN OFFICE: lobby and halls | stages 4, 12 (verified) | boss rooms: a lobby with wooden crates, a pillared hall with a steel door (verified) | `boss_stage04_shotgun`, `boss_stage12_hall` |
+| MAIN OFFICE: corridors and rooms | stages 5-8, 10, 13 (verified) | dark corridors, a storage room, a shutter with a card reader, a locker room, a double door with a card reader (verified) | `env_office_corridor_dark`, `env_office_storage`, `env_office_corridor_shutter`, `env_office_room_stage8`, `env_office_lockers`, `env_office_door_stage13` |
+| MAIN OFFICE: outdoors | stages 9, 11 (verified) | a rooftop with skylights; a courtyard with a pond, grass and crates (verified) | `env_office_roof`, `cutscene_courtyard_stage11`, `env_office_courtyard` |
+| FACTORY AREA: yards | stages 14, 17, 21 (verified) | yards between buildings, containers, an orange dusk sky in the later stages (verified) | `env_factory_yard`, `env_factory_wall_yard`, `env_factory_dusk` |
+| FACTORY AREA: interiors | stages 15, 18-20, 22 (verified) | conveyor belts carrying crates, red and blue railings on galleries, a cage lift, a dark warehouse (verified) | `cutscene_conveyor_stage15`, `env_factory_catwalk`, `env_factory_cage_lift`, `env_factory_warehouse`, `env_factory_gallery` |
+| FACTORY AREA: heliport | stage 23 (verified) | rooftop heliport at dusk (verified) | `env_factory_heliport` |
+| CONTROL CENTER | stages 24-31 (verified) | grey high-tech halls with hazard-striped machinery, pipe corridors, bright ceiling panels, control rooms with consoles, a steel room with a wall terminal, an office with a starred blue carpet, a room of world-map screens (verified) | `env_center_hall`, `env_center_corridor`, `env_center_light_hall`, `env_center_control_room`, `env_center_steel_room`, `env_center_office_stage30`, `boss_stage31_target` |
+| Training facility | Tutorial (verified) | brown hall with an ELEVATORS sign and the S.C.A.T. emblem, then plain training rooms | `dialogue_steve_tutorial`, `extra_tutorial_training` |
+| Versus arenas | Versus: GROUND-1/2, OFFICE-1/2, FACTORY-1/2/3, CENTER (verified list; two seen in play) | walled arenas, shown as turning models in the STAGE list | `versus_stage_ground1`, `extra_versus_split_screen`, `extra_versus_three_players` |
+
+The pause MAP names the area and draws the current stretch: `pause_menu_map` (OUTER GROUND),
+`map_factory_area`, `pause_map_after_load` (MAIN OFFICE, stage 5).
 
 ## 3. Opponents
 | Opponent | Where | Behaviour | Shots |
 |---|---|---|---|
-| Crying Lions soldier (camouflage) | from stage 1 (verified) | stands behind crates and fires over them (verified in the first scene) | `sys_lean_out_fire` |
-| Bosses | later stages (source: Wikipedia) | named officers with unique weapons; names in the game's text include Deathmask and Cecile; the leader is Colonel Kenneth Coleman, the last boss Cecile (source) | `boss_*` |
+| Soldier in camouflage | from stage 1 (verified) | stands behind crates and fires over them; 50 life on Normal, five handgun body hits (verified, RAM) | `sys_lean_out_fire`, `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down` |
+| Soldier in black | stage 1, behind the first containers (verified) | comes to close range and kills in seconds (verified once: life 100 to 0 in about three seconds; how is not established) | set `start`: `32_soldier_ambush` |
+| Factory soldiers | stages 17, 22 (verified) | hold positions behind crates and below stairs (verified) | `env_factory_wall_yard`, `enemy_soldier_crates_stage17`, `enemy_soldier_stairs_stage22` |
+| Masked soldiers | stage 27 (verified) | come in pairs to arm's length (verified) | `env_center_light_hall`, `enemy_masked_pair_stage27` |
+| Boss, stage 4 | MAIN OFFICE lobby (verified) | carries a shotgun, closes in; BOSS bar 130, 15 per handgun hit (verified, RAM) | `boss_stage04_shotgun` |
+| Boss, stage 12 | pillared hall (verified) | keeps distance among the pillars (inferred from two views) | `boss_stage12_hall`, `boss_stage12_target` |
+| Boss, stage 16 | FACTORY (verified) | in orange with a heavy weapon; bursts of flame (verified) | `boss_stage16_flames`, `boss_stage16_target` |
+| Boss, stage 26 | CONTROL CENTER (verified) | fires from a doorway (verified) | `boss_stage26` |
+| Final boss, stage 31 | room of world-map screens (verified) | behind a crate (verified); Cecile per the source | `boss_stage31_target` |
+
+Names in the game's text and the source (Wikipedia): the Crying Lions under Colonel Kenneth Coleman,
+Cecile, Deathmask, Lila (speaks before the stage 4 fight: verified, `cutscene_lila_stage4`). Which boss
+stage belongs to which name is not established here beyond Lila's scene and the last stage.
 
 ## 4. Weapons
-| Weapon | Ammunition | Notes | Status |
-|---|---|---|---|
-| HANDGUN | unlimited, clip of 8, .45ACP | carried from the start | verified (WEAPON screen) |
-| Sub-machine gun ("A MACHINE GUN") | magazines, clip of 30 | in the second slot at the start; "the longest range" per Steve | slot verified; quote: game text |
-| Shotgun ("A SHOT GUN") | shells | "if you want power"; Jean-Luc takes Steve's shotgun in a story scene | game text |
-| HANDGUN WITH SILENCER | - | found later | game text |
-| ROCKET LAUNCHER | - | found later; in hand from the start in Max Power | verified in Max Power |
-| CUSTOM PARTS FOR HAND GUN | - | an upgrade pickup | game text |
+| Weapon | Ammunition | Notes | Status | Shots |
+|---|---|---|---|---|
+| HANDGUN | unlimited, clip of 8, .45ACP | carried from the start; 10 per body hit | verified (WEAPON screen, RAM) | `pause_weapon`, `sys_aim_laser`, `act_handgun_hit` |
+| Sub-machine gun ("A MACHINE GUN") | magazines | second slot; "the longest range" per Steve; 8 per round | verified in Max Power (RAM); quote: game text | `act_smg_fire` |
+| Shotgun ("A SHOT GUN") | shells, drawn as red cartridges | third slot; "if you want power"; 20 per blast | verified in Max Power (RAM) | `act_shotgun_fire` |
+| ROCKET LAUNCHER | four tubes | first-person aim; in hand from the start in Max Power | verified in Max Power | `extra_max_power_rocket_launcher`, `act_rocket_aim`, `act_rocket_blast` |
+| HANDGUN WITH SILENCER | - | found later | game text | - |
+| CUSTOM PARTS FOR HAND GUN | - | an upgrade pickup | game text | - |
 Calibers named in the game's text: .380ACP, 12GA, 9mmx19, .45ACP.
 
 ## 5. Items
-All from the game's text; none picked up yet.
+All from the game's text; none picked up. The ITEM screen is empty at the start (`pause_item`).
 | Item | Use |
 |---|---|
 | MEDICAL KIT | restores life; refused when not needed; using none earns a stage bonus |
 | MAGAZINE, SHOTGUN SHELLS | ammunition; a carrying limit applies |
 | AMMUNITION POUCH | "YOU CAN CARRY MORE AMMUNITION NOW." |
-| KEY, CARD KEY | open locked doors |
+| KEY, CARD KEY | open locked doors (card readers are seen at doors: `env_office_corridor_shutter`, `env_office_door_stage13`) |
 | C4 EXPLOSIVES | placed and detonated by the player |
 | BOMB DETECTOR | goes off near a bomb; five bombs are defused in one part of the mission |
 | FLASHLIGHT | for a section where "THE POWER IS OUT" (inferred from the two lines) |
 
 ## 6. People
-S.C.A.T. team as listed on the TEAM screen (verified): Jean (Jean-Luc Cougar, age 27, 172 lbs, 5'10"), Dan (gives
-the briefing), Steve (the tutorial's instructor), Lisa, Jake, Mike, Tom, Law, Matt, Keith. Enemies: the Crying
-Lions under Colonel Kenneth Coleman, with Cecile as his deputy (source: Wikipedia); Deathmask (game text).
+| Person | Role | Shots |
+|---|---|---|
+| Jean-Luc Cougar | the player; age 27, 172 lbs, 5'10" (verified, TEAM screen) | `pause_team`, `hud_stage1` |
+| Dan (Danniel Stewart) | team leader, gives the briefing; MISSING during the mission; speaks again in stage 31 (verified) | `intro_briefing`, `pause_team_dan`, `cutscene_dan_stage31` |
+| Jake | explains the GULF satellite in the briefing (verified) | `intro_gulf_satellite`, `intro_take_back` |
+| Steve | the tutorial's instructor (verified) | `dialogue_steve_tutorial`, `tut_shoot` |
+| Lisa (Lisa Roberts) | MISSING at the start; meets Jean-Luc in stage 8 (verified) | `pause_team_lisa`, `dialogue_lisa_stage8` |
+| Mike, Tom, Law, Matt, Keith | the rest of the team on the TEAM screen (verified); team members meet Jean-Luc at the start of stage 13 | `intro_scat_team`, `cutscene_team_stage13` |
+| Lila | enemy officer, speaks before the stage 4 fight (verified) | `cutscene_lila_stage4` |
+| Cecile | enemy officer, speaks in stage 30 (verified) | `cutscene_cecile_stage30`, `cutscene_stage30_red_coat` |
+| The advisor and the Secretary | a government scene in stage 30 (verified) | `cutscene_advisor_stage30` |
+| Soldiers of the Crying Lions | the garrison (verified; name: source) | `cutscene_center_stage24` |
 
-## 7. Versus rule sets
-From the game's own rule pages (game text); setup menu verified.
-| Rule set | Goal |
-|---|---|
-| DEATH MATCH | shoot everyone else, pick up weapons lying around, be the last one standing |
-| LETHAL TAG | hold the white cube: touching it gives command, shooting its holder takes it; points for hits and for evading while in command; 7 points win |
-| CUBE HUNT | collect all 7 coloured cubes by touch; each hit taken loses one; colour-changing cubes are shot to stop them |
-| QUICK DRAW | shoot 7 cubes in order as fast as possible, without auto-targeting |
-| TEAM BATTLE | team death match: take out all 3 members of the other team |
-| POINT MATCH | damage dealt scores points, bonus for a knock-out; first to the target wins (e.g. 10000 PTS) |
-Also listed: DEATH MATCH 2 VS 2 and POINT MATCH 2 VS 2. Time limits 1, 2, 3, 5 minutes or none (verified).
-Characters: 20 with everything unlocked (RAM); bosses become selectable as they are beaten (source).
+## 7. Modes and versus rule sets
+| Mode | What it is | Shots |
+|---|---|---|
+| TUTORIAL | Steve's lessons, each waiting for the action | `tut_hold_weapon`, `tut_reload`, `tut_wall_lesson` |
+| STORY | the mission, stages 1-31 | `hud_stage1` |
+| TRIAL (unlocked) | any stage alone, for points | `menu_trial_stage_select` |
+| MAX POWER (unlocked) | the story with every weapon in hand | `extra_max_power_rocket_launcher` |
+| SUDDEN DEATH (unlocked) | listed in the mode menu (verified); not played | `menu_modes_unlocked` |
+| VERSUS | 2 to 4 players, split screen | `extra_versus_split_screen`, `extra_versus_three_players` |
+| Button codes | Big Head (verified) | `extra_big_head` |
+
+Versus rule sets from the game's own rule pages (verified for the first three, game text for the rest):
+| Rule set | Goal | Shots |
+|---|---|---|
+| DEATH MATCH | shoot everyone else, pick up weapons lying around, be the last one standing | `versus_mode_death_match` |
+| LETHAL TAG | hold the white cube: touching it gives command, shooting its holder takes it; 7 points win | `versus_mode_lethal_tag` |
+| CUBE HUNT | collect all 7 coloured cubes by touch; each hit taken loses one | `versus_mode_cube_hunt` |
+| QUICK DRAW | shoot 7 cubes in order as fast as possible, without auto-targeting | - |
+| TEAM BATTLE | team death match: take out all 3 members of the other team | - |
+| POINT MATCH | damage dealt scores points, bonus for a knock-out; first to the target wins | - |
+Time limits 1, 2, 3, 5 minutes or none (verified, `versus_time`). Characters: the grid with everything
+unlocked (`versus_character_select`); Leon is one of the unlockable fighters (verified,
+`versus_character_leon`); bosses become selectable as they are beaten (source).
 
 ## Open questions
-- Stage by stage: goal, enemies, items, boss.
-- Enemy families beyond the first soldier.
-- The versus roster by name and the arenas.
+- Stage by stage: goal, enemies, items, boss names.
+- Items and the two late weapons as picked up.
+- The versus roster by name.

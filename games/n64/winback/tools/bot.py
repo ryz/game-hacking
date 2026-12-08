@@ -5,6 +5,10 @@ Commands:
   t TOKENS        raw tokens
   kill N [D]      put Jean-Luc D units (default 250) from the character of slot N (1 = first enemy record),
                   facing it, set its life to 1 and fire until it is dead (main set only: pokes)
+  look N [D] [TOKS]  warp Jean-Luc D units (default 300) from slot N (0 = first live one), facing it, then
+                  TOKS (default r:30: weapon up, target marked)
+  fire N [R] [TOKS]  honest: up to R rounds (default 10) of TOKS (default r:40,SHOT,SHOT,r:10,w40) until slot N
+                  is dead; prints its life after every round
   face            print the heading measured by a short step forward
   st              print the status (positions and life of slots 0-5)
 Character records: 0x1980 bytes apart, x at 80179350, z at 80179358, life at 8017AABB (slot 0 = Jean-Luc).
@@ -53,6 +57,24 @@ def main():
                         X, fh(ex - sx * D), X + 4, fh(hgt(emu, k)), X + 8, fh(ez - sz * D), X + 0x64, ang, X + 0x110, ang, X + 0x114, ang, L + k * S))
                     if life(emu, k) == 0: break
                 print('  kill %d: life now %d after %d rounds' % (k, life(emu, k), n + 1))
+        elif w[0] == 'fire':                       # honest: fire: rounds of TOKS until slot N is dead
+            k = int(w[1]); n = int(w[2]) if len(w) > 2 else 10; toks = w[3] if len(w) > 3 else 'r:40,SHOT,SHOT,r:10,w40'
+            for i in range(n):
+                t(toks)
+                print('  round %d: slot %d life %d at (%d,%d), Jean-Luc %d' % ((i + 1, k, life(emu, k)) + tuple(int(v) for v in pos(emu, k)) + (life(emu, 0),)))
+                if life(emu, k) == 0 or life(emu, 0) == 0: break
+        elif w[0] == 'look':
+            k = int(w[1]); D = float(w[2]) if len(w) > 2 else 300.0
+            if k == 0:
+                live = [j for j in range(1, 6) if life(emu, j) and abs(pos(emu, j)[0]) > 1]
+                k = live[0] if live else 1
+            x, z = pos(emu, 0); ex, ez = pos(emu, k)
+            d = math.hypot(ex - x, ez - z) or 1.0
+            sx, sz = (ex - x) / d, (ez - z) / d
+            ang = fh(math.atan2(sx, sz))
+            t('poke:%08X=%s,poke:%08X=%s,poke:%08X=%s,poke:%08X=%s,poke:%08X=%s,poke:%08X=%s,%s' % (
+                X, fh(ex - sx * D), X + 4, fh(hgt(emu, k)), X + 8, fh(ez - sz * D), X + 0x64, ang, X + 0x110, ang, X + 0x114, ang,
+                w[3] if len(w) > 3 else 'r:30'))
         print('%-28s %s' % (c[:28], status(emu)))
     if png: open(png, 'wb').write(emu.screen())
     print('ROUTE ' + ','.join(out))

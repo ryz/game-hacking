@@ -22,21 +22,22 @@ the evidence: link them (`../shots/main/<file>.png`; the file name of a shot is 
 - **Quirks and likely bugs** go in [findings.md](findings.md): a `##` heading, then `**Behavior:**`,
   `**Intended:**`, `**Confidence:**`, `**Impact:**`.
 
-State: started by the scout on 2026-12-08. No shots exist yet; every "Shots" cell names the planned shot id
-from `../playbook.md` "Shot plan" or says why there is none. Most rules are still **(game text)** or
-**(source)**: the capture run turns them into **(verified)**.
+State: scouted on 2026-12-08, captured the same day: sets `main` (121 shots) and `start` (36 shots) exist and
+the three lens documents name their shot ids. Stage 1 was not cleared by play in the capture run; later
+stages were entered through Trial's stage select, so rules of the later game (keys, laser traps, bombs, C4,
+items) are still **(game text)** or **(source)**.
 
 ## Overview
 WinBack: Covert Operations is a third-person shooter built around cover: the player runs Jean-Luc Cougar up to
 a wall or crate, puts his back to it, leans out around the corner with the weapon raised, fires, and drops
-back (verified, checkpoint `start` plus `up:300,w60,left:120,r:40`). He cannot move while the weapon is up
+back (verified, `sys_lean_out_fire`). He cannot move while the weapon is up
 (source: Wikipedia), so every fight is a choice of position first and aim second. The story is one mission in
 31 stages across four areas of a military complex (OUTER GROUND, MAIN OFFICE, FACTORY, CONTROL CENTER)
 (verified, Trial menu), played against the clock: how fast the control room is reached decides which of
 three endings plays (source: Wikipedia). Between fights there are locked doors with keys and card keys, laser
 traps that kill at a touch, bombs to defuse and C4 charges to place (game text). Each cleared stage is scored
-(damage taken, enemies killed, lethal hits, bonuses for no damage, handgun only and no medical kit) (game
-text). Progress is saved to a Controller Pak (verified: the game creates its 9-page note on the title).
+(damage taken, enemies killed, lethal hits, bonuses for no damage, handgun only and no medical kit) (verified,
+`stage_clear_results`). Progress is saved to a Controller Pak (verified: the game creates its 9-page note on the title).
 Besides the story there are a tutorial taught by the instructor Steve (verified, checkpoint `tutorial`), a
 split-screen versus mode for two to four players with six rule sets (verified menus; rules: game text), and
 three modes unlocked by finishing the game or by button codes: Trial (stage select with records), Max Power
