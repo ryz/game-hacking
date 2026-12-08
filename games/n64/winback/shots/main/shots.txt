@@ -1,0 +1,56 @@
+boot_koei | boot | Koei logo: KOEI PRESENTS | sav:00_note,w100,!
+boot_omega_force | boot | Produced by Omega Force logo | sav:00_note,w300,!
+intro_satellite | cutscene | Intro film: the GULF satellite over Earth | sav:00_note,w1140,!
+title_screen | title | Title screen: WINBACK Covert Operations, PRESS START | @title,!
+title_attract_demo | title | Attract demo: Jean-Luc at a door, blue action cursor | @title,w450,!
+menu_modes | menu | Mode menu: TUTORIAL / STORY / VERSUS | @modes
+menu_modes_unlocked | menu | Mode menu with TRIAL and MAX POWER unlocked | @u_modes,up*3
+intro_helicopter | cutscene | Briefing film: helicopter OVER WESTHAM MOUNTAINS | @modes,a,w480,!
+intro_briefing | cutscene | Briefing: Dan, "Listen up people. Especially you, Jake" | @modes,a,w1400,!
+hud_stage1 | hud | Stage 1 OUTER GROUND: first control, magazine, handgun, LIFE bar | @start,!
+env_outer_ground_yard | gameplay | Outer Ground: yard with containers and a truck | @start,cleft:30,!
+sys_aim_laser | system | Weapon raised with R: laser sight | @start,r:30,!
+sys_reload | system | Reloading the handgun with B | @start,b,!
+sys_crouch | system | Crouching with Z | @start,z:30,!
+sys_lean_out_fire | system | Leaning out from the container's corner, enemy targeted | @start,up:300,w60,left:120,r:40,!
+pause_menu_map | map | Pause menu: MAP of OUTER GROUND with the play time | @start,PAUSE,!
+pause_weapon | inventory | Pause menu: WEAPON, HANDGUN .45ACP capacity 8 | @start,PAUSE,down,a,w60,!
+pause_item | inventory | Pause menu: ITEM, nothing carried yet | @start,PAUSE,down,down,a,w60,!
+pause_team | inventory | Pause menu: TEAM, Jean-Luc Cougar's profile | @start,PAUSE,down*3,a,w60,!
+dialogue_steve_tutorial | dialogue | Tutorial: Steve welcomes Jean-Luc to the training program | @modes,up,a,w400,!
+extra_tutorial_training | extra | Tutorial: the training room | @tutorial,!
+menu_trial_stage_select | menu | Trial mode: stage select, OUTER GROUND stages 01-03 | @trial
+env_outer_ground_wall | gameplay | Stage 2 OUTER GROUND: path between fence and wall | @t_stage02,!
+env_factory_heliport | gameplay | Stage 23 FACTORY: rooftop heliport at dusk | @t_stage23,!
+extra_max_power_rocket_launcher | extra | MAX POWER mode: rocket launcher at the start of stage 1 | @maxpower,cup,w30,cup,w30,cup,w30,!
+option_top | options | OPTION menu | @modes,down,down,a,w150
+option_game_config | options | GAME CONFIG: STORY MODE NORMAL | @modes,down,down,a,w150,a,w120
+option_sound | options | SOUND: BGM and SE volume, SOUND TYPE STEREO | @modes,down,down,a,w150,down,a,w120
+option_controller | options | CONTROLLER 1: sight and camera settings, BUTTON TYPE A diagram | @modes,down,down,a,w150,down*2,a,w120
+option_record | options | RECORD: total score and game time for EASY, NORMAL, HARD | @modes,down,down,a,w150,down*3,a,w120
+option_controller_pak | save | CONTROLLER PAK: LOAD / SAVE of the system data | @modes,down,down,a,w150,down*4,a,w120
+menu_versus_setup | menu | VERSUS setup, 2 players: DEATH MATCH, RANDOM stage, 3 MIN | @modes,down,a,w120,a,w200
+extra_versus_split_screen | extra | Versus DEATH MATCH: two-player split screen | @modes,down,a,w120,a,w200,a,w300,!
+intro_scat_team | cutscene | Briefing film: the S.C.A.T. team seated in the helicopter | @modes,a,w800,w300,w300,w300,!
+intro_gulf_satellite | cutscene | Briefing: Jake on the GULF satellite's pinpoint accuracy | @modes,a,w800,w300,w300,w300,w300,w300,!
+intro_take_back | cutscene | Briefing: Jake, "they've called us in to take back control" | @modes,a,w800,w300,w300,w300,w300,w300,w300,!
+tut_hold_weapon | dialogue | Tutorial: Steve, "To hold your weapons, press the R button" | @tutorial,w60,r:60,SHOT,SHOT,r:20,w60,w200,!
+tut_shoot | system | Tutorial: "To shoot, press the A button while holding down the R button" | @tutorial,w60,r:60,SHOT,SHOT,r:20,w60,w200,r:40,w100,r:40,w100,r:40,w100,!
+tut_reload | system | Tutorial: "To reload, press the B button" | @tutorial,w60,r:60,SHOT,SHOT,r:20,w60,w200,r:40,w100,r:40,w100,r:40,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,!
+tut_auto_reload | system | Tutorial: A with an empty weapon reloads automatically | @tutorial,w60,r:60,SHOT,SHOT,r:20,w60,w200,r:40,w100,r:40,w100,r:40,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,b,w20,w90,b,w110,b,w110,b,w110,!
+tut_wall_lesson | system | Tutorial: "Press the A button near a wall" to put the back to it | @tut_wall,!
+versus_players | menu | VERSUS on the title: 2 PLAYER / 3 PLAYER / 4 PLAYER | @u_modes,down,a,w120,!
+versus_mode_death_match | menu | VERSUS MODE list with the DEATH MATCH rules | @u_modes,down,a,w120,a,w200,down,a,w60,!
+versus_mode_lethal_tag | menu | VERSUS MODE: LETHAL TAG rules | @u_modes,down,a,w120,a,w200,down,a,w60,down,w20,!
+versus_mode_cube_hunt | menu | VERSUS MODE: CUBE HUNT rules | @u_modes,down,a,w120,a,w200,down,a,w60,down,w20,down,w20,!
+versus_stage_random | menu | VERSUS STAGE list: RANDOM, GROUND, OFFICE, FACTORY, CENTER | @u_modes,down,a,w120,a,w200,down*2,a,w60,!
+versus_stage_ground1 | menu | VERSUS STAGE: GROUND-1 with its rotating model | @u_modes,down,a,w120,a,w200,down*2,a,w60,down,w20,!
+versus_time | menu | VERSUS TIME: 1 / 2 / 3 / 5 MIN / NO LIMIT | @u_modes,down,a,w120,a,w200,down*3,a,w60,!
+versus_character_select | menu | VERSUS CHARACTER: Jean-Luc vs Keith, all characters unlocked | @u_modes,down,a,w120,a,w200,down*4,a,w100,!
+versus_character_leon | menu | VERSUS CHARACTER: player 1 moves to Leon | @u_modes,down,a,w120,a,w200,down*4,a,w100,right,w20,down,w20,!
+extra_versus_three_players | extra | Versus DEATH MATCH with three players: four-way split screen | @u_modes,down,a,w120,down,a,w200,a,w300,!
+pause_config | options | Pause menu: CONFIG, CONTROLLER / SOUND / QUIT GAME / EXIT | @start,PAUSE,down*4,a,w60,!
+pause_quit_game | menu | Pause CONFIG: QUIT GAME, YES / NO | @start,PAUSE,down*4,a,w60,a,w60,b,w40,down,a,w60,b,w40,down,a,w60,!
+pause_team_dan | inventory | Pause TEAM: Danniel Stewart, status MISSING | @start,PAUSE,down*3,a,w60,down,w30,!
+pause_team_lisa | inventory | Pause TEAM: Lisa Roberts, status MISSING | @start,PAUSE,down*3,a,w60,down,w30,down,w30,down,w30,!
+option_pak_load_select | save | CONTROLLER PAK LOAD: choose Controller Pak 1-4 or CANCEL | @modes,down,down,a,w150,down*4,a,w120,a,w120,!

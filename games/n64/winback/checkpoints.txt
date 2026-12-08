@@ -15,3 +15,6 @@ t_stage23 | Trial STAGE-23 (FACTORY, last stage: rooftop heliport at dusk): in c
 t_stage24 | Trial STAGE-24 (CONTROL CENTER, first stage): still in the opening scene (soldiers running through a hall) | @trial,down*3,a,w150,a,w400,start,w300
 t_stage31 | Trial STAGE-31 (CONTROL CENTER, last stage): still in the opening scene (Dan at the world-map screens) | @trial,down*3,a,w150,up,a,w400,start,w300
 maxpower | MAX POWER mode: story stage 1 start with every weapon | @u_modes,up*2,NEWGAME
+tut_wall | Tutorial: lesson on putting the back to a wall (after hold, shoot, reload) | @tutorial,w60,r:60,SHOT,SHOT,r:20,w60,w200,r:40,w100,r:40,w100,r:40,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,r:30,SHOT,r:20,w100,b,w110,b,w110,b,w110,b,w110,b,w110,b,w110
+t_stage04b | Trial STAGE-04 (MAIN OFFICE lobby): boss fight in control, BOSS bar | @t_stage04,start,w300
+t_boss04 | Trial STAGE-04 (MAIN OFFICE lobby): boss fight, in control (BOSS bar, boss and one soldier) | @t_stage04b,start,w300
