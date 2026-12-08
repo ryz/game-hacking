@@ -22,6 +22,16 @@ Append-only, newest first.
   platform's byte order and floats and has a stick mode (camera-relative analog stick: 12-frame pushes, the
   stick-to-world mapping re-measured when the heading is steady, walls and scripted scenes reported). On
   WinBack: three open-space legs in stage 14 arrive within 25 units.
+- Capture: `main` 121 (boot, title, every menu and option screen, tutorial, briefing, stage 1 verbs, four
+  weapons, 24 stages through Trial, 5 boss stages, stage clear, SAVE?, file select, game over, versus menus),
+  `start` 36 (power-on to the first death: stage 1's exit was not found, so no honest first save), three lenses,
+  21 checkpoints, save `02_stage05` written by the game's own stage clear (Trial bit cleared, BOSS bar set to 1)
+  and loaded back through STORY > LOAD GAME: saving works on this backend. No backend problems in the run.
+- Coordinator: both committed sets replayed from an empty cache against the committed pictures: 121/121 and
+  36/36; all contact sheets looked at. The container restarted during the capture's last verify; nothing was lost
+  (three milestone commits were pushed), the agent was resumed for its report.
+- Small tool changes from the capture's feedback: `shoot.py`/`preview.py` no settle warning for routes ending in
+  `!`; `walk.py` says when the stick moves nothing.
 - Tests: 105 (68 pass here with the gb, sms/md and n64 cores built, 37 skipped).
 
 ## 2026-12-08 - Nintendo 64 backend (twelfth platform)
