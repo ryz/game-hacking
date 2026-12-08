@@ -1,3 +1,6 @@
 # name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
 # Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
 # title | Title screen, settled | TITLE,settle
+title | Title screen: WINBACK logo, PRESS START (Controller Pak already holds the game's empty note) | sav:00_note,TITLE
+modes | Mode menu on the title: TUTORIAL / STORY / VERSUS (OPTION below), cursor on STORY | @title,start,w180
+start | Story stage 1 OUTER GROUND (by the containers): first control, handgun, full life | @modes,NEWGAME
