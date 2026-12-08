@@ -126,7 +126,8 @@ def run(job):
             if not rec:
                 emu.frames(game.settle_step)
                 settled = a == emu.screen()
-                info.append("settled" if settled else "NOT settled (animated?)")
+                if settled or not (toks and toks[-1] == "!"):        # a route ending in `!` asked for no settle
+                    info.append("settled" if settled else "NOT settled (animated?)")
         for addr, n in peeks:
             info.append("%s=%s" % (addr, bytes(emu.peek(int(addr, 16), n)).hex()))
         emu.close()

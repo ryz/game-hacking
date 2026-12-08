@@ -573,7 +573,8 @@ def main():
             entry["clip"] = r
         index_update(game, d, entry, sha, finish=False)
         print("%-24s %s" % (s["id"], "clip %d frames" % r["kept"] if isinstance(r, dict) else
-                                     "settled" if r else "NOT settled (animated?)"), flush=True)
+                                     "settled" if r else "as is (route ends with !)"
+                                     if s["route"].rstrip().endswith("!") else "NOT settled (animated?)"), flush=True)
     if shots and not a.verify:
         reindex(game, d)                # index.md, sheets, sequence files: once per batch, not once per shot
         if a.only:                      # a new shot that repeats a picture: say so now, not at the final verify

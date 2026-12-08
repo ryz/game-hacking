@@ -232,7 +232,7 @@ class Walker:
             self.rot = wrap(w2 - self.sign * math.pi / 2)
             print('walk: stick and world are %s ("flip": %s in game.json "walk" skips this probe)'
                   % (("mirrored", "true") if self.sign < 0 else ("the same way round", "false")))
-        best, blocked, idle, unsteady, deaf = 1e18, 0, 0, 0, 0
+        best, blocked, idle, unsteady, deaf, went = 1e18, 0, 0, 0, 0, False
         for _ in range(240):
             px, pz = self.pos()
             d = math.hypot(x - px, z - pz)
@@ -241,6 +241,9 @@ class Walker:
             idle = 0 if d < best - near / 15 else idle + 1
             best = min(best, d)
             if blocked >= 3 or idle >= 12:       # a wall (no movement), or sliding along one (no progress)
+                if not went:
+                    print("walk: the stick moves nothing here (in cover at a wall, a menu or a scene open?): "
+                          "free him first, e.g. `t a,w30`")
                 return False
             far = d > 5 * near
             if not far:
@@ -248,6 +251,7 @@ class Walker:
             ang = 0.0 if self.rot is None else self.sign * wrap(math.atan2(x - px, z - pz) - self.rot)
             moved, w, real, ok = self.push(ang, top if far else slow, hold)
             blocked = blocked + 1 if moved < near / 50 else 0
+            went = went or moved >= near / 50
             unsteady = 0 if ok else unsteady + 1
             if w is not None and (ok or self.rot is None or unsteady >= 3):
                 new = wrap(w - self.sign * real)             # (a camera that never rests: take what there is)
