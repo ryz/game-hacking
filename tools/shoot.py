@@ -210,6 +210,21 @@ def index_update(game, d, entry, rom_sha1=None, finish=True):
     sheets(idx, d)
 
 
+def wrap_label(dr, text, width):
+    """TEXT as lines no wider than WIDTH pixels in the default font, broken at spaces (a word wider than the tile
+    is cut). At least one line."""
+    lines, cur = [], ""
+    for word in text.split():
+        while dr.textlength(word) > width and len(word) > 1:
+            word = word[:-1]
+        if cur and dr.textlength(cur + " " + word) > width:
+            lines.append(cur)
+            cur = word
+        else:
+            cur = (cur + " " + word).strip()
+    return lines + [cur] if cur or not lines else lines
+
+
 def sequence_files(idx, d):
     """strip.png + steps.gif for seq-* sets: the steps in order."""
     from PIL import Image, ImageDraw
@@ -220,14 +235,17 @@ def sequence_files(idx, d):
     w, h = ims[0].size
     cols = min(len(ims), 4)
     rows = (len(ims) + cols - 1) // cols
-    cap = 24
+    dr = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    texts = [wrap_label(dr, E.ascii_label(s.get("caption", "")), w - 4) for s in shots]   # whole captions, wrapped
+    cap = 13 + 11 * max(len(t) for t in texts)
     st = Image.new("RGB", (w * cols, (h + cap) * rows), (32, 32, 32))
     dr = ImageDraw.Draw(st)
     for i, (im, s) in enumerate(zip(ims, shots)):
         x, y = (i % cols) * w, (i // cols) * (h + cap)
         st.paste(im, (x, y))
-        dr.text((x + 2, y + h + 1), ("%d. %s" % (i + 1, s["id"]))[:26], fill=(240, 240, 240))
-        dr.text((x + 2, y + h + 12), E.ascii_label(s.get("caption", ""))[:26], fill=(180, 180, 180))
+        dr.text((x + 2, y + h + 1), wrap_label(dr, "%d. %s" % (i + 1, s["id"]), w - 4)[0], fill=(240, 240, 240))
+        for k, line in enumerate(texts[i]):
+            dr.text((x + 2, y + h + 12 + 11 * k), line, fill=(180, 180, 180))
     name = lambda f: os.path.join(d, set_file(idx["game"], idx["set"], f))  # noqa: E731
     st.save(name("strip.png"))
     paths = [os.path.join(d, s["file"]) for s in shots]

@@ -321,3 +321,15 @@ def test_preview_names_captions_over_the_limit(tmp_path, capsys):
     assert preview.read_lines(str(f)) == [("ok", "a"), ("long", "b"), ("cand", "c,d")]
     out = capsys.readouterr().out
     assert "long" in out and "81 characters (limit 80)" in out and "ok " not in out
+
+
+def test_strip_captions_are_wrapped_not_cut():
+    """A sequence strip shows whole captions (they were cut at 26 characters whatever the tile's width)."""
+    from PIL import Image, ImageDraw
+    import shoot
+    dr = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    text = "A pressed: off the wall, in the open with the soldier ahead"
+    wide, narrow = shoot.wrap_label(dr, text, 636), shoot.wrap_label(dr, text, 156)
+    assert wide == [text] and len(narrow) > 1 and " ".join(narrow) == text
+    assert all(dr.textlength(l) <= 156 for l in narrow)
+    assert shoot.wrap_label(dr, "", 100) == [""] and len(shoot.wrap_label(dr, "x" * 200, 60)) == 1
