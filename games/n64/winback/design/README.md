@@ -30,7 +30,7 @@ items) are still **(game text)** or **(source)**.
 ## Overview
 WinBack: Covert Operations is a third-person shooter built around cover: the player runs Jean-Luc Cougar up to
 a wall or crate, puts his back to it, leans out around the corner with the weapon raised, fires, and drops
-back (verified, `sys_lean_out_fire`). He cannot move while the weapon is up
+back (verified, `sys_cover_wall`, `sys_lean_left`; set `seq-cover`). He cannot move while the weapon is up
 (source: Wikipedia), so every fight is a choice of position first and aim second. The story is one mission in
 31 stages across four areas of a military complex (OUTER GROUND, MAIN OFFICE, FACTORY, CONTROL CENTER)
 (verified, Trial menu), played against the clock: how fast the control room is reached decides which of

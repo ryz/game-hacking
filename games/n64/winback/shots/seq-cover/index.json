@@ -1,0 +1,105 @@
+{
+ "game": {
+  "slug": "winback",
+  "title": "WinBack: Covert Operations",
+  "platform": "n64",
+  "region": "na",
+  "model": "ntsc",
+  "sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+  "crc32": "64c817c5"
+ },
+ "set": "seq-cover",
+ "shots": [
+  {
+   "id": "01_open",
+   "category": "gameplay",
+   "caption": "A pressed: off the wall, in the open with the soldier ahead",
+   "route": "@start,up:300,w60,a,w30,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_01_open.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "888ba7756358fe0d54b672b48c625b9c20f650a7"
+  },
+  {
+   "id": "02_cover",
+   "category": "gameplay",
+   "caption": "A at the container: back flat to the wall",
+   "route": "@start,up:300,w60,a,w30,a,w30,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_02_cover.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "32bb384a50f78321552bf20484692db2c729c172"
+  },
+  {
+   "id": "03_slide",
+   "category": "gameplay",
+   "caption": "Stick left: sliding along the wall",
+   "route": "@start,up:300,w60,a,w30,a,w30,left:60,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_03_slide.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "4a0a5474f3329398fb0760ef9df34d10c15476b3"
+  },
+  {
+   "id": "04_corner",
+   "category": "gameplay",
+   "caption": "At the corner, the soldier in view",
+   "route": "@start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_04_corner.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "3d922cd5178f2d4a1e41b34ba49bd90d062ba799"
+  },
+  {
+   "id": "05_lean",
+   "category": "gameplay",
+   "caption": "R held: leaning out, the soldier marked",
+   "route": "@start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_05_lean.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "5d6a4cd014376d118cc795b556eb6cbe6f4255e4"
+  },
+  {
+   "id": "06_fire",
+   "category": "gameplay",
+   "caption": "R + A: the handgun fires",
+   "route": "@start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,r:24,r+a:6,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_06_fire.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "1c3e69ee81f35e9643c8590b2435c11679477762"
+  },
+  {
+   "id": "07_back",
+   "category": "gameplay",
+   "caption": "R released: back behind the corner",
+   "route": "@start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,r:24,r+a:6,r:16,w30,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_seq-cover_07_back.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "9c39e07fe4c3457809e33c435204ffa0c16c0c5a"
+  }
+ ]
+}

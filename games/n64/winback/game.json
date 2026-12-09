@@ -131,7 +131,7 @@
       "fmt": "float"
     }
   },
-  "work": "captured 2026-12-08: main 134 shots (all four areas through Trial, 4 weapons, 5 boss stages with both fights of stage 31, game over, stage clear in story and Trial form, save), start 36 shots (to the first death), three lens documents, 24 checkpoints, 3 saves (story save STAGE-05), RAM map with character records and boss bar",
+  "work": "captured 2026-12-08, cover shots 2026-12-09: main 147 shots (all four areas through Trial, 4 weapons, 5 boss stages with both fights of stage 31, cover, leaning and firing in stage 1, a lobby and a hall, game over, stage clear in story and Trial form, save), start 36 shots (to the first death), seq-cover 7 steps (take cover, lean, fire, back), three lens documents, 24 checkpoints, 3 saves (story save STAGE-05), RAM map with character records and boss bar",
   "open": "stage 1 not cleared by play (exit not found): start ends at the first death, the story save was made through Trial stage 4 with the Trial bit cleared; not captured: melee, C4, laser trap, items, doors, hit colours, silenced handgun, ending and credits (the forced clear of stage 31 ends in a black screen), no-Pak prompt (other model), versus with a second player (ports 2-4)",
   "walk": {
     "mode": "stick",

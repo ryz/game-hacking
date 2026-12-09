@@ -10,7 +10,8 @@ Shots are ids of the set `main` (`../shots/main/index.md`) unless a set is named
 
 ## 1. Core loop
 Move to cover, look, lean out, shoot, drop back, reload; then advance to the next piece of cover (verified for
-the first fight of stage 1: `sys_lean_out_fire`, `act_handgun_hit`, `act_enemy_down`). A soldier who is hit
+the first fight of stage 1: `sys_cover_wall`, `sys_lean_left`, `act_cover_muzzle_flash`, `act_handgun_hit`,
+`act_enemy_down`; step by step in set `seq-cover`). A soldier who is hit
 leaves his cover and runs to another, so the second and third volleys are fired at a moving target (verified,
 set `start` shots `27_target_moves`, `29_third_volley`). Walking into the open ends quickly: a soldier in black
 waits past the first crates: Jean-Luc's life went from full to nothing within three seconds of meeting him
@@ -25,10 +26,11 @@ across stages and decides the ending (source: Wikipedia).
 |---|---|---|---|---|---|---|---|
 | Player verbs | Move | Runs where the stick points, relative to the camera, which swings behind him (verified) | stick | - | - | `env_outer_ground_yard`, `hud_stage1` | shown |
 | Player verbs | Raise weapon and aim | Holding R raises the weapon with a laser sight; an enemy in view is marked with a green cross-hair; he stands still meanwhile (verified raise, sight and mark; standing still: source) | R + stick | - | - | `sys_aim_laser`, `tut_hold_weapon` | shown |
-| Player verbs | Fire | A while R is held; an empty weapon reloads instead (verified both: the tutorial says so and the clip refills) | R + A | handgun clip 8 (verified) | - | `tut_shoot`, `tut_auto_reload`, `act_handgun_hit` | shown |
-| Player verbs | Reload | B drops the magazine and loads a new one (verified) | B | - | - | `sys_reload`, `tut_reload` | shown |
-| Player verbs | Back to the wall | A near a wall puts his back to it; the stick slides along it; A leaves (verified: the first scene puts him there, left slides, A leaves) | A, stick | - | - | `tut_wall_lesson`, `sys_lean_out_fire` | shown |
-| Player verbs | Lean out | At a corner, holding R steps out and aims; releasing returns (verified) | R, release | - | - | `sys_lean_out_fire` | shown |
+| Player verbs | Fire | A while R is held; an empty weapon reloads instead (verified both: the tutorial says so and the clip refills) | R + A | handgun clip 8 (verified); the muzzle flash shows on the 6th frame after A goes down, the spark on the target about 4 frames later (verified, frame by frame) | - | `tut_shoot`, `tut_auto_reload`, `act_cover_muzzle_flash`, `act_handgun_hit` | shown |
+| Player verbs | Reload | B drops the magazine and loads a new one, also in cover and kneeling (verified) | B | with rounds left the clip reads 9 afterwards: eight and the one in the chamber (RAM) | - | `sys_reload`, `sys_reload_cover`, `tut_reload` | shown |
+| Player verbs | Back to the wall | A near a wall or pillar puts his back flat to it with the weapon up at his chest, and the camera turns to show him from the front; the stick slides along it to the corner; C-Left / C-Right swing the camera; A leaves (verified by hand at the container of stage 1 and at pillars in stages 4 and 12) | A, stick, C-Left / C-Right | - | - | `tut_wall_lesson`, `sys_cover_wall`, `sys_cover_camera` | shown |
+| Player verbs | Lean out | At a corner, holding R first marks the enemy while his back is still to the wall, then he steps out sideways and aims and the camera goes behind his shoulder; releasing returns (verified at a left and a right corner) | R, release | mark after about 6 frames, step out after about 16, back in cover about 25 after release (verified, frame by frame) | - | `sys_cover_target`, `sys_lean_left`, `sys_lean_right`, `act_lean_left_blast` | shown |
+| Player verbs | Kneel in cover, low cover | Holding Z in cover kneels with his back to the wall, releasing stands. An object lower than he is (a crate) takes no wall pose: A does nothing there; Z crouches behind it and R stands him up to aim over it (verified; for the crate his position was forced) | Z, R | - | - | `sys_cover_crouch`, `sys_cover_low`, `sys_aim_over_low` | shown |
 | Player verbs | Crouch and roll | Z crouches; A while moving forward in a crouch rolls (verified both) | Z, A | - | - | `sys_crouch`, `sys_roll` | shown |
 | Player verbs | Hand-to-hand | A in front of an enemy kicks, behind him strikes with the gun butt (game text); from behind it kills at once (source) | A | - | - | - (not tried: needs an enemy within reach who does not strike first) | described |
 | Player verbs | Change weapon | C-Up takes the next weapon carried: handgun, sub-machine gun, shotgun, rocket launcher in MAX POWER (verified) | C-Up | - | - | `act_smg_fire`, `act_shotgun_fire`, `act_rocket_aim` | shown |
@@ -43,9 +45,10 @@ across stages and decides the ending (source: Wikipedia).
 | Resources and economy | Ammunition | Handgun unlimited; sub-machine gun magazines and shotgun shells are found; both weapons are listed from the start with nothing loaded (verified: "0/1", "0/8") | - | sub-machine gun clip 30, shotgun 8 shells (verified, MAX POWER HUD and WEAPON screen) | - | `pause_weapon`, `act_shotgun_fire` | shown |
 | Resources and economy | Time | A mission clock on the pause screen, the stage-clear screen and each save file (verified); it selects the ending (source) | - | - | - | `pause_menu_map`, `stage_clear_results`, `save_load_file_list` | shown |
 | Conflict | Damage | A body hit with the handgun takes 10 from a soldier's life, a sub-machine gun round 8, a shotgun blast 20 (RAM, first soldier of stage 1); a soldier's third volley killed him from 40, so some hits count far more (RAM; lethal hits are counted on the stage-clear screen) | aim | soldier life 35 to 70, first soldier 50 (RAM) | - | `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down` | shown |
+| Conflict | Cover under fire | What he stands behind stops fire: the stage 12 boss's grenades burst on both edges of his pillar and his life stays full; leaning out exposes him: in the stage 4 lobby his shot and the boss's shotgun blast landed together (verified, RAM) | - | behind the pillar life stays 100 while the blasts burn on both sides; leaning out: life 100 to 92, BOSS bar 130 to 115 (RAM) | - | `act_cover_explosions`, `act_cover_boss_fires`, `act_cover_trade_fire` | shown |
 | Conflict | Hit zones | Limb, body and head hits differ; marked blue, green and red (source: Wikipedia) | aim | - | - | - (hit colour not isolated in a frame) | described |
 | Conflict | Destructible objects | A red cursor when aiming means the object can be destroyed; some explode (game text) | aim, fire | - | - | - (none met) | described |
-| Opponents | Soldiers | Crying Lions soldiers take cover behind crates, lean out to fire, run to new cover when hit, and close in (verified) | - | - | [content.md](content.md) | `sys_lean_out_fire`, `enemy_soldier_crates_stage17`, `enemy_soldier_stairs_stage22`, `enemy_masked_pair_stage27` | shown |
+| Opponents | Soldiers | Crying Lions soldiers take cover behind crates, lean out to fire, run to new cover when hit, and close in (verified) | - | - | [content.md](content.md) | `sys_cover_wall`, `enemy_soldier_crates_stage17`, `enemy_soldier_stairs_stage22`, `enemy_masked_pair_stage27` | shown |
 | Opponents | Bosses | One named opponent with a BOSS bar at the top left; the stage ends when the bar is empty (verified, stage 4) | - | bar 130, a handgun hit takes 15 (RAM, stage 4) | [content.md](content.md) | `boss_stage04_shotgun`, `boss_stage12_hall`, `boss_stage12_target`, `boss_stage16_flames`, `boss_stage16_target`, `boss_stage26`, `boss_stage31_target` | shown |
 | Items and equipment | Weapons | Handgun, sub-machine gun, shotgun, rocket launcher (verified in hand); silenced handgun, custom parts for the handgun (game text) | C-Up | handgun .45ACP capacity 8 (verified) | [content.md](content.md) | `pause_weapon`, `act_rocket_blast`, `extra_max_power_rocket_launcher` | shown |
 | Items and equipment | Tools and keys | Medical kit, flashlight, C4 explosives, bomb detector, key, card key, ammunition pouch (game text); the ITEM screen is empty at the start (verified) | A to pick up; ITEM screen | - | [content.md](content.md) | `pause_item`, `env_office_courtyard` (a white case lies on the grass) | shown |
@@ -74,7 +77,8 @@ across stages and decides the ending (source: Wikipedia).
 
 ## 3. How the systems feed each other
 - Cover decides fights: standing in the open with the weapon up means standing still under fire, so the map's
-  walls and crates are the real resource (verified: `act_under_fire` against `sys_lean_out_fire`).
+  walls and crates are the real resource (verified: `act_under_fire` in the open against `act_cover_explosions`
+  behind a pillar).
 - Speed against safety: the clock rewards moving on, the score rewards no damage and no medical kits, the
   handgun-only bonus rewards leaving the stronger weapons unused (verified bonuses, `stage_clear_results`).
 - Pickups extend reach: magazines and shells let the stronger weapons be used, the pouch raises the cap (game text).

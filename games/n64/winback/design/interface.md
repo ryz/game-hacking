@@ -20,8 +20,12 @@ the reason, never as a fact. Shots are ids of the set `main` (`../shots/main/ind
   (verified: Steve, Dan, Jake, Lisa, Lila, Cecile); button names in the tutorial are drawn as coloured button
   icons inside the sentence (verified, `tut_shoot`); embossed metal buttons in menus; the selected entry is
   brighter (verified).
+- **Camera:** behind Jean-Luc while he runs or aims. When he takes cover it turns to face him, so the player
+  sees past him to both sides of what he hides behind (verified, `sys_cover_wall`, `act_cover_boss_fires`,
+  `act_cover_explosions`); C-Left / C-Right swing it along the wall (verified, `sys_cover_camera`); when he
+  leans out it returns behind his shoulder (verified, `sys_lean_left`, `sys_lean_right`).
 - **Feedback:** the life bar turns from green to yellow and red as it empties (verified, `act_under_fire`);
-  aiming shows a red laser dot (`sys_aim_laser`), a green cross-hair on a targeted enemy (`sys_lean_out_fire`),
+  aiming shows a red laser dot (`sys_aim_laser`), a green cross-hair on a targeted enemy (`sys_cover_target`),
   a spark where a shot lands (`act_handgun_hit`), a red cursor on destructible objects (game text) and blue
   corner brackets on things A can use (verified, `sys_blue_cursor`). Scenes are letterboxed and hide the HUD
   (verified, `cutscene_lila_stage4`).
@@ -48,7 +52,7 @@ the reason, never as a fact. Shots are ids of the set `main` (`../shots/main/ind
 | Magazine and weapon | hud element | play view | ammunition | one cartridge per round, weapon icon, spare count or infinity sign; red shells for the shotgun, four tubes for the rocket launcher (verified) | - | empties per shot, refills on reload (verified) | `hud_stage1`, `sys_reload`, `act_shotgun_fire` | - |
 | LIFE bar | hud element | play view | health | green bar, yellow and red when low (verified) | - | - | `hud_stage1`, `act_under_fire` | - |
 | BOSS bar | hud element | boss stages | the boss's health | label BOSS and a yellow bar at the top left (verified) | - | shortens with each hit (verified in a preview) | `boss_stage04_shotgun`, `boss_stage26` | - |
-| Target marks | hud element | R held, or C-Down | who is aimed at | green cross-hair with a small bar above the enemy (verified) | - | - | `sys_lean_out_fire`, `sys_lock_on`, `enemy_soldier_crates_stage17` | - |
+| Target marks | hud element | R held, or C-Down | who is aimed at | green cross-hair with a small bar above the enemy (verified) | - | - | `sys_cover_target`, `sys_lean_right`, `sys_lock_on`, `enemy_soldier_crates_stage17` | - |
 | Blue cursor | hud element | near usable things | what A will act on | four blue corner brackets (verified) | A | - | `sys_blue_cursor`, `env_factory_catwalk`, `env_factory_cage_lift` | - |
 | Scene dialogue | message | scripted points | story | speaker name, up to three lines (verified) | A advances in the tutorial (verified); timed in films | - | `dialogue_steve_tutorial`, `dialogue_lisa_stage8`, `cutscene_cecile_stage30`, `cutscene_dan_stage31`, `cutscene_advisor_stage30` | - |
 | Tutorial lesson line | message | Tutorial | says what to press | Steve's line with button icons; stays until the action is done, then praise (verified) | the named button | "THAT'S GOOD, JEAN-LUC. YOU'RE DOING WELL." (verified) | `tut_hold_weapon`, `tut_shoot`, `tut_reload`, `tut_auto_reload`, `tut_wall_lesson` | - |
@@ -102,7 +106,9 @@ and the game-over chain `34_operation_aborted`, `35_continue`, `36_restart`.
 Play view at the start of stage 1 (verified, `hud_stage1`): magazine stack bottom left, eight cartridges for
 the handgun, one removed per shot; next to it the weapon icon and under it the spare count in green (an
 infinity sign for the handgun). LIFE with its bar bottom right. With R held a thin red laser line runs from
-the weapon to a red dot; on an enemy in view a green cross-hair marks the target (`sys_lean_out_fire`).
+the weapon to a red dot; on an enemy in view a green cross-hair marks the target (`sys_cover_target`). A shot shows as a yellow flash
+at the muzzle for a frame or two, then grey smoke (`act_cover_muzzle_flash`, `act_shotgun_fire`,
+`act_cover_trade_fire`).
 
 Stage clear (verified, `stage_clear_results`): title bar "STAGE-04 CLEAR -NORMAL-", the clock in large teal
 digits, a POINT column at the right; three counted lines (TOTAL DAMAGE, ENEMIES KILLED, LETHAL HITS), three

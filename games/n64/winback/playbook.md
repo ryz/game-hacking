@@ -80,9 +80,10 @@ wrong: strike it and say what is true.
   Characters are records 0x1980 apart (Jean-Luc first; enemy k: life `8017AABB + k*1980`), facing float at
   `801793B4` with copies `80179460` / `80179464` (poke all three), stage number `80158761` (0-based), BOSS
   bar `801BE483`, Trial bit 0x10 of `8016A40E`. Watches `e1life`..`e4life`, `e1x`/`e1z`.. are in every status.
-- **State:** captured 2026-12-08: `main` 134 shots (13 added in a follow-up: stage 31's two fights and scenes,
-  STAGE-31 CLEAR, the Trial results; the ending itself was not reached, see Strategy "Stage 31"), `start` 36
-  shots, both verified and published. Saving
+- **State:** captured 2026-12-08: `main` 147 shots (13 added in a follow-up: stage 31's two fights and scenes,
+  STAGE-31 CLEAR, the Trial results; the ending itself was not reached, see Strategy "Stage 31"; 14 cover,
+  lean and firing shots added 2026-12-09 and `sys_lean_out_fire` removed), `start` 36 shots, `seq-cover` 7
+  steps, all verified and published. Cover: Controls, rows "Cover". Saving
   works on this backend: the story save `02_stage05` was written by the game and loads through STORY > LOAD
   GAME. Open: stage 1 was not cleared by play (exit not found), so `start` ends at the first death and
   CONTINUE?, and the stage-clear and SAVE? shots of `main` come from Trial stage 4 with the Trial bit cleared
@@ -132,12 +133,19 @@ Button type A (default; OPTION > CONTROLLER offers TYPE A-D, not tried).
 | Play | R (hold) | weapon up with laser sight; the stick then aims; an enemy in view is targeted (green cross-hair) | verified (`@start,r:30`; cover test) |
 | Play | A while holding R | fire. Empty weapon: reloads instead (ROM text) | verified (clip 8 -> 7: `@start,r:30,r+a:8,r:20`) |
 | Play | B | reload | verified (`@start,b`: magazine drops) |
-| Play | Z | crouch (toggle or hold: not checked) | verified (`@start,z:30`) |
-| Play | A near a wall | back to the wall; A again leaves it. At a corner hold R to lean out, release to return | lean-out verified (`@start,up:300,w60,left:120,r:40`); A leaves the wall: verified (`@start,up:300,w60,a,w30`); A to take cover by hand: taught in the tutorial (`tut_wall`), not done by hand |
+| Play | Z | crouch while held (released: he stands up) | verified (`@start,z:30`; in cover `@start,up:300,w60,z:30,w20`) |
+| Cover | A near a wall or pillar | back flat to it, weapon up at the chest; the camera turns to show him from the front. A again leaves it (`a,w30`). Takes cover: the container walls of stage 1, the square pillars of the stage 4 lobby and the stage 12 hall. Does not: the low wooden crate of stage 1 (A there changes `8017AAB9` to 05 and nothing else). The first scene of stage 1 puts him in cover without A | verified by hand: `@start,up:300,w60,a,w30,a,w30` (off and on again), `@t_boss04,up:40,a,w30`, stage 12 start + `a,w20` |
+| Cover | stick left / right | slides along the wall and stops at its corner: `left:120` from the scene's spot = the container's left corner; lobby pillar `right:80` = its right edge | verified |
+| Cover | R (hold) at a corner | frames 6-12: the enemy is marked, his back still to the wall; 16-18: he steps out in profile; from about 20 the camera is behind him. Release: back in cover after about 25 frames. Left and right corners work alike | verified (`...,left:120,r:12` / `r:12,r:2,r:2` / `r:40`; lobby `right:80,w20,r:10,r:6,r:6`) |
+| Cover | A while leaning (R held) | fires only once he is fully out: `r:40,r+a:8` is safe, `r:10,r:6,r:6,r:8,r+a:8` worked, `r+a:3` right after `r:20` did not. The muzzle flash is on the 6th frame of `r+a` (handgun, sub-machine gun, shotgun: `r+a:5,r+a:1`), the spark on the target about 4 frames later | verified, frame by frame |
+| Cover | Z (hold) | kneels with his back to the wall; `z+r` at a corner leans out kneeling. Behind a low crate (no wall pose there): Z crouches behind it, releasing Z and holding R aims over the top | verified (`@start,up:300,w60,left:120,z:30`; crate: position poke, see `sys_cover_low`) |
+| Cover | B | reloads in place, also kneeling (`z:20,z+b:2`, keep Z for 15 frames for the picture); clip 5 -> 1 -> 9 | verified |
+| Cover | C-Left / C-Right | swing the camera along the wall (`cleft:20,w20`; `cright:40` the other way) | verified |
 | Play | A, moving forward in a crouch | forward roll | verified (`@start,z:10,z+up:20,z+up+a:6,z+up:8`, shot `sys_roll`) |
 | Play | A in front of / behind an enemy | kick / gun-butt strike (from behind: instant kill, source Wikipedia) | ROM text |
 | Play | A at a blue cursor | open doors, pick up items, switches, ladders | cursor verified (shot `sys_blue_cursor`, stage 15); A on it not tried |
 | Play | C-Up | next weapon (handgun -> sub-machine gun -> shotgun -> rocket launcher in Max Power) | verified (`@start,cup`); in wall cover the first press is swallowed |
+| Cover | enemies | the first soldier of stage 1 does not fire at the container while Jean-Luc waits behind it (420 frames watched). The stage 4 boss walks into the open and fires 30-90 frames after `@t_boss04,up:40,a,w30,right:80`; the stage 12 boss's explosives burst on the pillar about 70-100 frames after the stage start (`a,w20` there, then wait) | verified |
 | Play | C-Left / C-Right | pan the camera; twice quickly: back behind him; with a locked target: next enemy | pan verified (`@start,cleft:30`); rest ROM text |
 | Play | C-Down | lock the camera on an enemy in sight | verified (`@start,up:300,w60,left:120,cdown,w20`, shot `sys_lock_on`); with no enemy it does nothing |
 | Play | button the tutorial draws as icon 11 + "DOWN" | set and detonate C4 | ROM text; which control it is (probably D-pad down) not tried |
@@ -205,14 +213,19 @@ checkpoints, U = unlocked chain. Ticked = in the set; unticked = still to do, wi
   `save_load_file_list` (the stage-clear ones through Trial stage 4 with the Trial bit cleared)
 - [x] hud (1): `hud_stage1`
 - [x] inventory: `pause_weapon`, `pause_item` (empty), `pause_team`, `pause_team_dan`, `pause_team_lisa`
-- [x] system: `sys_aim_laser`, `sys_lock_on`, `sys_lean_out_fire`, `sys_crouch`, `sys_roll`, `sys_reload`,
+- [x] system: `sys_aim_laser`, `sys_lock_on`, `sys_crouch`, `sys_roll`, `sys_reload`,
+  cover (2026-12-09; `sys_lean_out_fire` removed, its job done by these): `sys_cover_wall`, `sys_cover_camera`,
+  `sys_cover_target`, `sys_lean_left`, `sys_cover_crouch`, `sys_reload_cover`, `sys_cover_low`,
+  `sys_aim_over_low` (stage 1; the two at the low crate with a forced position), `sys_lean_right` (stage 4),
   `sys_blue_cursor`, the tutorial lessons `tut_*`, `stage_clear_results`, `stage_clear_stage31`,
   `stage_clear_trial` (Trial form: TOTAL BEST POINTS)
 - [ ] system, not captured: `sys_melee_kick`, `sys_laser_trap`, `sys_c4_set`, `sys_medical_kit`,
   `sys_hit_colours`, a door being opened, an item picked up (none of these is near a stage start; they need
   a way through a stage)
-- [x] gameplay: `env_*` views from stages 1-3, 5-11, 13, 14, 17-25, 27-30; `act_handgun_hit`,
-  `act_enemy_hit_flash`, `act_enemy_down`, `act_under_fire`, `act_smg_fire`, `act_shotgun_fire`,
+- [x] gameplay: `env_*` views from stages 1-3, 5-11, 13, 14, 17-25, 27-30; `act_cover_muzzle_flash`,
+  `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down`, `act_under_fire`, `act_smg_fire`,
+  `act_shotgun_fire` (these three rerouted 2026-12-09 to the frames with the muzzle flash or the hit spark),
+  `act_cover_boss_fires`, `act_cover_trade_fire` (stage 4), `act_cover_explosions`, `act_lean_left_blast` (stage 12),
   `act_rocket_aim`, `act_rocket_blast`, `enemy_*` (stages 17, 22, 27)
 - [ ] gameplay, not captured: the silenced handgun (not in Max Power's hand at the start)
 - [x] dialogue: `dialogue_steve_tutorial`, `tut_hold_weapon`, `dialogue_lisa_stage8`
@@ -229,6 +242,9 @@ Set `start` (36 shots, honest chain): logos, film, title, Pak message, mode menu
 control, the verbs, the pause screens, the first scene, cover, three volleys, the first kill, leaving cover,
 the soldier in black, death, OPERATION WINBACK ABORTED, CONTINUE?, restart. It ends there: stage 1 was not
 cleared by play. To extend it: find the exit (Strategy), then stage clear, SAVE?, file list.
+Set `seq-cover` (7 steps, honest chain from `start`): off the wall with A, back to it with A, slide left, at
+the corner, lean out with R, fire, back in cover. Stills only: a clip records without input, and the lean
+needs R held.
 
 ## Strategy and walkthrough notes
 - Stage 1 (verified so far): from the start run forward (`up:300`): a scene shows an enemy behind crates and
@@ -318,11 +334,11 @@ Big-endian. Player 1 unless said.
 | Address | Size | Meaning | How found |
 |---|---|---|---|
 | `8017AABB` | 1 | life, 0-100 (64 hex full) | GameShark list; poke 2F shows a yellow half bar |
-| `8017AAB7` | 1 | handgun rounds in the clip (8 full; 1 while the reload plays) | GameShark list; firing |
+| `8017AAB7` | 1 | handgun rounds in the clip (8 at the start; 1 while the reload plays; 9 after a reload with rounds left) | GameShark list; firing |
 | `8017AA9F` | 1 | sub-machine gun rounds in the clip (30 full) | GameShark list; firing |
 | `8017AAA8` | 1 | weapon in hand: 0 handgun, 1 sub-machine gun, 3 rocket launcher (2 presumably shotgun) | changes with C-Up |
 | `8017AAB8` | 1 | 1 standing, 2 moving | watched |
-| `8017AAB9` | 1 | 7 in cover at a corner, 2 and 9 seen against walls (meaning of the values open) | watched |
+| `8017AAB9` | 1 | stance in or near cover; not a clean flag, check the picture. 00 standing free, and also in the cover pose at the stage 1 container (from the first scene, and after A by hand), at the stage 12 start and crouched behind the low crate; 02 sliding along a wall, and at the lobby pillar's edge (also while leaning there); 04 pressed to a pillar by walking into it (stage 12, `up:30`); 05 after A at the low crate (no pose results); 07 at a corner of the container or the stage 12 pillar, also while leaning out and firing; 08 kneeling in the open after a hit; 09 back to the stage 4 lobby pillar after pressing A (seen at other walls too) | watched in previews 2026-12-09 (`work/plan/n64/winback/cov/`) |
 | `8017AAB1` | 1 | 4 while the weapon is up | watched |
 | `80179350` / `80179354` / `80179358` | 4 each | player X / Y / Z, floats (start of stage 1: 3300, 0, 9400); copies at +0C; poking X and Z moves him | idle / moved comparison (`work/scout/winback/posfind.py`), poke read back |
 | `801793B4`, `80179460`, `80179464` | 4 each | facing, float in radians: atan2(dx, dz); pi at the start of stage 1 (facing -z). Poke all three | RAM comparison while turning (`work/wb/facefind.py`) |

@@ -557,17 +557,82 @@
    "pixel_sha1": "157f7a4d3718e45167b21a0fa08740430990ef36"
   },
   {
-   "id": "sys_lean_out_fire",
+   "id": "sys_cover_wall",
    "category": "system",
-   "caption": "Leaning out from the container's corner, enemy targeted",
-   "route": "@start,up:300,w60,left:120,r:40,!",
+   "caption": "In cover: back flat to the container, handgun up at his chest",
+   "route": "@start,up:300,w60,w30,!",
    "settled": false,
    "model": "ntsc",
    "source": "shoot.py",
-   "file": "winback_n64_na_system_sys_lean_out_fire.png",
+   "file": "winback_n64_na_system_sys_cover_wall.png",
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
-   "captured": "2026-12-08",
-   "pixel_sha1": "47decc649e15dbac7a4ddd8e6fe061d00469e142"
+   "captured": "2026-12-09",
+   "pixel_sha1": "d8acf0899987032d728ba77a561d4f3d70f10c87"
+  },
+  {
+   "id": "sys_cover_camera",
+   "category": "system",
+   "caption": "C-Left in cover swings the camera along the wall",
+   "route": "@start,up:300,w60,w30,cleft:20,w20,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_cover_camera.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "6fc5dde2853850d97099df8aff6f2640167dc6b4"
+  },
+  {
+   "id": "sys_cover_target",
+   "category": "system",
+   "caption": "R at the corner: the soldier is marked, his back still to the wall",
+   "route": "@start,up:300,w60,left:120,r:12,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_cover_target.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "926f4e4a013360313378ab440b73769b035e9caf"
+  },
+  {
+   "id": "sys_lean_left",
+   "category": "system",
+   "caption": "R held: leaning out round the left corner, handgun on the soldier",
+   "route": "@start,up:300,w60,left:120,r:12,r:2,r:2,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_lean_left.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "17a4cb9164c972f2a48323ac77b9cf5f3aa02fc0"
+  },
+  {
+   "id": "sys_cover_crouch",
+   "category": "system",
+   "caption": "Z held in cover: kneeling at the corner of the container",
+   "route": "@start,up:300,w60,left:120,z:30,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_cover_crouch.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "2c0e34feaeb08713bf8201b4fa9cd9751c30fa0b"
+  },
+  {
+   "id": "act_cover_muzzle_flash",
+   "category": "gameplay",
+   "caption": "R + A round the corner: the handgun fires, muzzle flash",
+   "route": "@start,up:300,w60,left:120,r:40,r+a:5,r+a:1,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_act_cover_muzzle_flash.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "74554278ce22e1eec574821016b9e8e6818baf98"
   },
   {
    "id": "sys_lock_on",
@@ -586,14 +651,14 @@
    "id": "act_handgun_hit",
    "category": "gameplay",
    "caption": "Handgun from cover: the shot sparks on the soldier behind the crates",
-   "route": "@start,up:300,w60,left:120,r:40,r+a:3,r:3,r:4,r:6,!",
+   "route": "@start,up:300,w60,left:120,r:40,r+a:5,r+a:1,r+a:1,r+a:1,r:1,r:1,!",
    "settled": false,
    "model": "ntsc",
    "source": "shoot.py",
    "file": "winback_n64_na_gameplay_act_handgun_hit.png",
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
-   "captured": "2026-12-08",
-   "pixel_sha1": "2eda58232a9409c78a40fdf58b970d637aa4c8cd"
+   "captured": "2026-12-09",
+   "pixel_sha1": "43f665100185aaa8897879ef98633f747356f291"
   },
   {
    "id": "act_enemy_hit_flash",
@@ -620,6 +685,45 @@
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
    "captured": "2026-12-08",
    "pixel_sha1": "d302ceefc16eb9d73169d520a294d3dc521ff78c"
+  },
+  {
+   "id": "sys_reload_cover",
+   "category": "system",
+   "caption": "B while kneeling in cover: a new magazine goes into the handgun",
+   "route": "@start,up:300,w60,left:120,r:40,SHOT,SHOT,SHOT,r:10,w20,z:20,z+b:2,z:1,z:2,z:2,z:2,z:2,z:2,z:2,z:2,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_reload_cover.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "68ec340ce2c7fd1b19683b556a77f18b8d445ef4"
+  },
+  {
+   "id": "sys_cover_low",
+   "category": "system",
+   "caption": "Forced position: crouched with Z behind a low crate",
+   "route": "@s_kill1,a,w30,poke:80179350=45268000,poke:80179358=46072800,poke:801793B4=40490FDB,poke:80179460=40490FDB,poke:80179464=40490FDB,w10,up:10,z:40,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_cover_low.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "6839661867e5de1cf0da2769bbe7f5ce36cedb6d"
+  },
+  {
+   "id": "sys_aim_over_low",
+   "category": "system",
+   "caption": "Forced position: up from the crouch with R, aiming over the crate",
+   "route": "@s_kill1,a,w30,poke:80179350=45268000,poke:80179358=46072800,poke:801793B4=40490FDB,poke:80179460=40490FDB,poke:80179464=40490FDB,w10,up:10,z:40,w10,r:20,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_aim_over_low.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "336e1f276a71bf7a222e4f703eca407281172ed7"
   },
   {
    "id": "act_under_fire",
@@ -689,28 +793,28 @@
   {
    "id": "act_smg_fire",
    "category": "gameplay",
-   "caption": "MAX POWER: sub-machine gun fired from cover",
-   "route": "@maxpower,up:300,w60,left:120,cup,w30,cup,w30,r:40,r+a:4,r:4,r:6,!",
+   "caption": "MAX POWER: sub-machine gun fired from cover, muzzle flash",
+   "route": "@maxpower,up:300,w60,left:120,cup,w30,cup,w30,r:40,r+a:2,r+a:2,r+a:2,!",
    "settled": false,
    "model": "ntsc",
    "source": "shoot.py",
    "file": "winback_n64_na_gameplay_act_smg_fire.png",
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
-   "captured": "2026-12-08",
-   "pixel_sha1": "83a0de4f54d12509d18d9c505c048821945a3bbd"
+   "captured": "2026-12-09",
+   "pixel_sha1": "525a21274b0fc58f95d104020e589fcbf7ccd429"
   },
   {
    "id": "act_shotgun_fire",
    "category": "gameplay",
-   "caption": "MAX POWER: shotgun blast at the soldier, red shell counter",
-   "route": "@maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,r:40,r+a:4,r:6,r:10,!",
+   "caption": "MAX POWER: shotgun blast from cover, red shell counter",
+   "route": "@maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,r:40,r+a:2,r+a:2,r:2,!",
    "settled": false,
    "model": "ntsc",
    "source": "shoot.py",
    "file": "winback_n64_na_gameplay_act_shotgun_fire.png",
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
-   "captured": "2026-12-08",
-   "pixel_sha1": "5076173edefd07f5cfcab8ef5cea5e011519d979"
+   "captured": "2026-12-09",
+   "pixel_sha1": "2d82b23b93bed70f1ef7bfebf2edb0ce4f74d449"
   },
   {
    "id": "act_rocket_aim",
@@ -815,6 +919,45 @@
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
    "captured": "2026-12-08",
    "pixel_sha1": "9876afbbbb6932c885442035a01c5122bd48ae2c"
+  },
+  {
+   "id": "act_cover_boss_fires",
+   "category": "gameplay",
+   "caption": "Trial stage 4: back to a pillar, the boss marked as he fires",
+   "route": "@t_boss04,up:40,a,w30,right:80,w20,r:10,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_act_cover_boss_fires.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "baed70ba325567c093e2aae72a5011b47a405ff6"
+  },
+  {
+   "id": "sys_lean_right",
+   "category": "system",
+   "caption": "Trial stage 4: leaning out round the right edge as the boss fires",
+   "route": "@t_boss04,up:40,a,w30,right:80,w70,r:10,r:6,r:6,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_system_sys_lean_right.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "bfcd25e645c8bc2a63966febd9f80a658fc3cf52"
+  },
+  {
+   "id": "act_cover_trade_fire",
+   "category": "gameplay",
+   "caption": "Trial stage 4: his shot hits the boss as the shotgun blast hits him",
+   "route": "@t_boss04,up:40,a,w30,right:80,w70,r:10,r:6,r:6,r:8,r+a:8,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_act_cover_trade_fire.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "bb71457b5ec080e5ab1df9c8f86fd3afc3c27d2f"
   },
   {
    "id": "stage_clear_results",
@@ -1062,6 +1205,32 @@
    "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
    "captured": "2026-12-08",
    "pixel_sha1": "4724e954d8c377cacb11b11bcf70190b46dad0f3"
+  },
+  {
+   "id": "act_cover_explosions",
+   "category": "gameplay",
+   "caption": "Trial stage 12: grenades burst on both sides of his pillar",
+   "route": "@trial,down*1,a,w150,down*8,a,w400,start,w300,a,w20,w10,w10,w10,left:28,w8,r:10,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_act_cover_explosions.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "d77b98c2678e183955250441ea5626236502dece"
+  },
+  {
+   "id": "act_lean_left_blast",
+   "category": "gameplay",
+   "caption": "Trial stage 12: leaning out left of the pillar through the blast",
+   "route": "@trial,down*1,a,w150,down*8,a,w400,start,w300,a,w20,w10,w10,w10,left:28,w8,r:10,r:2,r:2,r:2,!",
+   "settled": false,
+   "model": "ntsc",
+   "source": "shoot.py",
+   "file": "winback_n64_na_gameplay_act_lean_left_blast.png",
+   "rom_sha1": "fa04477b321a95e1f7a2edcac5c09bfa6ef72041",
+   "captured": "2026-12-09",
+   "pixel_sha1": "a4ea3a4291a520bf1c8bbf9377bf6532af129637"
   },
   {
    "id": "cutscene_team_stage13",

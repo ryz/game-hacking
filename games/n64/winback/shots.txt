@@ -21,7 +21,8 @@
 # sys_aim_laser | system | Weapon raised with R: laser sight | @start,r:30,!
 # sys_reload | system | Reloading the handgun with B | @start,b,!
 # sys_crouch | system | Crouching with Z | @start,z:30,!
-# sys_lean_out_fire | system | Leaning out from the container's corner, enemy targeted | @start,up:300,w60,left:120,r:40,!
+# sys_cover_wall | system | In cover: back flat to the container, handgun up at his chest | @start,up:300,w60,w30,!
+# sys_lean_left | system | R held: leaning out round the left corner, handgun on the soldier | @start,up:300,w60,left:120,r:12,r:2,r:2,!
 # pause_menu_map | map | Pause menu: MAP of OUTER GROUND with the play time | @start,PAUSE,!
 # pause_weapon | inventory | Pause menu: WEAPON, HANDGUN .45ACP capacity 8 | @start,PAUSE,down,a,w60,!
 # pause_item | inventory | Pause menu: ITEM | @start,PAUSE,down,down,a,w60,!

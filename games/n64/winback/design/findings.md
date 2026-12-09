@@ -38,6 +38,16 @@ launcher (verified in Max Power, `act_smg_fire`, `act_shotgun_fire`, `act_rocket
 **Confidence:** verified for this one position; not tested in the open.
 **Impact:** a weapon change under fire costs one press more than expected.
 
+## A low crate gives no wall cover
+**Behavior:** A in front of the low wooden crate of stage 1 does not put Jean-Luc's back to it; he stays
+standing. Z crouches behind it, and R then stands him up to aim over the top (verified, `sys_cover_low`,
+`sys_aim_over_low`; his position was forced to the crate, the presses are real).
+**Intended:** probably: the tutorial teaches the wall (A), the corner (R) and the crouch (Z), and has no
+lesson for low cover (game text).
+**Confidence:** verified for this one crate; other low objects (railings, desks) not tried.
+**Impact:** behind low cover the player has no pose that says "safe", and standing up to aim shows the whole
+upper body.
+
 ## A stage's result screen has two forms
 **Behavior:** a stage cleared in the story ends with the results, TOTAL POINTS and SAVE?; the same stage
 cleared in Trial ends without the save question and returns to the stage list (RAM: the capture run switched

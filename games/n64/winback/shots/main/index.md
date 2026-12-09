@@ -1,6 +1,6 @@
 # WinBack: Covert Operations - shots: main
 
-Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa6ef72041`. 134 shots. Contact sheet: [winback_n64_na_set_sheet.png](winback_n64_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
+Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa6ef72041`. 147 shots. Contact sheet: [winback_n64_na_set_sheet.png](winback_n64_na_set_sheet.png). Native size; enlarged copies on demand with `python3 tools/x3.py <this folder>`. File names: `<game>_<platform>_<region>_<category>_<id>.png`.
 
 | id | category | caption | settled | image |
 |---|---|---|---|---|
@@ -46,18 +46,26 @@ Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa
 | pause_team_lisa | inventory | Pause TEAM: Lisa Roberts, status MISSING | no | [png](winback_n64_na_inventory_pause_team_lisa.png) |
 | pause_config | options | Pause menu: CONFIG, CONTROLLER / SOUND / QUIT GAME / EXIT | yes | [png](winback_n64_na_options_pause_config.png) |
 | pause_quit_game | menu | Pause CONFIG: QUIT GAME, YES / NO | yes | [png](winback_n64_na_menu_pause_quit_game.png) |
-| sys_lean_out_fire | system | Leaning out from the container's corner, enemy targeted | no | [png](winback_n64_na_system_sys_lean_out_fire.png) |
+| sys_cover_wall | system | In cover: back flat to the container, handgun up at his chest | no | [png](winback_n64_na_system_sys_cover_wall.png) |
+| sys_cover_camera | system | C-Left in cover swings the camera along the wall | no | [png](winback_n64_na_system_sys_cover_camera.png) |
+| sys_cover_target | system | R at the corner: the soldier is marked, his back still to the wall | no | [png](winback_n64_na_system_sys_cover_target.png) |
+| sys_lean_left | system | R held: leaning out round the left corner, handgun on the soldier | no | [png](winback_n64_na_system_sys_lean_left.png) |
+| sys_cover_crouch | system | Z held in cover: kneeling at the corner of the container | no | [png](winback_n64_na_system_sys_cover_crouch.png) |
+| act_cover_muzzle_flash | gameplay | R + A round the corner: the handgun fires, muzzle flash | no | [png](winback_n64_na_gameplay_act_cover_muzzle_flash.png) |
 | sys_lock_on | system | C-Down: camera locked on the soldier, target mark over him | no | [png](winback_n64_na_system_sys_lock_on.png) |
 | act_handgun_hit | gameplay | Handgun from cover: the shot sparks on the soldier behind the crates | no | [png](winback_n64_na_gameplay_act_handgun_hit.png) |
 | act_enemy_hit_flash | gameplay | A hit flashes on the first soldier | no | [png](winback_n64_na_gameplay_act_enemy_hit_flash.png) |
 | act_enemy_down | gameplay | The soldier falls behind the crates | no | [png](winback_n64_na_gameplay_act_enemy_down.png) |
+| sys_reload_cover | system | B while kneeling in cover: a new magazine goes into the handgun | no | [png](winback_n64_na_system_sys_reload_cover.png) |
+| sys_cover_low | system | Forced position: crouched with Z behind a low crate | no | [png](winback_n64_na_system_sys_cover_low.png) |
+| sys_aim_over_low | system | Forced position: up from the crouch with R, aiming over the crate | no | [png](winback_n64_na_system_sys_aim_over_low.png) |
 | act_under_fire | gameplay | Jean-Luc in the open under fire, life bar nearly empty | no | [png](winback_n64_na_gameplay_act_under_fire.png) |
 | gameover_death_scene | gameover | Death: Jean-Luc down, a soldier stands over him | no | [png](winback_n64_na_gameover_gameover_death_scene.png) |
 | gameover_aborted | gameover | Game over: OPERATION WINBACK ABORTED... | no | [png](winback_n64_na_gameover_gameover_aborted.png) |
 | gameover_continue | gameover | CONTINUE? countdown from 20 | yes | [png](winback_n64_na_gameover_gameover_continue.png) |
 | extra_max_power_rocket_launcher | extra | MAX POWER mode: rocket launcher at the start of stage 1 | no | [png](winback_n64_na_extra_extra_max_power_rocket_launcher.png) |
-| act_smg_fire | gameplay | MAX POWER: sub-machine gun fired from cover | no | [png](winback_n64_na_gameplay_act_smg_fire.png) |
-| act_shotgun_fire | gameplay | MAX POWER: shotgun blast at the soldier, red shell counter | no | [png](winback_n64_na_gameplay_act_shotgun_fire.png) |
+| act_smg_fire | gameplay | MAX POWER: sub-machine gun fired from cover, muzzle flash | no | [png](winback_n64_na_gameplay_act_smg_fire.png) |
+| act_shotgun_fire | gameplay | MAX POWER: shotgun blast from cover, red shell counter | no | [png](winback_n64_na_gameplay_act_shotgun_fire.png) |
 | act_rocket_aim | gameplay | MAX POWER: rocket launcher raised, first-person view | no | [png](winback_n64_na_gameplay_act_rocket_aim.png) |
 | act_rocket_blast | gameplay | MAX POWER: rocket launcher fired, the blast | no | [png](winback_n64_na_gameplay_act_rocket_blast.png) |
 | extra_big_head | extra | Big Head code: Jean-Luc with a huge head at the start of stage 1 | no | [png](winback_n64_na_extra_extra_big_head.png) |
@@ -66,6 +74,9 @@ Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa
 | env_outer_ground_stage3 | gameplay | Stage 3 OUTER GROUND: start by a concrete wall | no | [png](winback_n64_na_gameplay_env_outer_ground_stage3.png) |
 | cutscene_lila_stage4 | cutscene | Stage 4 opening: Lila, "you actually came through the front door!" | no | [png](winback_n64_na_cutscene_cutscene_lila_stage4.png) |
 | boss_stage04_shotgun | boss | Stage 4 MAIN OFFICE lobby: the boss with a shotgun, targeted at close range | no | [png](winback_n64_na_boss_boss_stage04_shotgun.png) |
+| act_cover_boss_fires | gameplay | Trial stage 4: back to a pillar, the boss marked as he fires | no | [png](winback_n64_na_gameplay_act_cover_boss_fires.png) |
+| sys_lean_right | system | Trial stage 4: leaning out round the right edge as the boss fires | no | [png](winback_n64_na_system_sys_lean_right.png) |
+| act_cover_trade_fire | gameplay | Trial stage 4: his shot hits the boss as the shotgun blast hits him | no | [png](winback_n64_na_gameplay_act_cover_trade_fire.png) |
 | stage_clear_results | system | STAGE-04 CLEAR: time, damage, kills, bonuses, stage and total points | yes | [png](winback_n64_na_system_stage_clear_results.png) |
 | save_prompt | save | After the results: SAVE? YES / NO | yes | [png](winback_n64_na_save_save_prompt.png) |
 | save_file_list | save | FILE SELECT: Controller Pak 1, ten slots, all NO DATA | yes | [png](winback_n64_na_save_save_file_list.png) |
@@ -85,6 +96,8 @@ Platform n64, region na, model ntsc, ROM SHA-1 `fa04477b321a95e1f7a2edcac5c09bfa
 | env_office_courtyard | gameplay | Stage 11 MAIN OFFICE: courtyard, a white case on the grass | no | [png](winback_n64_na_gameplay_env_office_courtyard.png) |
 | boss_stage12_hall | boss | Stage 12 MAIN OFFICE: boss fight begins in a pillared hall | no | [png](winback_n64_na_boss_boss_stage12_hall.png) |
 | boss_stage12_target | boss | Stage 12: the boss targeted in front of a steel door | no | [png](winback_n64_na_boss_boss_stage12_target.png) |
+| act_cover_explosions | gameplay | Trial stage 12: grenades burst on both sides of his pillar | no | [png](winback_n64_na_gameplay_act_cover_explosions.png) |
+| act_lean_left_blast | gameplay | Trial stage 12: leaning out left of the pillar through the blast | no | [png](winback_n64_na_gameplay_act_lean_left_blast.png) |
 | cutscene_team_stage13 | cutscene | Stage 13 opening: Jean-Luc meets team members | no | [png](winback_n64_na_cutscene_cutscene_team_stage13.png) |
 | env_office_door_stage13 | gameplay | Stage 13 MAIN OFFICE: double door with a card reader | no | [png](winback_n64_na_gameplay_env_office_door_stage13.png) |
 | env_factory_yard | gameplay | Stage 14 FACTORY AREA: yard between buildings | no | [png](winback_n64_na_gameplay_env_factory_yard.png) |

@@ -40,18 +40,26 @@ pause_team_dan | inventory | Pause TEAM: Danniel Stewart, status MISSING | @star
 pause_team_lisa | inventory | Pause TEAM: Lisa Roberts, status MISSING | @start,PAUSE,down*3,a,w60,down,w30,down,w30,down,w30,!
 pause_config | options | Pause menu: CONFIG, CONTROLLER / SOUND / QUIT GAME / EXIT | @start,PAUSE,down*4,a,w60,!
 pause_quit_game | menu | Pause CONFIG: QUIT GAME, YES / NO | @start,PAUSE,down*4,a,w60,a,w60,b,w40,down,a,w60,b,w40,down,a,w60,!
-sys_lean_out_fire | system | Leaning out from the container's corner, enemy targeted | @start,up:300,w60,left:120,r:40,!
+sys_cover_wall | system | In cover: back flat to the container, handgun up at his chest | @start,up:300,w60,w30,!
+sys_cover_camera | system | C-Left in cover swings the camera along the wall | @start,up:300,w60,w30,cleft:20,w20,!
+sys_cover_target | system | R at the corner: the soldier is marked, his back still to the wall | @start,up:300,w60,left:120,r:12,!
+sys_lean_left | system | R held: leaning out round the left corner, handgun on the soldier | @start,up:300,w60,left:120,r:12,r:2,r:2,!
+sys_cover_crouch | system | Z held in cover: kneeling at the corner of the container | @start,up:300,w60,left:120,z:30,!
+act_cover_muzzle_flash | gameplay | R + A round the corner: the handgun fires, muzzle flash | @start,up:300,w60,left:120,r:40,r+a:5,r+a:1,!
 sys_lock_on | system | C-Down: camera locked on the soldier, target mark over him | @start,up:300,w60,left:120,cdown,w20,!
-act_handgun_hit | gameplay | Handgun from cover: the shot sparks on the soldier behind the crates | @start,up:300,w60,left:120,r:40,r+a:3,r:3,r:4,r:6,!
+act_handgun_hit | gameplay | Handgun from cover: the shot sparks on the soldier behind the crates | @start,up:300,w60,left:120,r:40,r+a:5,r+a:1,r+a:1,r+a:1,r:1,r:1,!
 act_enemy_hit_flash | gameplay | A hit flashes on the first soldier | @start,up:300,w60,left:120,r:40,poke:8017C43B=01,r+a:8,r:6,!
 act_enemy_down | gameplay | The soldier falls behind the crates | @start,up:300,w60,left:120,r:40,poke:8017C43B=01,r+a:8,r:6,r:10,!
+sys_reload_cover | system | B while kneeling in cover: a new magazine goes into the handgun | @start,up:300,w60,left:120,r:40,SHOT,SHOT,SHOT,r:10,w20,z:20,z+b:2,z:1,z:2,z:2,z:2,z:2,z:2,z:2,z:2,!
+sys_cover_low | system | Forced position: crouched with Z behind a low crate | @s_kill1,a,w30,poke:80179350=45268000,poke:80179358=46072800,poke:801793B4=40490FDB,poke:80179460=40490FDB,poke:80179464=40490FDB,w10,up:10,z:40,!
+sys_aim_over_low | system | Forced position: up from the crouch with R, aiming over the crate | @s_kill1,a,w30,poke:80179350=45268000,poke:80179358=46072800,poke:801793B4=40490FDB,poke:80179460=40490FDB,poke:80179464=40490FDB,w10,up:10,z:40,w10,r:20,!
 act_under_fire | gameplay | Jean-Luc in the open under fire, life bar nearly empty | @start,up:300,w60,a,w20,left:90,poke:8017AABB=1E,w90,w90,w90,w120,w120,w200,w100,!
 gameover_death_scene | gameover | Death: Jean-Luc down, a soldier stands over him | @start,up:300,w60,a,w20,left:90,poke:8017AABB=1E,w90,w90,w90,w120,w120,w200,w100,w100,w100,!
 gameover_aborted | gameover | Game over: OPERATION WINBACK ABORTED... | @start,up:300,w60,a,w20,left:90,poke:8017AABB=1E,w90,w90,w90,w120,w120,w200,w100,w100,w100,w100,w100,w100,!
 gameover_continue | gameover | CONTINUE? countdown from 20 | @s1_continue,!
 extra_max_power_rocket_launcher | extra | MAX POWER mode: rocket launcher at the start of stage 1 | @maxpower,cup,w30,cup,w30,cup,w30,!
-act_smg_fire | gameplay | MAX POWER: sub-machine gun fired from cover | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,r:40,r+a:4,r:4,r:6,!
-act_shotgun_fire | gameplay | MAX POWER: shotgun blast at the soldier, red shell counter | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,r:40,r+a:4,r:6,r:10,!
+act_smg_fire | gameplay | MAX POWER: sub-machine gun fired from cover, muzzle flash | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,r:40,r+a:2,r+a:2,r+a:2,!
+act_shotgun_fire | gameplay | MAX POWER: shotgun blast from cover, red shell counter | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,r:40,r+a:2,r+a:2,r:2,!
 act_rocket_aim | gameplay | MAX POWER: rocket launcher raised, first-person view | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,cup,w30,r:40,!
 act_rocket_blast | gameplay | MAX POWER: rocket launcher fired, the blast | @maxpower,up:300,w60,left:120,cup,w30,cup,w30,cup,w30,cup,w30,r:40,r+a:4,!
 extra_big_head | extra | Big Head code: Jean-Luc with a huge head at the start of stage 1 | @title,CODE_BIGHEAD,w150,NEWGAME,!
@@ -60,6 +68,9 @@ env_outer_ground_wall | gameplay | Stage 2 OUTER GROUND: path between fence and 
 env_outer_ground_stage3 | gameplay | Stage 3 OUTER GROUND: start by a concrete wall | @trial,a,w150,down*2,a,w400,!
 cutscene_lila_stage4 | cutscene | Stage 4 opening: Lila, "you actually came through the front door!" | @trial,down*1,a,w150,a,w400,start,w300,!
 boss_stage04_shotgun | boss | Stage 4 MAIN OFFICE lobby: the boss with a shotgun, targeted at close range | @t_boss04,gs:8017AABB0064,w30,poke:80179350=45A6505C,poke:80179354=00000000,poke:80179358=46015C51,poke:801793B4=BFE7C6DB,poke:80179460=BFE7C6DB,poke:80179464=BFE7C6DB,r:30,r:10,!
+act_cover_boss_fires | gameplay | Trial stage 4: back to a pillar, the boss marked as he fires | @t_boss04,up:40,a,w30,right:80,w20,r:10,!
+sys_lean_right | system | Trial stage 4: leaning out round the right edge as the boss fires | @t_boss04,up:40,a,w30,right:80,w70,r:10,r:6,r:6,!
+act_cover_trade_fire | gameplay | Trial stage 4: his shot hits the boss as the shotgun blast hits him | @t_boss04,up:40,a,w30,right:80,w70,r:10,r:6,r:6,r:8,r+a:8,!
 stage_clear_results | system | STAGE-04 CLEAR: time, damage, kills, bonuses, stage and total points | @s4_clear,!
 save_prompt | save | After the results: SAVE? YES / NO | @s4_clear,a,w120,!
 save_file_list | save | FILE SELECT: Controller Pak 1, ten slots, all NO DATA | @s4_clear,a,w120,a,w120,!
@@ -79,6 +90,8 @@ cutscene_courtyard_stage11 | cutscene | Stage 11 opening: courtyard with a pond 
 env_office_courtyard | gameplay | Stage 11 MAIN OFFICE: courtyard, a white case on the grass | @trial,down*1,a,w150,down*7,a,w400,start,w300,w200,!
 boss_stage12_hall | boss | Stage 12 MAIN OFFICE: boss fight begins in a pillared hall | @trial,down*1,a,w150,down*8,a,w400,start,w300,!
 boss_stage12_target | boss | Stage 12: the boss targeted in front of a steel door | @trial,down*1,a,w150,down*8,a,w400,start,w300,gs:8017AABB0064,w30,poke:80179350=451F6A64,poke:80179354=00000000,poke:80179358=459B795A,poke:801793B4=3FEC21E7,poke:80179460=3FEC21E7,poke:80179464=3FEC21E7,r:30,r:10,!
+act_cover_explosions | gameplay | Trial stage 12: grenades burst on both sides of his pillar | @trial,down*1,a,w150,down*8,a,w400,start,w300,a,w20,w10,w10,w10,left:28,w8,r:10,!
+act_lean_left_blast | gameplay | Trial stage 12: leaning out left of the pillar through the blast | @trial,down*1,a,w150,down*8,a,w400,start,w300,a,w20,w10,w10,w10,left:28,w8,r:10,r:2,r:2,r:2,!
 cutscene_team_stage13 | cutscene | Stage 13 opening: Jean-Luc meets team members | @trial,down*1,a,w150,down*9,a,w400,!
 env_office_door_stage13 | gameplay | Stage 13 MAIN OFFICE: double door with a card reader | @trial,down*1,a,w150,down*9,a,w400,start,w300,!
 env_factory_yard | gameplay | Stage 14 FACTORY AREA: yard between buildings | @t_stage14,!

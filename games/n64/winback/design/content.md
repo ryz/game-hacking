@@ -21,7 +21,7 @@ room is not known here.
 | Environment | Where | What sets it apart | Shots |
 |---|---|---|---|
 | OUTER GROUND | stages 1-3 (verified) | open yard under a grey sky: shipping containers, crates, a truck, low stone walls, corrugated fences, a concrete perimeter wall (verified) | `env_outer_ground_yard`, `env_outer_ground_wall`, `env_outer_ground_stage3` |
-| MAIN OFFICE: lobby and halls | stages 4, 12 (verified) | boss rooms: a lobby with wooden crates, a pillared hall with a steel door (verified) | `boss_stage04_shotgun`, `boss_stage12_hall` |
+| MAIN OFFICE: lobby and halls | stages 4, 12 (verified) | boss rooms: a lobby with wooden crates, a pillared hall with a steel door (verified) | `boss_stage04_shotgun`, `sys_lean_right`, `boss_stage12_hall`, `act_cover_explosions` |
 | MAIN OFFICE: corridors and rooms | stages 5-8, 10, 13 (verified) | dark corridors, a storage room, a shutter with a card reader, a locker room, a double door with a card reader (verified) | `env_office_corridor_dark`, `env_office_storage`, `env_office_corridor_shutter`, `env_office_room_stage8`, `env_office_lockers`, `env_office_door_stage13` |
 | MAIN OFFICE: outdoors | stages 9, 11 (verified) | a rooftop with skylights; a courtyard with a pond, grass and crates (verified) | `env_office_roof`, `cutscene_courtyard_stage11`, `env_office_courtyard` |
 | FACTORY AREA: yards | stages 14, 17, 21 (verified) | yards between buildings, containers, an orange dusk sky in the later stages (verified) | `env_factory_yard`, `env_factory_wall_yard`, `env_factory_dusk` |
@@ -40,12 +40,12 @@ The first yard in play order is the set `start` (`../shots/start/index.md`): `12
 ## 3. Opponents
 | Opponent | Where | Behaviour | Shots |
 |---|---|---|---|
-| Soldier in camouflage | from stage 1 (verified) | stands behind crates and fires over them; 50 life on Normal, five handgun body hits (verified, RAM) | `sys_lean_out_fire`, `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down` |
+| Soldier in camouflage | from stage 1 (verified) | stands behind crates and fires over them; 50 life on Normal, five handgun body hits (verified, RAM) | `sys_cover_wall`, `sys_cover_target`, `act_handgun_hit`, `act_enemy_hit_flash`, `act_enemy_down` |
 | Soldier in black | stage 1, behind the first containers (verified) | comes to close range and kills in seconds (verified once: life 100 to 0 in about three seconds; how is not established) | set `start`: `32_soldier_ambush` |
 | Factory soldiers | stages 17, 22 (verified) | hold positions behind crates and below stairs (verified) | `env_factory_wall_yard`, `enemy_soldier_crates_stage17`, `enemy_soldier_stairs_stage22` |
 | Masked soldiers | stage 27 (verified) | come in pairs to arm's length (verified) | `env_center_light_hall`, `enemy_masked_pair_stage27` |
-| Boss, stage 4 | MAIN OFFICE lobby (verified) | carries a shotgun, closes in; BOSS bar 130, 15 per handgun hit (verified, RAM) | `boss_stage04_shotgun` |
-| Boss, stage 12 | pillared hall (verified) | keeps distance among the pillars (inferred from two views) | `boss_stage12_hall`, `boss_stage12_target` |
+| Boss, stage 4 | MAIN OFFICE lobby (verified) | carries a shotgun, closes in and fires at the pillar Jean-Luc stands behind; BOSS bar 130, 15 per handgun hit; his blast took 8 (verified, RAM) | `boss_stage04_shotgun`, `act_cover_boss_fires`, `act_cover_trade_fire` |
+| Boss, stage 12 | pillared hall (verified) | keeps his distance at the far door and throws explosives that burst on the pillars (verified) | `boss_stage12_hall`, `boss_stage12_target`, `act_cover_explosions`, `act_lean_left_blast` |
 | Boss, stage 16 | FACTORY (verified) | in orange with a heavy weapon; bursts of flame (verified) | `boss_stage16_flames`, `boss_stage16_target` |
 | Boss, stage 26 | CONTROL CENTER (verified) | fires from a doorway (verified) | `boss_stage26` |
 | Dan, stage 31, first fight | room of world-map screens (verified) | the team's own leader, behind a crate (verified: the scene that follows the fight names him; the fight itself was ended by a memory change, not played). Beaten, he lies wounded and explains himself: half Saroczian, a former Navy SEAL (verified) | `boss_stage31_target`, `cutscene_dan_falls_stage31`, `cutscene_dan_saroczian_stage31` |
@@ -59,7 +59,7 @@ established here beyond Lila's scene before stage 4.
 ## 4. Weapons
 | Weapon | Ammunition | Notes | Status | Shots |
 |---|---|---|---|---|
-| HANDGUN | unlimited, clip of 8, .45ACP | carried from the start; 10 per body hit | verified (WEAPON screen, RAM) | `pause_weapon`, `sys_aim_laser`, `act_handgun_hit` |
+| HANDGUN | unlimited, clip of 8, .45ACP | carried from the start; 10 per body hit | verified (WEAPON screen, RAM) | `pause_weapon`, `sys_aim_laser`, `act_cover_muzzle_flash`, `act_handgun_hit` |
 | Sub-machine gun ("A MACHINE GUN") | magazines | second slot; "the longest range" per Steve; 8 per round | verified in Max Power (RAM); quote: game text | `act_smg_fire` |
 | Shotgun ("A SHOT GUN") | shells, drawn as red cartridges | third slot; "if you want power"; 20 per blast | verified in Max Power (RAM) | `act_shotgun_fire` |
 | ROCKET LAUNCHER | four tubes | first-person aim; in hand from the start in Max Power | verified in Max Power | `extra_max_power_rocket_launcher`, `act_rocket_aim`, `act_rocket_blast` |

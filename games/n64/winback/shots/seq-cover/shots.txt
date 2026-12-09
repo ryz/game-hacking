@@ -1,0 +1,7 @@
+01_open | gameplay | A pressed: off the wall, in the open with the soldier ahead | @start,up:300,w60,a,w30,!
+02_cover | gameplay | A at the container: back flat to the wall | @start,up:300,w60,a,w30,a,w30,!
+03_slide | gameplay | Stick left: sliding along the wall | @start,up:300,w60,a,w30,a,w30,left:60,!
+04_corner | gameplay | At the corner, the soldier in view | @start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,!
+05_lean | gameplay | R held: leaning out, the soldier marked | @start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,!
+06_fire | gameplay | R + A: the handgun fires | @start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,r:24,r+a:6,!
+07_back | gameplay | R released: back behind the corner | @start,up:300,w60,a,w30,a,w30,left:60,left:60,w20,r:16,r:24,r+a:6,r:16,w30,!
