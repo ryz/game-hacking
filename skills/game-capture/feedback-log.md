@@ -10,6 +10,31 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-12-09 - WinBack: Covert Operations (N64), third run: cover, leaning, shooting
+- Task: the owner asked for better shots of being in cover, leaning out and shooting (the four existing ones were
+  one container corner from one camera, Jean-Luc from behind, no back-to-the-wall pose). 14 new shots in `main`
+  (147), three rerouted to their muzzle-flash or hit frames, `sys_lean_out_fire` removed, new sequence set
+  `seq-cover` (7 steps on the honest chain). About 31 of 80 calls.
+- Worked: preview routes with `?` marks one or two frames apart plus `--peek` (life, clip, boss bar) found the
+  exact frames (target mark, profile lean, flash, spark) in a handful of calls; `--model ntsc --crop` around the
+  character with `--cols 6` showed an animation at full resolution on one sheet; once frames were known, lines
+  went straight into the working `shots.txt` and `shoot.py --only` served as preview and native-size look;
+  boss rooms through Trial gave large enemies that attack cover within 30 to 100 frames.
+- Friction: `rec:` clips record with no input, so an action that needs a held button cannot be a clip; the
+  strip of a sequence set cut captions at 26 characters; the docs did not say whether adjacent tokens with the
+  same buttons are one press; `8017AAB9` looked like a cover flag and is not one.
+- Proposed rule change: tool wishes: `rec:` that holds buttons while recording, strip captions wrapped; docs:
+  adjacent hold tokens; lesson: for "show the action" shots in a 3D game first find what the camera does in each
+  state with one marked route, then pick frames (the first 20 or so frames after a state change often have the
+  only front or profile view).
+- Corrected: none in the pictures (coordinator looked at all 17 new or rerouted shots and the strip at native
+  size; both sets replayed from an empty cache, result in `docs/progress-log.md`). The strip was rebuilt with
+  whole captions after the tool fix.
+- Status: strip captions wrapped 2026-12-09 (`shoot.wrap_label`); token sentence added to
+  `docs/emulator/README.md` 2026-12-09; `rec:` with held buttons -> backlog; lesson -> open lessons, together
+  with the coordinator's reading of the owner's request (a game's signature action needs its own readable
+  shots); logged.
+
 ### 2026-12-08 - WinBack: Covert Operations (N64), follow-up: ending and credits
 - Task: add ending and credits to `main`, the Trial form of the results if cheap, fix three stale lines (90 calls).
 - Worked: long `?`-mark timelines from a hand-written checkpoint showed within two previews that the "ending" of

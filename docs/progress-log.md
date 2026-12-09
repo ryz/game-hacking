@@ -2,6 +2,26 @@
 
 Append-only, newest first.
 
+## 2026-12-09 - WinBack (N64): cover, lean and firing shots on the owner's request; strip captions wrapped
+- Owner: the set needs better shots in cover, leaning out of it and shooting. The four existing ones were one
+  container corner in stage 1 from one camera, Jean-Luc from behind, none with his back to a wall.
+- Capture (third run, about 31 of 80 calls): `main` 134 -> 147. New: back flat to the container seen from the
+  front, the side camera in cover (C-Left), target marked from cover, lean left in profile, kneeling in cover,
+  muzzle flash round the corner, reload in cover, low crate (crouch, stand up and aim over it; position
+  forced), a lobby and a hall through Trial with a boss firing at his pillar, lean right, an exchange of fire,
+  explosions on both edges of the cover. `act_handgun_hit`, `act_smg_fire`, `act_shotgun_fire` rerouted to their
+  hit or flash frames; `sys_lean_out_fire` removed. New set `seq-cover`: 7 steps on the honest chain (off the
+  wall, back to it, slide, corner, lean, fire, back). Playbook: cover rows in the controls table (which objects
+  take cover, what the camera does, frame timing of lean and flash, Z is a hold).
+- Not shown: firing from the front or side (the camera goes behind his shoulder about 20 frames into the
+  lean), a clip of the lean (`rec:` holds no button: backlog), wall cover at a low crate (the game has none).
+- `shoot.py`: a sequence strip shows whole captions, wrapped to the tile's width (they were cut at 26
+  characters whatever the tile's width). `docs/emulator/README.md`: adjacent hold tokens are one press (checked
+  on the N64 test cartridge).
+- Coordinator: all 17 new or rerouted shots and the strip looked at at native size; both committed sets
+  replayed from an empty cache against the committed pictures: `main` 147/147, `seq-cover` 7/7.
+- Tests: 108 (71 pass here, 37 skipped).
+
 ## 2026-12-08 - WinBack (N64) follow-up: stage 31's two fights; endless RSP task no longer hangs the tool; preview time limit
 - Capture follow-up (ending and credits): **not reached**. What the first run called the ending is Dan's scene,
   the first of two fights in stage 31 (Dan, then Cecile). Forcing both gives STAGE-31 CLEAR, SAVE? and the

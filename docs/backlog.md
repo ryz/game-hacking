@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `rec:` clips with buttons held while recording (`rec:60:2@r`, or recording over the following tokens): lean, charge and hold actions cannot be clips today | 1 | WinBack N64 capture 2026-12-09 |
 | N64 `sav:` takes a bare `.eep` / `.sra` / `.fla` / `.mpk` from another emulator (placed into the 296,960-byte save memory by size and the game's chip) | 1 | coordinator 2026-12-08 (N64 backend) |
 | Driver clock kept in the savestates of the other libretro backends (N64 does it); matters only for games with a real-time clock | 1 | coordinator 2026-12-08 (observation, no game affected so far) |
 | `play.py` warns when a movement input leaves the watched position unchanged (lost inputs after a room change, frozen character after a warp) | 1 | Legend of Zelda NES scout 2026-12-02 |
@@ -72,6 +73,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Done
 | Wish | Asked | Done |
 |---|---|---|
+| Sequence strip (`strip.png`) shows whole captions | 1 | 2026-12-09 (WinBack N64 capture: captions cut at 26 characters on 640-pixel tiles): wrapped to the tile's width (`shoot.wrap_label`) |
 | `preview.py`: a per-route time limit; each route's line printed as it finishes | 1 | 2026-12-08 (WinBack N64 capture follow-up: one hanging route hid 17 results for 20 minutes): `--limit SECONDS` (default 1200; the route is killed and reported, the others go on), lines printed in list order as soon as they are ready (`emu.run_forked(..., limit, late)`) |
 | `preview.py` runs `shoot.py`'s caption check on shot-list lines | 1 | 2026-12-08 (WinBack N64 capture follow-up: 13 captions over 80 characters found only at shoot): named before the routes run |
 | `shoot.py` / `preview.py` silent about settling for routes that end with `!` | 1 | 2026-12-08 (WinBack N64 capture): `shoot.py` prints "as is (route ends with !)", `preview.py` nothing |

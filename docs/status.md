@@ -44,7 +44,7 @@ Each session builds only the emulator it needs (`sh tools/setup_emu.sh PLATFORM`
 | `dis68k.py` | 68000 disassembler for Mega Drive and Jaguar games (capstone) |
 | `dismips.py` | MIPS disassembler for Nintendo 64 games: live RAM after a route or the cartridge, `--xref` through `lui` pairs and `jal` (own decoder) |
 
-Tests: `python3 -m pytest -q tests` (107, on generated test ROMs, disks and a test disc for all twelve platforms; a platform's
+Tests: `python3 -m pytest -q tests` (108, on generated test ROMs, disks and a test disc for all twelve platforms; a platform's
 tests are skipped when its emulator is not built).
 
 **Published sets re-verified with the 2026-11-20 tools** (chained checkpoint builds, parallel replays), each

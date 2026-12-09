@@ -85,4 +85,11 @@ Tool wishes are not listed here: `docs/backlog.md`.
   (WinBack N64, 2026-12-08: it gave both final fights' scenes and the last stage's clear, though not the ending).
 - **Do not call a scene an ending** until the frames after it show credits or a return to the title: watch on
   with `?` marks first (WinBack N64, 2026-12-08: the reported "ending" was the first of two fights in the stage).
-
+- **Action shots in a 3D game:** first find what the camera does in each state (in cover, aiming, firing) with
+  one route marked every frame or two, then pick frames; the first 20 or so frames after a state change often
+  hold the only front or profile view (WinBack N64, 2026-12-09).
+- **A game's signature action** (here: cover, lean, fire) needs its own readable shots: the pose from the front
+  or side, the enemy visible, two environments, the muzzle-flash frame, and a `seq-` set of the steps; several
+  shots from one spot and one camera read as one picture. Owner's request 2026-12-09 after the first WinBack
+  set ("we need some better shots in cover, leaning out of it and shooting"); the general wording is the
+  coordinator's reading.
