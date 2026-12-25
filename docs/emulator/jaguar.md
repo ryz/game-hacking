@@ -5,7 +5,7 @@ are in [README.md](README.md). Added 2026-11-27 and checked with the test cartri
 (tests `test_jaguar_*`). First game: Alien vs Predator (2026-11-27): about 60 routes of 2,500 frames (menus,
 all cutscenes, all 15 areas, save and restore) with no freeze, render fault or speed problem. The core's own
 notes say some other cartridges freeze or run at the wrong speed
-([compatibility page](https://jaguar.provenance-emu.com/compatibility.html)).
+([compatibility page](https://virtualjaguar.org/compatibility.html)).
 
 ## Backend
 Virtual Jaguar, the libretro continuation (`libretro/virtualjaguar-libretro`, v3.13.1), run inside the Python
