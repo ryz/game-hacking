@@ -7,7 +7,7 @@ checked). Never delete a fact that turned out wrong: strike it and say what is t
 ## Read first
 At most 60 lines, kept current by every run: an agent reads this block, then only the sections its targets need.
 - **Start:** `python3 tools/play.py start etrian-odyssey --route @s_b1f` (honest party of five at the first dungeon
-  square), `@s_ready` (town, mission accepted), or the save: `sav:01_first_save,w900,a,w200,a,w200,start,w200,a,w200`
+  square; still fading in, add `w280`), `@s_ready` (town, mission accepted), or the save: `sav:01_first_save,w900,a,w200,a,w200,start,w200,a,w200`
   (inn, five members, 469 en). Model `ds`; `rom/etrian-odyssey.nds` from the vault.
 - **Two chains:** the honest chain `s_party` -> `s_formed` -> `s_skills` -> `s_plaza` -> `s_shop` -> `s_bought` ->
   `s_armed` -> `s_medica` -> `s_mission` -> `s_ready` -> `s_b1f` -> `s_walk` -> `s_prefight` -> `s_turn2` -> `s_won` ->
