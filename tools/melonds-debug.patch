@@ -1,0 +1,921 @@
+diff --git a/Makefile b/Makefile
+index 6d79be7..ea8d00e 100644
+--- a/Makefile
++++ b/Makefile
+@@ -496,7 +496,7 @@ include Makefile.common
+ 
+ OBJECTS := $(SOURCES_C:.c=.o) $(SOURCES_CXX:.cpp=.o) $(SOURCES_S:.S=.o)
+ 
+-CXXFLAGS += -std=c++17
++CXXFLAGS += -std=c++17 -include ./src/gamedb_quiet.h
+ 
+ CFLAGS   += -Wall -D__LIBRETRO__ $(INCFLAGS) $(DEFINES) $(INCFLAGS_PLATFORM)
+ CXXFLAGS += -Wall -D__LIBRETRO__ $(INCFLAGS) $(DEFINES) $(INCFLAGS_PLATFORM)
+diff --git a/src/DMA.cpp b/src/DMA.cpp
+index e601871..061c261 100644
+--- a/src/DMA.cpp
++++ b/src/DMA.cpp
+@@ -79,6 +79,8 @@ void DMA::Reset()
+     Running = false;
+     InProgress = false;
+     MRAMBurstCount = 0;
++    Executing = false;          // both were never initialised
++    IsGXFIFODMA = false;
+ }
+ 
+ void DMA::DoSavestate(Savestate* file)
+@@ -103,6 +105,8 @@ void DMA::DoSavestate(Savestate* file)
+     file->Bool32(&InProgress);
+     file->Bool32(&IsGXFIFODMA);
+     file->Var32(&MRAMBurstCount);
++    file->Bool32(&Executing);
++    file->Bool32(&Stall);
+ }
+ 
+ void DMA::WriteCnt(u32 val)
+diff --git a/src/GPU.cpp b/src/GPU.cpp
+index de229b3..d195c79 100644
+--- a/src/GPU.cpp
++++ b/src/GPU.cpp
+@@ -22,6 +22,7 @@
+ #include "GPU.h"
+ 
+ #include "GPU2D_Soft.h"
++#include "gamedb.h"
+ 
+ namespace GPU
+ {
+@@ -361,7 +362,58 @@ void DoSavestate(Savestate* file)
+     GPU2D_B.DoSavestate(file);
+     GPU3D::DoSavestate(file);
+ 
+-    ResetVRAMCache();
++    if (!file->Saving) ResetVRAMCache();
++}
++
++void AssignFramebuffers();
++
++void DoSavestateHidden(Savestate* file)
++{
++    // what the renderers have already taken from video memory, and what changed since
++    GDB_RAW(file, VRAMDirty);
++    GDB_RAW(file, VRAMDirty_ABG.Mapping);
++    GDB_RAW(file, VRAMDirty_AOBJ.Mapping);
++    GDB_RAW(file, VRAMDirty_BBG.Mapping);
++    GDB_RAW(file, VRAMDirty_BOBJ.Mapping);
++    GDB_RAW(file, VRAMDirty_ABGExtPal.Mapping);
++    GDB_RAW(file, VRAMDirty_BBGExtPal.Mapping);
++    GDB_RAW(file, VRAMDirty_AOBJExtPal.Mapping);
++    GDB_RAW(file, VRAMDirty_BOBJExtPal.Mapping);
++    GDB_RAW(file, VRAMDirty_Texture.Mapping);
++    GDB_RAW(file, VRAMDirty_TexPal.Mapping);
++    GDB_RAW(file, VRAMFlat_ABG);
++    GDB_RAW(file, VRAMFlat_BBG);
++    GDB_RAW(file, VRAMFlat_AOBJ);
++    GDB_RAW(file, VRAMFlat_BOBJ);
++    GDB_RAW(file, VRAMFlat_ABGExtPal);
++    GDB_RAW(file, VRAMFlat_BBGExtPal);
++    GDB_RAW(file, VRAMFlat_AOBJExtPal);
++    GDB_RAW(file, VRAMFlat_BOBJExtPal);
++    GDB_RAW(file, VRAMFlat_Texture);
++    GDB_RAW(file, VRAMFlat_TexPal);
++    GDB_RAW(file, OAMDirty);
++    GDB_RAW(file, PaletteDirty);
++    GDB_RAW(file, RunFIFO);
++
++    GPU2D::Unit* units[2] = {&GPU2D_A, &GPU2D_B};
++    for (GPU2D::Unit* unit : units)
++    {
++        GDB_RAW(file, unit->Enabled);
++        GDB_RAW(file, unit->OBJMosaicYCount);
++        GDB_RAW(file, unit->CaptureLatch);
++        GDB_RAW(file, unit->DispFIFO);
++        GDB_RAW(file, unit->DispFIFOReadPtr);
++        GDB_RAW(file, unit->DispFIFOWritePtr);
++        GDB_RAW(file, unit->DispFIFOBuffer);
++        GDB_RAW(file, unit->CaptureCnt);
++    }
++    static_cast<GPU2D::SoftRenderer*>(GPU2D_Renderer.get())->DoSavestateHidden(file);
++
++    GDB_RAW(file, FrontBuffer);
++    for (int i = 0; i < 2; i++)
++        for (int j = 0; j < 2; j++)
++            file->VarArray(Framebuffer[i][j], 256*192*4);
++    if (!file->Saving) AssignFramebuffers();
+ }
+ 
+ void AssignFramebuffers()
+diff --git a/src/GPU2D_Soft.h b/src/GPU2D_Soft.h
+index b7043ee..430ec38 100644
+--- a/src/GPU2D_Soft.h
++++ b/src/GPU2D_Soft.h
+@@ -32,6 +32,17 @@ public:
+     void DrawScanline(u32 line, Unit* unit) override;
+     void DrawSprites(u32 line, Unit* unit) override;
+     void VBlankEnd(Unit* unitA, Unit* unitB) override;
++
++    // the sprites of line 0 are drawn at the end of the frame before
++    void DoSavestateHidden(Savestate* file)
++    {
++        file->VarArray(OBJLine, sizeof(OBJLine));
++        file->VarArray(OBJIndex, sizeof(OBJIndex));
++        file->VarArray(OBJWindow, sizeof(OBJWindow));
++        file->VarArray(NumSprites, sizeof(NumSprites));
++        file->VarArray(BGOBJLine, sizeof(BGOBJLine));
++        file->VarArray(WindowMask, sizeof(WindowMask));
++    }
+ private:
+     alignas(8) u32 BGOBJLine[256*3];
+     u32* _3DLine;
+diff --git a/src/GPU3D.cpp b/src/GPU3D.cpp
+index 9c02b2f..52a7600 100644
+--- a/src/GPU3D.cpp
++++ b/src/GPU3D.cpp
+@@ -22,6 +22,8 @@
+ #include "NDS.h"
+ #include "GPU.h"
+ #include "FIFO.h"
++#include "GPU3D_Soft.h"
++#include "gamedb.h"
+ #include "Config.h"
+ 
+ 
+@@ -482,7 +484,7 @@ void DoSavestate(Savestate* file)
+     if (file->Saving)
+     {
+         u32 id;
+-        if (LastStripPolygon) id = (u32)((LastStripPolygon - (&PolygonRAM[0])) / sizeof(Polygon));
++        if (LastStripPolygon) id = (u32)(LastStripPolygon - (&PolygonRAM[0]));   // the difference already counts elements
+         else                  id = -1;
+         file->Var32(&id);
+     }
+@@ -528,7 +530,7 @@ void DoSavestate(Savestate* file)
+             {
+                 Vertex* ptr = poly->Vertices[j];
+                 u32 id;
+-                if (ptr) id = (u32)((ptr - (&VertexRAM[0])) / sizeof(Vertex));
++                if (ptr) id = (u32)(ptr - (&VertexRAM[0]));
+                 else     id = -1;
+                 file->Var32(&id);
+             }
+@@ -629,6 +631,34 @@ void DoSavestate(Savestate* file)
+     file->Bool32(&AbortFrame);
+ }
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    GDB_RAW(file, GeometryEnabled);
++    GDB_RAW(file, RenderingEnabled);
++    GDB_RAW(file, ClipMatrix);
++    GDB_RAW(file, ClipMatrixDirty);
++    GDB_RAW(file, PolygonMode);
++    GDB_RAW(file, PolygonAttr);
++    GDB_RAW(file, CurPolygonAttr);
++    GDB_RAW(file, TexParam);
++    GDB_RAW(file, TexPalette);
++    GDB_RAW(file, VertexRAM);
++    GDB_RAW(file, TempVertexBuffer);
++    for (Polygon& poly : PolygonRAM)
++        GDB_RAW(file, poly.Degenerate);
++
++    // the frame handed to the renderer: polygons as indices
++    GDB_RAW(file, RenderNumPolygons);
++    GDB_RAW(file, RenderFrameIdentical);
++    for (Polygon*& poly : RenderPolygonRAM)
++    {
++        s32 id = poly ? (s32)(poly - &PolygonRAM[0]) : -1;
++        GDB_RAW(file, id);
++        poly = id < 0 ? NULL : &PolygonRAM[id];
++    }
++    static_cast<SoftRenderer*>(CurrentRenderer.get())->DoSavestateHidden(file);
++}
++
+ 
+ 
+ void SetEnabled(bool geometry, bool rendering)
+@@ -2669,7 +2699,7 @@ void WriteToGXFIFO(u32 val)
+     {
+         if ((CurCommand & 0xFF) || (NumCommands == 4 && CurCommand == 0))
+         {
+-            CmdFIFOEntry entry;
++            CmdFIFOEntry entry; entry._contents = 0;
+             entry.Command = CurCommand & 0xFF;
+             entry.Param = val;
+             CmdFIFOWrite(entry);
+@@ -3024,7 +3054,7 @@ void Write32(u32 addr, u32 val)
+ 
+     if (addr >= 0x04000440 && addr < 0x040005CC)
+     {
+-        CmdFIFOEntry entry;
++        CmdFIFOEntry entry; entry._contents = 0;
+         entry.Command = (addr & 0x1FC) >> 2;
+         entry.Param = val;
+         CmdFIFOWrite(entry);
+diff --git a/src/GPU3D_Soft.h b/src/GPU3D_Soft.h
+index 61bf368..a06ca3b 100644
+--- a/src/GPU3D_Soft.h
++++ b/src/GPU3D_Soft.h
+@@ -43,6 +43,17 @@ public:
+ 
+     void SetupRenderThread();
+     void StopRenderThread();
++
++    // the 3D picture of the next frame is drawn during the vertical blank of this one
++    void DoSavestateHidden(Savestate* file)
++    {
++        file->VarArray(ColorBuffer, sizeof(ColorBuffer));
++        file->VarArray(DepthBuffer, sizeof(DepthBuffer));
++        file->VarArray(AttrBuffer, sizeof(AttrBuffer));
++        file->VarArray(StencilBuffer, sizeof(StencilBuffer));
++        file->VarArray(&PrevIsShadowMask, sizeof(PrevIsShadowMask));
++        file->VarArray(&FrameIdentical, sizeof(FrameIdentical));
++    }
+ private:
+     // Notes on the interpolator:
+     //
+diff --git a/src/NDS.cpp b/src/NDS.cpp
+index 90b53b9..ba55471 100644
+--- a/src/NDS.cpp
++++ b/src/NDS.cpp
+@@ -35,6 +35,7 @@
+ #include "Platform.h"
+ #include "NDSCart_SRAMManager.h"
+ #include "FreeBIOS.h"
++#include "gamedb.h"
+ 
+ #ifdef JIT_ENABLED
+ #include "ARMJIT.h"
+@@ -799,7 +800,9 @@ bool DoSavestate(Savestate* file)
+     {
+         // 'dept of redundancy dept'
+         // but we do need to update the mappings
+-        MapSharedWRAM(WRAMCnt);
++        u8 wramcnt = WRAMCnt;
++        WRAMCnt = 0xFF;         // else MapSharedWRAM sees no change and keeps the mapping from before the load
++        MapSharedWRAM(wramcnt);
+ 
+         InitTimings();
+         SetGBASlotTimings();
+@@ -836,9 +839,46 @@ bool DoSavestate(Savestate* file)
+     }
+ #endif
+ 
++    DoSavestateHidden(file);
++
+     return true;
+ }
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    file->Section("GDBH");
++
++    GDB_RAW(file, KeyInput);
++    GDB_RAW(file, CurCPU);
++    GDB_RAW(file, Running);
++    GDB_RAW(file, DivNumerator);
++    GDB_RAW(file, DivDenominator);
++    GDB_RAW(file, DivQuotient);
++    GDB_RAW(file, DivRemainder);
++    GDB_RAW(file, SqrtVal);
++    GDB_RAW(file, SqrtRes);
++
++    ARM* cpus[2] = {ARM9, ARM7};
++    for (ARM* cpu : cpus)
++    {
++        GDB_RAW(file, cpu->StopExecution);
++        GDB_RAW(file, cpu->CodeRegion);
++        GDB_RAW(file, cpu->CodeCycles);
++        GDB_RAW(file, cpu->DataRegion);
++        GDB_RAW(file, cpu->DataCycles);
++    }
++    GDB_RAW(file, ARM9->RegionCodeCycles);
++
++    GDB_RAW(file, GameDB::MicPos);
++
++    NDSCart::DoSavestateHidden(file);
++    GPU::DoSavestateHidden(file);
++    GPU3D::DoSavestateHidden(file);
++    SPI::DoSavestateHidden(file);
++    Wifi::DoSavestateHidden(file);
++    WifiAP::DoSavestateHidden(file);
++}
++
+ void SetConsoleType(int type)
+ {
+     ConsoleType = type;
+@@ -4219,3 +4259,56 @@ void ARM7IOWrite32(u32 addr, u32 val)
+ }
+ 
+ }
++
++namespace GameDB
++{
++time_t Now = 946684800;     // 2000-01-01 00:00:00 UTC
++u32 Buttons;
++bool Touching;
++u32 TouchX, TouchY;
++u32 MicPos;
++
++u8* Pointer(u32 addr, bool* writable)
++{
++    using namespace NDS;
++    *writable = true;
++    if (addr < ARM9->ITCMSize) return &ARM9->ITCM[addr & (ITCMPhysicalSize - 1)];
++    if (addr - ARM9->DTCMBase < ARM9->DTCMSize) return &ARM9->DTCM[(addr - ARM9->DTCMBase) & (DTCMPhysicalSize - 1)];
++    switch (addr >> 24)
++    {
++    case 0x02: return &MainRAM[addr & MainRAMMask];
++    case 0x03:
++        if (addr >= 0x03800000) return &ARM7WRAM[addr & (ARM7WRAMSize - 1)];     // the ARM7's own (its address)
++        return SWRAM_ARM9.Mem ? &SWRAM_ARM9.Mem[addr & SWRAM_ARM9.Mask] : NULL;
++    case 0x05: return &GPU::Palette[addr & 0x7FF];
++    case 0x07: return &GPU::OAM[addr & 0x7FF];
++    }
++    *writable = false;      // the renderer tracks changes of video memory: read only here
++    if ((addr >> 24) == 0x06)
++    {
++        u8* page = NULL;
++        switch (addr & 0x00E00000)
++        {
++        case 0x00000000: page = GPU::VRAMPtr_ABG[(addr >> 14) & 0x1F]; break;
++        case 0x00200000: page = GPU::VRAMPtr_BBG[(addr >> 14) & 0x7]; break;
++        case 0x00400000: page = GPU::VRAMPtr_AOBJ[(addr >> 14) & 0xF]; break;
++        case 0x00600000: page = GPU::VRAMPtr_BOBJ[(addr >> 14) & 0x7]; break;
++        default:            // the banks A-I one after the other, wherever they are mapped
++            {
++                static const u32 kib[9] = {128, 128, 128, 128, 64, 16, 16, 32, 16};
++                u32 off = addr - 0x06800000;
++                for (int i = 0; i < 9; i++)
++                {
++                    u32 size = kib[i] * 1024;
++                    if (off < size) return &GPU::VRAM[i][off];
++                    off -= size;
++                }
++                return NULL;
++            }
++        }
++        return page ? &page[addr & 0x3FFF] : NULL;
++    }
++    if (addr >= 0xFFFF0000 && addr < 0xFFFF1000) return &ARM9BIOS[addr & 0xFFF];
++    return NULL;
++}
++}
+diff --git a/src/NDSCart.cpp b/src/NDSCart.cpp
+index d0affcb..24329ab 100644
+--- a/src/NDSCart.cpp
++++ b/src/NDSCart.cpp
+@@ -28,6 +28,7 @@
+ #include "ROMList.h"
+ #include "melonDLDI.h"
+ #include "NDSCart_SRAMManager.h"
++#include "gamedb.h"
+ 
+ #ifdef __LIBRETRO__
+ #undef __LIBRETRO_SDK_FILE_STREAM_TRANSFORMS_H
+@@ -1457,6 +1458,19 @@ void DoSavestate(Savestate* file)
+     if (Cart) Cart->DoSavestate(file);
+ }
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    GDB_RAW(file, Key1_KeyBuf);
++    GDB_RAW(file, Key2_X);
++    GDB_RAW(file, Key2_Y);
++}
++
++u8* SaveMemory(u32* len)
++{
++    *len = 0;
++    return Cart ? Cart->SaveMemory(len) : nullptr;
++}
++
+ 
+ bool ReadROMParams(u32 gamecode, ROMListEntry* params)
+ {
+diff --git a/src/NDSCart.h b/src/NDSCart.h
+index 2c5d9aa..675c2ab 100644
+--- a/src/NDSCart.h
++++ b/src/NDSCart.h
+@@ -41,6 +41,7 @@ public:
+     virtual void RelocateSave(const char* path, bool write);
+     virtual int ImportSRAM(const u8* data, u32 length);
+     virtual void FlushSRAMFile();
++    virtual u8* SaveMemory(u32* len) { *len = 0; return nullptr; }
+ 
+     virtual int ROMCommandStart(u8* cmd, u8* data, u32 len);
+     virtual void ROMCommandFinish(u8* cmd, u8* data, u32 len);
+@@ -78,6 +79,7 @@ public:
+     virtual void RelocateSave(const char* path, bool write) override;
+     virtual int ImportSRAM(const u8* data, u32 length) override;
+     virtual void FlushSRAMFile() override;
++    virtual u8* SaveMemory(u32* len) override { *len = SRAMLength; return SRAM; }
+ 
+     virtual int ROMCommandStart(u8* cmd, u8* data, u32 len) override;
+ 
+diff --git a/src/NDSCart_SRAMManager.cpp b/src/NDSCart_SRAMManager.cpp
+index ba31e8c..290c630 100644
+--- a/src/NDSCart_SRAMManager.cpp
++++ b/src/NDSCart_SRAMManager.cpp
+@@ -143,10 +143,7 @@ void FlushThreadFunc()
+ #else
+ void Flush()
+ {
+-    if (TimeAtLastFlushRequest != 0 && difftime(time(NULL), TimeAtLastFlushRequest) > 2)
+-    {
+-        FlushSecondaryBuffer();
+-    }
++    // the driver reads and writes the save memory itself (RETRO_MEMORY_SAVE_RAM): no file, no host clock
+ }
+ #endif
+ 
+diff --git a/src/RTC.cpp b/src/RTC.cpp
+index 905a8d8..1c3017c 100644
+--- a/src/RTC.cpp
++++ b/src/RTC.cpp
+@@ -23,6 +23,7 @@
+ #include <string.h>
+ #include <time.h>
+ #include "RTC.h"
++#include "gamedb.h"
+ 
+ 
+ namespace RTC
+@@ -128,9 +129,9 @@ void ByteIn(u8 val)
+ 
+             case 0x20:
+                 {
+-                    time_t timestamp = time(NULL);
++                    time_t timestamp = GameDB::Now;
+                     struct tm timedata;
+-                    localtime_r(&timestamp, &timedata);
++                    gmtime_r(&timestamp, &timedata);
+ 
+                     Output[0] = BCD(timedata.tm_year - 100);
+                     Output[1] = BCD(timedata.tm_mon + 1);
+@@ -144,9 +145,9 @@ void ByteIn(u8 val)
+ 
+             case 0x60:
+                 {
+-                    time_t timestamp = time(NULL);
++                    time_t timestamp = GameDB::Now;
+                     struct tm timedata;
+-                    localtime_r(&timestamp, &timedata);
++                    gmtime_r(&timestamp, &timedata);
+ 
+                     Output[0] = BCD(timedata.tm_hour);
+                     Output[1] = BCD(timedata.tm_min);
+diff --git a/src/SPI.cpp b/src/SPI.cpp
+index c2326dc..4da1d4a 100644
+--- a/src/SPI.cpp
++++ b/src/SPI.cpp
+@@ -27,6 +27,7 @@
+ #include "SPI.h"
+ #include "DSi_SPI_TSC.h"
+ #include "Platform.h"
++#include "gamedb.h"
+ 
+ 
+ namespace SPI_Firmware
+@@ -717,6 +718,15 @@ void DoSavestate(Savestate* file)
+     if (NDS::ConsoleType == 1) DSi_SPI_TSC::DoSavestate(file);
+ }
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    file->VarArray(SPI_Firmware::Firmware, SPI_Firmware::FirmwareLength);    // games may write the user settings
++    GDB_RAW(file, SPI_TSC::TouchX);
++    GDB_RAW(file, SPI_TSC::TouchY);
++    GDB_RAW(file, SPI_TSC::MicBuffer);
++    GDB_RAW(file, SPI_TSC::MicBufferLen);
++}
++
+ 
+ void WriteCnt(u16 val)
+ {
+diff --git a/src/Wifi.cpp b/src/Wifi.cpp
+index e6fdeed..5eacd33 100644
+--- a/src/Wifi.cpp
++++ b/src/Wifi.cpp
+@@ -23,6 +23,7 @@
+ #include "Wifi.h"
+ #include "WifiAP.h"
+ #include "Platform.h"
++#include "gamedb.h"
+ 
+ 
+ namespace Wifi
+@@ -248,6 +249,21 @@ void DoSavestate(Savestate* file)
+     file->Var32(&CmdCounter);
+ }
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    GDB_RAW(file, BBCnt);
++    GDB_RAW(file, BBWrite);
++    GDB_RAW(file, RFCnt);
++    GDB_RAW(file, RFData1);
++    GDB_RAW(file, RFData2);
++    GDB_RAW(file, TXSlots);
++    GDB_RAW(file, RXBuffer);
++    GDB_RAW(file, RXBufferPtr);
++    GDB_RAW(file, RXTime);
++    GDB_RAW(file, RXHalfwordTimeMask);
++    GDB_RAW(file, RXEndAddr);
++}
++
+ 
+ void SetIRQ(u32 irq)
+ {
+diff --git a/src/WifiAP.cpp b/src/WifiAP.cpp
+index 2f3804b..ea7b1bd 100644
+--- a/src/WifiAP.cpp
++++ b/src/WifiAP.cpp
+@@ -22,6 +22,7 @@
+ #include "Wifi.h"
+ #include "WifiAP.h"
+ #include "Platform.h"
++#include "gamedb.h"
+ 
+ #ifndef __WIN32__
+ #include <stddef.h>
+@@ -74,6 +75,16 @@ int RXNum;
+ 
+ u8 LANBuffer[2048];
+ 
++void DoSavestateHidden(Savestate* file)
++{
++    GDB_RAW(file, USCounter);
++    GDB_RAW(file, SeqNo);
++    GDB_RAW(file, BeaconDue);
++    GDB_RAW(file, PacketBuffer);
++    GDB_RAW(file, PacketLen);
++    GDB_RAW(file, RXNum);
++}
++
+ // this is a lazy AP, we only keep track of one client
+ // 0=disconnected 1=authenticated 2=associated
+ int ClientStatus;
+diff --git a/src/gamedb.h b/src/gamedb.h
+new file mode 100644
+index 0000000..7ed3883
+--- /dev/null
++++ b/src/gamedb.h
+@@ -0,0 +1,33 @@
++// game database (tools/platforms.py, class Nds): what the driver sets directly and the state melonDS's own
++// savestates leave out. Added by tools/melonds-debug.patch.
++#ifndef GAMEDB_H
++#define GAMEDB_H
++
++#include <time.h>
++#include "types.h"
++#include "Savestate.h"
++
++namespace GameDB
++{
++extern time_t Now;          // the console's clock (UTC), set by the driver every frame; never the host's
++extern u32 Buttons;         // bits 0-11: A B Select Start Right Left Up Down R L X Y; 12: lid closed; 13: microphone
++extern bool Touching;
++extern u32 TouchX, TouchY;  // lower screen, 0-255 / 0-191
++extern u32 MicPos;          // position in the built-in blowing sample
++
++// ARM9 address -> host memory, or NULL (I/O registers, unmapped). writable: RAM a poke may change
++u8* Pointer(u32 addr, bool* writable);
++}
++
++// the hidden state of each part (raw: the same build reads what it wrote)
++namespace NDS     { void DoSavestateHidden(Savestate* file); }
++namespace NDSCart { void DoSavestateHidden(Savestate* file); u8* SaveMemory(u32* len); }
++namespace GPU     { void DoSavestateHidden(Savestate* file); }
++namespace GPU3D   { void DoSavestateHidden(Savestate* file); }
++namespace SPI     { void DoSavestateHidden(Savestate* file); }
++namespace Wifi    { void DoSavestateHidden(Savestate* file); }
++namespace WifiAP  { void DoSavestateHidden(Savestate* file); }
++
++#define GDB_RAW(file, var) (file)->VarArray((void*)&(var), sizeof(var))
++
++#endif
+diff --git a/src/gamedb_quiet.h b/src/gamedb_quiet.h
+new file mode 100644
+index 0000000..5a0c06d
+--- /dev/null
++++ b/src/gamedb_quiet.h
+@@ -0,0 +1,7 @@
++// Forced in front of every C++ file (Makefile): the core reports everything it does with printf, which would mix
++// with the tools' own output on stdout. Added by tools/melonds-debug.patch.
++#include <cstdio>
++template <typename... T> inline int gamedb_quiet(const T&...) { return 0; }
++namespace std { using ::gamedb_quiet; }
++#undef printf
++#define printf(...) gamedb_quiet(__VA_ARGS__)
+diff --git a/src/libretro/input.cpp b/src/libretro/input.cpp
+index 5d710f8..e5c823e 100644
+--- a/src/libretro/input.cpp
++++ b/src/libretro/input.cpp
+@@ -3,13 +3,10 @@
+ #include "utils.h"
+ 
+ #include "NDS.h"
++#include "gamedb.h"
+ 
+ InputState input_state;
+ u32 input_mask = 0xFFF;
+-static bool has_touched = false;
+-
+-#define ADD_KEY_TO_MASK(key, i, bits) if (bits & (1 << key)) input_mask &= ~(1 << i); else input_mask |= (1 << i);
+-
+ bool cursor_enabled(InputState *state)
+ {
+    return state->current_touch_mode == TouchMode::Mouse || state->current_touch_mode == TouchMode::Joystick;
+@@ -17,117 +14,21 @@ bool cursor_enabled(InputState *state)
+ 
+ void update_input(InputState *state)
+ {
+-   u32 joypad_bits;
+-   int i;
+-
+-   input_poll_cb();
+-
+-   if (libretro_supports_bitmasks)
+-   {
+-      joypad_bits = input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_MASK);
+-   }
+-   else
+-   {
+-      joypad_bits = 0;
+-      for (i = 0; i < (RETRO_DEVICE_ID_JOYPAD_R3 + 1); i++)
+-         joypad_bits |= input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, i) ? (1 << i) : 0;
+-   }
+-   
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_A,      0,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_B,      1,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_SELECT, 2,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_START,  3,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_RIGHT,  4,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_LEFT,   5,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_UP,     6,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_DOWN,   7,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_R,      8,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_L,      9,  joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_X,      10, joypad_bits);
+-   ADD_KEY_TO_MASK(RETRO_DEVICE_ID_JOYPAD_Y,      11, joypad_bits);
+-
++   // set by the driver (retro_gamedb_input): no joypad or pointer mapping in between
++   u32 keys = GameDB::Buttons;
++   input_mask = ~keys & 0xFFF;
+    NDS::SetKeyMask(input_mask);
+ 
+-   bool lid_closed_btn = !!input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L3);
+-   if(lid_closed_btn != state->lid_closed)
+-   {
+-      NDS::SetLidClosed(lid_closed_btn);
+-      state->lid_closed = lid_closed_btn;
+-   }
+-
+-   state->holding_noise_btn = !!input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_L2);
+-   state->swap_screens_btn = !!input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R2);
+-
+-   if(current_screen_layout != ScreenLayout::TopOnly)
+-   {
+-      switch(state->current_touch_mode)
+-      {
+-         case TouchMode::Disabled:
+-            state->touching = false;
+-            break;
+-         case TouchMode::Mouse:
+-            {
+-               int16_t mouse_x = input_state_cb(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_X);
+-               int16_t mouse_y = input_state_cb(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_Y);
+-
+-               state->touching = input_state_cb(0, RETRO_DEVICE_MOUSE, 0, RETRO_DEVICE_ID_MOUSE_LEFT);
+-
+-               state->touch_x = Clamp(state->touch_x + mouse_x, 0, VIDEO_WIDTH - 1);
+-               state->touch_y = Clamp(state->touch_y + mouse_y, 0, VIDEO_HEIGHT - 1);
+-            }
++   bool lid = (keys >> 12) & 1;
++   if (lid != NDS::IsLidClosed())
++      NDS::SetLidClosed(lid);
++   state->lid_closed = lid;
++   state->holding_noise_btn = (keys >> 13) & 1;
++   state->swap_screens_btn = false;
+ 
+-            break;
+-         case TouchMode::Touch:
+-            if(input_state_cb(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_PRESSED))
+-            {
+-               int16_t pointer_x = input_state_cb(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_X);
+-               int16_t pointer_y = input_state_cb(0, RETRO_DEVICE_POINTER, 0, RETRO_DEVICE_ID_POINTER_Y);
+-
+-               unsigned int touch_scale = screen_layout_data.displayed_layout == ScreenLayout::HybridBottom ? screen_layout_data.hybrid_ratio : 1;
+-
+-               unsigned int x = ((int)pointer_x + 0x8000) * screen_layout_data.buffer_width / 0x10000 / touch_scale;
+-               unsigned int y = ((int)pointer_y + 0x8000) * screen_layout_data.buffer_height / 0x10000 / touch_scale;
+-
+-               if ((x >= screen_layout_data.touch_offset_x) && (x < screen_layout_data.touch_offset_x + screen_layout_data.screen_width) &&
+-                     (y >= screen_layout_data.touch_offset_y) && (y < screen_layout_data.touch_offset_y + screen_layout_data.screen_height))
+-               {
+-                  state->touching = true;
+-
+-                  state->touch_x = Clamp((x - screen_layout_data.touch_offset_x) * VIDEO_WIDTH / screen_layout_data.screen_width, 0, VIDEO_WIDTH - 1);
+-                  state->touch_y = Clamp((y - screen_layout_data.touch_offset_y) * VIDEO_HEIGHT / screen_layout_data.screen_height, 0, VIDEO_HEIGHT - 1);
+-               }
+-            }
+-            else if(state->touching)
+-            {
+-               state->touching = false;
+-            }
+-
+-            break;
+-         case TouchMode::Joystick:
+-            int16_t joystick_x = input_state_cb(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_X) / 2048;
+-            int16_t joystick_y = input_state_cb(0, RETRO_DEVICE_ANALOG, RETRO_DEVICE_INDEX_ANALOG_RIGHT, RETRO_DEVICE_ID_ANALOG_Y) / 2048;
+-
+-            state->touch_x = Clamp(state->touch_x + joystick_x, 0, VIDEO_WIDTH - 1);
+-            state->touch_y = Clamp(state->touch_y + joystick_y, 0, VIDEO_HEIGHT - 1);
+-
+-            state->touching = !!input_state_cb(0, RETRO_DEVICE_JOYPAD, 0, RETRO_DEVICE_ID_JOYPAD_R3);
+-
+-            break;
+-      }
+-   }
++   state->touching = GameDB::Touching;
++   if (state->touching)
++      NDS::TouchScreen(GameDB::TouchX, GameDB::TouchY);
+    else
+-   {
+-      state->touching = false;
+-   }
+-
+-   if(state->touching)
+-   {
+-      NDS::TouchScreen(state->touch_x, state->touch_y);
+-      has_touched = true;
+-   }
+-   else if(has_touched)
+-   {
+       NDS::ReleaseScreen();
+-      has_touched = false;
+-   }
+ }
+diff --git a/src/libretro/libretro.cpp b/src/libretro/libretro.cpp
+index 2d90603..3935302 100644
+--- a/src/libretro/libretro.cpp
++++ b/src/libretro/libretro.cpp
+@@ -13,6 +13,8 @@
+ #include "Platform.h"
+ #include "NDS.h"
+ #include "NDSCart_SRAMManager.h"
++#include "gamedb.h"
++#include "ARM.h"
+ #include "GPU.h"
+ #include "SPU.h"
+ #include "version.h"
+@@ -83,7 +85,7 @@ static void fallback_log(enum retro_log_level level, const char *fmt, ...)
+    (void)level;
+    va_list va;
+    va_start(va, fmt);
+-   vfprintf(stderr, fmt, va);
++   (void)fmt;           // no log interface: silent
+    va_end(va);
+ }
+ 
+@@ -91,7 +93,7 @@ void retro_init(void)
+ {
+    const char *dir = NULL;
+ 
+-   srand(time(NULL));
++   srand(1);
+    if (environ_cb(RETRO_ENVIRONMENT_GET_SYSTEM_DIRECTORY, &dir) && dir)
+       sprintf(retro_base_directory, "%s", dir);
+ 
+@@ -762,6 +764,8 @@ void retro_run(void)
+       NDS::MicInputFrame(NULL, 0);
+    }
+ 
++   if (current_renderer == CurrentRenderer::None && !enable_opengl)
++      current_renderer = CurrentRenderer::Software;     // or the first call runs nothing
+    if (current_renderer != CurrentRenderer::None) NDS::RunFrame();
+ 
+    render_frame();
+@@ -785,7 +789,7 @@ void retro_run(void)
+ void Mic_FeedNoise()
+ {
+     int sample_len = sizeof(mic_blow) / sizeof(u16);
+-    static int sample_pos = 0;
++    u32& sample_pos = GameDB::MicPos;
+ 
+     s16 tmp[735];
+ 
+@@ -963,7 +967,7 @@ bool retro_load_game_special(unsigned type, const struct retro_game_info *info,
+    return _handle_load_game(type, info);
+ }
+ 
+-#define MAX_SERIALIZE_TEST_SIZE 16 * 1024 * 1024 // The current savestate is around 7MiB so 16MiB should be enough for now
++#define MAX_SERIALIZE_TEST_SIZE (96 * 1024 * 1024) // about 12 MiB plus the save memory (up to 64 MiB of NAND)
+ 
+ size_t retro_serialize_size(void)
+ {
+@@ -1027,6 +1031,11 @@ void *retro_get_memory_data(unsigned type)
+ {
+    if (type == RETRO_MEMORY_SYSTEM_RAM)
+       return NDS::MainRAM;
++   else if (type == RETRO_MEMORY_SAVE_RAM)
++   {
++      u32 len;
++      return NDSCart::SaveMemory(&len);
++   }
+    else
+       return NULL;
+ }
+@@ -1035,6 +1044,12 @@ size_t retro_get_memory_size(unsigned type)
+ {
+    if (type == RETRO_MEMORY_SYSTEM_RAM)
+       return 0x400000;
++   else if (type == RETRO_MEMORY_SAVE_RAM)
++   {
++      u32 len;
++      NDSCart::SaveMemory(&len);
++      return len;
++   }
+    else
+       return 0;
+ }
+@@ -1062,3 +1077,64 @@ void retro_cheat_set(unsigned index, bool enabled, const char *code)
+    }
+    AREngine::RunCheat(curcode);
+ }
++
++// ---- game database tools (tools/platforms.py, class Nds)
++extern "C"
++{
++RETRO_API void retro_gamedb_set_time(int64_t usec)
++{
++   GameDB::Now = (time_t)(usec / 1000000);
++}
++
++RETRO_API void retro_gamedb_input(uint32_t buttons, int touching, uint32_t x, uint32_t y)
++{
++   GameDB::Buttons = buttons;
++   GameDB::Touching = touching != 0;
++   GameDB::TouchX = x > 255 ? 255 : x;
++   GameDB::TouchY = y > 191 ? 191 : y;
++}
++
++// ARM9 address space without side effects; the number of bytes read (less than len: that address is not memory)
++RETRO_API uint32_t retro_gamedb_read(uint32_t addr, uint32_t len, uint8_t* out)
++{
++   bool writable;
++   for (uint32_t i = 0; i < len; i++)
++   {
++      u8* p = GameDB::Pointer(addr + i, &writable);
++      if (!p) return i;
++      out[i] = *p;
++   }
++   return len;
++}
++
++RETRO_API int retro_gamedb_poke(uint32_t addr, uint8_t value)
++{
++   bool writable;
++   u8* p = GameDB::Pointer(addr, &writable);
++   if (!p || !writable) return 0;
++   *p = value;
++   return 1;
++}
++
++// the next instruction of the ARM9 (0) or the ARM7 (1)
++RETRO_API uint32_t retro_gamedb_pc(int cpu)
++{
++   ARM* c = cpu ? (ARM*)NDS::ARM7 : (ARM*)NDS::ARM9;
++   return c->R[15] - ((c->CPSR & 0x20) ? 2 : 4);
++}
++}
++
++// Everything the core allocates starts as zero: melonDS leaves members of its objects unset at power-on (banked CPU
++// registers, sound channels, DMA flags), so two runs of one route differed. Local to this library (link.T).
++#include <cstdlib>
++#include <new>
++void* operator new(std::size_t n)
++{
++   if (void* p = std::calloc(1, n ? n : 1)) return p;
++   throw std::bad_alloc();
++}
++void* operator new[](std::size_t n) { return operator new(n); }
++void operator delete(void* p) noexcept { std::free(p); }
++void operator delete[](void* p) noexcept { std::free(p); }
++void operator delete(void* p, std::size_t) noexcept { std::free(p); }
++void operator delete[](void* p, std::size_t) noexcept { std::free(p); }
+diff --git a/src/libretro/platform.cpp b/src/libretro/platform.cpp
+index 3a4f6f6..5287ff6 100644
+--- a/src/libretro/platform.cpp
++++ b/src/libretro/platform.cpp
+@@ -224,6 +224,10 @@ namespace Platform
+ 
+    bool MP_Init()
+    {
++      // no network: games run side by side here would hear each other on the same port
++      MPSocket = INVALID_SOCKET;
++      return false;
++
+       int opt_true = 1;
+       int res;
+ 

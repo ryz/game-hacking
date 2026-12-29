@@ -2509,3 +2509,196 @@ def test_n64_pipeline(n64_selftest, tmp_path):
     im = Image.open(os.path.join(ROOT, "games", "n64", N64_SLUG, "shots", "main",
                                  "zz-selftest-n64_n64_na_gameplay_held_a.png")).convert("RGB")
     assert im.size == (640, 480) and im.getpixel((320, 240)) == (0, 0, 248)        # A released: blue again
+
+
+# ------------------------------------------------------------------ Nintendo DS (melonDS libretro core)
+NDS_SLUG = "zz-selftest-nds"
+
+
+@pytest.fixture
+def nds_selftest(tmp_path):
+    if not os.path.exists(platforms.Nds.SO):
+        pytest.skip("melonDS core not built (sh tools/setup_emu.sh nds)")
+    sys.path.insert(0, os.path.dirname(__file__))
+    import make_nds_rom
+    rom = tmp_path / "t.nds"
+    rom.write_bytes(make_nds_rom.build())
+    yield rom
+    subprocess.run([sys.executable, os.path.join(ROOT, "tools", "play.py"), "--name", NDS_SLUG, "stop"],
+                   capture_output=True)
+    for sub in ("games/nds", "work/shots/nds", "work/cache/nds", "work/intake/nds", "work/play"):
+        shutil.rmtree(os.path.join(ROOT, sub, NDS_SLUG), ignore_errors=True)
+    if os.path.exists(os.path.join(ROOT, "rom", NDS_SLUG + ".nds")):
+        os.remove(os.path.join(ROOT, "rom", NDS_SLUG + ".nds"))
+
+
+def test_nds_identify():
+    sys.path.insert(0, os.path.dirname(__file__))
+    import make_nds_rom
+    rom = make_nds_rom.build()
+    h = platforms.Nds.identify(rom)
+    assert h["platform"] == "nds" and h["model"] == "ds" and h["region"] == "North America"
+    assert h["header_title"] == "GAMEDB TEST" and h["game_code"] == "NGTE" and h["maker_code"] == "00"
+    assert h["banner_title"] == "Game DB Test / Homebrew" and h["rom_kib"] == 128 and h["unit"] == "DS"
+    assert platforms.Nds.identify(make_nds_rom.build(b"P"))["region"] == "Europe"
+    assert platforms.Nds.identify(make_nds_rom.build(b"J"))["region"] == "Japan"
+    for bad in (b"\x00" * 64, rom[:0x20] + b"\xff" + rom[0x21:]):                # too short; header damaged
+        with pytest.raises(SystemExit):
+            platforms.Nds.identify(bad)
+    assert platforms.by_extension("x/GAME.NDS")[0] == "nds"
+    ar = platforms.Nds.gameshark
+    assert ar("02100020 12345678") == (None, 0x02100020, b"\x78\x56\x34\x12")
+    assert ar("12100020 00001234") == (None, 0x02100020, b"\x34\x12") and ar("22100020 000000FF")[2] == b"\xff"
+    for bad in ("52100020 00000001", "D2000000 00000000", "22100020 00000100", "02100020"):
+        with pytest.raises(ValueError):
+            ar(bad)
+
+
+def test_nds_backend(nds_selftest, tmp_path):
+    from PIL import Image
+    import io
+    V = 0x02100000
+    opened = lambda **kw: platforms.backend("nds").open(str(nds_selftest), **kw)
+    word = lambda x, off: int.from_bytes(x.peek(V + off, 4), "little")
+
+    def colours(x):                                                    # the middle of the upper and lower screen
+        im = Image.open(io.BytesIO(x.screen())).convert("RGB")
+        assert im.size == (256, 384)
+        return im.getpixel((128, 96)), im.getpixel((128, 288))
+    red, green, blue, white = (251, 0, 0), (0, 251, 0), (0, 0, 251), (251, 251, 251)
+    e = opened()
+    try:
+        assert word(e, 0) == 0 and e.regs()["pc"] == "02000000"                   # power-on: nothing has run
+        e.frames(30)
+        assert word(e, 0) == word(e, 0xC) == 30 and colours(e) == (blue, white)   # both processors, one per frame
+        assert e.battery(0) == b""                                                # nothing saved so far
+        for bit, key in enumerate(("a", "b", "select", "start", "right", "left", "up", "down", "r", "l")):
+            e.input([key])
+            e.frames(2)
+            assert word(e, 4) == 1 << bit and word(e, 0x10) == 0x7F, key
+        for key, ext in (("x", 0x7E), ("y", 0x7D), ("lid", 0xFF)):
+            e.input([key])
+            e.frames(2)
+            assert word(e, 4) == 0 and word(e, 0x10) == ext, key
+        assert word(e, 8) == 0x3FF and word(e, 0x1C) == 0x800                     # silence is the middle value
+        heard = set()
+        e.input(["mic"])
+        for _ in range(10):
+            e.frames(1)
+            heard.add(word(e, 0x1C))
+        assert len(heard) > 5                                                     # noise while blowing
+        e.input(["a"])
+        for x, y in ((100, 50), (0, 0), (255, 191)):
+            e.touch(x, y)
+            e.frames(2)
+            assert (word(e, 0x14), word(e, 0x18)) == (x * 16, y * 16) and word(e, 0x10) == 0x3F
+        assert colours(e) == (red, green)
+        for x, y in ((256, 0), (0, 192), (-1, 5)):
+            with pytest.raises(ValueError):
+                e.touch(x, y)
+        e.touch()
+        e.input([])
+        e.frames(2)
+        assert colours(e) == (blue, white) and word(e, 0x10) == 0x7F
+        # memory
+        assert e.peek(0x027FFE00, 11) == b"GAMEDB TEST" and e.peek(V + 0x400000, 4) == e.peek(V, 4)   # mirror
+        assert e.peek(0x05000000, 2) == b"\x00\x7c" and e.peek(0x05000400, 2) == b"\xff\x7f"          # palettes
+        e.poke(0x03800000, b"\x11\x22")
+        e.poke(0x05000002, b"\x1f\x00")
+        assert e.peek(0x03800000, 2) == b"\x11\x22" and e.peek(0x05000002, 2) == b"\x1f\x00"
+        for addr in (0x04000000, 0x08000000):                                     # registers, the empty GBA slot
+            with pytest.raises(ValueError):
+                e.peek(addr, 4)
+        with pytest.raises(ValueError):
+            e.poke(0xFFFF0000, b"\x00")                                           # BIOS
+        e.ram_search("new == old")
+        e.frames(3)
+        assert "02100000" in [x["addr"] for x in e.ram_search("new == old + 3")["results"]]
+        e.poke(V + 0x100, b"\x34\x12")
+        e.ram_search_reset()
+        e.poke(V + 0x100, b"\x35\x12")
+        assert [x for x in e.ram_search("new == old + 1", wide=True)["results"]
+                if x["addr"] == "02100100"][0]["value"] == 0x1235                 # little-endian
+        code = e.peek(0x02000000, 0x200)
+        at = 0x02000000 + code.index(bytes.fromhex("010080e2"))                   # add r0,r0,#1: frames += 1
+        e.poke(at, b"\x02")                                                       # patched code is run at once
+        before = word(e, 0)
+        e.frames(5)
+        assert word(e, 0) == before + 10
+        # savestates: no hidden frame, exact continuation, also with keys and stylus held and in another machine
+        e.input(["b"])
+        e.touch(7, 9)
+        e.frames(1)
+        before, st = word(e, 0), str(tmp_path / "a.state")
+        e.save_state(st)
+        assert word(e, 0) == before and os.path.getsize(st) < 1 << 20
+        def on(x):
+            x.input(["a"]); x.touch(200, 100); x.frames(7); x.input([]); x.touch(); x.frames(5)
+            x.save_state(str(tmp_path / "end.state"))
+            return x.screen(), open(tmp_path / "end.state", "rb").read()
+        want = on(e)
+        e.load_state(st)
+        assert word(e, 0) == before and on(e) == want
+        saved = e.battery(0)                                                      # Select was held above
+        assert len(saved) == 8192 and saved[0x1234] == 0x5A and saved.count(0xFF) == 8191
+    finally:
+        e.close()
+    s = opened(model="ds-de")
+    try:
+        assert s.peek(0x027FFCE4, 1)[0] & 7 == 3                                  # the firmware's language: German
+        s.load_state(st)                                                          # a fresh machine takes the state
+        assert on(s) == want
+    finally:
+        s.close()
+    sav = tmp_path / "x.sav"
+    sav.write_bytes(saved)
+    s = opened(sav=str(sav))
+    try:
+        s.frames(5)
+        assert s.battery(0) == saved and s.peek(0x027FFCE4, 1)[0] & 7 == 1        # English
+    finally:
+        s.close()
+    sav.write_bytes(b"\xff" * 512)
+    with pytest.raises(SystemExit):
+        opened(sav=str(sav))                                                      # not this chip's size
+    for model in ("dsi", "ds-", "ds-kl"):
+        with pytest.raises(SystemExit):
+            opened(model=model)
+
+
+def test_nds_pipeline(nds_selftest):
+    out = run("tools/intake.py", str(nds_selftest), "--slug", NDS_SLUG, "--probe", "120")
+    gj = os.path.join(ROOT, "games", "nds", NDS_SLUG, "game.json")
+    meta = json.load(open(gj))
+    assert meta["platform"] == "nds" and meta["model"] == "ds" and meta["region"] == "na", out
+    assert meta["rom"] == "rom/%s.nds" % NDS_SLUG and meta["title"].startswith("Game DB Test")
+    meta["macros"] = {"BOOT": "w30"}
+    meta["ram"] = {"pad": {"addr": "02100008", "size": 4, "fmt": "hex"}, "frames": {"addr": "02100000", "size": 4}}
+    json.dump(meta, open(gj, "w"))
+    P = ["tools/play.py", "--name", NDS_SLUG]
+    run(*P, "start", NDS_SLUG)
+    run(*P, "do!", "BOOT")
+    assert "saved" in run(*P, "checkpoint", "ready", "test program running")
+    assert "frames=30" in run(*P, "status")
+    run(*P, "do!", "touch:16:32:5")                                  # held 5 frames, no wait: the last one still read
+    assert "frames=35" in run(*P, "status") and "00 01 00 00 00 02 00 00" in run(*P, "peek", "02100014", "8")
+    run(*P, "do!", "w2,drag:0:0:100:50:11")                          # ends on the last point
+    assert "frames=48" in run(*P, "status") and "40 06 00 00 20 03 00 00" in run(*P, "peek", "02100014", "8")
+    run(*P, "do!", "touch:128:96,a+x:4,w2")                           # as a key press: held, then the wait
+    st = run(*P, "status")
+    assert "frames=102" in st and "pad=$00000001" in st
+    assert "7f 00 00 00 00 00 00 00 ff 0f" in run(*P, "peek", "02100010", "10")      # the stylus is lifted
+    run(*P, "do!", "gs:22100101 0000002A,w2")
+    assert "2a" in run(*P, "peek", "02100101", "1")
+    r = subprocess.run([sys.executable, *P, "export", "early", "nothing saved"], cwd=ROOT, capture_output=True,
+                       text=True)
+    assert r.returncode and "empty" in r.stdout                     # nothing saved in the game: refused
+    run(*P, "do", "a:30")
+    run(*P, "snap", "both", "gameplay", "both screens")
+    run(*P, "stop")
+    assert "1/1 reproduce" in run("tools/shoot.py", NDS_SLUG, "main", "--verify")
+    run("tools/shoot.py", NDS_SLUG, "main", "--publish-only")
+    from PIL import Image
+    im = Image.open(os.path.join(ROOT, "games", "nds", NDS_SLUG, "shots", "main",
+                                 "zz-selftest-nds_nds_na_gameplay_both.png")).convert("RGB")
+    assert im.size == (256, 384) and im.getpixel((128, 96)) == (0, 0, 251)

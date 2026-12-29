@@ -28,6 +28,8 @@ ASPECTS = ("rowdouble", "coldouble", "native")
 def nonsquare(w, h):
     """'flat' for a frame whose pixels are too wide to show 1:1 (width >= 3 x height: DOS 640x200), 'tall' for one
     whose pixels are too narrow (higher than wide: PlayStation 320x480 interlaced), None otherwise."""
+    if (w, h) == (256, 384):        # Nintendo DS: two 256x192 screens one above the other, square pixels
+        return None
     if w >= FLAT * h:
         return "flat"
     if h > w:
@@ -2854,8 +2856,51 @@ class Jaguar(Libretro):
         return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
 
 
+class BigRam(Libretro):
+    """RAM search for machines with megabytes of RAM: snapshots stay bytes, the candidates an array of offsets (a
+    dict per address, as Libretro keeps, would take up to a gigabyte). Subclasses give RAM_BASE and _ram()."""
+    RAM_BASE = 0
+
+    def _ram(self):
+        raise NotImplementedError
+
+    def ram_search(self, expr, wide=False, max_results=64):
+        import array
+        if not re.fullmatch(r"[\s\w+\-*/%<>=!&|^()~]+", expr) or "__" in expr:
+            raise ValueError("search expression may only use new, old, numbers and operators: %r" % expr)
+        code = compile(expr, "<search>", "eval")
+        now = self._ram()
+        if self._search is None or self._search[0] != wide:
+            self._search = (wide, self._base or now, None)
+        _, old, cand = self._search
+        size = len(now) - (1 if wide else 0)
+        seen, keep = {}, array.array("I")
+        if not wide:
+            value = lambda d, i: d[i]
+        elif self.ENDIAN == "be":
+            value = lambda d, i: d[i] << 8 | d[i + 1]
+        else:
+            value = lambda d, i: d[i] | d[i + 1] << 8
+        for i in (range(size) if cand is None else cand):
+            if i >= size:
+                continue
+            pair = (value(now, i), value(old, i))
+            hit = seen.get(pair)
+            if hit is None:
+                hit = seen[pair] = bool(eval(code, {"__builtins__": {}}, {"new": pair[0], "old": pair[1]}))
+            if hit:
+                keep.append(i)
+        self._search = (wide, now, keep)
+        rows = [{"addr": self.PC_FORMAT % (self.RAM_BASE + i), "value": value(now, i)} for i in keep[:max_results]]
+        return {"count": len(keep), "results": rows}
+
+    def ram_search_reset(self):
+        """Start a new search from the RAM as it is now (the next find compares against this)."""
+        self._search, self._base = None, self._ram()
+
+
 # ------------------------------------------------------------------ Nintendo 64 (Mupen64Plus-Next libretro core)
-class N64(Libretro):
+class N64(BigRam):
     """Mupen64Plus-Next (libretro core, in-process through tools/lrcore.py) with the software renderer Angrylion
     Plus and the low-level RSP cxd4: the picture is computed pixel for pixel as the console did, without a GPU.
     Patched with tools/mupen64plus-debug.patch: a frame ends where a savestate can be taken (saving and loading
@@ -2889,6 +2934,7 @@ class N64(Libretro):
     PC_FORMAT = "%08x"
     ENDIAN = "be"
     RDRAM = 0x800000
+    RAM_BASE = 0x80000000
     SEARCH = [(0x80000000, 0x800000)]
     EPOCH = 946684800                       # 2000-01-01 00:00:00 UTC (cartridge clocks)
     STATE = b"GAMEDB-N64-STATE-2\n"
@@ -3139,50 +3185,205 @@ class N64(Libretro):
                 for base in {0x80000000 | phys, 0xA0000000 | phys, (addr + i) & 0xFFFFFFFF}:
                     self.c.L.retro_gamedb_invalidate(base & ~3, 4)
 
-    # ---- RAM search over 8 MiB: snapshots stay bytes, the candidates an array of offsets (a dict per address,
-    # as the shared code keeps, would take about a gigabyte)
     def _ram(self):
         import lrcore
         return self._words(self.c.memory(lrcore.MEM_SYSTEM_RAM), 0, self.RDRAM)
-
-    def ram_search(self, expr, wide=False, max_results=64):
-        import array
-        if not re.fullmatch(r"[\s\w+\-*/%<>=!&|^()~]+", expr) or "__" in expr:
-            raise ValueError("search expression may only use new, old, numbers and operators: %r" % expr)
-        code = compile(expr, "<search>", "eval")
-        now = self._ram()
-        if self._search is None or self._search[0] != wide:
-            self._search = (wide, self._base or now, None)
-        _, old, cand = self._search
-        size = self.RDRAM - (1 if wide else 0)
-        seen, keep = {}, array.array("I")
-        if wide:
-            value = lambda d, i: d[i] << 8 | d[i + 1]
-        else:
-            value = lambda d, i: d[i]
-        for i in (range(size) if cand is None else cand):
-            if i >= size:
-                continue
-            pair = (value(now, i), value(old, i))
-            hit = seen.get(pair)
-            if hit is None:
-                hit = seen[pair] = bool(eval(code, {"__builtins__": {}}, {"new": pair[0], "old": pair[1]}))
-            if hit:
-                keep.append(i)
-        self._search = (wide, now, keep)
-        rows = [{"addr": self.PC_FORMAT % (0x80000000 + i), "value": value(now, i)} for i in keep[:max_results]]
-        return {"count": len(keep), "results": rows}
-
-    def ram_search_reset(self):
-        """Start a new search from the RAM as it is now (the next find compares against this)."""
-        self._search, self._base = None, self._ram()
 
     def regs(self):
         return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc()}
 
 
+# ------------------------------------------------------------------ Nintendo DS (melonDS libretro core)
+class Nds(BigRam):
+    """melonDS (libretro core, in-process through tools/lrcore.py) with its software renderer and its interpreter.
+    Patched with tools/melonds-debug.patch: savestates that hold the whole machine, defined power-on memory, the
+    clock from the driver, no network, no save files, no output on stdout, retro_gamedb_input/peek/poke/pc.
+    Deterministic, exact savestates (stored zlib-compressed). Cartridges only (.nds) in DS mode, booted straight
+    into the game with the core's built-in free BIOS and a generated firmware; no DSi mode, no GBA slot, no wifi.
+    Model: ds[-LANG], LANG = the language set in the console's firmware (games with several languages follow
+    it): jp fr de it es; plain `ds` = English.
+    Picture: 256x384, the upper screen above the lower (touch) screen, without the gap of the real hinge.
+    Buttons: a b x y l r start select up down left right; `lid` held = lid closed, `mic` held = blowing into the
+    microphone. The touch screen: route tokens touch:X:Y[:N] and drag:X1:Y1:X2:Y2[:N] (tools/emu.py) in pixels of
+    the lower screen (0-255, 0-191), or touch(x, y) / touch() here.
+    Memory: ARM9 addresses, little-endian: 02000000-023FFFFF RAM (mirrored up to 02FFFFFF), 03000000- shared work
+    RAM as mapped to the ARM9, 05000000 palettes, 07000000 OAM, the ARM9's TCMs where the game put them; 03800000-
+    0380FFFF is the ARM7's own RAM (its address). Read only: 06000000- video memory as mapped, 06800000-068A3FFF
+    the banks A-I one after the other, FFFF0000 the BIOS. The battery save is the cartridge's save chip."""
+    # the core's button bits (tools/melonds-debug.patch, retro_gamedb_input)
+    PAD = {k: i for i, k in enumerate(("a", "b", "select", "start", "right", "left", "up", "down", "r", "l", "x", "y",
+                                       "lid", "mic"))}
+    keys = set(PAD)
+    extensions = (".nds",)
+    native_size = (256, 384)
+    emulator = "melonDS libretro core"
+    SO = os.path.join(HERE, "melonds", "melonds_libretro.so")
+    LANGS = {"jp": "Japanese", "en": "English", "fr": "French", "de": "German", "it": "Italian", "es": "Spanish"}
+    PC_FORMAT = "%08x"
+    ENDIAN = "le"
+    RAM_BASE = 0x02000000
+    SEARCH = [(0x02000000, 0x400000)]
+    SAVE_CHIP = True                        # the header does not say what the game saves to; the core knows
+    EPOCH = 946684800                       # 2000-01-01 00:00:00 UTC (the console's clock)
+    STATE = b"GAMEDB-NDS-STATE-1\n"
+    SAVE_HELP = ("`.sav` = the cartridge's save chip as it is (EEPROM, FRAM or flash): melonDS and most emulators and "
+                 "flash cards take it as `<rom name>.sav`; DeSmuME imports it (its own .dsv has a footer).")
+    # last letter of the game code -> region as intake names it
+    COUNTRIES = {"J": "Japan", "E": "North America", "P": "Europe", "D": "Germany", "F": "France", "I": "Italy",
+                 "S": "Spain", "H": "Netherlands", "X": "Europe", "Y": "Europe", "Z": "Europe", "V": "Europe",
+                 "W": "Europe", "U": "Australia", "K": "Korea", "C": "China"}
+
+    # ---- the cartridge
+    @staticmethod
+    def crc16(data):
+        crc = 0xFFFF
+        for b in data:
+            crc ^= b
+            for _ in range(8):
+                crc = crc >> 1 ^ (0xA001 if crc & 1 else 0)
+        return crc
+
+    @classmethod
+    def identify(cls, data):
+        if len(data) < 0x200 or cls.crc16(data[:0x15E]) != int.from_bytes(data[0x15E:0x160], "little"):
+            raise SystemExit("not a Nintendo DS cartridge dump (the header's checksum is wrong)")
+        text = lambda a, b: data[a:b].split(b"\x00")[0].decode("ascii", "replace").strip() or None
+        code = text(0x0C, 0x10)
+        info = {"platform": "nds", "model": "ds", "header_title": text(0, 0x0C), "game_code": code,
+                "maker_code": text(0x10, 0x12), "version": data[0x1E],
+                "unit": {0: "DS", 2: "DS and DSi", 3: "DSi"}.get(data[0x12], "0x%02X" % data[0x12]),
+                "rom_kib": 128 << data[0x14] if data[0x14] < 16 else None, "ram_kib": None}
+        at = int.from_bytes(data[0x68:0x6C], "little")          # the banner: the title the console's menu shows
+        if at and at + 0x440 <= len(data):
+            title = data[at + 0x340:at + 0x440].decode("utf-16-le", "replace").split("\x00")[0]    # English
+            if title.strip():
+                info["banner_title"] = " / ".join(x.strip() for x in title.split("\n") if x.strip())
+        region = cls.COUNTRIES.get((code or "")[3:])
+        if region:
+            info["region"] = region
+        return info
+
+    @staticmethod
+    def gameshark(code):
+        """Action Replay DS constant writes, 'TAAAAAAA VVVVVVVV': T 0 = 32 bit, 1 = 16 bit, 2 = 8 bit ->
+        (None, address, bytes), for the gs: token (written every frame, like the device). Conditional codes
+        (3-A), pointers (B), loops (C) and the D codes are refused."""
+        c = re.sub(r"[\s:-]", "", code).upper()
+        if not re.fullmatch(r"[0-9A-F]{16}", c):
+            raise ValueError("Action Replay DS code must be TAAAAAAA VVVVVVVV (16 hex digits): %r" % code)
+        size = {"0": 4, "1": 2, "2": 1}.get(c[0])
+        value = int(c[8:], 16)
+        if size is None or value >> 8 * size:
+            raise ValueError("Action Replay %s: only constant writes (0 = 32 bit, 1 = 16 bit, 2 = 8 bit) can be "
+                             "held; use freeze:ADDR=HEX for others" % code)
+        return None, int(c[1:8], 16), value.to_bytes(size, "little")
+
+    # ---- running
+    def open(self, rom, model=None, seed=1, turbo=True, sav=None):
+        import ctypes, tempfile
+        import lrcore
+        if not os.path.exists(self.SO):
+            raise SystemExit("%s missing: run sh tools/setup_emu.sh nds" % self.emulator)
+        base, _, lang = (model or "ds").partition("-")
+        if base != "ds" or (lang or "en") not in self.LANGS or (model or "ds").endswith("-"):
+            raise SystemExit("Nintendo DS model %r unknown (ds[-LANG]; LANG: %s)" % (model, " ".join(self.LANGS)))
+        options = {"melonds_console_mode": "DS", "melonds_boot_directly": "enabled",
+                   "melonds_use_fw_settings": "disabled", "melonds_language": self.LANGS[lang or "en"],
+                   "melonds_randomize_mac_address": "disabled", "melonds_dsi_sdcard": "disabled",
+                   "melonds_threaded_renderer": "disabled", "melonds_touch_mode": "disabled",
+                   "melonds_mic_input": "Blow Noise", "melonds_screen_layout": "Top/Bottom",
+                   "melonds_screen_gap": "0", "melonds_audio_interpolation": "None"}
+        self.tmp = tempfile.mkdtemp(prefix="gamedb-core")
+        self.c = lrcore.Core(self.SO, os.path.abspath(rom), system_dir=self.tmp, save_dir=self.tmp,
+                             options=options, defaults=True, av_info=True, epoch=self.EPOCH,
+                             frame_usec=16715, private=True)        # 560190 cycles of 33.513982 MHz
+        L = self.c.L
+        L.retro_gamedb_input.restype = None
+        L.retro_gamedb_input.argtypes = [ctypes.c_uint32, ctypes.c_int, ctypes.c_uint32, ctypes.c_uint32]
+        L.retro_gamedb_read.restype = ctypes.c_uint32
+        L.retro_gamedb_read.argtypes = [ctypes.c_uint32, ctypes.c_uint32, ctypes.c_void_p]
+        L.retro_gamedb_poke.restype, L.retro_gamedb_poke.argtypes = ctypes.c_int, [ctypes.c_uint32, ctypes.c_uint8]
+        L.retro_gamedb_pc.restype, L.retro_gamedb_pc.argtypes = ctypes.c_uint32, [ctypes.c_int]
+        ram = self.c.memory(lrcore.MEM_SAVE_RAM)
+        self._blank = bytes(ram or b"")                         # an erased chip: nothing saved yet
+        if sav:
+            data = open(sav, "rb").read()
+            if len(data) != len(self._blank):
+                self.close()
+                raise SystemExit("%s is %d bytes; this cartridge's save chip is %d" % (sav, len(data),
+                                                                                     len(self._blank)))
+            ctypes.memmove(ram, data, len(data))
+        self.c.size = self.native_size
+        self._search = self._base = None
+        self._pad, self._touch = 0, None
+        self._send()
+        return self
+
+    def _send(self):
+        x, y = self._touch or (0, 0)
+        self.c.L.retro_gamedb_input(self._pad, self._touch is not None, x, y)
+
+    def input(self, keys):
+        self._pad = sum(1 << self.PAD[k] for k in set(keys))
+        self._send()
+
+    def touch(self, x=None, y=None):
+        """Put the stylus down at (x, y) of the lower screen, or lift it (no arguments)."""
+        if x is not None and not (0 <= x <= 255 and 0 <= y <= 191):
+            raise ValueError("touch %d,%d is outside the lower screen (0-255, 0-191)" % (x, y))
+        self._touch = None if x is None else (x, y)
+        self._send()
+
+    def save_state(self, path):
+        import struct
+        open(os.path.abspath(path), "wb").write(
+            self.STATE + struct.pack("<q", self.c.clock) + zlib.compress(self.c.serialize(), 1))
+
+    def load_state(self, path):
+        import struct
+        data = open(os.path.abspath(path), "rb").read()
+        if not data.startswith(self.STATE):
+            raise RuntimeError("not a Nintendo DS savestate of this tool version (delete work/cache): %s" % path)
+        n = len(self.STATE)
+        body = zlib.decompress(data[n + 8:])
+        self.c.clock = struct.unpack("<q", data[n:n + 8])[0]    # the console's clock goes on from the state's time
+        self.c.unserialize(body)
+
+    def battery(self, size):
+        """The save chip; empty while it is as it was at power-on without a save (nothing was saved)."""
+        import lrcore
+        data = bytes(self.c.memory(lrcore.MEM_SAVE_RAM) or b"")
+        return b"" if data == self._blank else data
+
+    # ---- memory
+    def _ram(self):
+        import lrcore
+        return bytes(self.c.memory(lrcore.MEM_SYSTEM_RAM))
+
+    def peek(self, addr, n, bank=None):
+        if bank is not None:
+            raise NotImplementedError("peek reads the ARM9 address space only (no bank argument)")
+        import ctypes
+        buf = ctypes.create_string_buffer(max(n, 1))
+        done = self.c.L.retro_gamedb_read(addr & 0xFFFFFFFF, n, buf)
+        if done < n:
+            raise ValueError("%08X cannot be read (RAM 02000000-, work RAM 03000000-, palettes 05000000-, video "
+                             "memory 06000000-, OAM 07000000-; hardware registers are not peeked)" % (addr + done))
+        return buf.raw[:n]
+
+    def poke(self, addr, data):
+        for i, b in enumerate(bytes(data)):
+            if not self.c.L.retro_gamedb_poke((addr + i) & 0xFFFFFFFF, b):
+                raise ValueError("%08X is not RAM a poke may change (video memory, BIOS and registers are not)" %
+                                 (addr + i))
+
+    def regs(self):
+        """The next instruction of the ARM9 (the main processor)."""
+        return {"pc": self.PC_FORMAT % self.c.L.retro_gamedb_pc(0)}
+
+
 PLATFORMS = {"gb": GameBoy, "gbc": GameBoy, "nes": Nes, "snes": Snes, "sms": Sms, "md": MegaDrive, "dos": Dos, "apple2": Apple2,
-             "amiga": Amiga, "c64": C64, "ps1": Ps1, "jaguar": Jaguar, "n64": N64}
+             "amiga": Amiga, "c64": C64, "ps1": Ps1, "jaguar": Jaguar, "n64": N64, "nds": Nds}
 
 
 def backend(platform):

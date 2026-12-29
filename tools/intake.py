@@ -99,7 +99,8 @@ def main():
     platform = info.pop("platform", pname)
     model = a.model or info.pop("model", None)
     info.pop("model", None)
-    slug = a.slug or slugify(info.get("header_title") or os.path.splitext(os.path.basename(a.rom))[0])
+    shown = info.get("banner_title", "").split(" / ")[0] or info.get("header_title")   # DS: the menu's title
+    slug = a.slug or slugify(shown or os.path.splitext(os.path.basename(a.rom))[0])
     if slug != slugify(slug):
         raise SystemExit("error: slug %r must be lowercase a-z0-9 words joined by `-` (e.g. %s)" % (slug, slugify(slug)))
     old = os.path.join(ROOT, "games", platform, slug, "game.json")
@@ -155,7 +156,7 @@ def main():
     else:
         meta = {
             "slug": slug,
-            "title": a.title or info.get("header_title") or slug,
+            "title": a.title or shown or slug,
             "platform": platform,
             "region": region,
             "model": model,

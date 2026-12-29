@@ -58,7 +58,14 @@
 #              stick set directly), retro_gamedb_mem/phys/pc/invalidate, retro_gamedb_set_time (cartridge
 #              clocks follow the driver, not the host); no audio output (it swapped samples in the game's RAM
 #              and could crash); a silent fallback logger (the core crashed without a frontend log interface).
-# sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64|ps1|jaguar|n64]   (default: all)
+#   melonds    melonDS as a libretro core (same driver), built without OpenGL and without the recompiler: the
+#              software renderer and the interpreter. Backend for nds (a game = a .nds cartridge dump; the free BIOS
+#              is built in). tools/melonds-debug.patch: savestates hold the whole machine and continue exactly
+#              (the core left out the finished 3D picture and other state, stored polygon vertices under wrong
+#              numbers and kept the work RAM mapping of before the load); all memory starts as zero; the clock
+#              follows retro_gamedb_set_time; no sockets, no save files, nothing on stdout; the save chip as
+#              RETRO_MEMORY_SAVE_RAM; retro_gamedb_input (buttons, stylus, lid, microphone), peek/poke/pc.
+# sh tools/setup_emu.sh [gb|nes|snes|sms|md|dos|apple2|amiga|c64|ps1|jaguar|n64|nds]   (default: all)
 set -e
 cd "$(dirname "$0")"
 want=${1:-all}
@@ -185,4 +192,13 @@ if [ "$want" = all ] || [ "$want" = n64 ]; then
       git apply ../mupen64plus-debug.patch)
   fi
   make -C mupen64plus HAVE_THR_AL=1 LLE=1 -j"$(nproc 2>/dev/null || echo 2)"
+fi
+if [ "$want" = all ] || [ "$want" = nds ]; then
+  if [ ! -d melonds ]; then
+    mkdir melonds
+    (cd melonds && git init -q && git remote add origin https://github.com/libretro/melonDS.git &&
+      git fetch -q --depth 1 origin e67278ed388452bce6d41b54180d26065fd65e21 && git checkout -q FETCH_HEAD &&
+      git apply ../melonds-debug.patch)
+  fi
+  make -C melonds DISABLE_OPENGL=1 JIT_ARCH= -j"$(nproc 2>/dev/null || echo 2)"
 fi

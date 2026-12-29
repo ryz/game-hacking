@@ -17,6 +17,10 @@ Routes are comma-separated tokens:
   mash:KEY:N                            tap KEY every 8 frames for N frames (skip text, mash through intros)
   poke:ADDR=HEX                         write bytes (poke:C0A2=09)
   type:TEXT   mouse:DX:DY               computers: type a string (no comma inside; \\n = Enter); move the mouse
+  touch:X:Y[:N]                         Nintendo DS: stylus down at pixel X,Y of the lower screen (0-255, 0-191); like
+                                        KEY and KEY:N (press.hold + press.wait, or N frames held and no wait)
+  drag:X1:Y1:X2:Y2[:N]                  Nintendo DS: stylus drawn in a straight line in N frames (default 20, then
+                                        press.wait), then lifted
   disk:N   disk2:N                      Apple II, Amiga, C64: put disk N of the game into drive 1 / drive 2
                                         (Amiga: DF0: / DF1:; C64: drive 8 only; 0 = none)
   settle                                run until the screen is stable (two identical frames `settle.step`
@@ -396,6 +400,20 @@ def step(emu, game, tok):
             _, dx, dy = base.split(":")
             emu.mouse(int(dx), int(dy))
             emu.frames(2)
+        elif re.match(r"^touch:\d+:\d+(:\d+)?$", base) and hasattr(emu, "touch"):
+            x, y, *held = map(int, base.split(":")[1:])
+            emu.touch(x, y)
+            emu.frames(held[0] if held else game.hold)
+            emu.touch()
+            emu.frames(0 if held else game.wait)
+        elif re.match(r"^drag(:\d+){4,5}$", base) and hasattr(emu, "touch"):
+            x1, y1, x2, y2, *held = map(int, base.split(":")[1:])
+            n_ = max(2, held[0] if held else 20)
+            for i in range(n_):
+                emu.touch(x1 + round((x2 - x1) * i / (n_ - 1)), y1 + round((y2 - y1) * i / (n_ - 1)))
+                emu.frames(1)
+            emu.touch()
+            emu.frames(0 if held else game.wait)
         elif base.startswith("mash:"):
             _, key, frames = base.split(":")
             for _ in range(int(frames) // 8):

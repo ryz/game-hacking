@@ -1,7 +1,7 @@
 # Emulator use - the general rules
 
 Platform specifics (models, memory layout, cheat formats, screenshot format, limits) are in one file per system:
-[Game Boy / Game Boy Color](gb.md), [NES / Famicom](nes.md), [SNES / Super Famicom](snes.md), [Master System / Mark III](sms.md), [Mega Drive / Genesis](md.md), [DOS](dos.md), [Apple II](apple2.md), [Amiga](amiga.md), [Commodore 64](c64.md), [PlayStation](ps1.md), [Atari Jaguar](jaguar.md) and [Nintendo 64](n64.md). Read this file and the one for your game's
+[Game Boy / Game Boy Color](gb.md), [NES / Famicom](nes.md), [SNES / Super Famicom](snes.md), [Master System / Mark III](sms.md), [Mega Drive / Genesis](md.md), [DOS](dos.md), [Apple II](apple2.md), [Amiga](amiga.md), [Commodore 64](c64.md), [PlayStation](ps1.md), [Atari Jaguar](jaguar.md), [Nintendo 64](n64.md) and [Nintendo DS](nds.md). Read this file and the one for your game's
 platform.
 
 How agents drive games here, for any game. Game-specific facts (controls, routes, RAM) go into
@@ -9,7 +9,7 @@ How agents drive games here, for any game. Game-specific facts (controls, routes
 
 ## Setup (once per container)
 ```sh
-sh tools/setup_emu.sh                         # all emulators (~9 min); one platform is enough: `gb` 9 s, `nes` 57 s, `snes` 53 s, `sms` 11 s, `md` (same core as `sms`) 15 s, `dos` 32 s, `apple2` 78 s, `amiga` 90 s, `c64` 21 s, `ps1` 3 min, `jaguar` 41 s, `n64` 80 s
+sh tools/setup_emu.sh                         # all emulators (~9 min); one platform is enough: `gb` 9 s, `nes` 57 s, `snes` 53 s, `sms` 11 s, `md` (same core as `sms`) 15 s, `dos` 32 s, `apple2` 78 s, `amiga` 90 s, `c64` 21 s, `ps1` 3 min, `jaguar` 41 s, `n64` 80 s, `nds` 20 s
 python3 tools/intake.py /path/to/game.gbc     # registers the ROM -> games/<platform>/<slug>/, rom/<slug>.gbc (or .gb, .nes)
 #   + --slug might-and-magic-2 --region jp|na|eu  short game name without the platform, and where the dump was
 #     released (a translated Japanese ROM is jp); both go into every shot file name (docs/capture-guide.md)
@@ -45,6 +45,7 @@ playbooks (committed) are not. That is why every state is defined by a route.
 | `settle` | run until two frames 10 apart are identical (max 300) | before a capture |
 | `!` | last token: capture as is, no settle | auto-advancing messages, mid-animation; end checkpoints on animated encounter/battle screens with `!` or a fixed wait, never `settle` (it runs its 300 frames and the fight can start meanwhile; cachecheck still says "reproduces"; Might and Magic II Apple II, 2026-11-20); the same on screens where the game passes turns while idle (Questron overworld: reproduced warm, not cold) |
 | `change` / `change:N` | run until the picture differs from the one at the start of the token, then N more frames (error if nothing changes within 4x the settle limit) | after a key on screens that never settle (blinking cursor, animation) and in games that buffer keys: `key,change:20,key` instead of a guessed wait |
+| `touch:60:40` `touch:60:40:30` `drag:X1:Y1:X2:Y2:N` | Nintendo DS stylus, pixels of the lower screen: tap like a button, held 30 frames, drawn in N frames ([nds.md](nds.md)) | keyboards, map drawing |
 | `rec:240:2` | last token of a shot: record 240 frames as a GIF clip (every 2nd kept); elsewhere a wait | clips (`play.py record`) |
 | `poke:C0A2=09` | write RAM bytes once | shortcuts (recorded in the route) |
 | `set:C0B0=8973:2` | write a decimal value (N bytes; `:bcd`, `:be`, `:le`; default: the CPU's byte order, big-endian on the Mega Drive) | money, score, EXP |

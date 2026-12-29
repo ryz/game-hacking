@@ -2,6 +2,20 @@
 
 Append-only, newest first.
 
+## 2026-12-29 - Nintendo DS backend (melonDS); Etrian Odyssey registered
+- Owner: file Etrian Odyssey (NDS, USA), set up a DS emulator, boot the game.
+- Backend `nds`: melonDS 0.9.3 libretro core, software renderer, interpreter, free BIOS; no files from the console
+  needed. `tools/melonds-debug.patch` makes savestates exact (the core left out state and restored some of it
+  wrongly), power-on memory defined, the clock follow the driver. Details: `docs/emulator/nds.md`.
+- `tools/platforms.py`: class `Nds`; the RAM search for machines with megabytes of RAM moved from `N64` into
+  `BigRam` and shared. `tools/emu.py`: tokens `touch:` and `drag:`. `play.py export` and `cachecheck.py` accept
+  platforms whose header does not name the save chip. `intake.py`: title from the DS banner.
+- Etrian Odyssey: played with the tools from power-on through prologue, guild name (stylus), character creation,
+  town and mission to the first 3D steps in the Labyrinth; six checkpoints. Not scouted, no shots.
+- Not tried: saving in a commercial game, combat, map drawing with `drag:`.
+- Tests: `tests/make_nds_rom.py` (original test cartridge) and `test_nds_*`: 111 in all (77 pass here with the gb, nes,
+  sms, n64 and nds cores built, 34 skipped for the cores not built).
+
 ## 2026-12-09 - WinBack (N64): cover, lean and firing shots on the owner's request; strip captions wrapped
 - Owner: the set needs better shots in cover, leaning out of it and shooting. The four existing ones were one
   container corner in stage 1 from one camera, Jean-Luc from behind, none with his back to a wall.

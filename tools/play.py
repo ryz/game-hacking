@@ -396,7 +396,7 @@ class Session:
             return "error: save name must be lowercase a-z0-9_"
         kib = self.game.meta.get("header", {}).get("ram_kib")
         files_save = getattr(self.emu, "FILE_SAVES", False)        # computers: the save is the files written
-        if not kib and not files_save:
+        if not kib and not files_save and not getattr(self.emu, "SAVE_CHIP", False):
             return "error: this cartridge has no battery RAM (header ram_kib); use --state only via checkpoint"
         d = os.path.join(self.game.dir, "saves")
         os.makedirs(d, exist_ok=True)

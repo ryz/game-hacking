@@ -32,6 +32,7 @@
 *.z64
 *.v64
 *.n64
+*.nds
 *.cue
 *.pbp
 *.mcr
@@ -52,6 +53,7 @@ work/
 **/tools/nugget/
 **/tools/virtualjaguar/
 **/tools/mupen64plus/
+**/tools/melonds/
 __pycache__/
 *.bps
 *.ips

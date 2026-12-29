@@ -55,7 +55,8 @@ def probe(job):
         mem = h.hexdigest()[:10]
         try:
             kib = game.meta.get("header", {}).get("ram_kib") or 0
-            data = emu.battery(kib * 1024) if (kib or getattr(emu, "FILE_SAVES", False)) else b""
+            data = emu.battery(kib * 1024) if (
+                kib or getattr(emu, "FILE_SAVES", False) or getattr(emu, "SAVE_CHIP", False)) else b""
             data = data if isinstance(data, (bytes, bytearray)) else open(data, "rb").read()
             if data[:2] == b"PK":               # a ZIP of files: compare the contents, not the archive bytes
                 import zipfile
