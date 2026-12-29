@@ -72,13 +72,14 @@ reverse-engineering notes. No game data is included: everything runs from your o
 | [Silent Hill](games/ps1/silent-hill/playbook.md) | ps1 | captured 2026-12-01/02: sets start (35, power-on to the first save) and main (98: boot, menus, opening, cafe, first fight, town, dogs, Midwich school in fog and Otherworld, Split Head, Larval Stalker, flashlight off/on), lenses, 28 checkpoints, 33 warp saves (tools/mksave.py) |
 | [Alien vs Predator](games/jaguar/alien-vs-predator/playbook.md) | jaguar | captured 2026-11-28 (2 rounds): main 129 shots (all three species in combat, cocooning, Marines/Predators/facehuggers/eggs as enemies, the Alien Queen in both ships, all endings, 15 areas, 8 weapons, terminals, lift, save, high score), start 28 shots (honest Marine start to the first save), three lenses |
 | [WinBack: Covert Operations](games/n64/winback/playbook.md) | n64 | captured 2026-12-08, cover shots 2026-12-09: main 147 shots (all four areas through Trial, 4 weapons, 5 boss stages with both fights of stage 31, cover, leaning and firing in stage 1, a lobby and a hall, game over, stage clear in story and Trial form, save), start 36 shots (to the first death), seq-cover 7 steps (take cover, lean, fire, back), three lens documents, 24 checkpoints, 3 saves (story save STAGE-05), RAM map with character records and boss bar |
+| [Etrian Odyssey](games/nds/etrian-odyssey/playbook.md) | Nintendo DS (USA) | registered 2026-12-29, first game on the DS backend: played from power-on to the first steps in the Labyrinth, six checkpoints; no shot set yet |
 <!-- games:end -->
 
 This table is written by `python3 tools/gamestable.py` from each game's `game.json`; sets, lens documents and
 open items per game: [docs/status.md](docs/status.md).
 
 Platforms: Game Boy / Game Boy Color, NES / Famicom, SNES / Super Famicom, Master System / Mark III and Mega Drive / Genesis cartridges, DOS games (a ZIP of the
-game's files), Apple II disks, Amiga floppies, Commodore 64 disks, PlayStation discs, Atari Jaguar and Nintendo 64 cartridges. Another system is one backend class in
+game's files), Apple II disks, Amiga floppies, Commodore 64 disks, PlayStation discs, Atari Jaguar, Nintendo 64 and Nintendo DS cartridges. Another system is one backend class in
 `tools/platforms.py`. Current state of the tooling: [docs/status.md](docs/status.md).
 
 ## Layout
@@ -89,7 +90,7 @@ game's files), Apple II disks, Amiga floppies, Commodore 64 disks, PlayStation d
 | `games/_template/` | Starting files for a new game. |
 | `tools/` | Shared tooling for every game: register a ROM, drive the emulators, play, capture and verify screenshot sets. |
 | `tests/` | Tests for the shared tooling. |
-| `docs/` | How the tooling is used: [emulator guide](docs/emulator/README.md) (general rules, plus one file per platform: Game Boy, NES, SNES, Master System, Mega Drive, DOS, Apple II, Amiga, C64, PlayStation, Jaguar, Nintendo 64), [capture guide](docs/capture-guide.md), status and history. |
+| `docs/` | How the tooling is used: [emulator guide](docs/emulator/README.md) (general rules, plus one file per platform: Game Boy, NES, SNES, Master System, Mega Drive, DOS, Apple II, Amiga, C64, PlayStation, Jaguar, Nintendo 64, Nintendo DS), [capture guide](docs/capture-guide.md), status and history. |
 | `skills/` | Working procedures for the AI agents that do much of the work, each with its open lessons and a feedback log ([index](skills/skill-index.md)). |
 | `agent-log/` | One line per agent run: who, what, which files, outcome. |
 | `AGENTS.md` | Rules for all work in this repository (also read through `CLAUDE.md`). |

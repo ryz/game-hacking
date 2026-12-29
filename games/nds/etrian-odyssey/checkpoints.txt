@@ -1,0 +1,8 @@
+# name | description | route (tools/emu.py tokens from power-on, or from another @checkpoint)
+# Built on demand and cached per ROM in work/cache/; states are never committed. Add with play.py checkpoint.
+title | Title menu: New Game, Load Game (preselected), Option | TITLE,settle
+guildname | Prologue read, keyboard for the guild's name | @title,NEWGAME,settle
+guild | Explorers Guild menu, guild ryz, one Landsknecht (ryz) registered, cursor on Register | @guildname,TYPE_RYZ,w30,touch:128:173,w90,a,w200,mash:a:900,w120,settle,TYPE_RYZ,touch:78:173,w120,settle,a,w120,settle,a,w90,settle,a,w120,settle,a,w200,settle,right,w20,a,w120,settle
+town | Verda Plaza, ryz alone in the front row, cursor on Explorers Guild | @guild,down,down,a,w90,a,w60,a,w60,settle,right,w20,up,w20,a,w120,a,w120,settle,b,w60,a,w240,a,w120,a,w200,a,w240,settle
+mission | Verda Plaza, mission Adventurer's initiation accepted, cursor on Radha Hall | @town,down,w30,a,w200,settle,mash:a:300,w100,settle,mash:a:200,w100,b,w60,b,w200,settle,down,w40,a,w200,mash:a:300,w100,settle,b,w60,b,w60,a,w200,settle
+labyrinth | Yggdrasil Labyrinth B1F, at the entrance, facing in: first control of the 3D dungeon | @mission,down,w40,a,w300,settle,mash:a:300,w300,settle,mash:a:300,w100,settle

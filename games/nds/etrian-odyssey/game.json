@@ -1,0 +1,42 @@
+{
+  "slug": "etrian-odyssey",
+  "title": "Etrian Odyssey",
+  "platform": "nds",
+  "region": "na",
+  "model": "ds",
+  "rom": "rom/etrian-odyssey.nds",
+  "sha1": "94cd285184d3bafb10af186d478a2a0348ff0bf7",
+  "crc32": "7f723e35",
+  "size": 16777216,
+  "header": {
+    "header_title": "ETRIAN1",
+    "game_code": "AKYE",
+    "maker_code": "EB",
+    "version": 0,
+    "unit": "DS",
+    "rom_kib": 16384,
+    "ram_kib": null,
+    "banner_title": "Etrian Odyssey / Atlus USA",
+    "region": "North America"
+  },
+  "press": {
+    "hold": 8,
+    "wait": 40
+  },
+  "settle": {
+    "step": 10,
+    "limit": 300
+  },
+  "source": {
+    "note": "Owner's upload 2026-12-29: Etrian_Odyssey_NDS_U.7z, one .nds inside; header checksum and logo checksum correct"
+  },
+  "macros": {
+    "TITLE": "w400,start,w60,a,w240",
+    "NEWGAME": "up,w30,a,w200,mash:a:2400,w120",
+    "TYPE_RYZ": "touch:84:85,touch:122:85,touch:48:125"
+  },
+  "ram": {},
+  "edition": "Nintendo DS (USA)",
+  "work": "registered 2026-12-29, first game on the DS backend: played from power-on to the first steps in the Labyrinth, six checkpoints; no shot set yet",
+  "open": "not scouted; combat, map drawing and saving (inn) not tried yet; the clock and other time-dependent features unknown"
+}
