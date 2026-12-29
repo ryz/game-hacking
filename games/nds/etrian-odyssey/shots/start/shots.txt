@@ -1,0 +1,55 @@
+# id | category | caption | route   (set start: power-on to the first save, played honestly, five members)
+01_nintendo | boot | Licensed by Nintendo, the Atlus logo | w200,!
+02_logo | title | Intro: the logo in the dark, "The Labyrinth swallowed all..." | w700,!
+03_title | title | Title menu: New Game, Load Game, Option | @title,up,w40,!
+04_prologue_town | cutscene | Prologue: "One day, in the small, isolated town of Etria..." | @title,up,w30,a,w500,!
+05_guild_name | menu | The guild's name on the touch keyboard: ryz | @guildname,TYPE_RYZ,w30,!
+06_guild_name_confirm | menu | Is this guild name acceptable? YES / NO | @guildname,TYPE_RYZ,w30,touch:128:173,w90,!
+07_guildmaster | dialogue | The guildmaster: "ryz, huh? Not a bad name." | @guildname,TYPE_RYZ,w30,touch:128:173,w90,a,w200,!
+08_class_list | menu | Registering ryz: the class list, Landsknecht on top | @guildname,TYPE_RYZ,w30,touch:128:173,w90,a,w200,mash:a:900,w120,settle,TYPE_RYZ,w30,touch:78:173,w120,!
+09_portrait | menu | Registering ryz: choosing the Landsknecht's portrait | @guildname,TYPE_RYZ,w30,touch:128:173,w90,a,w200,mash:a:900,w120,settle,TYPE_RYZ,w30,touch:78:173,w120,a,w120,!
+10_guild_menu | menu | Explorers Guild menu: all five are registered | @s_party,!
+11_formation | menu | Formation: ryz and condi in front; ebo, cubi, deddo behind | @s_party,down,down,a,w90,a,w60,a,w60,a,w60,a,w60,a,w60,down,w30,a,w60,a,w60,down,w30,down,w30,a,w60,a,w60,down,w30,down,w30,down,w30,a,w60,!
+12_status | menu | Status: ryz, Landsknecht level 1, 26 HP, Knife and Tweed | @s_formed,y,w100,down,w30,down,w30,a,w100,a,w100,a,w100,!
+13_custom | menu | Custom: 3 skill points for ryz, seven of the Landsknecht's skills | @s_formed,y,w100,down,w30,down,w30,down,w30,down,w30,a,w100,a,w100,a,w100,a,w60,a,w100,!
+14_learn_atk_up | menu | Custom: learn level 1 ATK Up? | @s_formed,y,w100,down,w30,down,w30,down,w30,down,w30,a,w100,a,w100,a,w100,a,w60,a,w100,down,w30,down,w30,a,w80,!
+15_learn_fire | menu | Custom: deddo's Fire at level 2, all points spent | @s_skills,y,w100,down,w30,down,w30,down,w30,down,w30,a,w60,down,w40,right,w40,right,w40,a,w100,down,w30,down,w30,down,w30,down,w30,down,w30,down,w30,down,w30,w30,!
+16_plaza | environment | Verda Plaza: the town's seven places, 10 am | @s_plaza,!
+17_shilleka | dialogue | Shilleka's Goods: "Allo! Need items? Weapons? Equipment?" | @s_plaza,up,up,w20,a,w200,a,w120,!
+18_weapons | menu | Shilleka's Goods: weapons, Scramasax for 150 en, ATK+8 | @s_shop,a,w60,a,w120,!
+19_buy_scramasax | menu | That's 150en. Still want it? | @s_shop,a,w60,a,w120,a,w120,!
+20_armor | menu | Shilleka's Goods: armor, Tweed to Leaf Boot | @s_shop,a,w60,down,w30,a,w120,!
+21_equip | menu | Equip: ryz changes the Knife for the Scramasax, ATK up to 17 | @s_bought,y,w100,down,w30,down,w30,down,w30,a,w100,a,w100,a,w100,a,w100,a,w100,down,w30,!
+22_medicine | menu | Ceft Apothecary: Axcela, Amrita and Medica | @s_armed,up,w30,a,w200,a,w120,a,w120,a,w120,a,w120,a,w120,a,w120,down,w30,a,w120,down,w30,down,w30,!
+23_radha_hall | dialogue | Radha Hall: "This is Radha Hall, home to Etria's governing body." | @s_medica,down,down,down,down,w20,a,w200,a,w120,!
+24_mission_accept | menu | Adventurer's initiation: "Will you accept this quest?" | @s_medica,down,down,down,down,w20,a,w200,a,w120,a,w120,a,w120,a,w120,a,w120,a,w120,a,w120,a,w120,a,w120,!
+25_map_obtained | dialogue | Obtained Map. | @s_mission,a,w300,a,w120,!
+26_forest_entrance | environment | The forest entrance: Yggdrasil Labyrinth, Geomagnetic Field | @s_ready,a,w300,!
+27_first_stratum | cutscene | 1st Stratum: into the Emerald Grove | @s_ready,a,w300,a,w250,!
+28_floor_name | gameplay | B1F, "The first hope-filled step" | @s_b1f,w160,!
+29_first_control | gameplay | First control: B1F facing north, the map on the lower screen | @s_b1f,w280,!
+30_forest_path | environment | The forest path after the first four steps | @s_walk,!
+31_clearing | environment | The clearing with single trees, no enemy in sight | @s_walk,up,w60,up,w60,!
+32_gauge | gameplay | The gauge in the corner has turned from blue to red: a fight is near | @s_prefight,!
+33_fight_start | battle | Two Treerats and a Woodfly: "Monsters have appeared!" | @s_prefight,up,w60,w100,!
+34_command | battle | Battle menu for ryz: Attack, Defend, Skills, Items, Boost, Escape | @s_prefight,up,w60,w300,!
+35_target | battle | Choosing a target: the Woodfly | @s_prefight,up,w60,w300,settle,a,w80,right,w40,a,w80,settle,a,w80,a,w80,a,w80,right,w40,!
+36_fire_skill | battle | deddo's skill list in battle: Fire, 4 TP | @s_prefight,up,w60,w300,settle,a,w80,right,w40,a,w80,settle,a,w80,a,w80,a,w80,right,w40,settle,a,w80,down,w30,a,w80,settle,down,w30,down,w30,a,w80,!
+37_turn_two | battle | Turn 2: one Treerat is left, condi is down to 13 HP | @s_turn2,!
+38_result | battle | Result: 4 EXP for each and three finds | @s_turn2,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,w800,!
+39_new_monster | dialogue | Encountered a new monster: Woodfly! | @s_turn2,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,a,w80,w800,a,w120,!
+40_cure | menu | cubi's Cure on condi between fights | @s_won,y,w100,down,w30,a,w100,a,w100,right,w30,down,w30,a,w100,a,w100,right,w40,!
+41_soldier | dialogue | The soldier: "You must be the new guys..." | @s_healed,up,w60,up,w60,w120,a,w150,!
+42_soldier_question | dialogue | Ask him something? Three choices | @s_healed,up,w60,up,w60,w120,a,w150,a,w150,a,w150,!
+43_map_lesson | dialogue | Lesson: draw walls, erase walls, paint floors, erase paint | @s_healed,up,w60,up,w60,w120,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,!
+44_map_task | dialogue | The area inside the red border has to be mapped | @s_healed,up,w60,up,w60,w120,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,a,w150,!
+45_map_drawing | gameplay | Map drawing: three corridor squares painted with the brush | @s_task,x,w60,touch:204:48,w40,touch:92:75,w30,touch:74:75,w30,touch:164:75,w30,!
+46_stairs_up | gameplay | Back at the entrance: the stairs up to town | @s_stairs,!
+47_plaza_return | environment | Verda Plaza after the first trip, cursor on the inn | @s_home,!
+48_sell | menu | Selling the finds: Tiny Petal for 8 en | @s_home,down,down,w30,a,w200,down,w30,a,w120,up,w40,up,w40,!
+49_inn | dialogue | The Rooster Inn: "We cater to adventurers who explore the forest." | @s_sold,up,up,w30,a,w200,a,w200,!
+50_sleep | menu | Sleep: "Your stay will be 8en. Is that all right with you?" | @s_sold,up,up,w30,a,w200,a,w200,a,w200,a,w200,settle,a,w120,!
+51_morning | menu | 5 am the next morning: HP and TP are full, 469 en left | @s_morning,!
+52_save_question | save | Would you like to save? The cursor starts on NO | @s_morning,down,down,down,w30,a,w120,!
+53_saving | save | Saving game data... | @s_morning,down,down,down,w30,a,w120,left,w30,settle,a,w60,!
+54_saved | save | Save successful. | @s_morning,down,down,down,w30,a,w120,left,w30,settle,a,w60,w800,!

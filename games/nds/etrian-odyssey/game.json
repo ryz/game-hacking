@@ -33,10 +33,39 @@
   "macros": {
     "TITLE": "w400,start,w60,a,w240",
     "NEWGAME": "up,w30,a,w200,mash:a:2400,w120",
-    "TYPE_RYZ": "touch:84:85,touch:122:85,touch:48:125"
+    "TYPE_RYZ": "touch:84:85,touch:122:85,touch:48:125",
+    "TYPE_CONDI": "touch:86:125,touch:179:85,touch:143:125,touch:75:104,touch:160:85",
+    "TYPE_EBO": "touch:65:85,touch:124:125,touch:179:85",
+    "TYPE_CUBI": "touch:86:125,touch:141:85,touch:124:125,touch:160:85",
+    "TYPE_DEDDO": "touch:75:104,touch:65:85,touch:75:104,touch:75:104,touch:179:85"
   },
-  "ram": {},
+  "ram": {
+    "money": {
+      "addr": "021E8194",
+      "size": 4
+    },
+    "hp1": {
+      "addr": "021E7B80",
+      "size": 2
+    },
+    "floor0": {
+      "addr": "021E81A2",
+      "size": 1
+    },
+    "x": {
+      "addr": "021E81A8",
+      "size": 1
+    },
+    "y": {
+      "addr": "021E81A9",
+      "size": 1
+    },
+    "facing": {
+      "addr": "021E8198",
+      "size": 1
+    }
+  },
   "edition": "Nintendo DS (USA)",
-  "work": "registered 2026-12-29, first game on the DS backend: played from power-on to the first steps in the Labyrinth, six checkpoints; no shot set yet",
-  "open": "not scouted; combat, map drawing and saving (inn) not tried yet; the clock and other time-dependent features unknown"
+  "work": "scouted and captured 2026-12-29: set start (54, power-on to the first save, honest); all 30 floors, encounters, F.O.E.s, items, equipment and enemies exported from the cartridge (design/data, design/maps); stairs warp to any square; first save",
+  "open": "no main set yet (strata, special squares, F.O.E.s, bosses, skills, quests); first mission not finished; raw codes in the data (two stats, third drop condition, F.O.E. movement, event scripts)"
 }
