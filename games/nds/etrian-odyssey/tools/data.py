@@ -388,8 +388,8 @@ def main():
                 if n:
                     fh.write("item %d %s: %s\n" % (i, n, info[i].replace("\n", " ")))
             for i, t in enumerate(einfo):
-                if t:
-                    fh.write("enemy %d %s: %s\n" % (i + 1, d.enemy[i + 1], t.replace("\n", " ")))
+                if t and i < len(d.enemy) and d.enemy[i]:
+                    fh.write("enemy %d %s: %s\n" % (i, d.enemy[i], t.replace("\n", " ")))
     else:
         print(__doc__)
 
