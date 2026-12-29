@@ -12,6 +12,19 @@ Never delete entries.
 
 ## Entries
 
+### 2026-12-29 - Etrian Odyssey (NDS, USA)
+- Task: scout Etrian Odyssey and export all floor, encounter, item and enemy data (done in the main session).
+- Worked: listing the cartridge's file system first: named tables gave names, stats, floors, encounters and event
+  squares without a walkthrough; the same tables searched in RAM gave the warp (a staircase rewritten in the loaded
+  floor) and the enemy table. Checking the export against numbers printed in the game's own texts (1941 values) and
+  against play (stairs, boxes, fights) found an index shift by one floor.
+- Friction: GameFAQs, StrategyWiki, TCRF, Data Crystal and gamehacking.org answer with a bot check; the archive.org
+  download host of a wiki dump is not allowed. A second index shift (descriptions one enemy off) sat in the text dump
+  of `data.py` until the capture run used it: the check had covered the tables, not that command.
+- Proposed rule change: run every command a new helper offers once and compare two records with the screen.
+- Corrected: `data.py texts` (index, crash at the end); the exported files were not affected.
+- Status: open (lesson), logged
+
 ### 2026-12-08 - WinBack: Covert Operations (N64)
 - Task: scout WinBack (N64, USA), the first commercial game on the N64 backend written the same day.
 - Worked: `preview.py --model ntsc-raw` (quarter-size tiles) with `?` marks and `--peek` answered 6-12 questions

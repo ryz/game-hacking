@@ -56,3 +56,7 @@ Tool wishes are not listed here: `docs/backlog.md`.
 - **Plain text in the ROM is a source:** when the manual and the FAQ sites are blocked, dump the cartridge's
   ASCII strings first (tutorial, menus, messages, rule texts); search for the button-mask sequence of one known
   code to find the code table (WinBack N64, 2026-12-08).
+- **Discs and cartridges with a file system:** list the files before researching; named tables replace blocked FAQ
+  sites, and searching their bytes in RAM gives warp and stat addresses (Etrian Odyssey NDS, 2026-12-29).
+- **A new export helper:** run every command it offers and compare two records of each with the screen; index
+  shifts by one were found twice (Etrian Odyssey NDS, 2026-12-29).

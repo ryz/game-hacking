@@ -10,6 +10,17 @@ new entries here at the top.
 Running log for this skill, newest first. Status: `open`, `logged`, `promoted YYYY-MM-DD`, `superseded`.
 Never delete entries.
 
+### 2026-12-29 - Etrian Odyssey (NDS, USA), set start
+- Task: capture the `start` set: power-on to the first save, played honestly with ryz, condi, ebo, cubi, deddo.
+- Worked: a checkpoint after each place in town; `preview.py` with `?` after every A shows a whole conversation on
+  one sheet; the shot list written by a small script, so inserting a shot renumbers all ids and the lens tables.
+- Friction: menus with one-time explanations and "now available" boxes shift every later key: the skill points took
+  about ten rounds. Two key counts were one off because a preview was read from the wrong frame. Long chains rebuild
+  slowly (several minutes for the last checkpoints), and `cachecheck` and `shoot.py` side by side slow each other.
+  Renumbered ids left old pictures in the work folder.
+- Proposed rule change: menus: one screen per call on the first visit, batch only what was seen once.
+- Status: open (lesson), backlog (old pictures)
+
 ### 2026-12-09 - WinBack: Covert Operations (N64), third run: cover, leaning, shooting
 - Task: the owner asked for better shots of being in cover, leaning out and shooting (the four existing ones were
   one container corner from one camera, Jean-Luc from behind, no back-to-the-wall pose). 14 new shots in `main`

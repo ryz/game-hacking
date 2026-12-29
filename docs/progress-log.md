@@ -2,6 +2,20 @@
 
 Append-only, newest first.
 
+## 2026-12-29 - Etrian Odyssey (NDS): scouted, set start, all floor, encounter, item and enemy data exported
+- Owner: scout the game, capture the start set, export all floor, encounter, item and enemy data.
+- Export (`games/nds/etrian-odyssey/tools/`, `design/data/`, `design/maps/`): 30 floors, 313 formations, 194 encounter
+  zones, 312 F.O.E. placements, 139 enemies, 244 pieces of equipment, 285 items, 72 gathering points, 875 floor
+  features, 386 event squares, read from the cartridge's files. Checked against the game's texts and in play; what
+  was not checked and what stays raw is listed in `design/data/README.md`. Descriptions are game prose: not committed.
+- Set `start`: 54 shots, power-on to the first save, honest play with five members; first fight, first map drawing,
+  first sale, inn and save. 54/54 reproduce. Save `01_first_save` made at the inn and loaded through Load Game: the
+  first save of a commercial game on the DS backend.
+- Playbook: controls, RAM map, a warp to any floor and square (a staircase rewritten in memory), plan for `main`.
+- `data.py texts` paired descriptions with the wrong enemy and crashed at the end: fixed, export not affected.
+- Sources: GameFAQs, StrategyWiki, TCRF, Data Crystal, gamehacking.org unavailable (bot check); Wikipedia only.
+- Tests: 111 (77 pass here, 34 skipped for the cores not built).
+
 ## 2026-12-29 - Nintendo DS backend (melonDS); Etrian Odyssey registered
 - Owner: file Etrian Odyssey (NDS, USA), set up a DS emulator, boot the game.
 - Backend `nds`: melonDS 0.9.3 libretro core, software renderer, interpreter, free BIOS; no files from the console

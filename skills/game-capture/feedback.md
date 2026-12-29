@@ -93,3 +93,5 @@ Tool wishes are not listed here: `docs/backlog.md`.
   shots from one spot and one camera read as one picture. Owner's request 2026-12-09 after the first WinBack
   set ("we need some better shots in cover, leaning out of it and shooting"); the general wording is the
   coordinator's reading.
+- **Menus with one-time help or unlock boxes:** play the first visit one screen at a time and batch only sequences
+  already seen: a surprise box shifts every later key (Etrian Odyssey NDS, 2026-12-29, about ten rounds).

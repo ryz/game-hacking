@@ -8,6 +8,7 @@ on this list, they report the need. "Asked" counts runs; sources are in `skills/
 ## Open
 | Wish | Asked | Notes |
 |---|---|---|
+| `shoot.py` removes or names pictures in the work set whose id is no longer in the shot list (renumbered `start` sets) | 1 | Etrian Odyssey NDS capture 2026-12-29 |
 | `rec:` clips with buttons held while recording (`rec:60:2@r`, or recording over the following tokens): lean, charge and hold actions cannot be clips today | 1 | WinBack N64 capture 2026-12-09 |
 | N64 `sav:` takes a bare `.eep` / `.sra` / `.fla` / `.mpk` from another emulator (placed into the 296,960-byte save memory by size and the game's chip) | 1 | coordinator 2026-12-08 (N64 backend) |
 | Driver clock kept in the savestates of the other libretro backends (N64 does it); matters only for games with a real-time clock | 1 | coordinator 2026-12-08 (observation, no game affected so far) |
