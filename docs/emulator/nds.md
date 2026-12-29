@@ -2,7 +2,7 @@
 
 Platform notes for `nds` games (Nintendo DS cartridges). The general rules (routes, tokens, the working loop) are
 in [README.md](README.md). Added 2026-12-29 and checked with the test cartridge `tests/make_nds_rom.py` (tests
-`test_nds_*`) and one commercial game, Etrian Odyssey (title to the first dungeon steps).
+`test_nds_*`) and one commercial game, Etrian Odyssey (start to the first save, warps to floors of all six strata).
 
 ## Backend
 melonDS 0.9.3 as a libretro core (`libretro/melonDS`, pinned commit), run inside the Python process by
@@ -72,5 +72,13 @@ Action Replay DS constant writes: `gs:02100020 12345678` (32 bit), `gs:12100020 
 ## Saves
 The battery save is the cartridge's save chip as it is. `play.py export` writes it as `.sav`; melonDS and most
 emulators and flash cards take it as `<rom name>.sav`. `sav:NAME` powers on with it; a file of another size is
-refused. The export is refused while the chip is as at power-on (nothing saved). No commercial game has saved
-here yet.
+refused. The export is refused while the chip is as at power-on (nothing saved). Checked with
+Etrian Odyssey (64 KiB chip): saved at the inn, exported, loaded through the game's own Load Game.
+
+## Working notes
+- **Files on the cartridge.** DS games keep their data as files with names: list them first
+  (`games/nds/etrian-odyssey/tools/rom.py`, usable for any cartridge: file system and LZ10 unpacking). Tables found
+  there can be searched in main RAM, which gives the addresses for warps and pokes without a RAM search.
+- **3D views never settle:** `settle` runs to its limit (300 frames). Use fixed waits and `!` at the end of routes.
+- **Long chains are slow to rebuild** (about 165 to 400 frames per second): put a checkpoint every few hundred
+  frames, and give `cachecheck.py --flat leaves` and a full `shoot.py` some minutes in the background.
