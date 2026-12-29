@@ -1,0 +1,245 @@
+id,name,kind,atk,def,damage_type,element,str,vit,agi,luc,tec,hp,tp,boost_rate,res_slash,res_bash,res_stab,res_fire,res_ice,res_volt,res_death,res_ailment,res_head,res_arm,res_leg,buy,sell,classes,class_mask,shop_needs
+1,Knife,sword,6,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,10,all,11ff,
+2,Scramasax,sword,8,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,150,60,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,109d,
+3,Dagger,sword,9,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,250,100,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,3 Small Fang
+4,Shortsword,sword,15,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,350,140,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Hardwood + 1 Hard Shell
+5,Boar Spear,sword,29,0,slash,,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,720,288,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Large Fang + 5 Thorn
+6,Broadsword,sword,34,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,830,332,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Steel Lump
+7,Rapier,sword,45,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1200,480,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Iron Shell + 10 Light Wood
+8,Viking,sword,57,0,slash,,5,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2100,840,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Sharp Horn + 1 Tiger Fang
+9,Shamshir,sword,63,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1900,760,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,5 Elastic + 5 Steel Bone
+10,Claymore,sword,78,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2400,960,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Carapace + 1 Shred Nail
+11,Executor,sword,97,0,slash,,6,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3600,1440,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Death Claw + 1 Red Hide
+12,Katzbalger,sword,106,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3300,1320,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,5 Heated Fur + 1 Shiny Horn
+13,Steelsword,sword,125,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4400,1760,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Steel Chip
+14,Epee,sword,139,0,slash,,8,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7000,2800,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,5 White Fang + 1 Steel Claw
+15,Last Estoc,sword,151,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6700,2680,Landsknecht / Protector / Dark Hunter / Ronin / Troubadour,129d,1 Space Nail + 2 Rex Throat
+16,Pattisa,sword,167,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8500,3400,Landsknecht / Protector / Dark Hunter,120d,1 Space Claw
+17,Flamberge,sword,182,0,slash,,13,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,12000,4800,Landsknecht / Protector / Dark Hunter,120d,5 Space Nail
+21,Duergar,sword,200,0,slash,,14,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95000,10000,Landsknecht / Protector / Dark Hunter,120d,1 Sword Rib
+23,Shinryuu,sword,250,0,slash,,20,20,20,20,20,0,0,0,0,0,0,0,0,0,0,0,0,0,0,250000,10000,all,13ff,1 Fire Scale + 1 Ice Scale + 1 Volt Scale
+30,Bone Axe,axe,11,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,180,72,Landsknecht,1201,5 Beast Bone
+31,Hand Axe,axe,18,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,300,120,Landsknecht,1201,5 Hardwood + 5 Hard Shell
+32,Celtis,axe,32,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,500,200,Landsknecht,1201,1 Huge Fang
+33,Broadaxe,axe,44,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,720,288,Landsknecht,1201,5 Steel Lump
+34,Battle Axe,axe,58,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,996,398,Landsknecht,1201,1 Iron Shell + 5 Steel Lump
+35,Biliomg,axe,77,0,slash,,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1440,576,Landsknecht,1201,1 Bird Limb + 5 Iron Shell
+36,Tabar,axe,86,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1800,720,Landsknecht,1201,1 Bone Shard
+37,Great Axe,axe,97,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2280,912,Landsknecht,1201,5 Carapace
+38,Bardiche,axe,104,0,slash,,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2880,1152,Landsknecht,1201,1 Red Blade + 5 Blood Fang
+39,Halberd,axe,116,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3200,1280,Landsknecht,1201,1 Nyx Scythe
+40,Wand,staff,3,0,bash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,90,10,Medic / Alchemist / Troubadour / Hexer,11e0,
+41,Breaker,axe,151,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3960,1584,Landsknecht,1201,5 Hard Shard + 3 Broken Eye
+42,Labyris,axe,162,0,slash,,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5280,2112,Landsknecht,1201,10 Sand Twig + 1 Steel Claw
+43,Francisca,axe,179,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6400,2560,Landsknecht,1201,5 Space Nail
+44,Bhuj,axe,198,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8400,3360,Landsknecht,1201,1 Gold Horn + 1 Gold Tusk
+45,Fasces Axe,axe,207,0,slash,,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10200,4080,Landsknecht,1201,10 Death Stem + 5 Space Husk + 1 Space Claw
+48,Flame Axe,axe,200,0,slash,fire,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,99000,10000,Landsknecht,1201,1 Fire Fang
+49,Meteor Axe,axe,240,0,slash,,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,165000,10000,Landsknecht,1201,1 Statue Arm
+50,Hatchet,axe,9,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,140,56,Landsknecht,1001,
+54,Staff,staff,3,0,bash,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,120,48,Medic / Alchemist / Troubadour / Hexer,11e0,
+55,Bone Staff,staff,5,0,bash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200,80,Medic / Alchemist / Troubadour / Hexer,13e0,1 Beast Bone
+56,Bone Mace,staff,15,0,bash,,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,480,192,Medic / Alchemist / Troubadour / Hexer,13e0,15 Beast Bone + 1 Large Fang
+57,Down Staff,staff,22,0,bash,,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,670,268,Medic / Alchemist / Troubadour / Hexer,13e0,1 Feather + 5 Light Wood
+58,Bone Flail,staff,47,0,bash,,0,0,0,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,1360,544,Medic / Alchemist / Troubadour / Hexer,13e0,5 Tailbone + 1 Bird Talon
+59,Gem Staff,staff,53,0,bash,,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1520,608,Medic / Alchemist / Troubadour / Hexer,13e0,2 Glass Eye
+60,War Mace,staff,70,0,bash,,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,2320,928,Medic / Alchemist / Troubadour / Hexer,13e0,10 Carapace
+61,Luck Staff,staff,78,0,bash,,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2640,1056,Medic / Alchemist / Troubadour / Hexer,13e0,3 Pure Root
+62,Godendag,staff,99,0,bash,,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,4480,1792,Medic / Alchemist / Troubadour / Hexer,13e0,5 Red Beak + 5 Steel Chip
+63,Mystic Rod,staff,109,0,bash,,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5600,2240,Medic / Alchemist / Troubadour / Hexer,13e0,2 Gem Core
+64,Warhammer,staff,131,0,bash,,0,0,0,0,0,22,0,0,0,0,0,0,0,0,0,0,0,0,0,9600,3840,Medic / Alchemist / Troubadour / Hexer,13e0,10 Space Husk + 10 Tiny Tooth
+65,Arcana Rod,staff,100,0,bash,,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,58000,10000,Medic / Alchemist / Troubadour / Hexer,13e0,1 Royal Mane
+66,Sage Wand,staff,150,0,bash,,0,0,0,0,20,0,30,0,0,0,0,0,0,0,0,0,0,0,0,125000,10000,Medic / Alchemist / Troubadour / Hexer,13e0,1 Beast Eye
+73,Wakizashi,katana,20,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,400,160,Ronin,1210,5 Hardwood + 1 Metal Horn
+74,Uchigatana,katana,55,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1380,552,Ronin,1210,3 Iron Shell
+75,Ohdachi,katana,90,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2760,1104,Ronin,1210,3 Shred Nail + 5 Bug Nest
+76,Kogarasu,katana,119,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3800,1520,Ronin,1210,5 Shiny Horn
+77,Shida,katana,149,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6440,2576,Ronin,1210,5 Steel Chip
+78,Zanmatou,katana,170,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,8050,3220,Ronin,1210,5 Space Claw
+79,Kuzunosada,katana,209,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,18800,7520,Ronin,1210,5 Gold Horn
+80,Hachi,katana,215,0,slash,,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,24000,9600,Ronin,1210,1 Ant's Jaw
+81,Hisamemaru,katana,229,0,slash,ice,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,76000,10000,Ronin,1210,1 Frost Bone
+82,Masamune,katana,240,0,slash,,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,179000,10000,Ronin,1210,1 Demon Core
+88,Wood Bow,bow,7,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,140,56,Survivalist / Troubadour,1082,
+89,Enamel Bow,bow,9,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,170,68,Survivalist / Troubadour,1282,1 Horn
+90,Short Bow,bow,15,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,290,116,Survivalist / Troubadour,1282,2 Horn + 5 Gum Hide
+91,Beast Bow,bow,24,0,stab,,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,700,280,Survivalist / Troubadour,1282,1 Large Fang + 10 Gum Hide
+92,Hard Sling,bow,30,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,890,356,Survivalist / Troubadour,1282,5 Light Wood + 3 Sticky Goo
+93,Long Bow,bow,39,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1320,528,Survivalist / Troubadour,1282,5 Gum Vine + 1 Tailbone
+94,Hindi,bow,49,0,stab,,0,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1870,748,Survivalist / Troubadour,1282,4 Tailbone + 1 Sharp Horn
+95,Self Bow,bow,59,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2090,836,Survivalist / Troubadour,1282,5 Elastic
+96,Hunter Bow,bow,75,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2640,1056,Survivalist / Troubadour,1282,5 Bat Wing + 5 Bone Shard
+97,Fin Bow,bow,88,0,stab,,5,0,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3400,1360,Survivalist / Troubadour,1282,1 Huge Fin
+98,Vine Bow,bow,97,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3630,1452,Survivalist / Troubadour,1282,1 Tendon + 1 Dried Vine
+99,Heaven Bow,bow,111,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4840,1936,Survivalist / Troubadour,1282,1 Dried Vine + 5 Sand Twig
+100,Shidgedou,bow,123,0,stab,,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6300,2520,Survivalist / Troubadour,1282,4 Throb Vine + 5 Dried Vine
+101,War Bow,bow,140,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7500,3000,Survivalist / Troubadour,1282,5 Rex Throat
+102,Arbalest,bow,161,0,stab,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,9350,3740,Survivalist / Troubadour,1282,1 Gold Horn + 5 Death Stem
+103,Failnaught,bow,181,0,stab,,7,0,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,13200,5280,Survivalist / Troubadour,1282,1 Space Claw + 1 Royal Hide
+105,Zamiel Bow,bow,202,0,stab,,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65500,10000,Survivalist / Troubadour,1282,10 Ebon Plume
+106,Arc Drawer,bow,220,0,stab,,12,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,114000,10000,Survivalist / Troubadour,1282,1 Ice Spine
+112,Light Whip,whip,7,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,135,54,Dark Hunter,1008,
+113,Fang Whip,whip,10,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,230,92,Dark Hunter,1208,5 Small Fang + 5 Soft Hide
+114,Bullwhip,whip,16,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,320,128,Dark Hunter,1208,5 Vine + 5 Gum Hide
+115,Vine Whip,whip,28,0,slash,,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,540,216,Dark Hunter,1208,10 Vine + 10 Thorn
+116,Nail Whip,whip,38,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,750,300,Dark Hunter,1208,1 Bent Claw
+117,Edge Whip,whip,49,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1080,432,Dark Hunter,1208,1 Gum Vine + 1 Bent Claw
+118,Toxic Whip,whip,57,0,slash,,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1540,616,Dark Hunter,1208,10 Stinger + 1 Toxic Barb
+119,Gum Whip,whip,70,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1710,684,Dark Hunter,1208,5 Gum Throat
+120,Wind Whip,whip,79,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2160,864,Dark Hunter,1208,1 Crab Leg + 5 Shred Nail
+121,Shred Whip,whip,94,0,slash,,6,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2610,1044,Dark Hunter,1208,1 Death Claw + 5 Crab Leg
+122,Sting Whip,whip,103,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2970,1188,Dark Hunter,1208,1 White Fang + 5 Heated Fur
+123,Blade Whip,whip,115,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3960,1584,Dark Hunter,1208,1 Steel Chip + 5 Tendon
+124,Nine Tails,whip,125,0,slash,,8,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5040,2016,Dark Hunter,1208,3 Red String + 3 Red Thread
+125,Knout,whip,136,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,6300,2520,Dark Hunter,1208,3 Rex Throat + 3 Red Blood
+126,Dead Whip,whip,157,0,slash,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7650,3060,Dark Hunter,1208,5 Death Stem + 1 Gold Tusk
+127,Tormentor,whip,175,0,slash,,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,21500,8600,Dark Hunter,1208,1 Royal Hide + 10 Angel Wing
+129,Dominator,whip,180,0,slash,,7,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,78000,10000,Dark Hunter,1208,1 Rose Whip + 1 Wine Whip
+131,Volt Whip,whip,200,0,slash,volt,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,147000,10000,Dark Hunter,1208,1 Barbel
+132,Thorn Whip,whip,195,0,slash,,13,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,130000,10000,Dark Hunter,1208,1 Royal Vine
+1001,Tweed,armor,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,100,10,all,01ff,
+1002,Jerkin,armor,0,3,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,120,48,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,7 Soft Hide
+1003,Leaf Coat,armor,0,1,,,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,44,Medic / Alchemist / Hexer,0360,5 Vine + 1 Tiny Petal
+1004,Hide Vest,armor,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,180,72,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,1 Gum Hide
+1005,Hide Armor,armor,0,4,,,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,200,80,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,5 Stiff Hide
+1006,Plate,armor,0,5,,,0,2,-1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,230,92,Landsknecht / Protector,0205,1 Metal Horn
+1007,Doublet,armor,0,3,,,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,250,100,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,3 Hare Tail
+1008,Buffcoat,armor,0,2,,,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,210,84,all,03ff,1 Hare Tail + 1 Gum Hide + 1 Vine
+1009,Briault,armor,0,5,,,0,1,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,420,168,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,1 White Hide
+1010,Chain Mail,armor,0,7,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,700,280,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,5 Steel Lump + 3 Stinger
+1011,Petal Coat,armor,0,4,,,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,650,260,Medic / Alchemist / Hexer,0360,3 Dye Petal + 1 Sticky Web
+1012,Leaf Tunic,armor,0,6,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,900,360,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,1 Thick Leaf
+1013,Iron Plate,armor,0,12,,,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,1000,400,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Iron Shell + 3 Stinger
+1014,Ring Mail,armor,0,16,,,0,0,-2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1150,460,Landsknecht / Protector,0205,5 Iron Shell + 1 Bird Talon
+1015,Oak Jacket,armor,0,8,,,0,0,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,1250,500,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,3 Scent Wood + 3 Feather
+1016,Wing Coat,armor,0,6,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1050,420,all,03ff,10 Feather
+1017,Hauberk,armor,0,10,,,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2000,800,Medic / Alchemist / Hexer,0360,1 Thin Shell + 12 Steel Lump
+1019,Stud Vest,armor,0,17,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1680,672,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Elastic
+1020,Fancy Coat,armor,0,11,,,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1560,624,Medic / Alchemist / Hexer,0360,3 Gum Throat + 1 Glass Eye
+1021,Cotardie,armor,0,16,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2160,864,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,7 Elastic + 3 Bat Wing
+1022,Full Armor,armor,0,22,,,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,2400,960,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Carapace + 1 Red Hide
+1023,Plate Mail,armor,0,26,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2760,1104,Landsknecht / Protector,0205,7 Carapace + 3 Fish Scale
+1024,7 Doublet,armor,0,18,,,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,3000,1200,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,1 Shiny Goo + 7 Bat Wing
+1025,Surcoat,armor,0,16,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2520,1008,all,03ff,2 Red Hide
+1027,Tiger Coat,armor,0,27,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2520,1008,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 White Skin
+1028,Fairy Robe,armor,0,24,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2340,936,Medic / Alchemist / Hexer,0360,3 Fairy Wing
+1029,Dark Tunic,armor,0,26,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3240,1296,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,3 Sand Cloth + 3 Ink Stick
+1030,Brigandine,armor,0,32,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3600,1440,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Steel Chip + 3 Red Plume
+1031,Ebon Plate,armor,0,36,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4140,1656,Landsknecht / Protector,0205,4 Steel Chip + 7 Ink Stick
+1032,Lycoris,armor,0,28,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,4500,1800,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,4 Red Plume + 5 Ink Stick
+1033,Wyvernmail,armor,0,26,,,0,0,0,0,0,0,0,0,5,5,5,5,5,5,5,5,5,5,5,7200,2880,Landsknecht / Protector,0205,1 Tough Wing + 1 Red Beak + 5 Steel Chip
+1034,Jazeraint,armor,0,35,,,0,0,0,0,0,18,10,0,0,0,0,0,0,0,0,0,0,0,0,8100,3240,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,7 White Skin + 1 Red String + 1 Red Thread
+1035,Demon Coat,armor,0,37,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,3920,1568,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Demon Fur
+1036,Rune Tweed,armor,0,24,,,0,0,4,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,3640,1456,Medic / Alchemist / Hexer,0360,3 Red Fur + 1 Red Blood
+1037,Rune Tunic,armor,0,36,,,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,5040,2016,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,2 Red Fur + 5 Gum Thread
+1038,Blood Mail,armor,0,42,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5600,2240,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,2 Space Husk
+1039,Composite,armor,0,46,,,0,0,-4,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,6440,2576,Landsknecht / Protector,0205,5 Space Husk
+1040,Azure Coat,armor,0,38,,,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7000,2800,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,5 Gold Fur + 10 Blue Blood
+1041,Blood Coat,armor,0,36,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,5880,2352,all,03ff,5 Gold Fur + 10 Red Blood
+1042,Dino Plate,armor,0,32,,,0,0,0,0,0,0,0,0,5,5,5,0,0,0,0,0,0,0,0,25000,10000,Medic / Alchemist / Hexer,0360,1 Sternum
+1043,Demon Mail,armor,0,52,,,10,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,0,82000,10000,Landsknecht,0201,1 Evil Shell
+1044,Sylpheed,armor,0,47,,,0,0,11,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,79000,10000,Survivalist,0202,1 Evil Plume
+1045,Holy Armor,armor,0,56,,,0,0,0,0,0,25,0,0,10,10,10,0,0,0,0,0,0,0,0,98000,10000,Protector,0204,1 1000 Shell
+1046,Ghost Vest,armor,0,47,,,0,0,18,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,95500,10000,Dark Hunter,0208,10 Gem Scale
+1047,Mobius Alb,armor,0,34,,,0,0,0,0,10,0,20,0,0,0,0,0,0,0,0,0,0,0,0,89000,10000,Alchemist,0240,1 Gem Plume
+1048,Angel Robe,armor,0,45,,,0,0,7,0,0,0,22,0,0,0,0,0,0,0,0,0,0,0,0,80000,10000,Medic,0220,1 Gold Plume
+1049,Fairy Mail,armor,0,47,,,0,0,10,0,0,0,16,0,0,0,0,0,0,0,0,0,0,0,0,81000,10000,Troubadour,0280,1 Velvet
+1050,Ruby Mail,armor,0,42,,,8,0,0,0,0,22,0,0,0,0,0,0,0,0,0,0,0,0,0,99000,10000,Ronin,0210,1 Ruby Skull
+1051,Hex Mantle,armor,0,34,,,0,0,0,15,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,75000,10000,Hexer,0300,1 Hex Chain
+1052,Moss Coat,armor,0,35,,,0,0,0,0,0,0,0,0,0,0,0,20,20,20,0,0,0,0,0,125000,10000,all,03ff,1 Shroud
+1053,Flame Coat,armor,0,40,,,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,0,0,100000,10000,all,03ff,1 Flame Skin
+1054,Frost Coat,armor,0,40,,,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,0,100000,10000,all,03ff,1 Frost Skin
+1055,Volt Coat,armor,0,40,,,0,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,100000,10000,all,03ff,1 Volt Skin
+2001,Hairpin,helm,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70,28,all,01ff,
+2002,Hide Hat,helm,0,1,,,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,160,64,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Soft Hide + 1 Gum Hide
+2003,Plumed Hat,helm,0,2,,,0,0,0,0,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,325,130,Medic / Alchemist / Hexer,0360,5 Feather
+2004,Chain Helm,helm,0,3,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,380,152,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Steel Lump + 1 Stinger
+2005,Gum Helm,helm,0,3,,,0,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,780,312,Medic / Alchemist / Hexer,0360,1 Elastic
+2006,Scale Helm,helm,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,900,360,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,1 Fish Scale
+2007,Scale Cap,helm,0,6,,,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,1250,500,all,03ff,12 Fish Scale
+2008,Sandy Pin,helm,0,4,,,0,0,0,0,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,1170,468,Medic / Alchemist / Hexer,0360,1 Sand Twig
+2009,Tiger Cap,helm,0,7,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1420,568,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 White Skin
+2010,Circlet,helm,0,5,,,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,1820,728,Medic / Alchemist / Hexer,0360,1 Gold Shell + 1 Gem Core
+2011,Blood Helm,helm,0,8,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2100,840,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Space Husk + 3 Red Blood
+2012,Angel Helm,helm,0,10,,,0,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,0,0,0,54000,10000,Medic,0220,10 Hell Wing
+2018,Knit Glove,gloves,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,70,28,all,01ff,
+2019,Hide Glove,gloves,0,1,,,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,150,60,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,7 Soft Hide + 3 Gum Hide
+2020,Down Glove,gloves,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,225,90,Medic / Alchemist / Hexer,0360,7 Feather + 3 Bird Talon
+2021,Iron Glove,gloves,0,3,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,275,110,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Steel Lump + 2 Tiger Fur
+2022,Bear Glove,gloves,0,3,,,2,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,800,320,all,03ff,1 Bear Fur
+2023,Gum Glove,gloves,0,3,,,0,0,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,540,216,Medic / Alchemist / Hexer,0360,7 Elastic + 1 Fish Fin
+2024,Fang Glove,gloves,0,4,,,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,660,264,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Fish Scale + 3 Blood Fang
+2025,Sand Glove,gloves,0,4,,,0,0,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,810,324,Medic / Alchemist / Hexer,0360,7 Sand Cloth
+2026,Tiger Hand,gloves,0,6,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,990,396,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 White Skin + 1 Dried Vine
+2027,Rune Glove,gloves,0,5,,,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1260,504,Medic / Alchemist / Hexer,0360,2 Red Fur + 1 Gem Core
+2028,Blood Gage,gloves,0,8,,,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1540,616,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,2 Space Husk + 1 Red Blood + 4 Space Claw
+2029,Brave Gage,gloves,0,11,,,12,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,63000,10000,Landsknecht,0201,1 Evil Scale
+2030,Ebon Glove,gloves,0,9,,,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,55000,10000,Dark Hunter,0208,3 Black Root
+2031,Athanor,gloves,0,7,,,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,0,46000,10000,Alchemist,0240,1 Hex Marrow
+2032,Ruby Gage,gloves,0,10,,,0,0,9,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,65000,10000,Ronin,0210,1 Ruby Bone
+2033,Toxic Gage,gloves,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0,20000,8000,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,1 Toxic Hand
+2038,Targe,shield,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,110,44,all,01ff,
+2039,Hide Aspis,shield,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,190,76,Landsknecht / Survivalist / Protector / Dark Hunter / Troubadour,028f,10 Soft Hide
+2040,Aspis,shield,0,2,,,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,260,104,Protector,0204,5 Hard Shell + 10 Hardwood
+2041,Oval Aspis,shield,0,5,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,450,180,Landsknecht / Survivalist / Protector / Dark Hunter / Troubadour,028f,3 Steel Lump + 9 Stinger
+2042,Heat Aspis,shield,0,10,,,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,0,550,220,Landsknecht / Protector,0205,3 Iron Shell + 1 Light Wood
+2043,Gum Aspis,shield,0,7,,,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,1080,432,Landsknecht / Survivalist / Protector / Dark Hunter / Troubadour,028f,3 Elastic + 1 Bug Nest
+2044,Body Aspis,shield,0,14,,,0,3,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,0,2100,840,Landsknecht / Protector,0205,1 Red Blade + 3 Bug Nest + 9 Carapace
+2045,Ebon Aspis,shield,0,10,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1620,648,Landsknecht / Survivalist / Protector / Dark Hunter / Troubadour,028f,3 Hard Shard + 3 Ink Stick + 3 Steel Chip
+2046,Moon Aspis,shield,0,20,,,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1980,792,Landsknecht / Protector,0205,3 Silver Eye
+2047,King Aspis,shield,0,14,,,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2520,1008,Landsknecht / Survivalist / Protector / Dark Hunter / Troubadour,028f,10 Gold Shell + 7 Space Husk
+2048,Halo Aspis,shield,0,28,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,50,0,0,0,0,5200,2080,Landsknecht / Protector,0205,8 Angel Wing + 5 Space Claw
+2049,Holy Aspis,shield,0,32,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,15,64000,10000,Protector,0004,1 Old Shell
+2050,Pain Aspis,shield,0,60,,,0,0,0,0,0,0,0,0,-100,-100,-100,-100,-100,-100,-100,-100,-100,-100,-100,75000,10000,Landsknecht / Protector,0205,5 1000 Shell + 5 100 Shell
+2056,Leaf Boot,boots,0,1,,,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,80,32,all,01ff,
+2057,Hide Boot,boots,0,1,,,0,0,2,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,140,56,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,9 Soft Hide + 5 Gum Hide
+2058,Plume Boot,boots,0,2,,,0,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,350,140,Medic / Alchemist / Hexer,0360,12 Feather
+2059,Chain Boot,boots,0,3,,,0,0,4,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,385,154,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,3 Steel Lump + 5 Tiger Fur
+2060,Moccasins,boots,0,3,,,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,840,336,Medic / Alchemist / Hexer,0360,3 Red Hide
+2061,Scale Boot,boots,0,4,,,0,0,6,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,924,369,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,7 Fish Scale + 1 Fish Fin
+2062,Fairy Boot,boots,0,4,,,0,0,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1260,504,Medic / Alchemist / Hexer,0360,3 Sand Cloth + 5 Fairy Wing
+2063,Tiger Boot,boots,0,6,,,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1386,554,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,7 White Skin
+2064,Flame Boot,boots,0,6,,,0,0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1800,720,Survivalist / Dark Hunter / Ronin / Medic / Alchemist / Troubadour / Hexer,03fa,3 Fire Tail + 7 Steel Chip
+2065,Fur Boot,boots,0,7,,,0,0,14,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1960,784,Medic / Alchemist / Hexer,0360,2 Gold Fur + 4 Gum Thread
+2066,Dyed Boot,boots,0,8,,,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2156,862,Landsknecht / Survivalist / Protector / Dark Hunter / Ronin / Troubadour,029f,1 Gold Shell + 4 Red Blood + 1 Red Fur
+2067,Speed Boot,boots,0,12,,,0,0,20,15,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,49000,10000,Survivalist,0202,1 Evil Crest
+3001,Hide Belt,accessory,0,1,,,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,0,280,112,all,01ff,
+3002,Hide Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,310,124,all,03ff,1 Soft Hide
+3003,Red Charm,accessory,0,1,,,0,0,0,0,0,0,5,0,0,0,0,0,0,0,0,0,0,0,0,240,96,all,03ff,1 Red Fruit
+3004,Petal Ring,accessory,0,1,,,0,0,0,0,1,0,0,0,0,0,0,0,0,0,0,0,0,0,0,200,80,all,03ff,10 Tiny Petal
+3005,Cut Charm,accessory,0,2,,,0,0,0,0,0,9,0,0,0,0,0,0,0,0,0,0,0,0,0,400,160,all,03ff,1 Scythe
+3006,Gem Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,10,0,0,0,0,0,460,184,all,03ff,1 Pyroxene
+3007,Leaf Cape,accessory,0,2,,,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,0,500,200,all,03ff,5 Thick Leaf
+3008,Fire Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,0,660,264,all,03ff,1 Carminite
+3009,Star Charm,accessory,0,1,,,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,600,240,all,03ff,3 Starseed
+3010,Tusk Charm,accessory,0,1,,,0,3,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1200,480,all,03ff,1 Great Tusk
+3011,Old Choker,accessory,0,1,,,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,2000,800,all,03ff,3 Fossil
+3012,Hide Cape,accessory,0,2,,,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,0,2800,1120,all,03ff,1 Gator Skin
+3013,Amber Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,6500,2600,all,03ff,1 100 Shell
+3014,Sea Charm,accessory,0,1,,,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,4500,1800,all,03ff,1 Stab Shell + 1 Sea Branch + 1 Rock Coral
+3015,Blue Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,15,0,0,0,0,0,0,3000,1200,all,03ff,2 Corundum
+3016,Red Cape,accessory,0,2,,,0,0,0,0,0,19,0,0,0,0,0,0,0,0,0,0,0,0,0,6000,2400,all,03ff,5 Red Plume
+3017,Evil Charm,accessory,0,1,,,0,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,6500,2600,all,03ff,5 Musk + 3 Nyx Scythe
+3018,Rose Ring,accessory,0,1,,,0,4,7,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,7000,2800,all,03ff,1 Oleander + 2 Sand Twig
+3019,Royal Ring,accessory,0,1,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,15,15,15,10000,4000,all,03ff,1 Cullinan
+3020,Gold Cape,accessory,0,3,,,0,0,0,0,0,25,0,0,0,0,0,0,0,0,0,0,0,0,0,8600,3440,all,03ff,3 Gold Fur + 5 Gum Thread
+3021,Angel Ring,accessory,0,2,,,0,0,0,0,0,0,35,0,0,0,0,0,0,0,0,0,0,0,0,13000,5200,all,03ff,1 Shiny Vine + 3 Angel Wing
+3022,Ward Gem,accessory,0,2,,,0,0,0,0,8,0,0,0,0,0,0,0,0,0,0,0,0,0,0,14000,5600,all,03ff,1 Curse Tusk
+3023,Jewel Eye,accessory,0,2,,,0,0,0,0,0,0,0,0,0,0,0,0,0,0,20,0,0,0,0,20000,8000,all,03ff,2 Gem Core + 1 Shiny Vine
+3024,Ruby,accessory,0,4,,,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,0,0,100000,10000,all,03ff,30 Red Ore
+3025,Sapphire,accessory,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,0,100000,10000,all,03ff,30 Azure Ore
+3026,Topaz,accessory,0,4,,,0,0,0,0,0,0,0,0,0,0,0,0,0,30,0,0,0,0,0,100000,10000,all,03ff,30 Yellow Ore
+3027,Tourmaline,accessory,0,6,,,0,0,0,0,0,0,0,0,0,0,0,20,20,20,0,0,0,0,0,130000,10000,all,03ff,10 Tri-Color
+3028,Adamas,accessory,0,6,,,0,0,0,0,0,0,0,0,15,15,15,0,0,0,0,0,0,0,0,130000,10000,all,03ff,50 Cullinan
+3029,Hex Doll,accessory,0,7,,,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,0,0,78000,10000,all,03ff,1 Headroot + 1 Armroot + 1 Legroot
+3030,Ocarina,accessory,0,0,,,0,0,0,0,0,0,10,0,0,0,0,0,0,0,0,0,0,0,0,400,160,Troubadour,0280,1 Horn
+3031,Lute,accessory,0,0,,,0,0,0,0,0,0,15,0,0,0,0,0,0,0,0,0,0,0,0,1600,640,Troubadour,0280,5 Light Wood + 5 Gum Vine
+3032,Flute,accessory,0,0,,,0,0,0,0,0,0,20,0,0,0,0,0,0,0,0,0,0,0,0,3800,1520,Troubadour,0280,5 Bone Shard + 5 Steel Bone
+3033,Kithara,accessory,0,0,,,0,0,0,0,0,0,30,0,0,0,0,0,0,0,0,0,0,0,0,4500,1800,Troubadour,0280,10 Dried Vine + 3 Sand Twig
+3034,Aulos,accessory,0,0,,,0,0,0,0,0,0,40,0,0,0,0,0,0,0,0,0,0,0,0,5200,2080,Troubadour,0280,1 Space Husk + 2 Gold Tusk
+3035,Angel Harp,accessory,0,0,,,0,0,0,0,0,0,50,0,0,0,0,0,0,0,0,0,0,0,0,8000,3200,Troubadour,0280,3 Shiny Seed + 5 Shiny Vine
+3036,Syrinx,accessory,0,0,,,0,0,0,0,0,0,70,0,0,0,0,0,0,0,0,0,0,0,0,35000,10000,Troubadour,0280,1 Holed Limb
+3037,Town Medal,accessory,0,0,,,0,0,0,0,0,100,50,0,0,0,0,0,0,0,0,0,0,0,0,1,1,all,07ff,
+3038,Town Crown,accessory,0,0,,,15,15,15,15,15,100,50,10,0,0,0,0,0,0,0,0,0,0,0,1,1,all,07ff,
+3039,Moss Ring,accessory,0,0,,,10,10,0,0,0,80,0,0,0,0,0,0,0,0,0,0,0,0,0,200000,10000,all,03ff,5 M Leaf
+3040,Moss Band,accessory,0,0,,,0,0,15,0,15,0,70,0,0,0,0,0,0,0,0,0,0,0,0,200000,10000,all,03ff,3 L Leaf

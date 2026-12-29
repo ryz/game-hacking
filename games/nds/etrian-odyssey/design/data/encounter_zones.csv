@@ -1,0 +1,195 @@
+floor,zone,cells,danger_min,danger_max,group1,group1_pct,group1_enemies,group2,group2_pct,group2_enemies,group3,group3_pct,group3_enemies
+1,1,30,3,5,1,40,Treerat + Treerat,7,30,Mole,8,30,Treerat + Woodfly + Treerat
+1,2,24,2,3,1,30,Treerat + Treerat,5,40,Mole + Woodfly,8,30,Treerat + Woodfly + Treerat
+1,3,64,2,5,8,25,Treerat + Woodfly + Treerat,7,25,Mole,4,50,Woodfly + Woodfly + Woodfly
+1,4,57,2,5,5,30,Mole + Woodfly,2,30,Mole + Mole + Mole,3,40,Clawbug
+1,5,34,3,6,7,40,Mole,3,30,Clawbug,2,30,Mole + Mole + Mole
+1,6,9,3,3,8,40,Treerat + Woodfly + Treerat,6,20,Treerat + Clawbug + Treerat,2,40,Mole + Mole + Mole
+1,7,25,3,5,38,30,Venomgel + Venomgel,37,30,Sleepgel + Sleepgel,39,40,Sleepgel + Venomgel
+1,8,24,5,5,39,30,Sleepgel + Venomgel,41,30,Waspior + Sleepgel + Waspior,40,40,Waspior + Waspior
+1,9,29,2,3,44,30,Spider + Sloth + Spider,45,30,Sleepgel + Sloth + Sleepgel,46,40,Waspior + Sloth + Waspior
+2,10,31,2,5,9,40,Venomfly + Venomfly,13,20,Mole + Venomfly + Mole,10,40,Treerat + Hare
+2,11,57,1,5,15,40,Hare + Hare,16,20,Venomfly + Woodfly + Venomfly,11,40,Fender + Mole
+2,12,42,1,8,13,40,Mole + Venomfly + Mole,12,20,Venomfly + Venomfly + Venomfly,10,40,Treerat + Hare
+2,13,73,1,6,11,50,Fender + Mole,15,25,Hare + Hare,16,25,Venomfly + Woodfly + Venomfly
+2,14,29,1,6,16,30,Venomfly + Woodfly + Venomfly,14,20,Venomfly + Fender + Venomfly,14,50,Venomfly + Fender + Venomfly
+3,15,100,2,3,17,30,Treerat + Mandrake + Treerat,17,30,Treerat + Mandrake + Treerat,19,40,Mandrake + Mandrake
+3,16,89,1,6,17,20,Treerat + Mandrake + Treerat,20,40,Hare + Hare + Roller + Roller,18,40,Venomfly + Mole + Mole + Venomfly
+3,17,105,2,5,22,30,Treerat + Roller + Mandrake + Treerat,18,30,Venomfly + Mole + Mole + Venomfly,21,40,Venomfly + Roller + Venomfly
+3,18,67,2,8,19,30,Mandrake + Mandrake,20,40,Hare + Hare + Roller + Roller,23,30,Mandrake + Clawbug + Mandrake
+3,19,55,2,8,23,50,Mandrake + Clawbug + Mandrake,21,25,Venomfly + Roller + Venomfly,22,25,Treerat + Roller + Mandrake + Treerat
+3,20,17,2,3,58,30,Spider + Petaloid + Spider,59,30,Maneater + Petaloid,57,40,Petaloid + Petaloid
+3,21,29,3,3,60,30,Petaloid + Firebird + Petaloid,62,30,Scorpion + Sleepgel,61,40,Maneater + Fangleaf
+3,22,108,4,9,63,30,Firebird,64,30,Spider + Scorpion + Spider,57,40,Petaloid + Petaloid
+4,23,51,1,5,24,50,Clawfly,30,30,Venomfly + Fender + Venomfly,27,20,Hare + Hare + Hare + Hare
+4,24,58,1,9,30,50,Venomfly + Fender + Venomfly,29,30,Mandrake + Roller + Roller + Mandrake,27,20,Hare + Hare + Hare + Hare
+4,25,31,1,6,25,40,Roller + Clawbug + Clawbug + Roller,29,40,Mandrake + Roller + Roller + Mandrake,26,20,Mole + Clawfly + Mole
+4,26,32,2,6,28,40,Clawbug + Clawfly + Clawbug,27,20,Hare + Hare + Hare + Hare,26,40,Mole + Clawfly + Mole
+4,27,30,2,5,49,30,Waspior + Waspior + Waspior,50,30,Venomgel + Sleepgel + Venomgel,48,40,Maneater
+4,28,43,1,6,47,30,Fangleaf,48,30,Maneater,48,40,Maneater
+4,29,28,1,8,53,30,Sloth + Maneater,54,30,Fangleaf + Maneater,55,40,Sleepgel + Sloth + Venomgel
+5,30,30,2,4,31,50,Warbull,34,30,Fender + Fender,33,20,Mole + Mole + Mole + Mole
+5,31,47,2,4,32,30,Mandrake + Warbull + Mandrake,36,10,Roller + Clawfly + Roller + Roller,33,60,Mole + Mole + Mole + Mole
+5,32,119,2,7,34,30,Fender + Fender,31,50,Warbull,32,20,Mandrake + Warbull + Mandrake
+5,33,56,2,5,31,40,Warbull,35,20,Warbull + Warbull,33,40,Mole + Mole + Mole + Mole
+5,34,88,2,8,34,50,Fender + Fender,32,30,Mandrake + Warbull + Mandrake,36,20,Roller + Clawfly + Roller + Roller
+5,35,57,2,9,35,20,Warbull + Warbull,32,30,Mandrake + Warbull + Mandrake,36,50,Roller + Clawfly + Roller + Roller
+5,36,12,3,8,38,30,Venomgel + Venomgel,37,30,Sleepgel + Sleepgel,39,40,Sleepgel + Venomgel
+5,37,23,3,5,39,30,Sleepgel + Venomgel,41,30,Waspior + Sleepgel + Waspior,40,40,Waspior + Waspior
+5,38,28,2,8,44,30,Spider + Sloth + Spider,45,30,Sleepgel + Sloth + Sleepgel,46,40,Waspior + Sloth + Waspior
+6,39,65,2,4,38,40,Venomgel + Venomgel,37,40,Sleepgel + Sleepgel,39,20,Sleepgel + Venomgel
+6,40,26,2,3,41,40,Waspior + Sleepgel + Waspior,42,20,Spider + Venomgel + Spider,40,40,Waspior + Waspior
+6,41,69,2,6,43,40,Sloth,42,40,Spider + Venomgel + Spider,40,20,Waspior + Waspior
+6,42,103,1,9,39,30,Sleepgel + Venomgel,41,30,Waspior + Sleepgel + Waspior,40,40,Waspior + Waspior
+6,43,37,6,6,44,30,Spider + Sloth + Spider,39,30,Sleepgel + Venomgel,46,40,Waspior + Sloth + Waspior
+7,44,33,1,8,47,40,Fangleaf,51,20,Waspior + Fangleaf + Waspior,48,40,Maneater
+7,45,28,2,5,51,30,Waspior + Fangleaf + Waspior,52,30,Fangleaf + Sleepgel,50,40,Venomgel + Sleepgel + Venomgel
+7,46,15,3,9,53,30,Sloth + Maneater,50,30,Venomgel + Sleepgel + Venomgel,54,40,Fangleaf + Maneater
+7,47,33,1,9,47,50,Fangleaf,48,25,Maneater,49,25,Waspior + Waspior + Waspior
+7,48,31,1,3,49,35,Waspior + Waspior + Waspior,54,35,Fangleaf + Maneater,55,30,Sleepgel + Sloth + Venomgel
+7,49,63,3,3,119,30,Moriyana + Redclaw + Moriyana,120,30,Cutcrab + Meltworm,124,40,Sworder + Sworder + Sworder + Sworder
+7,50,47,2,2,121,30,Sworder + Sworder + Sworder + Cutcrab,122,30,Cutcrab + Cutcrab,126,40,Vampbat + Vampbat + Vampbat + Vampbat + Vampbat
+7,51,69,2,3,119,30,Moriyana + Redclaw + Moriyana,126,30,Vampbat + Vampbat + Vampbat + Vampbat + Vampbat,128,40,Moriyana + Cutcrab + Moriyana
+7,52,72,2,2,123,30,Vampbat + Cutcrab + Sworder + Vampbat,120,30,Cutcrab + Meltworm,125,40,Moriyana + Moriyana + Sworder + Sworder
+7,53,71,3,7,123,30,Vampbat + Cutcrab + Sworder + Vampbat,120,30,Cutcrab + Meltworm,125,40,Moriyana + Moriyana + Sworder + Sworder
+8,54,33,2,4,56,30,Venomgel + Petaloid,58,30,Spider + Petaloid + Spider,57,40,Petaloid + Petaloid
+8,55,56,2,5,62,30,Scorpion + Sleepgel,59,30,Maneater + Petaloid,57,40,Petaloid + Petaloid
+8,56,65,1,4,63,40,Firebird,62,40,Scorpion + Sleepgel,61,20,Maneater + Fangleaf
+8,57,58,1,5,63,30,Firebird,59,40,Maneater + Petaloid,57,30,Petaloid + Petaloid
+8,58,34,2,8,60,30,Petaloid + Firebird + Petaloid,64,30,Spider + Scorpion + Spider,61,40,Maneater + Fangleaf
+8,59,11,4,9,112,30,Vampbat + Vampbat,113,30,Treefrog + Sworder + Treefrog,115,40,Woodbat + Vampbat + Woodbat
+8,60,15,2,6,111,30,Vampbat + Sworder,114,30,Woodbat + Sworder + Woodbat,118,40,Cutcrab + Hexfrog
+9,58,2,4,4,60,30,Petaloid + Firebird + Petaloid,64,30,Spider + Scorpion + Spider,61,40,Maneater + Fangleaf
+9,61,85,1,5,65,40,Venomgel + Eviloid + Venomgel,66,30,Glowbird,67,30,Eviloid + Maneater
+9,62,84,1,5,69,30,Petaloid + Sloth + Eviloid,68,30,Firebird + Maneater,70,40,Waspior + Eviloid + Waspior
+9,63,50,1,5,71,30,Eviloid + Fangleaf + Eviloid,65,30,Venomgel + Eviloid + Venomgel,72,40,Glowbird + Firebird
+9,64,79,1,9,66,30,Glowbird,67,30,Eviloid + Maneater,72,40,Glowbird + Firebird
+9,65,34,1,5,71,40,Eviloid + Fangleaf + Eviloid,65,30,Venomgel + Eviloid + Venomgel,73,30,Eviloid + Scorpion + Eviloid
+9,66,29,2,6,117,30,Moriyana + Cutcrab,118,30,Cutcrab + Hexfrog,116,40,Redclaw + Vampbat
+9,67,32,4,6,115,30,Woodbat + Vampbat + Woodbat,114,30,Woodbat + Sworder + Woodbat,112,40,Vampbat + Vampbat
+10,68,56,2,8,74,30,Stingmaw + Stingmaw,82,30,Eviloid + Stingmaw,76,40,Waspior + Waspior + Waspior + Waspior + Waspior
+10,69,42,3,3,80,30,Glowbird + Glowbird,77,30,Sleepgel + Venomgel + Glowbird + Venomgel + Sleepgel,79,40,Petaloid + Stingmaw + Petaloid
+10,70,95,2,4,77,30,Sleepgel + Venomgel + Glowbird + Venomgel + Sleepgel,76,30,Waspior + Waspior + Waspior + Waspior + Waspior,79,40,Petaloid + Stingmaw + Petaloid
+10,71,78,2,4,80,30,Glowbird + Glowbird,81,30,Eviloid + Eviloid,82,40,Eviloid + Stingmaw
+10,72,57,2,4,82,35,Eviloid + Stingmaw,78,35,Stingmaw + Scorpion + Stingmaw,77,30,Sleepgel + Venomgel + Glowbird + Venomgel + Sleepgel
+10,73,60,3,4,75,30,Glowbird + Glowbird + Glowbird + Firebird,79,30,Petaloid + Stingmaw + Petaloid,78,40,Stingmaw + Scorpion + Stingmaw
+10,74,26,6,6,112,30,Vampbat + Vampbat,113,30,Treefrog + Sworder + Treefrog,115,40,Woodbat + Vampbat + Woodbat
+10,218,27,1,5,79,45,Petaloid + Stingmaw + Petaloid,81,45,Eviloid + Eviloid,307,10,Sprout
+11,75,39,2,6,84,20,Deathant + Deathant,83,40,Treefrog,89,40,Deathant + Treefrog
+11,76,41,2,6,85,20,Madworm,87,40,Madworm + Treefrog,88,40,Treefrog + Treefrog
+11,77,33,1,4,87,40,Madworm + Treefrog,88,20,Treefrog + Treefrog,89,40,Deathant + Treefrog
+11,78,44,2,4,84,30,Deathant + Deathant,86,40,Deathant + Madworm,89,30,Deathant + Treefrog
+11,79,91,1,4,83,30,Treefrog,85,50,Madworm,84,20,Deathant + Deathant
+11,80,33,3,8,84,40,Deathant + Deathant,86,30,Deathant + Madworm,87,30,Madworm + Treefrog
+11,81,29,1,7,100,30,Moriyana + Treefrog,103,30,Meltworm + Moriyana,102,40,Woodbat + Woodbat + Woodbat
+11,82,40,1,5,104,30,Madworm + Meltworm,106,30,Treefrog + Woodbat + Treefrog,102,40,Woodbat + Woodbat + Woodbat
+11,83,23,2,5,107,30,Meltworm + Moriyana,104,30,Madworm + Meltworm,105,40,Woodbat + Redclaw
+11,84,24,2,8,105,30,Woodbat + Redclaw,102,30,Woodbat + Woodbat + Woodbat,103,40,Meltworm + Moriyana
+12,85,50,2,3,90,30,Guardant + Guardant,91,30,Hexfrog,92,40,Hexfrog + Guardant
+12,86,51,1,5,94,30,Madworm + Guardant,90,30,Guardant + Guardant,96,40,Madworm + Hexfrog
+12,87,48,1,9,92,30,Hexfrog + Guardant,98,30,Guardant + Deathant,99,40,Treefrog + Treefrog
+12,88,34,2,5,90,30,Guardant + Guardant,96,30,Madworm + Hexfrog,97,40,Guardant + Deathant + Guardant
+12,89,25,1,6,93,35,Madworm + Deathant + Deathant,90,35,Guardant + Guardant,95,30,Guardant + Hexfrog + Guardant
+13,90,31,1,3,100,30,Moriyana + Treefrog,102,30,Woodbat + Woodbat + Woodbat,101,40,Redclaw
+13,91,60,1,7,103,30,Meltworm + Moriyana,106,30,Treefrog + Woodbat + Treefrog,105,40,Woodbat + Redclaw
+13,92,68,1,4,107,30,Meltworm + Moriyana,104,30,Madworm + Meltworm,110,40,Moriyana + Woodbat + Moriyana
+13,93,104,1,8,105,30,Woodbat + Redclaw,102,30,Woodbat + Woodbat + Woodbat,103,40,Meltworm + Moriyana
+13,94,30,1,6,110,30,Moriyana + Woodbat + Moriyana,109,40,Woodbat + Hexfrog + Woodbat,104,30,Madworm + Meltworm
+14,95,26,2,4,112,30,Vampbat + Vampbat,113,40,Treefrog + Sworder + Treefrog,111,30,Vampbat + Sworder
+14,96,41,1,7,116,40,Redclaw + Vampbat,114,30,Woodbat + Sworder + Woodbat,118,30,Cutcrab + Hexfrog
+14,97,23,2,7,117,30,Moriyana + Cutcrab,115,40,Woodbat + Vampbat + Woodbat,116,30,Redclaw + Vampbat
+14,98,41,1,9,112,30,Vampbat + Vampbat,113,30,Treefrog + Sworder + Treefrog,116,40,Redclaw + Vampbat
+14,99,64,1,7,115,30,Woodbat + Vampbat + Woodbat,114,40,Woodbat + Sworder + Woodbat,117,30,Moriyana + Cutcrab
+15,101,9,3,8,119,40,Moriyana + Redclaw + Moriyana,122,30,Cutcrab + Cutcrab,120,30,Cutcrab + Meltworm
+15,104,50,2,5,140,30,Flamerat + Immoa + Flamerat,141,30,Sabremaw + Hexroot + Sabremaw,142,40,Immoa + Goldeer + Immoa
+15,105,40,3,5,142,30,Immoa + Goldeer + Immoa,143,30,Immoa + Immoa,144,40,Hexroot + Hexroot
+15,106,56,3,5,146,30,Sabremaw + Flamerat + Flamerat + Flamerat,147,30,Sabremaw + Goldeer + Goldeer + Sabremaw,148,40,Hexroot + Mantis + Hexroot
+15,107,40,3,5,145,30,Mantis + Immoa,148,30,Hexroot + Mantis + Hexroot,149,40,Immoa + Hexroot + Hexroot
+15,108,55,3,5,148,30,Hexroot + Mantis + Hexroot,149,30,Immoa + Hexroot + Hexroot,144,40,Hexroot + Hexroot
+16,109,22,1,3,129,40,Flamerat + Flamerat,131,30,Goldeer + Goldeer,130,30,Sabremaw
+16,110,59,1,8,131,40,Goldeer + Goldeer,133,20,Flamerat + Sabremaw + Flamerat,139,40,Flamerat + Flamerat + Flamerat
+16,111,34,1,3,136,30,Goldeer + Sabremaw,132,40,Mantis,135,30,Goldeer + Flamerat + Goldeer
+16,112,23,1,5,132,30,Mantis,133,40,Flamerat + Sabremaw + Flamerat,134,30,Mantis + Goldeer
+16,113,25,1,6,137,40,Mantis + Sabremaw,136,30,Goldeer + Sabremaw,138,30,Flamerat + Mantis + Flamerat
+16,115,21,2,3,189,30,Darkhare + Darkhare,192,30,Silker + Silker,193,40,Burstgel + Maul
+16,117,43,1,8,131,30,Goldeer + Goldeer,135,30,Goldeer + Flamerat + Goldeer,130,40,Sabremaw
+16,118,47,1,6,138,30,Flamerat + Mantis + Flamerat,132,30,Mantis,139,40,Flamerat + Flamerat + Flamerat
+16,119,34,1,6,132,30,Mantis,133,30,Flamerat + Sabremaw + Flamerat,134,40,Mantis + Goldeer
+16,120,28,1,6,136,30,Goldeer + Sabremaw,130,30,Sabremaw,138,40,Flamerat + Mantis + Flamerat
+16,121,31,1,6,137,30,Mantis + Sabremaw,135,30,Goldeer + Flamerat + Goldeer,132,40,Mantis
+17,122,32,2,3,144,40,Hexroot + Hexroot,140,20,Flamerat + Immoa + Flamerat,143,40,Immoa + Immoa
+17,123,27,2,3,142,40,Immoa + Goldeer + Immoa,147,30,Sabremaw + Goldeer + Goldeer + Sabremaw,145,30,Mantis + Immoa
+17,124,60,1,6,146,40,Sabremaw + Flamerat + Flamerat + Flamerat,141,40,Sabremaw + Hexroot + Sabremaw,148,20,Hexroot + Mantis + Hexroot
+17,125,23,3,5,147,40,Sabremaw + Goldeer + Goldeer + Sabremaw,148,30,Hexroot + Mantis + Hexroot,148,30,Hexroot + Mantis + Hexroot
+17,126,34,1,4,140,40,Flamerat + Immoa + Flamerat,149,20,Immoa + Hexroot + Hexroot,144,40,Hexroot + Hexroot
+17,127,27,2,3,201,30,Direwolf + Direwolf,200,30,Clawlord,202,40,Maul + Direwolf + Maul
+17,129,59,2,6,202,30,Maul + Direwolf + Maul,206,30,Burstgel + Clawlord + Burstgel,204,40,Silker + Direwolf
+17,131,31,2,6,208,30,Direwolf + Kingfrog + Direwolf,206,30,Burstgel + Clawlord + Burstgel,201,40,Direwolf + Direwolf
+18,133,81,1,3,152,40,Soldier + Soldier,154,20,Soldier + Soldier + Mystic,153,40,Mystic + Mystic
+18,134,349,1,3,158,40,Soldier + Mystic + Soldier,154,30,Soldier + Soldier + Mystic,157,30,Mystic + Warrior + Mystic
+18,135,196,1,3,159,30,Immoa + Druid + Immoa,155,30,Soldier + Soldier + Mystic + Mystic,158,40,Soldier + Mystic + Soldier
+18,136,57,1,5,151,50,Mantis + Mantis,160,25,Sabremaw + Sabremaw + Druid,157,25,Mystic + Warrior + Mystic
+18,137,63,2,4,155,30,Soldier + Soldier + Mystic + Mystic,156,40,Warrior + Hexroot + Warrior,161,30,Hexroot + Mystic + Mystic + Hexroot
+18,138,59,1,4,162,40,Pixie + Pixie,163,30,Soldier + Pixie + Soldier,164,30,Pixie + Mystic + Pixie
+19,139,39,3,4,166,40,Warrior + Redbeak + Warrior,167,40,Redbeak + Redbeak,168,20,Warrior + Druid + Warrior
+19,140,46,3,3,172,30,Faerie + Pixie + Faerie,169,30,Faerie + Druid + Faerie,170,40,Immoa + Faerie + Immoa
+19,141,31,3,4,172,30,Faerie + Pixie + Faerie,167,40,Redbeak + Redbeak,170,30,Immoa + Faerie + Immoa
+19,142,63,3,4,176,40,Druid + Redbeak + Druid,174,40,Hexroot + Redbeak + Hexroot,175,20,Warrior + Warrior + Warrior + Druid
+19,144,26,3,6,173,30,Faerie + Faerie + Hexroot + Faerie + Faerie,171,40,Redbeak + Redbeak + Faerie,175,30,Warrior + Warrior + Warrior + Druid
+21,151,54,1,3,188,33,Maul + Maul,189,33,Darkhare + Darkhare,190,34,Kingfrog
+21,152,88,1,5,191,35,Burstgel + Burstgel,193,30,Burstgel + Maul,192,35,Silker + Silker
+21,153,93,1,5,193,40,Burstgel + Maul,194,30,Maul + Darkhare + Maul,196,30,Maul + Kingfrog
+21,154,103,1,3,189,30,Darkhare + Darkhare,188,40,Maul + Maul,192,30,Silker + Silker
+21,155,75,2,5,195,30,Burstgel + Darkhare + Burstgel,197,30,Burstgel + Burstgel + Burstgel,198,40,Darkhare + Kingfrog
+21,156,53,3,6,196,30,Maul + Kingfrog,198,30,Darkhare + Kingfrog,195,40,Burstgel + Darkhare + Burstgel
+22,157,33,3,6,201,40,Direwolf + Direwolf,200,20,Clawlord,199,40,Darkhare + Direwolf
+22,158,138,1,5,200,30,Clawlord,204,40,Silker + Direwolf,203,30,Silker + Darkhare + Silker
+22,159,25,3,5,202,30,Maul + Direwolf + Maul,199,30,Darkhare + Direwolf,203,40,Silker + Darkhare + Silker
+22,160,58,1,5,205,30,Direwolf + Darkhare + Direwolf,204,30,Silker + Direwolf,206,40,Burstgel + Clawlord + Burstgel
+22,161,38,2,5,208,30,Direwolf + Kingfrog + Direwolf,206,40,Burstgel + Clawlord + Burstgel,205,30,Direwolf + Darkhare + Direwolf
+22,162,99,1,9,207,30,Darkhare + Darkhare + Darkhare + Darkhare + Darkhare,209,30,Clawlord + Burstgel + Clawlord,208,40,Direwolf + Kingfrog + Direwolf
+23,163,54,2,5,210,40,Muskoid + Muskoid,217,30,Muskoid + Maul + Maul + Maul,211,30,Varaha
+23,164,112,1,4,211,40,Varaha,214,30,Silker + Muskoid + Muskoid + Silker,217,30,Muskoid + Maul + Maul + Maul
+23,165,82,1,5,214,30,Silker + Muskoid + Muskoid + Silker,212,30,Muskoid + Kingfrog + Muskoid,213,40,Hellbull
+23,166,76,2,5,215,40,Direwolf + Varaha + Direwolf,213,40,Hellbull,212,20,Muskoid + Kingfrog + Muskoid
+23,167,80,1,5,210,30,Muskoid + Muskoid,211,30,Varaha,214,40,Silker + Muskoid + Muskoid + Silker
+23,169,49,3,5,219,30,Varaha + Muskoid + Muskoid + Muskoid,215,40,Direwolf + Varaha + Direwolf,220,30,Muskoid + Hellbull + Muskoid
+23,170,50,3,5,218,40,Varaha + Hellbull + Varaha,219,30,Varaha + Muskoid + Muskoid + Muskoid,220,30,Muskoid + Hellbull + Muskoid
+24,171,88,2,5,221,40,Armoroll + Armoroll,222,20,Armoroll + Varaha,223,40,Kingapis + Kingapis
+24,172,77,2,5,222,30,Armoroll + Varaha,224,30,Muskoid + Kingapis + Muskoid,226,40,Kingyana + Kingyana
+24,173,75,1,6,228,30,Kingyana + Clawlord + Kingyana,230,30,Muskoid + Armoroll + Muskoid,225,40,Kingapis + Hellbull + Kingapis
+24,174,123,1,5,224,30,Muskoid + Kingapis + Muskoid,221,30,Armoroll + Armoroll,227,40,Armoroll + Kingyana
+24,175,20,2,5,224,30,Muskoid + Kingapis + Muskoid,231,30,Armoroll + Hellbull + Armoroll,228,40,Kingyana + Clawlord + Kingyana
+24,176,89,2,8,229,30,Kingyana + Varaha + Kingyana,230,30,Muskoid + Armoroll + Muskoid,231,40,Armoroll + Hellbull + Armoroll
+25,178,55,1,6,232,30,Kingyana + Maul + Maul + Kingyana,238,40,Burstgel + Burstgel + Burstgel + Burstgel + Burstgel,239,30,Armoroll + Kingfrog + Armoroll
+25,179,86,1,6,235,30,Hellbull + Armoroll + Armoroll + Armoroll,237,30,Kingyana + Clawlord + Kingyana,240,40,Direwolf + Direwolf + Direwolf + Direwolf
+25,180,74,1,6,233,40,Muskoid + Armoroll + Armoroll + Armoroll + Muskoid,241,40,Kingapis + Kingapis + Kingapis + Hellbull,242,20,Armoroll + Armoroll + Armoroll + Armoroll + Armoroll
+25,181,110,2,6,235,40,Hellbull + Armoroll + Armoroll + Armoroll,232,30,Kingyana + Maul + Maul + Kingyana,239,30,Armoroll + Kingfrog + Armoroll
+25,182,148,1,6,237,30,Kingyana + Clawlord + Kingyana,234,30,Muskoid + Kingapis + Kingapis + Kingapis + Muskoid,236,40,Kingapis + Armoroll + Kingapis + Armoroll + Kingapis
+25,183,59,3,8,241,30,Kingapis + Kingapis + Kingapis + Hellbull,237,30,Kingyana + Clawlord + Kingyana,242,40,Armoroll + Armoroll + Armoroll + Armoroll + Armoroll
+26,185,84,1,3,243,30,Ironcrab + Ironcrab,244,30,Monocyte + Monocyte,245,40,Hellfly + Hellfly + Hellfly
+26,186,48,3,5,247,30,Hellfly + Ironcrab + Hellfly,246,40,Rockwood,248,30,Ironcrab + Monocyte + Monocyte + Monocyte
+26,187,70,2,3,249,40,Hellfly + Monocyte + Monocyte + Hellfly,250,30,Rockwood + Hellfly,251,30,Monocyte + Monocyte + Rockwood
+26,188,144,1,8,249,30,Hellfly + Monocyte + Monocyte + Hellfly,246,30,Rockwood,251,40,Monocyte + Monocyte + Rockwood
+26,189,49,3,6,253,40,Ironcrab + Rockwood,249,20,Hellfly + Monocyte + Monocyte + Hellfly,252,40,Ironcrab + Hellfly + Ironcrab
+26,190,4,3,3,247,30,Hellfly + Ironcrab + Hellfly,251,40,Monocyte + Monocyte + Rockwood,252,30,Ironcrab + Hellfly + Ironcrab
+27,191,43,1,3,254,40,Largeant + Hellfly + Largeant,255,40,Blader + Ironcrab,256,20,Largeant + Blader
+27,192,131,1,5,256,30,Largeant + Blader,257,40,Monocyte + Largeant + Largeant + Monocyte,258,30,Blader + Hellfly + Hellfly + Blader
+27,193,34,2,4,260,40,Largeant + Rockwood + Largeant,259,30,Blader + Largeant + Blader + Largeant,261,30,Monocyte + Ironcrab + Ironcrab + Monocyte
+27,194,1,5,5,257,30,Monocyte + Largeant + Largeant + Monocyte,258,30,Blader + Hellfly + Hellfly + Blader,262,40,Largeant + Ironcrab + Largeant
+27,195,117,2,3,260,30,Largeant + Rockwood + Largeant,259,40,Blader + Largeant + Blader + Largeant,258,30,Blader + Hellfly + Hellfly + Blader
+27,196,81,2,8,263,30,Blader + Rockwood + Blader,261,30,Monocyte + Ironcrab + Ironcrab + Monocyte,262,40,Largeant + Ironcrab + Largeant
+27,197,3,5,5,260,30,Largeant + Rockwood + Largeant,258,30,Blader + Hellfly + Hellfly + Blader,259,40,Blader + Largeant + Blader + Largeant
+28,198,221,1,5,269,30,Hazefly + Largeant + Hazefly,266,30,Lucifird + Lucifird,267,40,Hazefly + Blader + Hazefly
+28,199,210,1,5,270,20,Blader + Rockwood + Blader,274,40,Lucifird + Ironcrab,268,40,Largeant + Lucifird + Largeant
+28,200,207,1,5,275,30,Lucifird + Rockwood,271,40,Monocyte + Monocyte + Monocyte + Monocyte + Monocyte,272,30,Lucifird + Lucifird + Blader
+28,201,115,2,5,274,30,Lucifird + Ironcrab,265,30,Hazefly + Hazefly + Hazefly + Rockwood,273,40,Hazefly + Lucifird + Hazefly
+29,205,124,4,4,276,30,Flamegel + Hellfly + Flamegel,277,30,Evilroot + Ironcrab,278,40,Evilroot + Flamegel + Evilroot
+29,206,138,2,5,280,30,Flamegel + Largeant + Largeant + Flamegel,281,30,Lucifird + Hazefly + Hazefly + Hazefly,279,40,Evilroot + Evilroot + Lucifird
+29,207,53,3,7,283,35,Blader + Evilroot + Evilroot + Blader,282,35,Flamegel + Flamegel + Rockwood,284,30,Hazefly + Hellfly + Hazefly + Hellfly
+29,219,13,2,4,278,45,Evilroot + Flamegel + Evilroot,283,45,Blader + Evilroot + Evilroot + Blader,308,10,Clover
+30,211,74,2,3,288,30,Red Cell + Monocyte + Red Cell + Monocyte + Red Cell,287,30,Hellfly + Metalion + Hellfly,289,40,Ironcrab + Metalion
+30,212,135,2,3,290,30,Evilroot + Evilroot + Evilroot + Rockwood,291,30,Ironcrab + Blader + Blader + Blader,292,40,Ironcrab + Lucifird
+30,213,60,1,7,288,30,Red Cell + Monocyte + Red Cell + Monocyte + Red Cell,293,40,Flamegel + Flamegel + Flamegel + Lucifird,294,30,Hazefly + Largeant + Largeant + Hazefly
+30,214,54,2,3,291,40,Ironcrab + Blader + Blader + Blader,295,30,Metalion + Evilroot + Evilroot + Evilroot,296,30,Red Cell + Red Cell + Metalion + Red Cell + Red Cell
+30,220,19,1,3,288,45,Red Cell + Monocyte + Red Cell + Monocyte + Red Cell,287,45,Hellfly + Metalion + Hellfly,308,10,Clover
