@@ -30,9 +30,11 @@ Go through every group; write "none" where the game has nothing, do not drop the
 | Resources and economy | Money and shop | 1,000 en to start; finds sell for 8 to 10 en at first **(verified)** | A | most goods sell for 40 percent of the price; 48 equipment pieces and Warp Wire deviate, mostly far lower (Knife 10 percent) **(data)** | data/equipment.csv | `17_shilleka`, `18_weapons`, `19_buy_scramasax`, `20_armor`, `48_sell` | shown |
 | Resources and economy | Stock from materials | sold materials make the shop offer new goods **(data)**; the first three finds added nothing, four Small Fang added the Dagger, which stays on sale after one is bought **(verified)** | - | materials per piece in the table | data/equipment.csv | none: nothing new after the first trip | described |
 | Resources and economy | Medicine | bought at Ceft Apothecary **(verified)** | A | Medica 20 en, 30 HP; Amrita 200, Axcela 500 en | data/items.csv | `22_medicine` | shown |
-| Conflict | Rounds | all members get a command, then both sides act; the faster act first **(verified)** order by AGI tested | A | - |  | `34_command`, `35_target`, `37_turn_two` | shown |
+| Conflict | Rounds | all members get a command, then both sides act in one order: action class, then speed from AGI and skill, then a shuffle **(verified)** | A, B back | 5 AGI = 1 step of speed | combat.md | `34_command`, `35_target`, `37_turn_two` | shown |
 | Conflict | Damage | ATK against DEF, times the target's percentage for the attack type **(data)**, ATK and DEF **(verified)** | - | Treerat takes 200 percent from fire **(data)** | data/enemies.csv | `36_fire_skill` | shown |
-| Conflict | Boost | a gauge per member that fills in fights **(verified)**; effect not tried | BOOST | - |  | `34_command` | open |
+| Conflict | Boost | a gauge per member that fills in fights; at 100 a switch on top of the command: double attack damage **(verified)**, skills 5 levels higher **(code)** | BOOST | attack +5, skill +7, Defend +3, being hit +2 | combat.md | `34_command` | described |
+| Conflict | Openings | preemptive: enemies lose round 1; blindside: the party does **(verified)** effect | - | 3 percent each, plus skills **(code)** | combat.md | none | described |
+| Conflict | Escape | an order of one member, several can try per round **(verified)** | ESCAPE | 30 percent + 2 per attempt, then a LUC roll **(code)** | combat.md | `34_command` | described |
 | Opponents | Random encounters | every square belongs to a zone with three groups and their chances; the gauge fills by the square's danger value **(data)** | - | 194 zones, 313 groups, 0 to 30 per floor listed | data/encounter_zones.csv | `32_gauge`, `33_fight_start` | shown |
 | Opponents | F.O.E.s | strong monsters walk the map in the open and join fights **(source)** | - | 312 placements **(data)** | data/foes.csv | none: beyond the first mission's area | described |
 | Items and equipment | Inventory | one bag for the party, 60 slots, no stacks, no storage; worn gear is outside it, spare gear, materials and event items (Map) are in it **(verified)** | Y, Items | 60 | RAM map in playbook.md | none | described |
@@ -120,5 +122,5 @@ The first trip as a new player meets it, played honestly with five members **(ve
 | `54_saved` | Save successful. |
 
 ## Open questions
-- Boost: effect and how fast it fills. Formula of damage, accuracy and the encounter gauge.
+- Combat (rules in combat.md): which fights have a fixed opening, how F.O.E.s walk up to a running fight. The encounter gauge.
 - What the condition of a third drop is; F.O.E. movement kinds.

@@ -42,6 +42,7 @@ Saving: one save, at the inn **(verified)**.
 | [interface.md](interface.md) | UI/UX lens: conventions, inventory of every screen, menu, prompt and element, screen flow |
 | [content.md](content.md) | content lens: a reasonable variety of environments, opponents, items, equipment, abilities, people |
 | [findings.md](findings.md) | quirks, exploits, likely bugs |
+| [combat.md](combat.md) | combat rules: participants, openings, orders, turn order, rows, boost, damage, escape |
 | [data/README.md](data/README.md) | all floors, encounters, F.O.E.s, enemies, items, equipment and gathering points as tables, with what was checked |
 | [maps/floors.txt](maps/floors.txt) | the 30 floors as text maps with stairs, boxes, zones; drawn maps `maps/bNNf.png` |
 

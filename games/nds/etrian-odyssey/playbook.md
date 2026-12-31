@@ -60,7 +60,7 @@ and make `title` / `start` checkpoints from them.
 | Lower screen | X | zoom in on the party / back to the full map | verified |
 | Lower screen | L / R | floor up / floor down (labels) | not tried |
 | Lower screen, zoomed | touch a tool, then squares | draw walls, erase walls, paint floors, erase paint; icons are dragged onto the map | paint verified, the rest source (the soldier's lesson) |
-| Battle | up / down, A; left / right for the target; Y | command, target; Y = INFO (label) | verified, INFO not tried |
+| Battle | up / down, A; left / right for the target; Y | command, target; B = member before; Y = the member's status | verified |
 | Shop, Sell list | Y | sell every copy of the marked item (asks first) | verified |
 | Name entry | stylus | keys on the lower screen; Enter at 128,173 (guild) or 78,173 (adventurer) | verified |
 | Menus | A / B | confirm / back; B on a place's top menu moves to Leave | verified |
@@ -124,6 +124,8 @@ none
 |---|---|---|---|
 | `021E8194` | 4 | money | search, poke |
 | `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
+| `021E819C` | 6 | formation: member numbers front row, back row, FF = empty | poke before a fight |
+| `020F0F10+4` | 4 | pointer to the running fight (`02234BDC` in the first fight; offsets below) | code, pokes |
 | `021E8198` | 1 | facing: 0 N, 1 E, 2 S, 3 W | search while turning |
 | `021E81A2` | 1 | current floor, 0 = B1F (copy at A3) | poke, warp |
 | `021E81A8`, `A9` | 1, 1 | x, y (`AA`, `AB` the square before) | search, poke |
@@ -131,6 +133,12 @@ none
 | `02213D80 + 16*(y*35+x)` | 16 | square of the loaded floor | compared with the cartridge file |
 | `0218F0F0 + 96*id` | 96 | enemy table, copied at the start of a fight | compared with the cartridge file |
 | about `0220C1C0` | | encounter zones of the loaded floor | compared with the cartridge file |
+
+The fight (offsets from the pointer): `+194` round (2 bytes, 0 = first), `+196` escape attempts, `+19C` opening (1 preemptive,
+2 blindside), `+1A0 + 2F8*n` 13 fighters: party first, enemies in the next free places. In a fighter: `+20 + 8*k` value and
+maximum of HP, TP, boost, STR, VIT, AGI, LUC, TEC; `+C0` condition (1 dead); `+288` tie number; `+290` order: actor, target,
+action, sort key (2 bytes: class in the top 3 bits, speed << 5, tie << 1). Sorted list of pointers to the orders: `+293C`,
+their number `+29A8`. With HP set to 1 a fight ends at once.
 
 File formats and every table on the cartridge: `tools/rom.py`, `tools/data.py`.
 

@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2026-12-31 - Etrian Odyssey (NDS): combat rules read from the program and tried in play
+- Owner's question on commands, turn order, initiative and participants. New `design/combat.md`: 1 to 5 members, openings,
+  order of actions, rows, Boost, damage, escape, end of a fight. Read from the program in memory; order list, both
+  openings, Boost, solo party, row change, EXP split and escape tried with pokes in the first fight. Fight structure
+  added to the playbook's RAM map. Not seen in play: F.O.E.s joining, fixed openings. No shots captured.
+
 ## 2026-12-31 - Etrian Odyssey (NDS): inventory rules checked in play
 - Owner's question on bag, limits and item actions. Bag found in RAM (60 ids at `021E81C0`), filled by pokes, then
   buying, selling, discarding, using, equipping, a chest and a won fight tried with it; results in the game's
