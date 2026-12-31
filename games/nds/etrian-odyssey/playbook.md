@@ -61,7 +61,7 @@ and make `title` / `start` checkpoints from them.
 | Lower screen | L / R | floor up / floor down (labels) | not tried |
 | Lower screen, zoomed | touch a tool, then squares | draw walls, erase walls, paint floors, erase paint; icons are dragged onto the map | paint verified, the rest source (the soldier's lesson) |
 | Battle | up / down, A; left / right for the target; Y | command, target; Y = INFO (label) | verified, INFO not tried |
-| Shop, Sell list | Y | sell all (label) | not tried |
+| Shop, Sell list | Y | sell every copy of the marked item (asks first) | verified |
 | Name entry | stylus | keys on the lower screen; Enter at 128,173 (guild) or 78,173 (adventurer) | verified |
 | Menus | A / B | confirm / back; B on a place's top menu moves to Leave | verified |
 
@@ -123,6 +123,7 @@ none
 | Address | Size | Meaning | How found |
 |---|---|---|---|
 | `021E8194` | 4 | money | search, poke |
+| `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
 | `021E8198` | 1 | facing: 0 N, 1 E, 2 S, 3 W | search while turning |
 | `021E81A2` | 1 | current floor, 0 = B1F (copy at A3) | poke, warp |
 | `021E81A8`, `A9` | 1, 1 | x, y (`AA`, `AB` the square before) | search, poke |

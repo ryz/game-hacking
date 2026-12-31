@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2026-12-31 - Etrian Odyssey (NDS): inventory rules checked in play
+- Owner's question on bag, limits and item actions. Bag found in RAM (60 ids at `021E81C0`), filled by pokes, then
+  buying, selling, discarding, using, equipping, a chest and a won fight tried with it; results in the game's
+  `design/systems.md`, `interface.md`, `playbook.md`. Corrected: Y in the Sell list sells one kind of item, not
+  everything; the resale price is not always 40 percent. No shots captured; gathering with a full bag not tried.
+
 ## 2026-12-29 - Etrian Odyssey (NDS): scouted, set start, all floor, encounter, item and enemy data exported
 - Owner: scout the game, capture the start set, export all floor, encounter, item and enemy data.
 - Export (`games/nds/etrian-odyssey/tools/`, `design/data/`, `design/maps/`): 30 floors, 313 formations, 194 encounter

@@ -40,7 +40,7 @@ One row per screen, menu, prompt, dialog, message type and permanent on-screen e
 | Custom | screen | Y, Custom | spend points | skills with level, effect of the next level | up, down, A | asks before a point is spent; says what was unlocked | `13_custom`, `14_learn_atk_up`, `15_learn_fire` | a refusal names the missing skills |
 | Plaza | menu | town | travel | seven places, a small picture of the chosen one, help line | up, down, A |  | `16_plaza`, `47_plaza_return` |  |
 | Buy list | list | shop, apothecary | buy | price, icon, letters of the classes that can use it, effect | A | asks with the price; goods out of reach are grey | `18_weapons`, `19_buy_scramasax`, `20_armor`, `22_medicine` | does not compare with what is worn |
-| Sell list | list | shop | sell | one line per piece with its price | A, Y | the Map cannot be sold | `48_sell` | equal items are not stacked: eight Medica are eight lines |
+| Sell list | list | shop | sell | one line per piece with its price | A, Y | Y sells every copy of the marked item, not the whole bag; the Map and keys (price 0) are grey | `48_sell` | equal items are not stacked: eight Medica are eight lines |
 | Equip | screen | Y, Equip | change gear | statistics with an arrow for the change, four places, owned pieces | A |  | `21_equip` | here the comparison is shown |
 | Mission list | list | Radha Hall | accept | title, text, YES / NO | A | accepted ones turn grey | `24_mission_accept`, `25_map_obtained` |  |
 | Forest Entrance | menu | plaza | enter | Labyrinth, Geomagnetic Field, Return to town | A |  | `26_forest_entrance` |  |
