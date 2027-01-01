@@ -11,7 +11,6 @@ Checked 2026-12-31 on the first fight of B1F.
 | Random fights | 1 to 5 enemies: 31, 97, 123, 45 and 17 of the 313 formations have 1, 2, 3, 4 and 5 **(data)** |
 | Upper limit | 13 fighters in all, 8 enemies on screen; enemies that arrive during a fight also need room: the widths together may not pass the 256 pixels of the screen **(code)** |
 | Arrivals | F.O.E.s that reach the fight join after a round, up to 6 at once; some enemies call others **(code)** |
-| EXP | the sum is divided by the members still standing at the end: the first fight gives 24, 4 each for five, all 24 for one **(verified)** |
 
 ## Opening
 Checked once, before the first round, in this order **(code)**:
@@ -84,3 +83,27 @@ So new parties practically always get away, later ones have 30 percent per membe
 
 ## End
 Victory or defeat when a whole side is dead or petrified **(code)**. Defeat: Game Over, back to the title **(verified)**.
+
+## Rewards
+Only a won fight pays. Escaping gives nothing, not even for enemies already killed **(verified)**. No fight pays money
+**(verified)** for the first fight, **(code)** for the rest: income comes from selling finds and from rewards in town.
+
+**EXP**
+- Sum of all kills x the skill Divinity (110 to 130 percent, several owners multiply), divided by the members alive at the end,
+  rounded down, at least 1 **(code)**. The first fight gives 24: 4 each for five, 6 each for four with one dead, 24 for one
+  **(verified)**. Dead members get 0; petrified ones get their share **(code)**. Members left in town get nothing.
+- No correction for level differences **(code)**. Level 70 and 999,999 EXP are the limits; several levels in one fight are possible.
+- A level gives 1 skill point.
+
+**Finds**
+- Each enemy leaves at most one item; at most 8 items per fight, kills are counted up to 30 **(code)**.
+- The slots are rolled from the last to the first and the first hit ends it: conditional drop, drop 2 (rarer), drop 1. So
+  drop 1 is really lower than its number: a Treerat gives Soft Hide in 25 percent, Small Fang in 45 percent of the rest =
+  34, nothing in 41. With both set to 100 percent only Soft Hide came **(verified)**.
+- Chance = listed percent x LUC factor x Scavenge (110 to 130 percent, several owners multiply). LUC factor = (party LUC
+  sum + 2000) / (party level sum / 5 + 2000): 50 LUC each is about +10 percent, relative. Dead members count **(code)**.
+- Conditional drops (23 enemies, 14 of them about the damage type of the killing blow): see
+  `drop3_condition` in `data/enemies.csv`. Kinds: killed by or not by a damage type, killed within a number of rounds,
+  killed by instant death, head, arms and legs all bound at death. Two of them tried, round 1 met and physical kill
+  refused **(verified)**.
+- If the bag is full, the player picks what to leave (systems.md, Full bag).

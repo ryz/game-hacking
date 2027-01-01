@@ -41,7 +41,7 @@ Go through every group; write "none" where the game has nothing, do not drop the
 | Items and equipment | Full bag | buying refused; a treasure box stays shut and can be opened later; Unequip is grey, swapping gear works; after a fight the player picks what to discard from bag plus loot **(verified)**; a gathered find is announced with "your stock is full" **(data)** | - | - | - | none | described |
 | Items and equipment | Use and discard | Medica works in town, Labyrinth and fights, and is spent even at full HP; Ward Chime and Warp Wire only in the Labyrinth; discard asks first; Map and Clear Key can be neither discarded nor sold **(verified)** | Y, Items | - | data/items.csv | none | described |
 | Items and equipment | Equipment | one weapon and three pieces of armour or accessories; classes limit weapons **(verified)** | Y, Equip | 244 pieces **(data)** | data/equipment.csv | `21_equip` | shown |
-| Items and equipment | Drops | monsters leave up to three kinds of material, one of them under a condition **(data)** | - | 45 and 25 percent for the Treerat | data/enemies.csv | `38_result` | shown |
+| Items and equipment | Drops | one item per monster at most, out of up to three kinds, one of them under a condition; no money from fights **(verified)** | - | Treerat: 25 percent Soft Hide, else 45 Small Fang | combat.md, data/enemies.csv | `38_result` | shown |
 | Abilities and magic | Skills | cost TP, in fights or from the menu **(verified)** | SKILLS; Y, Skills | Cure and Fire 4 TP each at level 2 |  | `36_fire_skill`, `40_cure` | shown |
 | World and navigation | Town | one plaza, seven places **(verified)** | A | - | content.md | `16_plaza`, `26_forest_entrance`, `47_plaza_return` | shown |
 | World and navigation | The Labyrinth | 30 floors of 35 x 30 squares, 6 strata **(data)** | - | tile kinds in the map legend | maps/floors.txt | `27_first_stratum`, `28_floor_name`, `29_first_control` | shown |
@@ -123,4 +123,4 @@ The first trip as a new player meets it, played honestly with five members **(ve
 
 ## Open questions
 - Combat (rules in combat.md): which fights have a fixed opening, how F.O.E.s walk up to a running fight. The encounter gauge.
-- What the condition of a third drop is; F.O.E. movement kinds.
+- F.O.E. movement kinds.

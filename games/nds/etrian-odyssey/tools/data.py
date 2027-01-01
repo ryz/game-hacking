@@ -71,6 +71,25 @@ u16 = lambda b, o, n=None: struct.unpack_from("<H", b, o)[0] if n is None else s
 u32 = lambda b, o, n=None: struct.unpack_from("<I", b, o)[0] if n is None else struct.unpack_from("<%dI" % n, b, o)
 
 
+def drop_condition(c):
+    """Condition of the third drop (program at 020724D8, table at 020C2374): the killing blow or the state at death."""
+    how = ["slash", "bash", "stab", "slash, bash or stab", "fire", "ice", "volt"]
+    if c == 255:
+        return ""
+    if c < 7:
+        return "killed by " + how[c]
+    if c < 14:
+        return "not killed by " + how[c - 7]
+    if c < 20:
+        return ["poisoned", "killed by instant death", "head bound", "arms bound", "legs bound",
+                "head, arms and legs bound"][c - 14]
+    if 0x41 <= c <= 0x80:
+        return "killed by round %d" % (c - 0x40)
+    if c > 0x80:
+        return "killed by its own round %d" % (c - 0x80)
+    return c
+
+
 class Data:
     def __init__(self):
         self.rom = r = Rom()
@@ -124,7 +143,7 @@ class Data:
                 d = u16(b, 40 + 2 * k)
                 row["drop%d" % (k + 1)] = self.iname(d) if d else ""
                 row["drop%d_pct" % (k + 1)] = b[46 + k] if d else ""
-            row["drop3_condition"] = "" if b[49] == 255 or not u16(b, 44) else b[49]
+            row["drop3_condition"] = drop_condition(b[49]) if u16(b, 44) else ""
             row["floors"] = floors(where.get(i, ()))
             row["foe_floors"] = floors(foes.get(i, ()))
             yield row

@@ -67,5 +67,5 @@
   },
   "edition": "Nintendo DS (USA)",
   "work": "scouted and captured 2026-12-29: set start (54, power-on to the first save, honest); all 30 floors, encounters, F.O.E.s, items, equipment and enemies exported from the cartridge (design/data, design/maps); stairs warp to any square; first save",
-  "open": "no main set yet (strata, special squares, F.O.E.s, bosses, skills, quests); first mission not finished; raw codes in the data (two stats, third drop condition, F.O.E. movement, event scripts)"
+  "open": "no main set yet (strata, special squares, F.O.E.s, bosses, skills, quests); first mission not finished; raw codes in the data (two stats, F.O.E. movement, event scripts)"
 }

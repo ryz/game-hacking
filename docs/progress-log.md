@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2027-01-01 - Etrian Odyssey (NDS): fight rewards, third drop decoded
+- Owner's question on EXP, finds and money. `design/combat.md` "Rewards": EXP split, drop roll, no money, nothing after
+  an escape; read from the program and tried in the first fight with pokes. `data.py` writes the third drop's condition
+  as text, `enemies.csv` exported again (only that column changed).
+
 ## 2026-12-31 - Etrian Odyssey (NDS): combat rules read from the program and tried in play
 - Owner's question on commands, turn order, initiative and participants. New `design/combat.md`: 1 to 5 members, openings,
   order of actions, rows, Boost, damage, escape, end of a fight. Read from the program in memory; order list, both

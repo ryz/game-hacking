@@ -11,7 +11,7 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 11,Maul,normal,51,47,572,223,107,41,46,36,1320,stab,90,100,100,100,100,50,150,100,100,100,100,50,Space Nail,32,,,,,,B16F-B17F B21F-B23F B25F,
 12,Sloth,normal,17,22,212,84,44,23,26,20,420,slash,90,100,100,100,50,200,100,100,100,100,100,100,Bent Claw,40,,,,,,B1F B4F-B7F B9F,
 14,Armoth,F.O.E.,103,27,1200,119,57,50,50,33,2040,bash,90,75,75,75,100,100,100,1,15,25,25,25,Great Tusk,80,,,,,,,B3F B8F-B10F
-15,Treetusk,F.O.E.,108,54,5500,339,122,87,87,58,12240,bash,90,75,75,75,100,100,100,1,15,25,25,25,Curse Tusk,40,,,Hex Marrow,30,10,,B25F
+15,Treetusk,F.O.E.,108,54,5500,339,122,87,87,58,12240,bash,90,75,75,75,100,100,100,1,15,25,25,25,Curse Tusk,40,,,Hex Marrow,30,"not killed by slash, bash or stab",,B25F
 16,Fender,normal,7,10,55,36,23,13,15,12,65,bash,90,100,100,100,100,100,200,100,100,100,100,100,Soft Hide,40,Horn,20,,,,B2F B4F-B5F,
 17,Goldeer,normal,38,35,419,167,88,36,40,31,1052,stab,90,100,100,100,50,50,150,100,100,100,100,100,Shiny Horn,25,Musk,10,,,,B15F-B17F,
 18,Warbull,normal,11,16,140,52,33,18,20,16,120,stab,90,100,100,100,150,150,150,200,200,100,100,100,Gum Hide,37,Metal Horn,20,,,,B5F,B11F
@@ -29,7 +29,7 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 30,Hexfrog,normal,29,31,222,89,64,33,33,54,825,bash,90,100,150,100,100,100,150,1,100,100,100,100,Gum Throat,38,Glass Eye,20,,,,B8F-B9F B12F-B14F,
 31,Kingfrog,normal,55,52,429,195,118,51,51,84,1456,bash,90,100,150,100,100,100,150,100,100,100,100,100,Rex Throat,35,,,,,,B17F B21F-B23F B25F,
 32,Shelltor,F.O.E.,105,37,2000,183,84,63,63,42,2550,bash,90,50,50,50,100,125,100,1,15,25,25,25,100 Shell,40,,,,,,,B11F
-33,Shellord,F.O.E.,97,69,7500,402,160,94,101,67,9000,bash,90,50,50,50,0,125,50,1,15,25,25,25,1000 Shell,20,,,Old Shell,30,8,,B26F-B27F B29F
+33,Shellord,F.O.E.,97,69,7500,402,160,94,101,67,9000,bash,90,50,50,50,0,125,50,1,15,25,25,25,1000 Shell,20,,,Old Shell,30,not killed by bash,,B26F-B27F B29F
 34,Clawbug,normal,4,4,45,25,16,9,10,8,34,stab,90,50,50,50,250,250,250,100,100,100,100,100,Hard Shell,55,,,,,,B1F B3F-B4F,
 35,Clawfly,normal,10,14,65,45,29,16,18,14,98,stab,90,50,50,50,0,300,300,100,100,100,100,100,Hard Shell,55,Thorn,25,,,,B4F-B5F,
 36,Clawlord,normal,57,53,618,289,120,46,52,40,1756,stab,90,50,50,50,200,200,150,100,100,100,100,100,Gold Shell,30,Blue Blood,16,,,,B17F B22F B24F-B25F,
@@ -39,10 +39,10 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 40,Kingapis,normal,56,52,594,216,118,56,56,56,1526,stab,90,100,100,100,100,100,150,100,0,100,100,100,Angel Wing,23,Life Honey,10,,,,B24F-B25F,B10F
 41,Madworm,normal,25,29,240,116,58,28,31,24,705,bash,90,150,50,150,150,100,100,100,100,100,100,100,Elastic,33,,,,,,B11F-B13F,
 42,Meltworm,normal,31,34,329,145,70,32,36,28,879,bash,90,150,50,150,150,100,100,100,100,100,100,100,Elastic,35,Shiny Goo,23,,,,B7F B11F B13F B15F,
-43,Woodfly,normal,2,2,19,11,14,9,9,7,12,slash,90,100,100,100,100,100,200,100,100,100,100,100,Bug Wing,30,Tiny Petal,15,Insect Eye,70,10,B1F-B2F,
-44,Venomfly,normal,5,6,41,22,18,13,13,13,39,bash,90,100,100,100,100,100,150,100,0,100,100,100,Bug Wing,29,Tiny Petal,15,Insect Eye,70,10,B2F-B4F,
-45,Hazefly,normal,64,64,773,245,141,65,65,65,2205,bash,90,100,100,100,100,100,150,100,100,100,100,100,Bug Scale,15,Gem Scale,5,Cold Scale,70,5,B28F-B30F,
-46,Hellfly,normal,65,65,794,250,143,65,65,65,2316,stab,90,100,100,100,100,100,150,100,100,100,100,100,Bug Scale,15,Hell Wing,5,Cold Scale,70,5,B26F-B27F B29F-B30F,
+43,Woodfly,normal,2,2,19,11,14,9,9,7,12,slash,90,100,100,100,100,100,200,100,100,100,100,100,Bug Wing,30,Tiny Petal,15,Insect Eye,70,"not killed by slash, bash or stab",B1F-B2F,
+44,Venomfly,normal,5,6,41,22,18,13,13,13,39,bash,90,100,100,100,100,100,150,100,0,100,100,100,Bug Wing,29,Tiny Petal,15,Insect Eye,70,"not killed by slash, bash or stab",B2F-B4F,
+45,Hazefly,normal,64,64,773,245,141,65,65,65,2205,bash,90,100,100,100,100,100,150,100,100,100,100,100,Bug Scale,15,Gem Scale,5,Cold Scale,70,killed by ice,B28F-B30F,
+46,Hellfly,normal,65,65,794,250,143,65,65,65,2316,stab,90,100,100,100,100,100,150,100,100,100,100,100,Bug Scale,15,Hell Wing,5,Cold Scale,70,killed by ice,B26F-B27F B29F-B30F,
 47,Spider,normal,15,20,88,56,41,26,26,26,311,bash,90,100,100,100,150,100,150,100,0,100,100,100,Sticky Web,35,,,,,,B1F B3F B5F-B6F B8F-B9F,B5F
 48,Silker,normal,58,53,429,200,120,52,52,86,1675,bash,90,100,100,100,150,100,150,100,0,100,100,100,Gum Thread,28,,,,,,B16F-B17F B21F-B23F,
 49,Scorpion,normal,22,25,122,63,52,28,28,47,500,stab,90,100,100,100,100,100,200,100,0,100,100,100,Iron Shell,45,Stinger,10,,,,B3F B8F-B10F,
@@ -57,8 +57,8 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 58,Petaloid,normal,18,22,135,64,44,28,28,28,344,bash,90,100,100,100,150,100,100,50,0,100,100,100,Scent Wood,25,Gum Vine,15,,,,B3F B8F-B10F,B6F
 59,Eviloid,normal,19,23,142,66,46,29,29,29,345,stab,90,100,100,100,150,100,100,50,0,100,100,100,Scent Wood,23,Thick Leaf,15,,,,B9F-B10F,
 60,Muskoid,normal,54,51,555,210,116,55,55,55,1245,bash,90,100,100,100,150,100,100,50,0,100,100,100,Death Stem,14,,,,,,B23F-B25F,
-61,Firebird,normal,20,23,135,66,44,58,58,29,420,stab,90,100,100,125,10,125,50,100,100,100,100,100,Feather,45,Tailbone,20,Carminite,100,4,B3F B8F-B10F,
-62,Songbird,F.O.E.,96,68,5500,387,134,101,101,67,4500,stab,90,100,100,125,75,125,100,10,25,25,25,25,Red Ore,60,,,Gem Plume,30,11,,B26F-B27F B30F
+61,Firebird,normal,20,23,135,66,44,58,58,29,420,stab,90,100,100,125,10,125,50,100,100,100,100,100,Feather,45,Tailbone,20,Carminite,100,killed by fire,B3F B8F-B10F,
+62,Songbird,F.O.E.,96,68,5500,387,134,101,101,67,4500,stab,90,100,100,125,75,125,100,10,25,25,25,25,Red Ore,60,,,Gem Plume,30,not killed by fire,,B26F-B27F B30F
 63,Glowbird,normal,24,26,142,75,52,64,64,32,621,stab,90,100,100,150,100,150,100,100,100,100,100,100,Feather,23,Bird Talon,14,,,,B9F-B10F,
 64,Redbeak,normal,48,45,389,159,97,98,98,49,1324,stab,90,100,100,150,0,150,150,100,100,100,0,0,Red Plume,35,Red Beak,20,,,,B19F,
 65,Lucifird,normal,73,70,858,268,130,136,136,68,3426,stab,90,50,50,150,75,75,75,100,100,100,100,100,Odd Fruit,16,,,,,,B28F-B30F,
@@ -69,8 +69,8 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 70,Sworder,normal,35,37,301,122,84,42,42,42,889,stab,90,50,100,100,100,50,150,100,100,100,100,100,Fish Scale,45,Fish Fin,25,,,,B7F-B10F B14F,
 71,Blader,normal,66,65,794,250,143,65,65,65,2432,stab,90,50,100,100,100,50,150,100,100,100,100,100,Azure Ore,16,,,,,,B27F-B30F,
 72,Cutcrab,normal,34,36,301,119,76,41,41,41,901,slash,90,50,50,50,100,100,150,150,100,100,100,100,Carapace,45,Crab Leg,22,,,,B7F-B9F B14F-B15F,
-73,Ironcrab,normal,74,70,1030,349,136,55,62,48,3598,slash,90,0,0,0,0,0,150,100,100,100,100,100,,,,,Holed Limb,70,2,B26F-B30F,
-74,Dinolich,F.O.E.,109,55,6200,344,124,89,89,59,3200,slash,90,100,100,100,125,100,50,1,15,25,25,25,Sternum,70,,,Sword Rib,30,9,,B17F B21F-B22F B24F
+73,Ironcrab,normal,74,70,1030,349,136,55,62,48,3598,slash,90,0,0,0,0,0,150,100,100,100,100,100,,,,,Holed Limb,70,killed by stab,B26F-B30F,
+74,Dinolich,F.O.E.,109,55,6200,344,124,89,89,59,3200,slash,90,100,100,100,125,100,50,1,15,25,25,25,Sternum,70,,,Sword Rib,30,not killed by stab,,B17F B21F-B22F B24F
 75,Teralich,F.O.E.,110,69,7500,405,134,101,101,67,8000,slash,90,75,75,75,125,100,50,1,15,25,25,25,Ruby Skull,20,Ruby Bone,20,,,,,B15F B26F B30F
 76,Soldier,normal,39,39,400,167,88,36,40,31,912,slash,90,100,150,50,150,50,50,50,50,50,50,50,Hard Shard,18,Ink Stick,6,,,,B18F,
 77,Warrior,normal,45,44,467,190,100,39,44,34,1204,slash,90,100,150,50,150,50,50,50,50,50,50,50,Hard Shard,25,Steel Chip,20,,,,B18F-B19F,
@@ -78,28 +78,28 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 79,Druid,normal,46,44,351,132,100,44,44,72,1197,bash,90,100,150,50,150,50,50,50,50,50,50,50,Sand Cloth,33,Sand Twig,17,,,,B18F-B19F,
 80,Pixie,normal,43,43,333,126,96,43,43,71,1160,stab,90,100,100,100,0,0,0,1,0,0,0,0,Fairy Wing,38,Fairy Sap,16,,,,B18F-B19F,
 81,Faerie,normal,47,44,351,132,100,44,44,72,1278,slash,90,100,100,100,0,0,0,1,0,0,0,0,Fairy Wing,30,Fairy Sap,15,,,,B19F,
-82,Ogre,F.O.E.,106,46,5000,252,110,75,75,40,6630,slash,90,50,50,50,125,125,125,1,15,25,25,25,Evil Shell,55,,,Evil Scale,100,66,,B20F
-83,Hunter,F.O.E.,107,46,4600,239,104,85,75,65,7650,stab,90,100,100,100,50,50,50,1,15,25,25,25,Evil Plume,60,,,Evil Crest,100,66,,B20F
-84,Stalker,F.O.E.,102,18,600,72,38,36,36,24,600,slash,90,50,100,50,125,100,100,1,15,25,25,25,Scythe,90,,,Harvester,100,65,,B3F
-85,Mantis,normal,41,39,400,167,88,36,40,31,1024,slash,90,50,100,50,150,100,100,25,25,25,25,25,Broken Eye,30,Nyx Scythe,18,Silver Eye,40,65,B15F-B18F,
+82,Ogre,F.O.E.,106,46,5000,252,110,75,75,40,6630,slash,90,50,50,50,125,125,125,1,15,25,25,25,Evil Shell,55,,,Evil Scale,100,killed by round 2,,B20F
+83,Hunter,F.O.E.,107,46,4600,239,104,85,75,65,7650,stab,90,100,100,100,50,50,50,1,15,25,25,25,Evil Plume,60,,,Evil Crest,100,killed by round 2,,B20F
+84,Stalker,F.O.E.,102,18,600,72,38,36,36,24,600,slash,90,50,100,50,125,100,100,1,15,25,25,25,Scythe,90,,,Harvester,100,killed by round 1,,B3F
+85,Mantis,normal,41,39,400,167,88,36,40,31,1024,slash,90,50,100,50,150,100,100,25,25,25,25,25,Broken Eye,30,Nyx Scythe,18,Silver Eye,40,killed by round 1,B15F-B18F,
 86,Moa,F.O.E.,85,25,900,90,52,47,47,31,729,stab,90,100,100,100,100,100,100,10,25,25,25,25,Bird Limb,45,,,,,,,B6F B9F-B10F
 87,Immoa,normal,49,42,429,177,93,37,42,33,1197,bash,90,100,100,100,100,100,100,10,100,25,25,25,Tendon,30,,,,,,B15F B17F-B19F,
-88,Mandrake,normal,8,10,51,27,23,16,16,16,59,stab,90,100,100,100,150,50,50,1,50,100,100,50,Hardwood,33,Vine,20,Charcoal,70,4,B3F-B5F,
+88,Mandrake,normal,8,10,51,27,23,16,16,16,59,stab,90,100,100,100,150,50,50,1,50,100,100,50,Hardwood,33,Vine,20,Charcoal,70,killed by fire,B3F-B5F,
 89,Hexroot,normal,44,43,369,140,96,47,47,47,898,stab,90,100,100,100,150,50,50,1,50,100,100,100,Dried Vine,25,Pure Root,12,,,,B15F B17F-B19F,
 90,Evilroot,normal,70,67,811,255,132,66,66,66,2958,bash,90,100,100,100,150,50,50,1,50,100,100,100,Black Root,5,,,,,,B29F-B30F,
-100,Wyvern,boss,122,40,8000,260,107,88,44,88,0,bash,95,75,75,75,50,75,0,0,5,10,10,10,Tough Wing,40,,,Tough Fang,100,67,,B8F B10F
+100,Wyvern,boss,122,40,8000,260,107,88,44,88,0,bash,95,75,75,75,50,75,0,0,5,10,10,10,Tough Wing,40,,,Tough Fang,100,killed by round 3,,B8F B10F
 101,Cernunos,boss,114,28,2750,170,69,68,34,68,8000,bash,95,100,100,100,50,100,150,0,5,65,65,65,Sharp Horn,100,,,Royal Mane,10,,,B10F
 102,Royalant,boss,115,32,5500,204,80,74,37,74,12000,bash,95,100,100,100,100,100,100,0,5,65,65,65,Death Claw,85,,,Ant's Jaw,10,,,B12F
-103,Cotrangl,boss,116,38,7000,250,104,86,43,86,18000,bash,95,100,100,100,125,0,75,0,5,65,65,65,Huge Fin,100,,,Ice Spine,30,11,,B15F
+103,Cotrangl,boss,116,38,7000,250,104,86,43,86,18000,bash,95,100,100,100,125,0,75,0,5,65,65,65,Huge Fin,100,,,Ice Spine,30,not killed by fire,,B15F
 104,Iwaopeln,boss,117,46,9000,330,125,100,50,100,25000,bash,95,100,100,100,50,125,50,0,5,65,65,65,Steel Claw,75,,,Gold Plume,10,,,B20F
 105,Etreant,boss,120,56,18000,470,160,115,65,130,30000,bash,95,90,90,90,100,100,100,0,3,50,50,50,Shroud,100,,,,,,,B25F
 106,Wyrm,boss,125,70,35000,530,164,136,68,140,0,bash,95,75,75,75,0,150,75,0,1,10,10,10,Fire Fang,65,,,Fire Scale,5,,,B8F
 107,Drake,boss,126,70,35000,540,164,142,68,136,0,bash,95,75,75,75,150,0,75,0,1,10,10,10,Frost Bone,65,,,Ice Scale,5,,,B15F
-108,Alraune,boss,124,55,16000,470,160,120,59,125,0,bash,95,100,100,100,125,0,0,0,5,10,10,10,Royal Vine,80,,,Velvet,30,11,,B7F
+108,Alraune,boss,124,55,16000,470,160,120,59,125,0,bash,95,100,100,100,125,0,0,0,5,10,10,10,Royal Vine,80,,,Velvet,30,not killed by fire,,B7F
 109,Primevil,boss,128,70,90000,585,170,160,80,160,0,bash,95,150,150,150,150,150,150,0,0,0,0,0,Demon Core,100,,,,,,,B30F
 110,Dragon,boss,127,70,35000,550,164,120,68,121,0,bash,95,100,100,100,75,75,0,0,1,25,25,25,Barbel,40,,,Volt Scale,10,,,B25F
-111,Manticor,boss,123,45,8500,333,123,98,49,98,0,bash,95,100,100,100,50,50,50,0,5,50,50,50,Toxic Hand,55,,,Beast Eye,30,71,,B17F
-112,Golem,boss,121,30,7000,200,120,30,30,30,0,bash,95,50,50,50,125,125,125,10,5,25,25,25,Golem Rock,40,,,Statue Arm,100,15,,B3F
+111,Manticor,boss,123,45,8500,333,123,98,49,98,0,bash,95,100,100,100,50,50,50,0,5,50,50,50,Toxic Hand,55,,,Beast Eye,30,killed by round 7,,B17F
+112,Golem,boss,121,30,7000,200,120,30,30,30,0,bash,95,50,50,50,125,125,125,10,5,25,25,25,Golem Rock,40,,,Statue Arm,100,killed by instant death,,B3F
 113,Ren,boss,118,47,7000,360,110,102,51,102,13000,bash,95,75,75,75,150,0,100,3,5,25,25,25,,,,,,,,,
 114,Tlachtga,boss,119,47,5000,210,105,102,51,141,13000,bash,95,125,125,125,50,50,50,3,5,25,25,25,Hex Chain,100,,,,,,,
 120,Fireater,F.O.E.,75,26,864,113,54,48,48,32,700,bash,90,100,100,150,10,150,50,100,100,100,100,100,,,,,,,,,
@@ -119,8 +119,8 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 153,Varaha,normal,59,54,555,226,122,58,58,58,1849,bash,90,100,100,100,100,100,100,100,100,100,100,100,Gold Fur,30,Gold Tusk,10,,,,B23F-B24F,
 154,Woodbat,normal,30,33,274,107,68,38,38,38,898,stab,90,100,100,100,110,110,110,100,100,100,100,100,Bat Wing,25,,,,,,B8F-B11F B13F-B14F,
 155,Vampbat,normal,33,35,301,116,72,40,40,40,887,bash,90,100,100,100,150,100,100,100,100,100,100,100,Bat Wing,38,Blood Fang,20,,,,B7F-B10F B14F,
-156,Cruella,F.O.E.,92,43,2300,210,96,71,71,47,4000,bash,90,75,75,75,100,100,100,5,25,100,100,100,Oleander,80,Red String,50,Rose Whip,100,19,,B18F-B20F
-157,Diabolix,F.O.E.,93,43,3200,210,96,71,71,47,4000,bash,90,100,100,100,100,100,100,5,25,100,100,100,Oleander,80,Red Thread,60,Wine Whip,100,19,,B18F-B20F
+156,Cruella,F.O.E.,92,43,2300,210,96,71,71,47,4000,bash,90,75,75,75,100,100,100,5,25,100,100,100,Oleander,80,Red String,50,Rose Whip,100,"head, arms and legs bound",,B18F-B20F
+157,Diabolix,F.O.E.,93,43,3200,210,96,71,71,47,4000,bash,90,100,100,100,100,100,100,5,25,100,100,100,Oleander,80,Red Thread,60,Wine Whip,100,"head, arms and legs bound",,B18F-B20F
 158,Sprout,normal,129,1,2000,20,20,20,20,20,0,bash,90,300,300,300,300,300,300,100,100,100,100,100,S Leaf,100,,,,,,B10F,
 159,Bud,normal,130,1,4000,20,20,20,20,20,0,bash,90,300,300,300,300,300,300,100,100,100,100,100,M Leaf,100,,,,,,,B18F
 160,Clover,normal,131,1,8000,20,20,20,20,20,0,bash,90,300,300,300,300,300,300,100,100,100,100,100,L Leaf,100,,,,,,B29F-B30F,B1F
@@ -134,7 +134,7 @@ id,name,kind,codex,level,hp,atk,def,agi,stat4,stat5,exp,attack_type,accuracy,dmg
 168,Bloodant,F.O.E.,88,29,800,134,58,51,51,34,650,slash,90,75,75,75,50,125,100,5,25,50,50,50,Steel Bone,60,,,,,,,B11F-B12F
 169,Servant,F.O.E.,89,30,1300,140,61,53,53,35,1320,bash,90,75,75,75,50,125,100,5,25,50,50,50,Bone Shard,50,Ant Honey,40,,,,,B12F
 170,Killclaw,F.O.E.,90,36,1900,179,76,62,62,41,1200,slash,90,50,50,50,125,125,125,5,25,50,50,50,Red Blade,80,,,,,,,B8F B13F-B14F
-172,Macabre,F.O.E.,98,69,5000,393,134,101,101,67,5500,stab,90,50,50,100,75,75,75,10,25,25,25,25,Odd Fruit,90,,,Ebon Plume,30,9,,B28F
+172,Macabre,F.O.E.,98,69,5000,393,134,101,101,67,5500,stab,90,50,50,100,75,75,75,10,25,25,25,25,Odd Fruit,90,,,Ebon Plume,30,not killed by stab,,B28F
 173,Dragoid,F.O.E.,101,70,8500,402,136,102,102,68,7000,bash,90,100,100,125,100,100,0,10,1,1,1,1,Volt Core,40,Volt Skin,15,,,,,B30F
 174,Wyrmoid,F.O.E.,99,70,8500,402,136,102,102,68,7000,bash,90,100,100,100,0,125,100,10,1,1,1,1,Volt Core,40,Flame Skin,15,,,,,B30F
 175,Drakoid,F.O.E.,100,70,8500,402,136,102,102,68,7000,bash,90,100,100,100,125,0,100,10,1,1,1,1,Volt Core,40,Frost Skin,15,,,,,B30F

@@ -23,8 +23,8 @@ Coordinates: x 0-34 to the east, y 0-29 to the south, as the game stores them.
 ## What the columns mean
 - `dmg_*`: damage taken in percent (100 normal, 200 weak, 0 immune); `dmg_death` to `dmg_leg` the same for instant
   death, status ailments and binds.
-- `drop*_pct`: chance as stored. The third drop is the conditional one; `drop3_condition` is the raw code of the
-  condition (not decoded).
+- `drop*_pct`: chance as stored. The third drop is the conditional one; `drop3_condition` says when it can
+  come (empty = always). One item per enemy at most, rolled 3, 2, 1: `../combat.md`, Rewards.
 - `stat4`, `stat5`: two stats without a confirmed meaning (probably LUC and TEC, the order equipment uses).
 - `danger` in the zones and `floors.json`: how fast the encounter gauge fills on that square; 0 = no fights.
 - `foes.csv` `on_start_tile` False: the record starts off the map's F.O.E. squares (quests, events, called help).
@@ -44,6 +44,6 @@ Coordinates: x 0-34 to the east, y 0-29 to the south, as the game stores them.
 | Enemy ATK, DEF, AGI | field changed in memory, then damage dealt, damage taken, who acts first | confirmed |
 | Tile codes | one square of each kind approached or stepped on | all but plain doors 9/10 told apart |
 
-Not checked: drop and gathering chances (taken as percent), accuracy, the encounter gauge formula, the
+Not checked: gathering chances (taken as percent), accuracy, the encounter gauge formula, the
 codes marked raw. Some records are leftovers that the game may never use (enemies without a floor in `floors`
 or `foe_floors`).

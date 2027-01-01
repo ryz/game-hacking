@@ -124,6 +124,7 @@ none
 |---|---|---|---|
 | `021E8194` | 4 | money | search, poke |
 | `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
+| `021E7B54 + 0x64*n` | 100 | party member n: `+2C` HP, `+2E` TP, `+30` EXP (4 bytes), `+46` conditions (bit 0 dead), `+48` level | code, peek |
 | `021E819C` | 6 | formation: member numbers front row, back row, FF = empty | poke before a fight |
 | `020F0F10+4` | 4 | pointer to the running fight (`02234BDC` in the first fight; offsets below) | code, pokes |
 | `021E8198` | 1 | facing: 0 N, 1 E, 2 S, 3 W | search while turning |
@@ -164,7 +165,7 @@ here if their purpose is not obvious from the name.
 No manual found.
 
 ## Open questions
-- Meaning of `stat4` and `stat5`, condition of the third drop, F.O.E. movement codes, event script entries.
+- Meaning of `stat4` and `stat5`, F.O.E. movement codes, event script entries.
 - Whether drop and gathering chances are plain percent; the formula of the encounter gauge; accuracy.
 - Does the clock (day and night, am/pm) follow steps or time? The inn moves it to 5 am.
 - How Ronin and Hexer are unlocked (source needed). What makes shop stock appear besides the materials in
