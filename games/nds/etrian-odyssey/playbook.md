@@ -69,7 +69,7 @@ Input timing: the default press works; put `w30` to `w40` between cursor moves a
 screen. A step takes `up,w60`, a floor change `w300` (first floor of a stratum `w600`).
 
 ## Game structure
-- **Town (Verda Plaza):** The Rooster Inn (Sleep 8 en, Nap, Talk, Save), Ceft Apothecary (Revive, medicine),
+- **Town (Verda Plaza):** prices in `design/town.md`. The Rooster Inn (Sleep, Nap, Talk, Save), Ceft Apothecary (Revive, medicine),
   Shilleka's Goods (Buy, Sell, Talk; the stock is made of what is sold), Golden Deer Pub (no work before the first
   mission is done), Explorers Guild, Radha Hall (missions), Forest Entrance.
 - **First mission:** meet the soldier at B1F (6,7), map the area inside the red border, report back to him. Until

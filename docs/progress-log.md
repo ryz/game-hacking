@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2027-01-01 - Etrian Odyssey (NDS): the town's services
+- Owner's question on the town. New `design/town.md`: what each place does, inn and apothecary prices, Rest and
+  Retire with their bonuses, from the program and tried with levels and money poked. Not tried: pub quests (locked
+  before the first mission), warps, catalogue entries. No shots captured.
+
 ## 2027-01-01 - Etrian Odyssey (NDS): fight rewards, third drop decoded
 - Owner's question on EXP, finds and money. `design/combat.md` "Rewards": EXP split, drop roll, no money, nothing after
   an escape; read from the program and tried in the first fight with pokes. `data.py` writes the third drop's condition

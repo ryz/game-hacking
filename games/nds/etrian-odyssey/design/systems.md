@@ -43,7 +43,7 @@ Go through every group; write "none" where the game has nothing, do not drop the
 | Items and equipment | Equipment | one weapon and three pieces of armour or accessories; classes limit weapons **(verified)** | Y, Equip | 244 pieces **(data)** | data/equipment.csv | `21_equip` | shown |
 | Items and equipment | Drops | one item per monster at most, out of up to three kinds, one of them under a condition; no money from fights **(verified)** | - | Treerat: 25 percent Soft Hide, else 45 Small Fang | combat.md, data/enemies.csv | `38_result` | shown |
 | Abilities and magic | Skills | cost TP, in fights or from the menu **(verified)** | SKILLS; Y, Skills | Cure and Fire 4 TP each at level 2 |  | `36_fire_skill`, `40_cure` | shown |
-| World and navigation | Town | one plaza, seven places **(verified)** | A | - | content.md | `16_plaza`, `26_forest_entrance`, `47_plaza_return` | shown |
+| World and navigation | Town | one plaza, seven places; services, prices, retirement in town.md **(verified)** | A | - | town.md, content.md | `16_plaza`, `26_forest_entrance`, `47_plaza_return` | shown |
 | World and navigation | The Labyrinth | 30 floors of 35 x 30 squares, 6 strata **(data)** | - | tile kinds in the map legend | maps/floors.txt | `27_first_stratum`, `28_floor_name`, `29_first_control` | shown |
 | World and navigation | Special squares | boxes, doors, one-way shortcuts, sand currents, crumbling and damage floors, warps, springs, lily pads, elevators **(verified)** on the map, **(data)** places | A, step | 875 entries | data/floor_features.csv | none: outside the start of the game | described |
 | World and navigation | Time of day | a clock in the corner; sleep ends at 5 am **(verified)** | - | - |  | `51_morning` | shown |
@@ -51,7 +51,7 @@ Go through every group; write "none" where the game has nothing, do not drop the
 | Goals and gating | Codex | new monsters and items are announced and recorded **(verified)** announcement | - | - |  | `39_new_monster` | shown |
 | Chance | Fights | group, order and damage vary with the moment of the key press **(verified)** | - | - |  | none: a rule without its own screen | described |
 | Failure and recovery | Defeat | all members down ends the game: "The adventurers have fallen..." **(verified)** | - | - |  | none: not part of the honest start | described |
-| Failure and recovery | Rest | Sleep restores HP and TP **(verified)** | A | 8 en for five level-1 members |  | `49_inn`, `50_sleep`, `51_morning` | shown |
+| Failure and recovery | Rest | Sleep and Nap restore HP and TP, the apothecary revives **(verified)** | A | 2 en per level, 3 from level 30, fifth member free; reviving 30 to 500 en |  | `49_inn`, `50_sleep`, `51_morning` | shown |
 | Saving and sessions | Save at the inn | one save; asked first, cursor on NO **(verified)** | A | - |  | `52_save_question`, `53_saving`, `54_saved` | shown |
 | Pacing and difficulty | The first trip | skill advice, a fight of three monsters ten squares in, then the soldier's map lesson **(verified)** | - | condi fell from 27 to 7 HP in two rounds |  | `37_turn_two`, `41_soldier`, `43_map_lesson` | shown |
 
