@@ -19,8 +19,8 @@ How the clock runs and what depends on it. Marks: **(verified)** tried in play, 
 
 ## What midnight does
 A new day starts when the clock passes 0:00, walking or asleep **(verified)**. Sleeping between 0 and 5 am starts none **(verified)**.
-- **Gathering is refilled.** Chop, Mine and Take have a number of uses per day, the sum of the party's skill at most 99; the
-  three counters of used ones go to 0 **(verified)** counters, **(code)** meaning.
+- **Gathering is refilled.** Chop, Mine and Take have a number of uses per day, 2 per skill level of the
+  party, at most 99 (gathering.md); the three counters of used ones go to 0 **(verified)**.
 - **F.O.E.s and bosses come back.** A beaten one gets a number of days that drops by 1 at midnight **(verified)**; at 0 it may
   appear again **(code)**. Mostly 7 days for F.O.E.s, 14 for bosses and the big ones, 2 or 3 for a few; `respawn_days` in
   `data/foes.csv` **(data)**. Those with 0 are mostly tied to quests and story.

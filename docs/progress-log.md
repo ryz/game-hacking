@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2027-01-02 - Etrian Odyssey (NDS): gathering
+- Owner's question on Chop, Mine and Take. New `design/gathering.md`: classes, uses per day, find chances, the rare
+  item's lower chance at level 10; tried at B1F with skill levels and rolls poked. Corrected in `time.md`: 2 uses per
+  skill level, not 1. No shots captured.
+
 ## 2027-01-02 - Etrian Odyssey (NDS): how time works
 - Owner's question on the clock. New `design/time.md`: 2 minutes per step, inn jumps, what midnight and the hour
   change, from the program and tried with the clock poked. Corrected: `foes.csv` "movement" was the spawn condition;

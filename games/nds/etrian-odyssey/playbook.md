@@ -124,7 +124,9 @@ none
 |---|---|---|---|
 | `021E8194` | 4 | money | search, poke |
 | `021E81BE` | 2 | clock: hour, minute (2 per step; `design/time.md`) | code, poke |
-| `021E8238` | 3 | gathering uses spent today | code, poke |
+| `021E7BA1 + 0x64*n + 20` | 1 | member n's Chop, Mine or Take level (last skill slot; Survivalist: slots 18, 19, 20) | code, poke |
+| `020F2D40` | 12 | last gather: item (-1 none), rate (float), uses per day | code, peek |
+| `021E8238` | 3 | gathering uses spent today (Chop, Mine, Take) | code, poke |
 | `021EA09C` | 160 | days until an F.O.E. is back, 4 bits each | code, poke |
 | `021EA448` | 4 | days passed | code, peek |
 | `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
@@ -170,7 +172,7 @@ No manual found.
 
 ## Open questions
 - Meaning of `stat4` and `stat5`, F.O.E. movement codes, event script entries.
-- Whether drop and gathering chances are plain percent; the formula of the encounter gauge; accuracy.
+- The formula of the encounter gauge; accuracy.
 - How Ronin and Hexer are unlocked (source needed). What makes shop stock appear besides the materials in
   `equipment.csv`.
 

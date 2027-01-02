@@ -45,6 +45,6 @@ Coordinates: x 0-34 to the east, y 0-29 to the south, as the game stores them.
 | Enemy ATK, DEF, AGI | field changed in memory, then damage dealt, damage taken, who acts first | confirmed |
 | Tile codes | one square of each kind approached or stepped on | all but plain doors 9/10 told apart |
 
-Not checked: gathering chances (taken as percent), accuracy, the encounter gauge formula, the
+Not checked: accuracy, the encounter gauge formula, the
 codes marked raw. Some records are leftovers that the game may never use (enemies without a floor in `floors`
 or `foe_floors`).

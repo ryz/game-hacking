@@ -59,7 +59,7 @@ Closed for work until the first mission is done **(verified)**. 72 of the quest 
 
 30 and 70 **(verified)** with a Landsknecht (STR), the rest **(code)**. The stat goes by the class of the retired member, not the new one
 **(code)**: Landsknecht, Dark Hunter, Ronin STR; Protector VIT; Survivalist AGI; Medic, Alchemist, Hexer TEC; Troubadour
-LUC (the program has class numbers; the names of 4 to 8 are fitted by their stats). The program has steps for levels above 70, which nobody can reach.
+LUC (class numbers 0 to 8 are Landsknecht, Survivalist, Protector, Dark Hunter, Ronin, Medic, Alchemist, Troubadour, Hexer, by their skill lists). The program has steps for levels above 70, which nobody can reach.
 
 ## Radha Hall
 Missions open the Labyrinth: the first one is needed to leave the first area of B1F **(verified)**. Report discoveries opens the
