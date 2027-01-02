@@ -35,7 +35,7 @@ One row per screen, menu, prompt, dialog, message type and permanent on-screen e
 | Choice in dialogue | prompt | events | decide | two to three lines in the box | up, down, A |  | `42_soldier_question` |  |
 | Class and portrait | list | Register | make an adventurer | upper screen: result and hint; lower: list, description | D-pad, A | locked classes are grey | `08_class_list`, `09_portrait` |  |
 | Place menu | menu | every place in town | services | list left, help line on top, money, party bar | up, down, A, B, Y | B jumps to Leave | `10_guild_menu`, `51_morning` | same layout in all places |
-| Formation | screen | guild | set rows | members left, front and back right, Confirm | A | asks before it is taken | `11_formation` |  |
+| Formation | screen | guild; Y, Party (present members only) | set rows | members left, front and back right, Confirm | A; Y status | starts empty; asks before it is taken; warns if nobody is in front | `11_formation` | all five are placed again to change one |
 | Status | screen | Y, Status | look up | statistics, equipment, picture | left, right, A for skills |  | `12_status` |  |
 | Custom | screen | Y, Custom | spend points | skills with level, effect of the next level | up, down, A | asks before a point is spent; says what was unlocked | `13_custom`, `14_learn_atk_up`, `15_learn_fire` | a refusal names the missing skills |
 | Plaza | menu | town | travel | seven places, a small picture of the chosen one, help line | up, down, A |  | `16_plaza`, `47_plaza_return` |  |
@@ -74,4 +74,4 @@ Y anywhere outside fights -> main menu -> Items, Skills, Status, Equip, Custom, 
   Door, Pit, Warp, stairs up and down, and Memo **(verified)** as a list (`45_map_drawing`).
 
 ## Open questions
-- Option menu, Y INFO in fights, Quests and Party screens, L and R on the map: not opened yet.
+- Option menu, Y INFO in fights, Quests screen, L and R on the map: not opened yet.

@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2027-01-02 - Etrian Odyssey (NDS): party and roster
+- Owner's question on members and formations. New `design/party.md`: roster of 16, party of 1 to 5, what the guild's
+  Formation and the Y menu's Party can change, members outside the party are not healed, dismissal; tried in play with
+  members, HP and death poked. Open: the Ronin and Hexer unlocks (texts only). No shots captured.
+
 ## 2027-01-02 - Etrian Odyssey (NDS): progression through the Labyrinth
 - Owner's question on entering, leaving, shortcuts and floor choice. New `design/progression.md`: five fields plus B1F as
   start points, ways out, the Magnet and Return failing (and being spent) without a field entry or stairs, hidden paths vs

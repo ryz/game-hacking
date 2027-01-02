@@ -24,7 +24,7 @@ At most 60 lines, kept current by every run: an agent reads this block, then onl
   - Learning a skill can be followed by "... is now available!"; it takes one A of its own.
   - The save question starts on NO. The title menu starts on Load Game.
   - After a sale the cursor sits one line lower, at first on the unsellable Map: press up before each sale.
-  - Guild menu: Organize dismisses adventurers. The party is set in Formation.
+  - Guild menu: Organize dismisses adventurers. The party is set in Formation (rows also in Y, Party); rules in `design/party.md`.
   - After Cure the target cursor stays: another A casts again.
   - The view is animated: `settle` runs to its limit in the Labyrinth; use fixed waits.
 - **State (2026-12-29):** set `start` (54) published, all floor, encounter, item and enemy data exported, first save in
@@ -130,7 +130,7 @@ none
 | `021EA09C` | 160 | days until an F.O.E. is back, 4 bits each | code, poke |
 | `021EA448` | 4 | days passed | code, peek |
 | `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
-| `021E7B54 + 0x64*n` | 100 | party member n: `+2C` HP, `+2E` TP, `+30` EXP (4 bytes), `+46` conditions (bit 0 dead), `+48` level | code, peek |
+| `021E7B54 + 0x64*n` | 100 | roster member n (0 to 15, all zero = free): `+2C` HP, `+2E` TP, `+30` EXP (4 bytes), `+46` conditions (bit 0 dead), `+48` level | code, peek |
 | `021E819C` | 6 | formation: member numbers front row, back row, FF = empty | poke before a fight |
 | `020F0F10+4` | 4 | pointer to the running fight (`02234BDC` in the first fight; offsets below) | code, pokes |
 | `021E8198` | 1 | facing: 0 N, 1 E, 2 S, 3 W | search while turning |

@@ -41,7 +41,7 @@ Closed for work until the first mission is done **(verified)**. 72 of the quest 
 **(data)**. A quest can be given up **(text)**.
 
 ## Explorers Guild
-- Register: up to 16 adventurers **(code)**. Formation sets the party of 1 to 5.
+- Register: up to 16 adventurers **(verified)**. Formation sets the party of 1 to 5. Details: [party.md](party.md).
 - Organize has three choices. Dead or petrified members cannot be dismissed or retired **(text)**.
   - Leave: gone at once.
   - Rest, from level 30: 10 levels lower, all skills back to 0 **(verified)**; the points can be spent again, less the 10
