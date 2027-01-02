@@ -18,6 +18,9 @@ descriptions (item texts, monster codex) are game prose and stay out; `data.py t
 | `floors.json` | the 30 floors as 35 x 30 grids: tile code, danger value, encounter zone |
 | `../maps/floors.txt`, `../maps/bNNf.png` | the same floors as text maps with lists, and drawn |
 
+`shortcut, opened from the ...` is a one-way passage: it stays closed from the other side (`../progression.md`). The hidden paths
+that open for good are scripts: pairs of squares in `floor_events.csv` with the same flag.
+
 Coordinates: x 0-34 to the east, y 0-29 to the south, as the game stores them.
 
 ## What the columns mean

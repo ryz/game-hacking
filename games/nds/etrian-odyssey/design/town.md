@@ -66,4 +66,4 @@ Missions open the Labyrinth: the first one is needed to leave the first area of 
 Monstrous Codex and the Item Compendium, unknown entries are "???" **(verified)**.
 
 ## Forest Entrance
-Enter at B1F, or warp to one of six strata once its Geomagnetic Field is known **(text)**.
+Enter at B1F, or warp to strata 2 to 6 once their Geomagnetic Field is known **(verified)**: progression.md.

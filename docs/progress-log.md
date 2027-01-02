@@ -2,6 +2,12 @@
 
 Append-only, newest first.
 
+## 2027-01-02 - Etrian Odyssey (NDS): progression through the Labyrinth
+- Owner's question on entering, leaving, shortcuts and floor choice. New `design/progression.md`: five fields plus B1F as
+  start points, ways out, the Magnet and Return failing (and being spent) without a field entry or stairs, hidden paths vs
+  one-way passages, gates. Corrected: `town.md` said six strata, the 1st has no field. RAM map: known fields.
+  Open: gates below B5F (text only), when Warp Wire is sold. No shots captured.
+
 ## 2027-01-02 - Etrian Odyssey (NDS): gathering
 - Owner's question on Chop, Mine and Take. New `design/gathering.md`: classes, uses per day, find chances, the rare
   item's lower chance at level 10; tried at B1F with skill levels and rolls poked. Corrected in `time.md`: 2 uses per

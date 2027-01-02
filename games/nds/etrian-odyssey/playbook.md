@@ -135,6 +135,7 @@ none
 | `020F0F10+4` | 4 | pointer to the running fight (`02234BDC` in the first fight; offsets below) | code, pokes |
 | `021E8198` | 1 | facing: 0 N, 1 E, 2 S, 3 W | search while turning |
 | `021E81A2` | 1 | current floor, 0 = B1F (copy at A3) | poke, warp |
+| `021E823B` | 1 | known Geomagnetic Fields, bit 1 = 2nd stratum (B6F) to bit 5 = 6th (B26F); poke `3e` for all | code, poke |
 | `021E81A8`, `A9` | 1, 1 | x, y (`AA`, `AB` the square before) | search, poke |
 | `021E7B80`, `82` | 2, 2 | first member's HP, TP; name at `021E7B88` | search |
 | `02213D80 + 16*(y*35+x)` | 16 | square of the loaded floor | compared with the cartridge file |
