@@ -2,6 +2,11 @@
 
 Append-only, newest first.
 
+## 2027-01-02 - Etrian Odyssey (NDS): how time works
+- Owner's question on the clock. New `design/time.md`: 2 minutes per step, inn jumps, what midnight and the hour
+  change, from the program and tried with the clock poked. Corrected: `foes.csv` "movement" was the spawn condition;
+  now `spawn1`, `spawn2`, `both_conditions`, with `hours` and `respawn_days` added. No shots captured.
+
 ## 2027-01-01 - Etrian Odyssey (NDS): the town's services
 - Owner's question on the town. New `design/town.md`: what each place does, inn and apothecary prices, Rest and
   Retire with their bonuses, from the program and tried with levels and money poked. Not tried: pub quests (locked

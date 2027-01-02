@@ -46,7 +46,7 @@ Go through every group; write "none" where the game has nothing, do not drop the
 | World and navigation | Town | one plaza, seven places; services, prices, retirement in town.md **(verified)** | A | - | town.md, content.md | `16_plaza`, `26_forest_entrance`, `47_plaza_return` | shown |
 | World and navigation | The Labyrinth | 30 floors of 35 x 30 squares, 6 strata **(data)** | - | tile kinds in the map legend | maps/floors.txt | `27_first_stratum`, `28_floor_name`, `29_first_control` | shown |
 | World and navigation | Special squares | boxes, doors, one-way shortcuts, sand currents, crumbling and damage floors, warps, springs, lily pads, elevators **(verified)** on the map, **(data)** places | A, step | 875 entries | data/floor_features.csv | none: outside the start of the game | described |
-| World and navigation | Time of day | a clock in the corner; sleep ends at 5 am **(verified)** | - | - |  | `51_morning` | shown |
+| World and navigation | Time of day | 2 minutes per step, the inn jumps to 5 am or 6 pm; midnight refills gathering and counts down F.O.E. respawns; few things depend on the hour **(verified)** | - | 720 steps a day | time.md | `51_morning` | shown |
 | Goals and gating | Missions | Radha Hall gives them, the first one opens the Labyrinth beyond a small area **(verified)** | A | - |  | `23_radha_hall`, `24_mission_accept`, `25_map_obtained`, `42_soldier_question`, `44_map_task` | shown |
 | Goals and gating | Codex | new monsters and items are announced and recorded **(verified)** announcement | - | - |  | `39_new_monster` | shown |
 | Chance | Fights | group, order and damage vary with the moment of the key press **(verified)** | - | - |  | none: a rule without its own screen | described |

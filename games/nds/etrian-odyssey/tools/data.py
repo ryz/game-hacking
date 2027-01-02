@@ -245,7 +245,15 @@ class Data:
                        "other_starts": " ".join("%d,%d" % p for p in pos[1:]),
                        "facing": "NESW"[u32(b, 4)] if u32(b, 4) < 4 else u32(b, 4),
                        "on_start_tile": bool(pos) and any(self.cell(f, *p)[0] == 17 for p in pos),
-                       "condition": u32(b, 32), "movement": u32(b, 36)}
+                       "both_conditions": u32(b, 32), "spawn1": u32(b, 36), "spawn2": u32(b, 48),
+                       "hours": self.foe_hours(b), "respawn_days": b[236]}
+
+    @staticmethod
+    def foe_hours(b):
+        """Hours an F.O.E. is out, empty = always: spawn condition 6 = period of the day, leaves at an hour (kind 1)."""
+        period = [u16(b, o + 4) for o in (36, 48) if u32(b, o) == 6]
+        leave = [u16(b, o + 4) for o in (60, 68) if u32(b, o) == 1]
+        return "%d-%d" % ([5, 10, 16, 18][min(period)], leave[0]) if period and leave else ""
 
     def gathering(self):
         for skill, n in (("Chop", "Cut"), ("Mine", "Mining"), ("Take", "Pick")):

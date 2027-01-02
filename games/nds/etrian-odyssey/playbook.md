@@ -84,7 +84,7 @@ Set `start` is done. For `main` (reach: W = stairs warp, T = town, S = strong pa
 - [ ] `env_` plain views: two per stratum, B1F, B6F, B11F, B16F, B21F, B26F and one deeper floor each (W)
 - [ ] special squares: treasure box, door, shortcut, Geomagnetic Field, sand current, crumbling floor, lily pad ride,
       damage floor, healing spring, elevator, warp, Chop, Mine and Take points (W; squares in `floors.txt`)
-- [ ] F.O.E. on the map and beside the party, one per movement kind (W; `foes.csv`)
+- [ ] F.O.E. on the map and beside the party, one per movement kind (W)
 - [ ] battle: each row of commands, skills of every class, boost, binds and ailments, Y INFO, escape, level up, defeat (S)
 - [ ] bosses: one per stratum (W + S; `enemies.csv` kind)
 - [ ] map drawing: walls, icons, memo, full map of a finished floor
@@ -123,6 +123,10 @@ none
 | Address | Size | Meaning | How found |
 |---|---|---|---|
 | `021E8194` | 4 | money | search, poke |
+| `021E81BE` | 2 | clock: hour, minute (2 per step; `design/time.md`) | code, poke |
+| `021E8238` | 3 | gathering uses spent today | code, poke |
+| `021EA09C` | 160 | days until an F.O.E. is back, 4 bits each | code, poke |
+| `021EA448` | 4 | days passed | code, peek |
 | `021E81C0` | 120 | the bag: 60 item ids of 2 bytes, 0 = empty; new items take the first empty slot; the byte after it starts other data (gathering counters are near) | filled, bought, sold |
 | `021E7B54 + 0x64*n` | 100 | party member n: `+2C` HP, `+2E` TP, `+30` EXP (4 bytes), `+46` conditions (bit 0 dead), `+48` level | code, peek |
 | `021E819C` | 6 | formation: member numbers front row, back row, FF = empty | poke before a fight |
@@ -167,7 +171,6 @@ No manual found.
 ## Open questions
 - Meaning of `stat4` and `stat5`, F.O.E. movement codes, event script entries.
 - Whether drop and gathering chances are plain percent; the formula of the encounter gauge; accuracy.
-- Does the clock (day and night, am/pm) follow steps or time? The inn moves it to 5 am.
 - How Ronin and Hexer are unlocked (source needed). What makes shop stock appear besides the materials in
   `equipment.csv`.
 

@@ -11,7 +11,7 @@ descriptions (item texts, monster codex) are game prose and stay out; `data.py t
 | `items.csv` | 285 materials, consumables and event items: price, effect, who drops it, where it is gathered, what it unlocks |
 | `encounter_groups.csv` | 313 enemy formations by number |
 | `encounter_zones.csv` | per floor every encounter zone: three groups with their chance, number of cells, danger values |
-| `foes.csv` | 312 F.O.E. and boss placements: floor, start square(s), facing, movement kind |
+| `foes.csv` | 312 F.O.E. and boss placements: floor, start square(s), facing, spawn conditions, hours, respawn days |
 | `gathering.csv` | 72 Chop, Mine and Take points with their three items and chances |
 | `floor_features.csv` | stairs with destination, boxes with content, doors, shortcuts, warps, springs, fields, elevators |
 | `floor_events.csv` | 386 trigger squares of the floor scripts (`raw` = the script's own entry, not decoded) |
@@ -28,7 +28,8 @@ Coordinates: x 0-34 to the east, y 0-29 to the south, as the game stores them.
 - `stat4`, `stat5`: two stats without a confirmed meaning (probably LUC and TEC, the order equipment uses).
 - `danger` in the zones and `floors.json`: how fast the encounter gauge fills on that square; 0 = no fights.
 - `foes.csv` `on_start_tile` False: the record starts off the map's F.O.E. squares (quests, events, called help).
-  `condition` and `movement` are raw codes. Record numbers no floor lists are left out.
+  `spawn1`, `spawn2` are raw codes (1 always, 3 flag, 4 party in an area, 6 period of the day), `both_conditions` 1 = both
+  needed; `hours` empty = always; `respawn_days` midnights until it is back. Until 2027-01-02 `spawn1` was wrongly called `movement`. Record numbers no floor lists are left out.
 - `res_*` in the equipment: percent resistance; `boost_rate` percent; `class_mask` the raw class bits.
 - `effect`, `power` in the items: raw effect number and strength. `buy` 0 = not sold by the shop.
 - `kind` normal in `foes.csv`: a normal enemy walking the map as an F.O.E.
